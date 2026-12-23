@@ -1,0 +1,157 @@
+// node test-behaviour.cjs [round,update,machine,guide,no 3D,light,dark]   needs Playwright and index.html
+const { chromium } = require('playwright');
+const S = __dirname;
+(async () => {
+  const b = await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+  const ok = (n, x) => console.log(x ? 'PASS' : 'FAIL', n);
+  const mk = async (o = {}) => {
+    const p = await (await b.newContext({ viewport: { width: 390, height: 800 }, ...o })).newPage();
+    p.setDefaultTimeout(4000);
+    p.on('pageerror', e => console.log('ERR', e.message));
+    await p.goto('file://' + S + '/index.html');
+    await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
+    if(await p.isVisible('.iend .go').catch(()=>0)) await p.click('.iend .go'); else if (o.intro!==1) await p.click('.skp');
+    return p;
+  };
+  const T = (p, q) => p.$eval(q, e => e.textContent.trim());
+  const calm = { reducedMotion: 'reduce' };
+
+  const round = async () => {
+    const p = await mk(calm);
+    await p.selectOption('#sc', 'has');
+    await p.click('nav [data-v=learn]');
+    await p.click('[data-a=round]');
+    ok('cannot continue before choosing', await p.$eval('[data-a=check]', e => e.disabled));
+    const q1 = await T(p, '.quiz');
+    await p.click('[data-y="1"]');
+    ok('nothing revealed after choosing', !(await p.$('.vd')));
+    await p.click('[data-y="2"]');
+    ok('answer can be changed', await p.$eval('[data-y="2"]', e => e.ariaChecked === 'true') && await p.$eval('[data-y="1"]', e => e.ariaChecked === 'false'));
+    await p.click('[data-a=check]');
+    ok('wrong answer is shown as wrong', (await T(p, '.vd')).includes('ليس صحيحاً'));
+    const seen = new Set([q1]); for (let i = 0; i < 2; i++) { await p.click('[data-a=qnext]'); seen.add(await T(p, '.quiz')); await p.click('[data-a=idk]'); }
+    await p.click('[data-a=qnext]');
+    ok('summary has 3 points', (await p.$$('.rc li')).length === 3);
+    let txt = await T(p, '.rcp h1');
+    ok('says round 1 of 7 is finished', txt === 'أنهيت الجولة 1 من 7');
+    ok('button promises new questions', (await T(p, '#full .go')).includes('أسئلة جديدة'));
+    let dup = 0, back = false;
+    for (let r = 0; r < 6; r++) { await p.click('#full [data-a=round]'); for (let i = 0; i < 3; i++) { const q = await T(p, '.quiz'); if (seen.has(q)) dup++; seen.add(q); await p.click('[data-a=idk]'); await p.click('[data-a=qnext]'); } }
+    ok('seven rounds never repeat a question', dup === 0);
+    ok('says every round is finished', (await T(p, '.rcp h1')).includes('كل الجولات'));
+    await p.click('#full .go');
+    ok('then offers the ones you got wrong', (await T(p, '.rnd .go')).includes('أخطائي'));
+    await p.click('.rnd .go'); back = true;
+    for (let i = 0; i < 3; i++) { if (!seen.has(await T(p, '.quiz'))) back = false; await p.click('[data-a=idk]'); await p.click('[data-a=qnext]'); }
+    ok('review repeats old questions', back);
+    await p.click('#full .go'); await p.click('.rnd .go');
+    await p.keyboard.press('Escape');
+    ok('Escape closes', await p.$eval('#full', e => e.hidden));
+  };
+
+  const update = async () => {
+    const p = await mk(calm);
+    await p.selectOption('#sc', 'has');
+    await p.click('[data-a=start]');
+    await p.click('[data-x="0"]');
+    ok('warm-up comes first', (await T(p, '#m')).includes('سخّن جسمك أولاً'));
+    await p.click('[data-a=skipw]'); ok('skipping gives the reason', (await T(p, '#sheet')).includes('32 دراسة')); await p.click('#sheet .q');
+    ok('light set at 40%', (await T(p, '.wu')).includes('25')); await p.click('[data-a=wdone]');
+    ok('light set at 80%', (await T(p, '.wu')).includes('50')); await p.click('[data-a=wdone]');
+    ok('then the real weight', (await T(p, '.step')).includes('62.5'));
+    await p.selectOption('#sc', 'upd');
+    ok('update hidden during a workout', !(await T(p, '#sheet')).includes('التحديث'));
+    await p.click('#sheet .go');
+    for (let i = 0; i < 13; i++) { if (await p.isVisible('[data-a=wdone]')) await p.click('[data-a=wdone]'); await p.click('[data-a=done]'); await p.click('[data-a=skip]'); }
+    await p.click('[data-a=fin]');
+    await p.waitForTimeout(500);
+    ok('update appears after the workout', (await T(p, '#sheet')).includes('التحديث جاهز'));
+    await p.click('#sheet .q');
+    ok('rest day has no quiz', !(await T(p, '#m')).includes('؟'));
+  };
+
+  const machine = async () => {
+    const p = await mk(calm);
+    await p.selectOption('#sc', 'has');
+    for (const s of ['[data-a=start]', '[data-x="0"]', '[data-a=wgo]', '[data-a=go]']) await p.click(s);
+    await p.click('[data-a=busy]'); await p.click('[data-a=bnow]');
+    ok('busy: the next exercise comes first', (await T(p, '#m h1')) === 'سكوات');
+    for (let i = 0; i < 4; i++) { if (await p.isVisible('[data-a=wdone]')) await p.click('[data-a=wdone]'); if (await p.isVisible('[data-a=done]')) { await p.click('[data-a=done]'); await p.click('[data-a=skip]'); } if ((await T(p, '#m h1')) === 'بنش برس') break; }
+    ok('busy: then the first one returns', (await T(p, '#m h1')) === 'بنش برس');
+    await p.click('[data-a=busy]'); await p.click('[data-a=gone]'); await p.click('[data-a=useit]'); await p.keyboard.press('Escape');
+    ok('missing: replacement takes its place', (await T(p, '#m h1')) === 'بنش بالدمبل');
+    ok('missing: replacement starts light', (await T(p, '.step')).startsWith('−5'));
+  };
+  const guide = async () => {
+    const p = await mk();
+    for (const s of ['[data-x="0"]', '[data-a=nq]', '[data-x="0"]', '[data-x="0"]', '[data-a=take]', '[data-a=start]', '[data-a=wgo]', '[data-a=go]']) await p.click(s);
+    const a = await T(p, '.tx'), px = () => p.$eval('#g3', c => c.toDataURL().length + c.toDataURL().slice(-3000));
+    const p1 = await px(); await p.waitForTimeout(500); ok('the body really moves', p1 !== await px());
+    await p.waitForTimeout(4800);
+    ok('guide plays by itself', a !== await T(p, '.tx'));
+    await p.click('[data-a=pp]');
+    const c = await T(p, '.tx'); await p.waitForTimeout(200); const p2 = await px();
+    await p.waitForTimeout(4700);
+    ok('pause holds', c === await T(p, '.tx'));
+    await p.click('[data-a=ch1]');
+    ok('mistakes open on a wrong example', (await T(p, '#chip')) === 'خطأ شائع' && !!(await p.$('.stage.bad2')));
+    await p.click('[data-a=pnext]');
+    ok('and the right way follows', (await T(p, '#chip')) === 'الصحيح' && !!(await p.$('.stage.ok2')));
+    console.log('   frame cost here (software drawing), ms:', await p.evaluate(() => new Promise(r => { let n = 0, t = performance.now(); const f = () => ++n < 40 ? requestAnimationFrame(f) : r(Math.round((performance.now() - t) / 40)); f(); })));
+  };
+  const nogl = async () => {
+    const x = await b.newContext({ viewport: { width: 390, height: 800 } }), p = await x.newPage(); let er = 0; p.setDefaultTimeout(4000); p.on('pageerror', e => { er++; console.log('ERR', e.message); });
+    await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
+    await p.goto('file://' + S + '/index.html'); await p.waitForTimeout(600); await p.click('.iend .go'); await p.selectOption('#sc', 'has'); await p.click('nav [data-v=plan]'); await p.click('.day [data-h=bench]'); await p.waitForTimeout(400);
+    ok('without 3D support the written steps still work', !er && (await T(p, '.tx')).length > 5 && (await T(p, '.stage')).includes('المكتوبة'));
+  };
+
+  const lum = c => {
+    const v = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; });
+    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
+  };
+  const contrast = async cs => {
+    const p = await mk({ ...calm, colorScheme: cs });
+    const low = [];
+    const chk = async (l, n) => {
+      const r = await p.evaluate(() => {
+        const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const rgb = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+        const out = [], w = document.createTreeWalker(document.querySelector('#app'), 4);
+        while (w.nextNode()) {
+          const e = w.currentNode.parentElement, t = w.currentNode.textContent.trim();
+          if (!t || !e.offsetParent || e.closest('svg,.ph,.pl i,[disabled],.iend .go')&&!0) continue;
+          let k = e, bg = [0, 0, 0, 0];
+          while (k && bg[3] < 255) { bg = rgb(getComputedStyle(k).backgroundColor); k = k.parentElement; }
+          out.push([t.slice(0, 24), rgb(getComputedStyle(e).color), bg]);
+        }
+        return out;
+      });
+      for (const [t, f, g] of r) {
+        const a = lum(f.slice(0, 3)), c = lum(g.slice(0, 3)), x = (Math.max(a, c) + .05) / (Math.min(a, c) + .05);
+        if (x < 4.5) low.push(`${cs} look${l} ${n} "${t}" ${x.toFixed(2)}`);
+      }
+    };
+    for (const l of [1, 2, 3]) {
+      await p.click(`[data-lk="${l}"]`);
+      await p.selectOption('#sc', 'off'); await p.selectOption('#sc', 'new'); await chk(l, 'intro'); await p.click('.iend .go'); await chk(l, 'question');
+      await p.click('[data-x="0"]'); await chk(l, 'days');
+      await p.selectOption('#sc', 'off'); await chk(l, 'rest day');
+      await p.selectOption('#sc', 'has'); await chk(l, 'today');
+      await p.click('[data-a=start]'); await p.click('[data-x="0"]'); await chk(l, 'warm'); await p.click('[data-a=skipw]'); await chk(l, 'skip'); await p.click('#sheet .q'); await chk(l, 'light set'); await p.click('[data-a=wdone]'); await p.click('[data-a=wdone]'); await chk(l, 'work'); await p.click('.how'); await chk(l, 'guide'); await p.click('[data-a=ch1]'); await chk(l, 'mistake'); await p.click('[data-a=pnext]'); await chk(l, 'fix'); await p.click('#full .go');
+      await p.click('[data-a=done]'); await chk(l, 'rest');
+      await p.click('[data-a=skip]'); await p.click('[data-a=home]');
+      await p.click('nav [data-v=plan]'); await chk(l, 'plan'); await p.click('[data-a=alt]'); await p.click('[data-p=P6]'); await chk(l, 'plan6'); await p.click('nav [data-v=learn]'); await chk(l, 'learn');
+      await p.click('[data-a=round]'); await p.click('[data-y="1"]'); await chk(l, 'ask');
+      await p.click('[data-a=check]'); await chk(l, 'wrong');
+      await p.click('[data-a=qnext]'); await p.click('[data-y="1"]'); await p.click('[data-a=check]'); await chk(l, 'right');
+      await p.click('[data-a=shut]');
+    }
+    ok(`contrast ${cs} is at least 4.5`, !low.length);
+    low.forEach(x => console.log('   ', x));
+  };
+
+  const want=process.argv[2];const run = (n, f) => want&&!want.split(',').includes(n)?0: f().catch(e => console.log('FAIL', n, 'stopped:', e.message.slice(0, 200)));
+  await Promise.all([run('round', round), run('update', update), run('guide', guide), run('machine', machine), run('no 3D', nogl), run('light', () => contrast('light')), run('dark', () => contrast('dark'))]);
+  await b.close();
+})();

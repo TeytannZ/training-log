@@ -1,56 +1,131 @@
-# Where we are
+# Status: read this first
 
-Updated: 23 December 2026
+Updated: 23 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
 
-**Stage:** design. The new app is not built. The live website is still the old app.
+## In 30 seconds
 
-**Next step:** the owner picks look 1, 2 or 3 and approves `docs/SPEC.md`. Then build in the order of its section 11.
+- **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with a moving 3D body, finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
+- **Stage:** design. **The new app does not exist yet.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** (1) pick look 1, 2 or 3, look 1 is recommended, (2) approve `SPEC.md`, (3) say if these docs may go to `main`.
+- **Do not build the app before the owner approves.**
+
+## Continue from a new Claude account
+
+1. Connect GitHub and open this repo.
+2. All the new work is on the branch `claude/upbeat-mendel-y6hnou`, not on `main` yet. Say: "open the branch claude/upbeat-mendel-y6hnou, read CLAUDE.md and continue".
+3. Read `CLAUDE.md`, this file, then the doc that fits the task: `SPEC.md` (what we build), `TRAINING.md` (exercises, plans, warm-up), `LEARN.md` (food, muscles, rest), `DESIGN.md` (screens and Arabic), `sketch/README.md` (the clickable model).
+4. Nothing needed lives only in the old account. The private page with the sketch and the private audit stay there. The sketch can be rebuilt from `docs/sketch`. The audit was about the old app and isn't needed for the new one.
 
 ## Done
-- [x] Audit of the old app
-- [x] Research on training, apps, Android rules, free limits and design
-- [x] `docs/SPEC.md`: sixth draft
-- [x] `docs/TRAINING.md`: what the app teaches, with sources
-- [x] `docs/DESIGN.md`: rules for calm screens and natural Arabic, with the word list
-- [x] `docs/LEARN.md`: food, supplements, muscles and rest, with sources and where the owner's view and the evidence differ
-- [x] Clickable sketch, sixth version, in three looks (a private Claude page, not in this repo)
 
-## Build steps
-- [ ] 1. Project, look, right to left, tests
-- [ ] 2. Training rules
-- [ ] 3. Today, workout, rest
-- [ ] 4. Questions, plans, sharing, exercises, Learn
-- [ ] 5. Progress, backup
-- [ ] 6. Sign-in, approval, sync, security rules
-- [ ] 7. Android app, rest alarm, updates
-- [ ] 8. English
-- [ ] 9. Check with the owner, merge, publish
-- [ ] 10. `docs/MAINTENANCE.md`
+- [x] Audit of the old app. Result: rebuild from zero
+- [x] Research on training, warm-up, learning movements, app design, Android rules and free limits. Sources are in each doc
+- [x] `SPEC.md`, seventh draft, with `TRAINING.md`, `LEARN.md` and `DESIGN.md`
+- [x] Clickable sketch, version 7, in three looks, light and dark. It has: the intro, questions, 1 to 6 days, today, warm-up, workout, busy or missing machine, 3D guide with common mistakes, rest, finish, schedule, 7 rounds of questions, progress, install and update messages
 
-## Decided
-- Rebuilt from zero. Nothing is copied from the old app.
-- No coaching, community, chat or AI.
-- Only people the owner knows, with approval. Free services only.
-- 2 to 6 training days, always with the reason. One suggested schedule, others one tap away, easy to change.
-- Colour shows what suits the person: green, grey, red, always with a word. Red never blocks.
-- "How do I do it?" plays by itself.
-- A Learn section that asks, waits, then explains. No question on Today. No food tracking, no gram targets.
-- The website is the main app and is installed from the browser. The Android file is an extra.
-- Updates download first and ask later. They never lock anyone out.
-- Small effects are shown as numbers people can picture.
-- One job per screen, main button always at the bottom, details only when asked.
-- Arabic is written from the meaning, never translated.
-- Final design decisions are Claude's. The owner's ideas are ideas, not orders.
+## In progress
 
-## Still open
-- Owner's choice of look 1, 2 or 3 (look 1 is recommended)
-- Owner's approval of the spec
-- A native speaker's corrections to the Arabic wording
-- Whether a qualified trainer can read the exercise texts once, and a dietitian or doctor the food lessons
-- Whether the food section should show the verse "وكلوا واشربوا ولا تسرفوا" (owner's choice; not in the sketch)
-- Sources marked "summary" in `LEARN.md` must be read before their lessons ship
+Nothing half-finished. Waiting for the three answers above.
 
-## Not to forget
-- Every push to `main` changes the live website at once.
-- The branch for this work is `claude/upbeat-mendel-y6hnou`.
-- The old app's Firebase project should be deleted after the new app is live. Old accounts and workouts are not carried over.
+## Next, in order
+
+1. Project, look, right to left, tests
+2. Training rules, with tests
+3. Phone database, today, warm-up, workout, missing machine, rest
+4. Intro, questions, plans, sharing, exercises, 3D guide, Learn
+5. Progress, backup
+6. Sign-in, approval, sync, security rules (the owner creates a new Firebase project from click-by-click steps)
+7. Android app, rest alarm, updates
+8. English
+9. Check with the owner, merge, publish
+10. `MAINTENANCE.md`
+
+## Decisions and why
+
+| Decision | Why |
+|---|---|
+| Rebuild from zero, copy nothing | The owner's wish, after the audit |
+| Website first, Android file as an extra | One app for every device. The Android file only adds the alarm on a locked phone |
+| React, TypeScript, Vite, Capacitor, a new Firebase project on the free plan | One codebase, free, testable here |
+| No coaching, chat, community or AI | The owner wants a finished app with almost no upkeep |
+| The owner approves each member | Only for people they know, about 50 at most |
+| 1 to 6 days, always with a reason | Weekly work matters more than days. 1 was once left out by mistake |
+| Every workout opens on the warm-up, and skipping shows the reason | Many people skip it. The app says what is proven and what isn't |
+| Our own 3D body instead of drawings | Still drawings were too quiet, and nobody noticed the change. Free of licence duties |
+| Mistakes shown wrong, then right | Learning studies favour seeing both. Not tested on weight training |
+| Busy, can't find it, or not in my gym: three different answers | Each needs a different next step |
+| 21 questions in 7 numbered rounds | People must see where they are and that new questions are coming |
+| Colour advice in green, grey and red, always with a word | Seen before it is read. Red never blocks |
+| Updates download first and ask later | No internet must never lock anyone out |
+| No food counting, no gram targets | Little benefit for these users and a risk for some |
+| Final design choices are Claude's, after research | The owner's wish |
+
+## Known problems
+
+- The old live app has open problems. They will not be fixed there, because it will be replaced.
+- In the sketch, training at home without any equipment has no plan of its own yet. The sketch uses the dumbbell plan. The real app needs both.
+- The sketch has 16 exercises. The real app needs about 80, each with its movement, mistakes and sources.
+- Sources marked "summary" in the docs were only seen as search results. Each must be read before its text ships.
+
+## What nobody tested
+
+- The 3D on a real phone: speed, heat and battery. Only a computer browser without a graphics card was used.
+- The sketch on any real phone, or by anyone new to the gym.
+- The Arabic, by a native speaker other than the owner.
+- The exercise movements and mistakes, by a trainer. The food lessons, by a dietitian or doctor.
+
+## How to test
+
+```bash
+cd docs/sketch && python3 build.py
+```
+
+- Look at it: open `docs/sketch/index.html` in a browser.
+- Automatic checks: `node test-screens.cjs A 1` (looks A B C light, a b c small and dark, parts 1 and 2) and `node test-behaviour.cjs`. They need Playwright with Chromium.
+- PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
+
+## How to release and update
+
+- **Any push to `main` rebuilds and replaces the live website** (`.github/workflows/deploy.yml`). Always ask the owner first.
+- For documents only, put `[skip ci]` in the message of the last commit pushed. GitHub then doesn't start the build. Still ask first.
+- The new app's release steps don't exist yet. They will be written in `MAINTENANCE.md`.
+- There are no Android releases yet.
+
+## Back up and restore
+
+- **Code and docs:** GitHub holds everything. A second copy is a `git clone` of the repo.
+- **Old app's data:** it has an export and an import in the app. It will not be moved to the new app.
+- **New app, planned:** export everything to one file, and import checks it before merging. The signing key needs a copy outside GitHub.
+
+## Accounts and keys (places only)
+
+| What | Where |
+|---|---|
+| Code, website hosting, builds | GitHub, `TeytannZ/training-log` |
+| Old app's Firebase project | Firebase website, in the owner's Google account. Its public settings are in `src/App.jsx` |
+| New Firebase project | Not created yet. Created by the owner in the Firebase website |
+| Android signing key and its password | Not created yet. Will be in GitHub's repository secrets, plus one copy the owner keeps offline |
+| Google account for Android installs (limited distribution) | Not opened yet. Opened by the owner |
+
+## Places the app writes to
+
+The old app keeps its data in the browser's storage for the website, and in its Firebase project. Nothing has been installed on the owner's PC by this project. The new app's list will be added when it exists.
+
+## Check later
+
+| When | What |
+|---|---|
+| January 2027 | Google's developer checks for Android apps begin. Read the current rules before building the Android file (links 9 and 10 in `SPEC.md`) |
+| Before step 6 | Firebase's free limits (link 11 in `SPEC.md`) |
+| Before step 1 | Newest stable versions of the tools, and the GitHub build's Node version |
+| Before step 4 | Read every "summary" source used in a lesson or an exercise |
+| When the new app is live and the owner agrees | Delete the old Firebase project and old branches |
+| Once a year | Does the app still install on new phones, and is everything still free? |
+
+## Open questions for the owner
+
+1. Look 1, 2 or 3?
+2. Is the spec approved?
+3. May the docs go to `main` without changing the website?
+4. Later: can a trainer look at the exercises once, and a dietitian or doctor at the food lessons?
+5. Later: should the food section show a quotation? It isn't in the sketch.

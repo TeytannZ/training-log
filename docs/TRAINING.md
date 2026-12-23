@@ -17,13 +17,15 @@ The app must never give a limit without its reason. This file holds the reasons,
 | 3 and 6 days also gave similar results with the same weekly work (28 trained men, 6 weeks). | Some | [2] summary |
 | Reviews agree: weekly work matters more than the number of days. | Strong | [3] read, [4] summary |
 | Even one session a week makes beginners stronger. | Some | [5][6] read |
+| Records of 14,690 people who trained once a week: roughly 30 to 50% stronger in the first year, then almost flat. The numbers come from one gym company, and some authors have ties to it. | Some | [24] summary |
+| The World Health Organization advises strength training on 2 or more days a week. | Official advice | [25] summary |
 | Benefit per session shrinks. For muscle growth, extra sets for one muscle in one session stop showing a clear benefit at about 11. | Some, not yet peer reviewed when found | [7] read |
 | About 10 sets per muscle per week is a common target for growth, with less extra benefit as you add more. | Strong for the direction, less for the exact number | [8] summary |
 
 **So 4 days is not a maximum. An earlier draft of the spec stopped at 4 without a reason, and that was wrong.**
 
 What the app does:
-- Offers 2, 3, 4, 5 and 6 days, and "choose for me".
+- Offers 1, 2, 3, 4, 5 and 6 days. **1 day was missing from an earlier draft without a good reason.** It is grey ("possible"), and the screen says honestly that two are better if you can.
 - For 5 or 6 it says plainly: more days spread the work out, they do not multiply the result. They suit people who like the gym or want shorter sessions.
 - 3 days is already chosen, and anyone can change it. **(my call)**
 - The day buttons are coloured. In someone's first training ever, 3 is green, 2 and 4 are grey, 5 and 6 are red ("too much for a start"). Under a year: 3 and 4 green, 6 red. Over a year: 3 and 4 green, the rest grey. If one rest day is not enough for them: 3 green, 5 and 6 red. This is common advice for beginners, not proven, and red never blocks. **(my call)**
@@ -60,6 +62,7 @@ Then the app shows **one** suggested schedule: its week as seven days and one se
 
 | Days | Plans |
 |---|---|
+| 1 | Full body |
 | 2 | Full body |
 | 3 | Full body, or Full / Upper / Lower for more rest |
 | 4 | Upper / Lower twice |
@@ -76,12 +79,12 @@ No exercise goes into the app until all of these are filled in:
 2. **Body position:** elbows, back, shoulder blades, head, knees.
 3. **The movement** in up to four steps, with breathing.
 4. **Where you should feel it.**
-5. **Common mistakes**, each with its fix.
+5. **Common mistakes** (usually two or three), each with its fix, and both shown moving in 3D. Always think of these four: too heavy, wrong angle, wrong path, too fast.
 6. **Safety:** alone, with a helper, or learn it with a professional first.
-7. **An easier exercise and a similar one** for when the machine is busy.
+7. **Its substitutes, in order** (section 8), and the English name written on the machine.
 8. **Source and how sure**, kept in the file for us and shown under "Why?".
 
-All of it plays as a short show, one drawing and one sentence at a time, by itself the first time and whenever "كيف ألعبه؟" is tapped. Nobody has to read a page between sets.
+All of it plays as a short 3D show, one movement and one sentence at a time, by itself the first time and whenever "كيف ألعبه؟" is tapped. Nobody has to read a page between sets.
 
 **Finding a bench angle.** The app shows degrees, a drawing, and the level to choose. A bench with 9 levels has about 10° each, so 30° is about the third level above flat. "Measure with my phone" uses the phone's tilt sensor: lay it on the bench and read the number. The person can save "my bench: level 3" and their seat heights for each exercise.
 
@@ -112,7 +115,7 @@ All of it plays as a short show, one drawing and one sentence at a time, by itse
 
 A deadlift does not need someone to catch the bar, because you can put it down. It needs someone who can see your technique. Training with supervision gave somewhat better strength results in a review of 12 studies [21] summary. The app never blocks an adult who decides differently.
 
-Olympic lifts (clean, snatch) are not in the app, because they can't be taught safely by text and drawings. **(my call)**
+Olympic lifts (clean, snatch) are not in the app, because they can't be taught safely by text and pictures. **(my call)**
 
 **First weeks and after a break:** fewer sets and light weights. Doing far too much at once is the main cause of a rare but serious muscle injury. Very strong pain, swelling or dark urine after training means see a doctor at once. [22] summary
 
@@ -123,9 +126,55 @@ The app is general information. It is not a doctor or a coach.
 ## 6. Before an exercise is published
 
 - At least one trustworthy source is read for its setup and its safety level.
-- The drawing is compared with the text. Some free drawing sets label pictures wrongly.
+- The 3D movement is compared with the text, from the side and from the front. **Best if a trainer looks at the movements too**, because we made them ourselves.
 - The Arabic text is checked for clear, simple words.
 - **Best if you can get it:** a qualified trainer reads the exercise texts once. I can't replace that, and the app must not claim it happened if it didn't.
+
+## 7. Warm-up
+
+| What we know | How sure | Source |
+|---|---|---|
+| In 32 studies, performance was better after a warm-up in 79% of the measurements, and there was little sign of harm. | Strong that it helps performance | [26] abstract read |
+| 40 trained men: 6 reps at 40% and then 80% of the working weight, or at 80% alone, prepared them best. Very light sets alone were not enough. | Some | [27] read |
+| A review of 11 studies on warming up for weights found mixed results. | Some | [28] summary |
+| When time is short, lighter sets of the first exercise for each muscle matter more than general cardio. | Expert review | [29] read in part |
+| Stretching a muscle for more than 60 seconds before lifting lowers strength by about 4 to 7.5%. Up to 60 seconds: 1 to 2%. | Strong | [30][31] read |
+| **Whether a warm-up prevents injuries in weight training: we found no study that shows it.** Coaches advise it for that reason. | Common advice | [32] summary |
+
+What the app does:
+1. **Every workout opens on the warm-up screen:** 5 minutes of brisk walking, cycling or any moving machine, with a clock. All yellow, so nobody mistakes it for a normal step.
+2. **Then lighter sets inside the first exercise:** 6 reps at about 40%, then 6 at about 80%. Later big exercises that use new muscles get one set at about 80%. **(my call, from [27] and [29])**
+3. Someone lifting the lightest weights gets no extra sets, because the first set is already light.
+4. **Skipping is possible but never silent.** It shows a red reason, says what is proven and what is only advice, and offers the light sets as the minimum.
+5. The app never tells people to stretch for long before lifting.
+6. It never says "a warm-up prevents injuries". It says coaches advise it for that and that it isn't proven yet for weights.
+7. We found no trustworthy number for how many gym users skip warming up, so the app doesn't claim one.
+
+## 8. When the machine is busy or missing
+
+| What we know | How sure | Source |
+|---|---|---|
+| Doing exercises in another order does not change muscle growth. Strength grows most in what you do first. (11 studies) | Strong | [33] abstract read |
+| Changing some exercises on purpose is fine. Changing them all the time at random may slow progress. (8 studies, 241 young men) | Some | [34] abstract read |
+| The number on one machine can't be compared with another, because pulleys differ. | Mechanics, no controlled study | [35] summary |
+| Not knowing how to use the machines was the top worry of about 60% of 800 members. | Company survey | [36] summary |
+
+What the app does. On the workout screen, before the first set, a quiet link asks "machine not available?" (الجهاز غير متاح؟). One question, three answers:
+
+1. **Busy now:** play the next exercise first, then come back. On the last exercise it offers a similar one.
+2. **I don't know where it is:** a large moving picture and its English name, as printed on machines, to show to the staff.
+3. **My gym doesn't have it:** one substitute for the same muscle, with its reason. "Another one" shows the next. It stays in the plan, and the missing machine is never suggested again until the person says otherwise in "gym equipment".
+
+Rules:
+- Order of substitutes: a similar machine, then dumbbells, then no equipment.
+- A swap because it is busy is for today only. A swap because it is missing changes the plan.
+- The substitute keeps its own weight and starts light. It never copies the number from the other machine.
+- After about three missing machines, the app offers a short list to tick what the gym has. It never asks for this at the start. **(my call)**
+- One gym for now. The data is shaped so a second gym can be added.
+
+## 9. Common mistakes
+
+Most mistakes in the app come from coaches' websites (Renaissance Periodization, BarBend, EliteFTS and others) that agree with each other. **This is common advice, not proven,** and the "i" button in the guide says so. What we do know: in US emergency rooms from 1990 to 2007, 65.5% of weight training injuries came from a weight falling on someone, and 90.4% involved free weights [37] abstract read. So "not alone" stays on the bench press screen itself.
 
 ## Sources
 
@@ -152,3 +201,17 @@ The app is general information. It is not a doctor or a coach.
 21. [Supervision, 2022 review](https://journal.iusca.org/index.php/Journal/article/view/101)
 22. [Exertional muscle breakdown, NSCA journal](https://journals.lww.com/nsca-scj/Fulltext/2014/12000/Rhabdomyolysis__Considerations_for_Recognition_and.6.aspx)
 23. [Health screening before exercise](https://www.acefitness.org/continuing-education/certified/february-2018/6898/new-preparticipation-guidelines-remove-barriers-to-exercise/)
+24. [Once a week for up to 7 years, Steele and others 2022](https://pure.solent.ac.uk/en/publications/long-term-time-course-of-strength-adaptation-to-minimal-dose-resi/)
+25. [Physical activity, World Health Organization](https://www.who.int/europe/news-room/fact-sheets/item/physical-activity)
+26. [Warm-up and performance, 2010 review](https://pubmed.ncbi.nlm.nih.gov/19996770/)
+27. [Which warm-up sets work, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7558980/)
+28. [Warm-up for resistance training, 2021 review](https://revistas.rcaap.pt/motricidade/article/view/21143)
+29. [No time to lift, 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/)
+30. [Static stretching before exercise, 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680/)
+31. [Static stretching and strength, review](https://pubmed.ncbi.nlm.nih.gov/22316148/)
+32. McCrary and others 2015, upper body warm-up review (found through search, not read)
+33. [Exercise order, 2021 review](https://pubmed.ncbi.nlm.nih.gov/32077380/)
+34. [Changing exercises, 2022 review](https://pubmed.ncbi.nlm.nih.gov/35438660/)
+35. Articles on pulley ratios from repfitness.com and breakingmuscle.com
+36. [Gym nerves survey, PureGym](https://www.puregym.com/blog/how-to-overcome-gymtimidation/)
+37. [Weight training injuries, 2010](https://pubmed.ncbi.nlm.nih.gov/20139328/)

@@ -1,14 +1,9 @@
 # Training Log: spec for the new app
 
-Status: **sixth draft, waiting for the owner's approval.** Nothing is built yet.
-Changed after the owner's answers: no coaching, help for people with no plan, weights found per person, drawings for every exercise, and as little upkeep as possible.
-Changed again: full setup and safety details for every exercise, 2 to 6 training days with honest reasons, plans to compare and change, a recovery check, updates that install themselves, and better scrolling.
+Status: **seventh draft, waiting for the owner's approval.** Nothing is built yet.
+New in this draft: a 3D body that shows every exercise and its common mistakes, a warm-up at the start of every workout, a way out when a machine is busy or missing, 1 day a week, a short intro, numbered question rounds, and a new schedule screen.
 
-Changed once more: calmer screens, one fixed place for the main button, and Arabic rewritten from the meaning.
-Changed now: colours show what suits you, a how-to that plays by itself, a clearer way to finish a set, and a Learn section.
-Changed again: the website is the main app and installs without the browser bar, updates that never lock anyone out, real questions in Learn, no question on Today, and three looks to choose from.
-
-The training advice and its sources are in [`TRAINING.md`](TRAINING.md). Food, muscle and rest lessons are in [`LEARN.md`](LEARN.md). The rules for screens and Arabic wording are in [`DESIGN.md`](DESIGN.md).
+The training advice and its sources are in [`TRAINING.md`](TRAINING.md). Food, muscle and rest lessons are in [`LEARN.md`](LEARN.md). The rules for screens and Arabic wording are in [`DESIGN.md`](DESIGN.md). A clickable model is in [`sketch/`](sketch/README.md).
 
 This app is written from zero. No code, text, training plan, exercise list, photo or design from the old app is reused.
 Lines marked **(my call)** are decisions I made for you. Change any of them.
@@ -45,7 +40,7 @@ A private gym logbook for you and the people you approve. You open it, it shows 
 | Google is bringing in developer checks for Android apps worldwide from January 2027. A free account covers up to 50 approved devices, with no ID document. [9][10] | We use that free account. See section 9. |
 | Firebase's free plan has no file storage and refuses to host Android app files. [11][12] | No photo uploads. The app file sits on GitHub. |
 | Standard phone reminders fire at most once every 9 minutes while the phone sleeps. [13] | The rest alert uses Android's alarm-clock function through a small part we write ourselves. |
-| The well-known free exercise photo set says its photo rights are unclear. [14] | We don't use it. We use the Everkinetic drawings instead, which have a clear open licence (section 7). [15][16] |
+| The well-known free exercise photo set says its photo rights are unclear. [14] | We don't use it. We use our own 3D body from public-domain files (section 7). [15] |
 | Hevy opens a new account on an empty workout page, Strong shows example plans without explaining them, and Fitbod explains its plan but then shows a paid trial with no visible way to close it. (One student's audit with screenshots.) [18] | The first screen helps you choose a plan, explains it, and nothing is ever locked. |
 | Update prompts should let people choose the moment, and block only for real danger. [19][20] | One popup, never during a workout (section 9). |
 | Hidden or decorated scroll bars make people miss content. [21] | Short pages first, then a thin, calm scroll bar (section 8). |
@@ -70,27 +65,30 @@ Removing someone blocks them on the server at once. What is already on their pho
 
 Four tabs, always with words: **اليوم (Today), جدولي (My schedule), تعلّم (Learn), تقدّمي (My progress).** The account opens from the icon at the top of Today. Every screen follows `DESIGN.md`.
 
-**First time.** Four short questions, one per screen: trained before, days a week (3 is already chosen), where you train, and a health check. People who have trained before get one more, about recovery, before the days question. **The day numbers are coloured by the answers:** green is the best fit, grey is fine, red is too much for now, each with a word on the button. Every number can still be chosen. Then **one** suggested schedule with its reason, and "show other schedules" for those who want to compare. Always a way out: "I already have a schedule". Details in `TRAINING.md`, sections 1 to 3.
+**First time.** A short 3D intro that can be skipped (`DESIGN.md`, section 8). Then four short questions, one per screen: trained before, days a week (1 to 6, 3 is already chosen), where you train, and a health check. People who have trained before get one more, about recovery, before the days question. **The day numbers are coloured by the answers:** green is the best fit, grey is fine, red is too much for now, each with a word on the button. Every number can still be chosen. Then **one** suggested schedule with its reason, and "show other schedules" for those who want to compare. Always a way out: "I already have a schedule". Details in `TRAINING.md`, sections 1 to 3.
 
-**Today.** The plate with a moving drawing, the workout's name, how long it takes, small pictures of its exercises, and one button: Start. After Start, and only if the same muscles were trained in the last three days, one question: "Is your body rested?" If a workout is unfinished, the button says Continue. On a rest day the screen says so and shows the week, with "I want to train today" as a quiet link. No questions here: Today has one job.
+**Today.** The plate with a moving 3D body, the workout's name, how long it takes, small pictures of its exercises, and one button: Start. After Start, and only if the same muscles were trained in the last three days, one question: "Is your body rested?" If a workout is unfinished, the button says Continue. On a rest day the screen says so and shows the week, with "I want to train today" as a quiet link. No questions here: Today has one job.
+
+**Warm-up.** Every workout opens on it: 5 minutes of walking with a clock, then lighter sets inside the first exercise. It can be skipped after seeing the reason. Rules in `TRAINING.md`, section 7.
 
 **Before an exercise.** The first time, "How do I do it?" opens and plays by itself, and the button says "I am ready". Exercises that need a helper always show that one line in red on the workout screen.
 
-**Workout.** One exercise, and only these things: the plate, the name, "How do I do it?", the weight, the reps to aim for, and one button for after the set: "I finished set 1" (أنهيت المجموعة 1). The weight box is green at the suggested weight, with its reason, and turns red after a big jump. Tapping a number opens a number pad.
+**Workout.** One exercise, and only these things: the plate, the name, "How do I do it?", "Machine not available?" (only before the first set), the weight, the reps to aim for, and one button for after the set: "I finished set 1" (أنهيت المجموعة 1). The weight box is green at the suggested weight, with its reason, and turns red after a big jump. Tapping a number opens a number pad.
 - Behind the three dots: swap the exercise, skip it, change order, add a set, mark a warm-up, write a note, correct an earlier set, end the workout.
-- "How do I do it?" is a short show that plays by itself: one drawing and one sentence at a time, for the bench angle, the seat and grip, the elbows, the movement, the common mistake and safety. It can be paused, moved by hand and replayed. If the phone is set to reduce motion, it waits for taps. "Measure the bench with my phone" is on the bench card, with your own saved settings.
+- "Machine not available?" asks one question: busy now, can't find it, or my gym doesn't have it. Each answer leads to one clear next step (`TRAINING.md`, section 8).
+- "How do I do it?" is a short 3D show that plays by itself, one movement and one sentence at a time: seat and grip, the movement, breathing, angles, the working muscle. Then the common mistakes, each wrong and then right (`DESIGN.md`, section 7). It can be paused, moved by hand and replayed. If the phone is set to reduce motion, it waits for taps. "Measure the bench with my phone" is on the bench card, with your own saved settings.
 
 **Rest.** Starts by itself. The same plate turns yellow and becomes the clock. Below it is the only thing to check: how many reps you did, already filled in, with minus and plus. The main button starts the next set or names the next exercise. "Add 30 seconds" is under the clock. Undo is at the top. While the app is still learning a person's weight, this screen also asks "How was the weight?"
 
 **Finish.** "Well done", one sentence about what improved, and one button. Numbers for those who want them are in the workout's details. You can finish early: finished sets are kept, and a workout with no finished set is not counted.
 
-**My schedule.** The week as seven days, then three rows: change the schedule, share it, all exercises. The editor and your own exercises are inside. Search finds gym names and formal Arabic names.
+**My schedule.** The week as a loaded bar: tall plates are training days, small collars are rest days. Tapping a day shows a turning body with that day's muscles glowing and the names of its exercises. Three buttons below: change the schedule, share it, all exercises. The editor and your own exercises are inside. Search finds gym names and formal Arabic names.
 
-**Learn.** One main button starts a round of 3 questions. Each one says "your turn, choose an answer" and waits: the button stays grey until something is chosen, the choice can be changed, and "I don't know" is always there. Then it says right or wrong, with one picture and two sentences. A round ends with three things to remember. Missed questions come back later. Four topics can also be opened one by one: food, supplements, muscles, rest. "How do we know?" shows how sure we are and who paid when it matters. No counting, no targets, no goal weight. Rules, evidence and the lesson list are in `LEARN.md`.
+**Learn.** 21 questions in 7 numbered rounds of 3. The screen always shows which rounds are done, and the button promises new questions. No question repeats until all are used. After the last round it offers the ones you got wrong. Each one says "your turn, choose an answer" and waits: the button stays grey until something is chosen, the choice can be changed, and "I don't know" is always there. Then it says right or wrong, with one picture and two sentences. A round ends with three things to remember. Four topics can also be opened one by one: food, supplements, muscles, rest. "How do we know?" shows how sure we are and who paid when it matters. No counting, no targets, no goal weight. Rules, evidence and the lesson list are in `LEARN.md`.
 
 **My progress.** One sentence ("Your bench went up 10 kilos in two months"), one chart, and the days trained this month. Sets per muscle and personal bests are one tap deeper. Every past workout can be opened and corrected.
 
-**Account.** People waiting for approval (owner only), your gym's equipment, backup, language, light or dark, kg or lb, digits (123 or ١٢٣), Android download, sign out, delete my account.
+**Account.** People waiting for approval (owner only), your gym's equipment, watch the intro again, backup, language, light or dark, kg or lb, digits (123 or ١٢٣), Android download, sign out, delete my account.
 
 ## 6. Rules
 
@@ -126,16 +124,17 @@ Skipping the question changes nothing, and they can always type another weight. 
 ## 7. Content, all new
 
 - **Exercises:** about 80 at launch, down from 120. **(my call: each one now needs full setup, position, mistakes and safety details, and careful beats many.)** What each must contain is in `TRAINING.md`, section 4. All written new.
-- **Drawings:** every launch exercise has one, showing the start and end positions as a loop. They come from Everkinetic, using the cleaned-up versions by Zekt first [15] and other sets from the same source for what is missing [16], such as deadlifts, pull-ups and planks. I recolour them to one style so they match the app and its dark version. An exercise with no correct drawing is left out of the launch list.
-- **Their licence** is CC BY-SA 4.0. It is free, also inside apps. We must name the makers in the app and say we changed the drawings, and our changed drawings carry the same licence. The rest of the app is not affected.
-- **Checked one by one:** some of these sets label drawings wrongly, so I compare each drawing with its exercise before using it. You can report any that look wrong.
+- **Pictures:** one 3D body, moved by us, shows every exercise, its equipment, and its two or three common mistakes. The engine and movements were written for this project (`sketch/engine.js`, `sketch/moves.js`). An exercise is two body positions, so adding one takes about 10 to 20 lines, not new artwork.
+- **Its licence:** the body comes from MakeHuman, whose own model files are public domain (CC0). No name has to be shown. The Everkinetic drawings of earlier drafts are no longer used.
+- **Size and battery:** the body is about 200 KB, once. One moving body at a time, stopped when the page is hidden. **Not yet measured on a real phone.** If it is too slow on the owner's phone, we make ready-made still and moving pictures from the same model.
+- **Checked one by one** against the text, from the side and the front. You can report any that look wrong. A trainer's look is still the best check.
 - **Stored inside the app**, so they work with no internet.
-- **Your own exercises** can use a drawing from the library or none.
-- **Plans:** 2, 3, 4, 5 and 6 days, for a full gym, dumbbells or no equipment, listed in `TRAINING.md`, section 3. First-timers get fewer, easier exercises, mostly machines when they have them.
+- **Your own exercises** can use a movement from the library or none.
+- **Plans:** 1, 2, 3, 4, 5 and 6 days, for a full gym, dumbbells or no equipment, listed in `TRAINING.md`, section 3. First-timers get fewer, easier exercises, mostly machines when they have them.
 
 ## 8. Look
 
-- **Idea: the weight plate.** One round shape holds the moving drawing, shows finished sets in its ring, and becomes the rest clock. The rest of the screen stays quiet. It also has a full dark version that follows the phone.
+- **Idea: the weight plate.** One round shape stands behind the moving 3D body, shows finished sets in its ring, and becomes the rest clock. The rest of the screen stays quiet. It also has a full dark version that follows the phone.
 - Colours, letters, sizes, button places and wording rules are in `DESIGN.md`.
 - **Scrolling:** workout screens never scroll, even on small phones. Elsewhere the scroll bar is thin and quiet and never moves the page. The main button never covers what you are reading.
 - **Contrast:** at least 4.5 to 1 for all text, checked by an automatic test.
@@ -191,7 +190,7 @@ Rule: screens never talk to Firebase directly, and `domain` depends on nothing. 
 You asked for a finished app you don't have to keep fixing. So:
 
 - The only regular job is tapping Approve for a new person.
-- Everything important is inside the app: exercises, drawings, plans and letters. No outside service can break it by changing.
+- Everything important is inside the app: exercises, the 3D body, plans and letters. No outside service can break it by changing.
 - Once someone is approved, the app keeps working on their phone even if the server is unreachable.
 - No timed jobs, no AI service, nothing that expires each month. Versions of all parts are fixed, so nothing changes by itself.
 - Anyone can export their data to a file, so nobody is stuck if you stop.
@@ -273,8 +272,8 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 
 1. Project, look, right to left, tests and automatic checks
 2. Training rules, with tests
-3. Phone database, today, workout, rest
-4. The questions, plans, sharing by code, library, drawings, Learn
+3. Phone database, today, warm-up, workout, missing machine, rest
+4. The intro, the questions, plans, sharing by code, library, 3D guide, Learn
 5. Progress, backup
 6. Sign-in, approval, sync, security rules
 7. Android app, rest alarm, updates
@@ -285,7 +284,8 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 ## 12. How we know it works
 
 - **Rules:** tests for every line in section 6 and every plan rule in `TRAINING.md`.
-- **Exercise content:** an automatic check refuses an exercise with a missing setup, mistake, safety level or source.
+- **Exercise content:** an automatic check refuses an exercise with a missing setup, mistake, substitute, safety level or source.
+- **3D guide:** tests that the body really moves, that every mistake is followed by its fix, and that everything still works without 3D and with less motion.
 - **Updates:** tests for a new version, a refused update, internet lost before, during and after the download, and a popup held back during a workout.
 - **Installing:** a test that Chrome finds no install problem, on every build.
 - **No lost data:** tests that close the app mid-set, go offline, use two devices, fill the storage, and break the server.
@@ -321,8 +321,8 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 12. [Firebase Hosting questions: blocked file types](https://firebase.google.com/docs/hosting/faq-and-troubleshooting)
 13. [Capacitor local notifications](https://capacitorjs.com/docs/apis/local-notifications)
 14. [Free Exercise DB licence notes](https://github.com/yuhonas/free-exercise-db)
-15. [Zekt exercise drawings, adapted from Everkinetic](https://github.com/SalvadorRomeroB/zekt-exercise-illustrations)
-16. [Workout Guide drawings](https://github.com/bryllim/workout-guide) and [open-exercise-muscles](https://github.com/ABaiMate/open-exercise-muscles), also from Everkinetic
+15. [MakeHuman, licence section C](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md)
+16. (no longer used)
 17. [Choosing a first weight, Jefit](https://www.jefit.com/blog/how-to-choose-initial-weight-for-beginner-strength-training) and [MacroFactor's help page](https://help.macrofactorapp.com/en/articles/377-how-do-i-know-what-weight-to-start-with)
 18. [Student audit of Hevy, Strong and Fitbod, 2026](https://github.com/Donnie2444/Gym-tracker)
 19. [In-app updates, Android developers](https://developer.android.com/guide/playcore/in-app-updates)

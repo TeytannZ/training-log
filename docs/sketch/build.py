@@ -1,0 +1,10 @@
+# Joins the files of this folder into one page: python3 build.py  ->  index.html (not kept in git)
+import os
+P=os.path.dirname(os.path.abspath(__file__))+'/'
+h='''<!DOCTYPE html><html lang="ar" dir="rtl" data-look="1"><head><meta charset="utf-8"><title>Training Log sketch</title>
+<meta name="claude:search" content="A clickable sketch of a calm Arabic, right-to-left gym app. Three looks to compare. It opens with a short 3D intro, every exercise is shown by a moving 3D body with the common mistakes beside the right way, a warm-up comes first, a missing machine gets a replacement, the week is drawn as a loaded barbell, a rest timer sits inside a weight plate, and a Learn tab asks rounds of three short questions and explains each answer with one picture. Sample data, nothing is saved.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap"><style>'''+open(P+'style.css').read()+'''</style></head><body>
+<div class="note" role="group" aria-label="Sketch controls"><button data-lk="1" aria-pressed="true">Look 1</button><button data-lk="2" aria-pressed="false">Look 2</button><button data-lk="3" aria-pressed="false">Look 3</button><select id="sc" aria-label="Situation"><option value="new">New person</option><option value="has">Has a plan</option><option value="off">Rest day</option><option value="upd">Update</option><option value="inst">Install</option><option value="intro">Intro</option></select></div>
+<div id="app"><div id="bar"></div><main id="m"></main><div id="foot" class="foot"></div><nav id="nav" aria-label="الأقسام"></nav><div id="full" role="dialog" aria-modal="true" aria-label="شرح" hidden></div><div id="sheet" role="dialog" aria-modal="true" aria-label="تفاصيل" hidden><div></div></div></div>
+<script>'''+''.join(open(P+f).read()+'\n' for f in('body.js','engine.js','moves.js'))+'''</script><script>'''+open(P+'app.js').read()+'''</script></body></html>'''
+open(P+'index.html','w').write(h);print(len(h)//1024,'KB')

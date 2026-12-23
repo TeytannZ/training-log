@@ -80,6 +80,7 @@ Read this before writing or changing any lesson. The goal: **people leave calmer
 |---|---|---|
 | Soreness is not needed for growth. | Strong | [23] summary |
 | Training one body part does not burn its fat (13 studies, 1,158 people, trained one arm or leg and compared it with the other). | Strong | [24] summary |
+| One small trial (16 women, 8 weeks) did find some local fat loss. It goes against the larger review, so the lesson stays, but "How do we know?" should mention it. | Weak, one small trial | [43] summary |
 | The same arm program gave between nothing and 59% more size. Part of that is measuring error. | Strong that people differ | [25] summary |
 
 ### Can we trust studies?
@@ -110,9 +111,9 @@ Read this before writing or changing any lesson. The goal: **people leave calmer
 
 **So:** yes to a training log, because you can't add weight if you don't remember the last one. No to a food log.
 
-## 3. Where the owner's view and the evidence differ
+## 3. Common beliefs and what the evidence says
 
-The owner asked for honesty, so the lessons say what the evidence says.
+The lessons follow the evidence, also where it is less simple than the belief.
 
 - **Right:** the big protein numbers are not a condition for progress. Powder and creatine are optional. Industry money does bend research. Nobody needs exact grams or one special food. People differ a lot.
 - **Not quite: "nobody in history ate that much protein".** Some hunting peoples probably ate a lot of meat, and in several countries today the average food supply is about 90 g per person a day. High protein is not impossible. It is just not required.
@@ -123,11 +124,11 @@ The owner asked for honesty, so the lessons say what the evidence says.
 
 ## 4. Lessons
 
-In the sketch now, 19:
+In the sketch now, 21, in 7 rounds of 3 (`RDS` in `sketch/app.js`). Each round mixes topics, so it feels different from the last:
 - **Food:** counting protein, a banana every day, a bad eating day, eating little, eating past fullness, scary foods, bread and rice, breakfast, fasting.
 - **Supplements:** protein powder, creatine, weight gain pills, trusting studies.
-- **Muscles:** growing at rest, soreness, belly fat, a friend who grows faster.
-- **Rest:** two weeks off, training when tired.
+- **Muscles:** growing at rest, soreness, belly fat, a friend who grows faster, training once a week.
+- **Rest:** three weeks off, training when tired, warming up. (Sources for the two new lessons: `TRAINING.md`, 24 to 32.)
 
 To write later: eating right after training, eggs, sweating, steroids, sleep, women and big muscles, muscle turning into fat, why the scale jumps, when to see a doctor.
 
@@ -182,3 +183,4 @@ To write later: eating right after training, eggs, sweating, steroids, sleep, wo
 40. [US food aid history, State Department](https://2009-2017.state.gov/p/eur/ci/it/milanexpo2015/c67068.htm)
 41. [Wheat and world food, 2013](https://link.springer.com/article/10.1007/s12571-013-0263-y)
 42. [WHO carbohydrate guideline, 2023](https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates)
+43. [Local fat loss, small trial](https://pubmed.ncbi.nlm.nih.gov/28497942/)

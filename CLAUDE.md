@@ -1,12 +1,14 @@
 # Start here
 
+**`docs/STATUS.md` is the one status file. Read it first. It is enough to continue from a new account with only this repo.**
+
 1. Read `docs/STATUS.md`: where we are and what is next.
 2. Read `docs/SPEC.md`: what we are building.
 3. Read `docs/TRAINING.md` before touching exercises, plans or advice.
 4. Read `docs/LEARN.md` before touching anything about food, supplements, muscles or rest.
 5. Read `docs/DESIGN.md` before touching any screen or any Arabic text.
 
-At the end of every piece of work, update `docs/STATUS.md`, so the owner can come back after months and just say "read CLAUDE.md and continue".
+After every finished step, update `docs/STATUS.md` by replacing old lines, not adding to them, so the owner can come back after months and just say "read CLAUDE.md and continue".
 
 ## How to work with the owner
 - Reply in 5 lines at most. First line is DONE or NOT DONE, then only what they must do next.
