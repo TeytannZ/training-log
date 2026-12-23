@@ -1,0 +1,249 @@
+# Training Log: spec for the new app
+
+Status: **draft, waiting for the owner's approval.** Nothing is built yet.
+
+This app is written from zero. No code, text, training plan, exercise list, photo or design from the old app is reused.
+Lines marked **(my call)** are decisions I made for you. Change any of them.
+
+## 1. What it is, in one paragraph
+
+A private gym logbook for you and the people you approve. You open it, it shows today's workout, and you record each set in two taps. It remembers what you lifted last time, tells you what to try today, times your rest, and shows whether you are getting stronger. It works with no internet. It runs as a real Android app and as a website.
+
+## 2. What must be true when it is finished
+
+1. Recording a normal set takes two taps or fewer, with one hand.
+2. Nothing you record is ever lost: not by closing the app, a dead battery, no internet, or a second phone.
+3. The rest alert sounds on time with the phone locked in your pocket.
+4. Nobody gets in unless you approve them.
+5. A person can install the Android app from a button that works, and is told when there is a new version.
+6. It costs nothing to run.
+
+**What would make it a failure even if it works:** it feels slow between sets, it is cluttered, it says "saved" when it isn't, or it nags.
+
+## 3. What the research says, and what we do about it
+
+| Finding | What we do |
+|---|---|
+| About two thirds of health and fitness apps are dropped within 90 days, and the effort of typing in data is one of the reasons. [1][2] | Weight and reps are already filled in from last time. You only change what is different. |
+| People short of breath and using one hand change the wrong set by accident (one user's review). [3] | Finished sets are locked. You tap one to edit it, and every action has Undo. |
+| Hiding text labels on buttons made an app harder to use, while clear, bold key actions were found faster. [4] | One main button on each screen, always with words. |
+| Doing some training regularly matters more than a complicated program. [5] | Simple starter plans. A missed day is never punished, and there are no streaks. |
+| Resting more than 60 seconds helps muscle growth a little. Beyond about 90 seconds there was no clear extra gain. [6] | Default rest is 90 seconds for small exercises and 150 for big ones **(my call, longer to keep strength up)**. You can change it. |
+| Adding reps and adding weight both work. [7] | "Reps first, then weight" suggestions (section 6). |
+| Formulas that guess your one-rep maximum get unreliable above about 10 reps. [8] | The estimate is shown only for sets of 10 reps or fewer, and is labelled "estimate". |
+| Google is bringing in developer checks for Android apps worldwide from January 2027. A free account covers up to 50 approved devices, with no ID document. [9][10] | We use that free account. See section 9. |
+| Firebase's free plan has no file storage and refuses to host Android app files. [11][12] | No photo uploads. The app file sits on GitHub. |
+| Standard phone reminders fire at most once every 9 minutes while the phone sleeps. [13] | The rest alert uses Android's alarm-clock function through a small part we write ourselves. |
+| The well-known free exercise photo set says its photo rights are unclear. [14] | We don't use it. We show a drawn muscle map (free licence) and our own written tips. |
+
+Limits of this research: I read the Android developer pages and the exercise set's own page directly. The rest comes from search summaries of the sources, not the full papers.
+
+## 4. People and access
+
+- **Owner:** you. You approve or remove people.
+- **Member:** someone you approved.
+- **Waiting:** someone who signed in and is not approved yet. They see only a "waiting for approval" screen.
+
+How someone gets in: they open the website, sign in with Google and appear on your People screen. You tap Approve. No codes and no typing email addresses. **(my call)**
+
+Removing someone blocks them on the server at once. What is already on their phone stays there, because no app can erase a phone from a distance.
+
+**Coaching (question 1, my default is yes):**
+- You can send a plan to a member. They get their own copy, and you can send an updated version, which they accept or decline.
+- You can see a member's finished workouts and leave a comment on one. The member is told this clearly before joining.
+- Members never see each other.
+
+## 5. Screens
+
+Four tabs, always with words: **Today, Plans, Progress, Me.**
+
+**Today.** The next workout in your plan, with its exercises and expected length. One big button: Start. If a workout is unfinished, the button says Continue. You can pick another day or start an empty workout.
+
+**Workout.** One exercise fills the screen:
+- name, target ("3 sets of 8 to 12") and what you did last time
+- today's suggestion with its reason in one line
+- weight and reps with large minus and plus buttons; tapping the number opens a number pad
+- one large button: Set done
+- finished sets as short lines below
+- also: skip, swap for a similar exercise, change order, add a set, mark as warm-up, add a note
+
+**Rest.** Starts by itself after a set. The whole screen becomes a yellow field that drains as time runs out, with very large numbers, so you can read it from the bench. Buttons: 15 seconds less, 15 more, Skip. The next set is shown underneath.
+
+**Finish.** Time, sets, total weight and any personal bests. You can finish early: finished sets are kept, and a workout with no finished set is not counted.
+
+**Plans.** Your plans, three starter plans, a plan editor and the exercise library with search by name, muscle and equipment. You can add your own exercise.
+
+**Progress.** A calendar of training days, a chart per exercise, sets per muscle each week, and personal bests. Every past workout can be opened and corrected.
+
+**Me.** Language, light or dark, kg or lb, digits (123 or ١٢٣), smallest weight step, backup, sync state, Android download, sign out, delete my account. For the owner: People.
+
+## 6. Rules
+
+**Suggestion for today.** Each exercise has a rep range, for example 8 to 12.
+- All sets reached the top number last time: suggest the next weight step and start again from the low number.
+- Below the low number in two workouts in a row: suggest about 10% less.
+- Otherwise: same weight, one more rep.
+- It is always only a suggestion, with the reason shown. It never changes your plan. **(my call)**
+
+**Weight steps.** 2.5 kg by default, 1 kg for small dumbbell exercises. Changeable per exercise. Weights are stored in grams, so switching between kg and lb never spoils old numbers.
+
+**Exercise types.** Weight and reps, bodyweight (with optional added weight), assisted, and timed (plank).
+
+**Next workout.** Plans run in order (A, B, C, A...), not on fixed weekdays, so a missed day just moves along. **(my call)**
+
+**Personal bests.** Heaviest weight, and best estimated maximum from sets of 10 reps or fewer. Warm-up sets never count.
+
+**Weekly sets per muscle.** A set counts 1 for the main muscle and one half for a helping muscle.
+
+**Health.** The app gives general training information, not medical advice, and says so once. Accounts are for adults of 18 or over **(my call, because the guidelines used are for healthy adults)**.
+
+## 7. Content, all new
+
+- **Exercises:** about 120 at launch, each with an Arabic name, an English name, main and helping muscles, equipment, three short tips, and a link that opens a YouTube search for its demonstration. All written new.
+- **Muscle map:** a front and back body drawing from an open-source package with an MIT licence.
+- **Starter plans:** Full body 2 days, Full body 3 days, Upper/Lower 4 days. Written new, and based on training each main muscle at least twice a week.
+
+## 8. Look
+
+- **Idea: a coach's logbook.** White page, dark ink, clear lines. Blue is for what you can press. Yellow is only for rest. Green is only for done. It also has a full dark version that follows the phone.
+- **Letters:** Readex Pro, made for easy reading in Arabic and Latin. Stored inside the app so it works offline.
+- **Sizes:** normal text at least 16, nothing under 14, buttons at least 48 high, and 64 in the workout.
+- **Contrast:** at least 4.5 to 1 for all text, checked by an automatic test.
+- **Right to left** from the first line of code. Numbers with units never get jumbled. Arrows flip; clocks, check marks and charts over time don't.
+- **Works with** screen readers, larger system text and reduced motion. Colour is never the only signal.
+- **Every screen** has designed empty, loading, offline and error states. Errors say what happened and what to do.
+
+## 9. How it is built
+
+### Approaches considered
+
+1. **One codebase for website and Android, with a small native part for the rest alert (chosen).** Every screen can be tested in a real browser here. One fix reaches both.
+2. **Separate native Android app plus a website.** Slightly smoother on Android, but everything is built and fixed twice.
+3. **Flutter for both.** Good on Android, but its web version is heavier to load, and Arabic text and screen readers on the web need extra care. This comparison is my judgement, not a measured test.
+
+### Parts
+
+- **App:** TypeScript, React, Vite. **Android:** Capacitor. **Tests:** Vitest, Playwright, Firebase's local emulator.
+- **Backend:** a brand-new Firebase project on the free Spark plan. Google sign-in and Firestore only.
+- **Website:** GitHub Pages. **Android file:** GitHub Releases, built and signed by GitHub Actions.
+
+### Folders
+
+```
+src/domain/     training rules only: no screen, no internet, fully tested
+src/data/       phone database, sync, backup
+src/platform/   differences between Android and web: alarm, sign-in, sharing
+src/features/   one folder per screen: today, workout, plans, progress, me, people
+src/ui/         shared buttons, colours, letters
+src/content/    exercises, starter plans
+src/i18n/       ar, then en
+android/        the Android project and the rest-alarm part
+firebase/       security rules and their tests
+docs/           SPEC, MAINTENANCE
+```
+
+Rule: screens never talk to Firebase directly, and `domain` depends on nothing. No file over about 300 lines.
+
+### Saving and sync
+
+- The phone's own database is what the app reads and writes. Every tap is saved there first, so the app never waits for the internet.
+- Each workout, plan and custom exercise is a separate record with its own ID and change time. Two devices adding workouts can never overwrite each other.
+- If the same record was edited on two devices, the later edit wins and the earlier one is kept for 30 days on the device that lost, with a Restore button.
+- Changes wait in a queue until the server confirms them. The app shows one honest state: Saved on this phone, Synced, or Needs attention.
+- Only changes since the last sync are downloaded, with a small overlap so none is missed.
+- An unfinished workout stays on the device where it was started. **(my call)**
+- Deleting marks a record as deleted, so it does not come back from another device.
+- Signing out warns about unsent changes, then clears the phone. One account's data can never reach another account.
+- **Backup:** export everything to one file and import it. Imports are fully checked first and merged, never replaced blindly. Workouts also export as CSV for spreadsheets.
+
+### Free limits
+
+Firebase's free plan allows 50,000 reads and 20,000 writes a day and 1 GB of data [11]. Expected use is around 100 reads and 20 writes per person per day, so 50 people use about a tenth of the reads and a twentieth of the writes. If a limit is ever reached, the app keeps working on the phone and syncs the next day.
+
+### Server records
+
+```
+config/owner                      who the owner is; set once by hand in the Firebase website
+members/{user}                    name, status: waiting / approved / removed
+users/{user}/workouts/{id}
+users/{user}/plans/{id}
+users/{user}/exercises/{id}
+users/{user}/settings/main
+users/{user}/sentPlans/{id}       plans from the owner
+users/{user}/comments/{id}        comments from the owner
+```
+
+### Security
+
+- Rules on the server decide everything. The app hiding a button is never the protection.
+- Default is no access. A member can touch only their own records and only while approved. The owner can read members' workouts and write sent plans and comments, nothing else of theirs.
+- Nobody can approve themselves or become owner. The owner record cannot be changed from any app.
+- Every write is checked for shape and size.
+- Every rule has a test for "allowed" and a test for "refused", and publishing is blocked if one fails.
+- The Android app's phone backup is off, and all connections are encrypted.
+- No ads and no tracking.
+
+### Rest alert on Android
+
+The app sets an Android alarm for the exact end time, and shows a notification counting down with Skip and 15 seconds more. It rings and vibrates when the phone is locked. On the website, the alert works only while the page is open, and the app says so.
+
+### Android download, updates and Google's new rules
+
+- Approved people see a Download button on the website. The file itself is on GitHub, where anyone with the link could fetch it, but it is useless without your approval.
+- The app checks for a new version when opened and shows an Update button. Android always asks the person to confirm.
+- **Google's rule change:** worldwide checks begin in January 2027 with seven app stores and widen over the following months [10]. The pages I read do not give an exact date for files downloaded from a website. After that, apps from unregistered developers need a one-time setup with a one-day wait on each phone [9].
+- **Our answer:** you open Google's free "limited distribution" account. It needs a Google account with 2-step sign-in and a payments profile with your legal name and address. It has no fee and asks for no ID document. Each person's phone is then approved once through a link or QR code. The limit is 50 devices.
+- The signing key must be kept safe. If it is lost, installed apps cannot be updated.
+
+## 10. Not in the first version
+
+Public community, ratings, chat, nutrition, photos and videos of your own, smart watches, AI plans, iPhone app, Windows or Linux programs. iPhone, Windows and Linux people use the website.
+
+## 11. Order of work
+
+1. Project, look, right to left, tests and automatic checks
+2. Training rules, with tests
+3. Phone database, today, workout, rest
+4. Plans, library, content
+5. Progress, backup
+6. Sign-in, approval, sync, security rules
+7. Coaching
+8. Android app, rest alarm, updates
+9. English
+10. Check on real services with you, then merge into main and publish
+11. `docs/MAINTENANCE.md` and the "start here" pointer in `CLAUDE.md`
+
+## 12. How we know it works
+
+- **Rules:** tests for every line in section 6.
+- **No lost data:** tests that close the app mid-set, go offline, use two devices, fill the storage, and break the server.
+- **Security:** allowed and refused tests on the local Firebase emulator.
+- **Screens:** whole journeys in a real browser in Arabic and English, light and dark, on small and large phones, with accessibility checks.
+- **Android:** built and started on an emulator by GitHub.
+- **Only you can test:** Google sign-in on a real phone, the alarm while locked, installing and updating, and Google's device approval. You get a short checklist.
+
+## 13. What you will need to do
+
+1. Approve this spec.
+2. Create the Firebase project from my click-by-click steps and paste its public settings. They are not secret.
+3. Paste the security rules into the Firebase website, and mark yourself as owner there.
+4. Save the signing key in GitHub's secrets and keep a copy.
+5. Open Google's free limited distribution account.
+6. Test on your phone for about ten minutes.
+
+## Sources
+
+1. [When and why adults abandon health apps, JMIR 2024](https://www.jmir.org/2024/1/e56897)
+2. [Factors behind continued fitness app use, 2025 review](https://link.springer.com/article/10.1007/s11301-025-00537-1)
+3. [Setgraph user reviews, App Store](https://apps.apple.com/us/app/id1209781676)
+4. [Google's research on expressive design](https://design.google/library/expressive-material-design-google-research)
+5. [American College of Sports Medicine, 2026 resistance training guidelines](https://journals.lww.com/acsm-msse/fulltext/2026/04000/american_college_of_sports_medicine_position.21.aspx)
+6. [Rest between sets, 2024 meta-analysis](https://www.frontiersin.org/articles/10.3389/fspor.2024.1429789/full)
+7. [Adding load or adding reps, 2022 trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC9528903)
+8. [Accuracy of one-rep maximum formulas, 2026 preprint](https://arxiv.org/pdf/2603.17495v1.pdf)
+9. [Android limited distribution accounts](https://developer.android.com/developer-verification/guides/limited-distribution)
+10. [Android developer verification in 2027](https://developer.android.com/blog/posts/android-developer-verification-2027)
+11. [Firebase prices and free limits](https://firebase.google.com/pricing)
+12. [Firebase Hosting questions: blocked file types](https://firebase.google.com/docs/hosting/faq-and-troubleshooting)
+13. [Capacitor local notifications](https://capacitorjs.com/docs/apis/local-notifications)
+14. [Free Exercise DB licence notes](https://github.com/yuhonas/free-exercise-db)
