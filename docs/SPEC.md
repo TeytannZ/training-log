@@ -1,13 +1,14 @@
 # Training Log: spec for the new app
 
-Status: **draft, waiting for the owner's approval.** Nothing is built yet.
+Status: **second draft, waiting for the owner's approval.** Nothing is built yet.
+Changed after the owner's answers: no coaching, help for people with no plan, weights found per person, drawings for every exercise, and as little upkeep as possible.
 
 This app is written from zero. No code, text, training plan, exercise list, photo or design from the old app is reused.
 Lines marked **(my call)** are decisions I made for you. Change any of them.
 
 ## 1. What it is, in one paragraph
 
-A private gym logbook for you and the people you approve. You open it, it shows today's workout, and you record each set in two taps. It remembers what you lifted last time, tells you what to try today, times your rest, and shows whether you are getting stronger. It works with no internet. It runs as a real Android app and as a website.
+A private gym logbook for you and the people you approve. You open it, it shows today's workout, and you record each set in two taps. If someone has no plan, three questions give them one. It finds the right weights for each person, remembers what they lifted last time, says what to try today, times the rest, and shows whether they are getting stronger. It works with no internet. It runs as a real Android app and as a website.
 
 ## 2. What must be true when it is finished
 
@@ -17,6 +18,8 @@ A private gym logbook for you and the people you approve. You open it, it shows 
 4. Nobody gets in unless you approve them.
 5. A person can install the Android app from a button that works, and is told when there is a new version.
 6. It costs nothing to run.
+7. A person who has never trained can go from opening it to their first set without asking you anything.
+8. It keeps working for months without you touching it (section 9, "Low upkeep").
 
 **What would make it a failure even if it works:** it feels slow between sets, it is cluttered, it says "saved" when it isn't, or it nags.
 
@@ -31,10 +34,11 @@ A private gym logbook for you and the people you approve. You open it, it shows 
 | Resting more than 60 seconds helps muscle growth a little. Beyond about 90 seconds there was no clear extra gain. [6] | Default rest is 90 seconds for small exercises and 150 for big ones **(my call, longer to keep strength up)**. You can change it. |
 | Adding reps and adding weight both work. [7] | "Reps first, then weight" suggestions (section 6). |
 | Formulas that guess your one-rep maximum get unreliable above about 10 reps. [8] | The estimate is shown only for sets of 10 reps or fewer, and is labelled "estimate". |
+| Beginners are usually told to start light and adjust by how many reps they had left. Most sources suggest leaving 1 to 3. [17] | We never guess a weight from age or body size. The app finds it from the person's own first sets (section 6). |
 | Google is bringing in developer checks for Android apps worldwide from January 2027. A free account covers up to 50 approved devices, with no ID document. [9][10] | We use that free account. See section 9. |
 | Firebase's free plan has no file storage and refuses to host Android app files. [11][12] | No photo uploads. The app file sits on GitHub. |
 | Standard phone reminders fire at most once every 9 minutes while the phone sleeps. [13] | The rest alert uses Android's alarm-clock function through a small part we write ourselves. |
-| The well-known free exercise photo set says its photo rights are unclear. [14] | We don't use it. We show a drawn muscle map (free licence) and our own written tips. |
+| The well-known free exercise photo set says its photo rights are unclear. [14] | We don't use it. We use the Everkinetic drawings instead, which have a clear open licence (section 7). [15][16] |
 
 Limits of this research: I read the Android developer pages and the exercise set's own page directly. The rest comes from search summaries of the sources, not the full papers.
 
@@ -48,38 +52,52 @@ How someone gets in: they open the website, sign in with Google and appear on yo
 
 Removing someone blocks them on the server at once. What is already on their phone stays there, because no app can erase a phone from a distance.
 
-**Coaching (question 1, my default is yes):**
-- You can send a plan to a member. They get their own copy, and you can send an updated version, which they accept or decline.
-- You can see a member's finished workouts and leave a comment on one. The member is told this clearly before joining.
-- Members never see each other.
+**There is no coaching.** Nobody has to send plans or check on anyone. You cannot see other people's workouts, and members never see each other.
+
+**Helping someone when you are together:** open a plan, tap Share, and they scan the code from your screen (or open the link). They get their own copy of the plan. Your weights are not included, because theirs will be different. Anyone can share a plan this way, and it needs no server feature.
 
 ## 5. Screens
 
 Four tabs, always with words: **Today, Plans, Progress, Me.**
 
+**First time.** Three questions, one per screen: how much have you trained, how many days a week, and what equipment do you have. The app then shows one plan and the reasons for it. There is always a way out: "I have my own plan".
+
 **Today.** The next workout in your plan, with its exercises and expected length. One big button: Start. If a workout is unfinished, the button says Continue. You can pick another day or start an empty workout.
 
 **Workout.** One exercise fills the screen:
+- a moving drawing of the exercise with the working muscle coloured
 - name, target ("3 sets of 8 to 12") and what you did last time
+- "How do I do it?": bigger drawing, three steps and one common mistake
 - today's suggestion with its reason in one line
 - weight and reps with large minus and plus buttons; tapping the number opens a number pad
 - one large button: Set done
 - finished sets as short lines below
 - also: skip, swap for a similar exercise, change order, add a set, mark as warm-up, add a note
 
-**Rest.** Starts by itself after a set. The whole screen becomes a yellow field that drains as time runs out, with very large numbers, so you can read it from the bench. Buttons: 15 seconds less, 15 more, Skip. The next set is shown underneath.
+**Rest.** Starts by itself after a set. The whole screen becomes a yellow field that drains as time runs out, with very large numbers, so you can read it from the bench. Buttons: 15 seconds less, 15 more, Skip. The next set is shown underneath. While the app is still learning a person's weight, this screen also asks one question: "How many more reps could you have done?"
 
 **Finish.** Time, sets, total weight and any personal bests. You can finish early: finished sets are kept, and a workout with no finished set is not counted.
 
-**Plans.** Your plans, three starter plans, a plan editor and the exercise library with search by name, muscle and equipment. You can add your own exercise.
+**Plans.** Your plans, the starter plans, "Help me choose", Share, a plan editor and the exercise library with search by name, muscle and equipment. You can add your own exercise.
 
 **Progress.** A calendar of training days, a chart per exercise, sets per muscle each week, and personal bests. Every past workout can be opened and corrected.
 
-**Me.** Language, light or dark, kg or lb, digits (123 or ١٢٣), smallest weight step, backup, sync state, Android download, sign out, delete my account. For the owner: People.
+**Me.** Language, light or dark, kg or lb, digits (123 or ١٢٣), the weights your gym has (smallest step for bar, dumbbells and machines), backup, sync state, Android download, sign out, delete my account. For the owner: People.
 
 ## 6. Rules
 
-**Suggestion for today.** Each exercise has a rep range, for example 8 to 12.
+**Finding each person's weight.** The first time someone does an exercise, the app says to start light: the empty bar, the lightest dumbbell or the lightest machine setting. If even that is too heavy, it offers an easier exercise. After each set it asks how many more reps they could have done, and sets the next weight:
+
+| Answer | Next weight |
+|---|---|
+| None, or they missed the low number of reps | about 10% less, at least one step |
+| 1 or 2 | stays the same: this is their weight, and the question stops |
+| 3 or 4 | about 5% more, at least one step |
+| More | about 20% more, at least two steps |
+
+Skipping the question changes nothing, and they can always type another weight. Weights always match what their gym has. After a break of three weeks or more, the app suggests about 10% less and asks again. The percentages are **(my call)**, chosen to be careful, and not taken from one study.
+
+**Suggestion for today**, once the weight is known. Each exercise has a rep range, for example 8 to 12.
 - All sets reached the top number last time: suggest the next weight step and start again from the low number.
 - Below the low number in two workouts in a row: suggest about 10% less.
 - Otherwise: same weight, one more rep.
@@ -99,13 +117,17 @@ Four tabs, always with words: **Today, Plans, Progress, Me.**
 
 ## 7. Content, all new
 
-- **Exercises:** about 120 at launch, each with an Arabic name, an English name, main and helping muscles, equipment, three short tips, and a link that opens a YouTube search for its demonstration. All written new.
-- **Muscle map:** a front and back body drawing from an open-source package with an MIT licence.
-- **Starter plans:** Full body 2 days, Full body 3 days, Upper/Lower 4 days. Written new, and based on training each main muscle at least twice a week.
+- **Exercises:** about 120 at launch, each with an Arabic name, an English name, main and helping muscles, equipment, three short steps, one common mistake and an easier alternative. All written new.
+- **Drawings:** every launch exercise has one, showing the start and end positions as a loop. They come from Everkinetic, using the cleaned-up versions by Zekt first [15] and other sets from the same source for what is missing [16], such as deadlifts, pull-ups and planks. I recolour them to one style so they match the app and its dark version. An exercise with no correct drawing is left out of the launch list.
+- **Their licence** is CC BY-SA 4.0. It is free, also inside apps. We must name the makers in the app and say we changed the drawings, and our changed drawings carry the same licence. The rest of the app is not affected.
+- **Checked one by one:** some of these sets label drawings wrongly, so I compare each drawing with its exercise before using it. You can report any that look wrong.
+- **Stored inside the app**, so they work with no internet.
+- **Your own exercises** can use a drawing from the library or none.
+- **Starter plans:** Full body 2 days, Full body 3 days and Upper/Lower 4 days, each in three versions: full gym, dumbbells only, and no equipment. First-timers get fewer, easier exercises. Written new, and based on training each main muscle at least twice a week.
 
 ## 8. Look
 
-- **Idea: a coach's logbook.** White page, dark ink, clear lines. Blue is for what you can press. Yellow is only for rest. Green is only for done. It also has a full dark version that follows the phone.
+- **Idea: the drawing leads.** Big moving figures on a strong blue field, then a calm white page with clear lines. Blue is for what you can press. Orange-red is only for the working muscle. Yellow is only for rest. Green is only for done. It also has a full dark version that follows the phone.
 - **Letters:** Readex Pro, made for easy reading in Arabic and Latin. Stored inside the app so it works offline.
 - **Sizes:** normal text at least 16, nothing under 14, buttons at least 48 high, and 64 in the workout.
 - **Contrast:** at least 4.5 to 1 for all text, checked by an automatic test.
@@ -156,6 +178,18 @@ Rule: screens never talk to Firebase directly, and `domain` depends on nothing. 
 - Signing out warns about unsent changes, then clears the phone. One account's data can never reach another account.
 - **Backup:** export everything to one file and import it. Imports are fully checked first and merged, never replaced blindly. Workouts also export as CSV for spreadsheets.
 
+### Low upkeep
+
+You asked for a finished app you don't have to keep fixing. So:
+
+- The only regular job is tapping Approve for a new person.
+- Everything important is inside the app: exercises, drawings, plans and letters. No outside service can break it by changing.
+- Once someone is approved, the app keeps working on their phone even if the server is unreachable.
+- No timed jobs, no AI service, nothing that expires each month. Versions of all parts are fixed, so nothing changes by itself.
+- Anyone can export their data to a file, so nobody is stuck if you stop.
+
+**What I can't promise:** Google can change its Android rules or Firebase's free plan, and a very old app can stop installing on new phones. Expect a small update now and then, perhaps once a year. That is my estimate, not a guarantee.
+
 ### Free limits
 
 Firebase's free plan allows 50,000 reads and 20,000 writes a day and 1 GB of data [11]. Expected use is around 100 reads and 20 writes per person per day, so 50 people use about a tenth of the reads and a twentieth of the writes. If a limit is ever reached, the app keeps working on the phone and syncs the next day.
@@ -169,14 +203,12 @@ users/{user}/workouts/{id}
 users/{user}/plans/{id}
 users/{user}/exercises/{id}
 users/{user}/settings/main
-users/{user}/sentPlans/{id}       plans from the owner
-users/{user}/comments/{id}        comments from the owner
 ```
 
 ### Security
 
 - Rules on the server decide everything. The app hiding a button is never the protection.
-- Default is no access. A member can touch only their own records and only while approved. The owner can read members' workouts and write sent plans and comments, nothing else of theirs.
+- Default is no access. A member can touch only their own records and only while approved. The owner can see the list of people and approve or remove them, but cannot read their workouts through the app.
 - Nobody can approve themselves or become owner. The owner record cannot be changed from any app.
 - Every write is checked for shape and size.
 - Every rule has a test for "allowed" and a test for "refused", and publishing is blocked if one fails.
@@ -192,26 +224,26 @@ The app sets an Android alarm for the exact end time, and shows a notification c
 - Approved people see a Download button on the website. The file itself is on GitHub, where anyone with the link could fetch it, but it is useless without your approval.
 - The app checks for a new version when opened and shows an Update button. Android always asks the person to confirm.
 - **Google's rule change:** worldwide checks begin in January 2027 with seven app stores and widen over the following months [10]. The pages I read do not give an exact date for files downloaded from a website. After that, apps from unregistered developers need a one-time setup with a one-day wait on each phone [9].
-- **Our answer:** you open Google's free "limited distribution" account. It needs a Google account with 2-step sign-in and a payments profile with your legal name and address. It has no fee and asks for no ID document. Each person's phone is then approved once through a link or QR code. The limit is 50 devices.
+- **Our answer:** you open Google's free "limited distribution" account. It needs a Google account with 2-step sign-in and a payments profile with your legal name and address. It has no fee and asks for no ID document. Each person's phone is then approved once through a link or QR code. The limit is 50 devices. This is for people you know, which is how you plan to use it.
+- **If you ever pass 50:** nothing has to be rebuilt. Extra people use the website, which they can add to their home screen. It has everything except the alarm on a locked phone. Google also has a full developer account without this limit, but you can ignore it unless you need it.
 - The signing key must be kept safe. If it is lost, installed apps cannot be updated.
 
 ## 10. Not in the first version
 
-Public community, ratings, chat, nutrition, photos and videos of your own, smart watches, AI plans, iPhone app, Windows or Linux programs. iPhone, Windows and Linux people use the website.
+Coaching, seeing other people's workouts, public community, ratings, chat, nutrition, photos and videos of your own, smart watches, AI plans, iPhone app, Windows or Linux programs. iPhone, Windows and Linux people use the website.
 
 ## 11. Order of work
 
 1. Project, look, right to left, tests and automatic checks
 2. Training rules, with tests
 3. Phone database, today, workout, rest
-4. Plans, library, content
+4. The three questions, plans, sharing by code, library, drawings
 5. Progress, backup
 6. Sign-in, approval, sync, security rules
-7. Coaching
-8. Android app, rest alarm, updates
-9. English
-10. Check on real services with you, then merge into main and publish
-11. `docs/MAINTENANCE.md` and the "start here" pointer in `CLAUDE.md`
+7. Android app, rest alarm, updates
+8. English
+9. Check on real services with you, then merge into main and publish
+10. `docs/MAINTENANCE.md` and the "start here" pointer in `CLAUDE.md`
 
 ## 12. How we know it works
 
@@ -247,3 +279,6 @@ Public community, ratings, chat, nutrition, photos and videos of your own, smart
 12. [Firebase Hosting questions: blocked file types](https://firebase.google.com/docs/hosting/faq-and-troubleshooting)
 13. [Capacitor local notifications](https://capacitorjs.com/docs/apis/local-notifications)
 14. [Free Exercise DB licence notes](https://github.com/yuhonas/free-exercise-db)
+15. [Zekt exercise drawings, adapted from Everkinetic](https://github.com/SalvadorRomeroB/zekt-exercise-illustrations)
+16. [Workout Guide drawings](https://github.com/bryllim/workout-guide) and [open-exercise-muscles](https://github.com/ABaiMate/open-exercise-muscles), also from Everkinetic
+17. [Choosing a first weight, Jefit](https://www.jefit.com/blog/how-to-choose-initial-weight-for-beginner-strength-training) and [MacroFactor's help page](https://help.macrofactorapp.com/en/articles/377-how-do-i-know-what-weight-to-start-with)
