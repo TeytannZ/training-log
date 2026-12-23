@@ -16,27 +16,24 @@ Read this before writing any screen or any Arabic text. The clickable model of a
 10. **An intro, but no tour.** The intro is a short film that sets the mood (section 8). It never explains buttons. Help sits where it is needed.
 11. **Workout screens never scroll**, even on a 360 by 660 screen with normal text size.
 
-## 2. Three looks, the owner picks one
+## 2. The look: the stage
 
-The words and the place of the main button never change. Everything else does: layout, shapes, letters, colours.
+Chosen by the owner on 23 December 2026 out of three. The equipment stands on a dark stage that fills the top of the screen, and everything to read or press is below it.
 
-| | Look 1: the stage (recommended) | Look 2: the notebook | Look 3: the poster |
-|---|---|---|---|
-| Idea | The equipment stands on a dark stage that fills the top | A gym diary with dates and ruled lines | A gym wall poster with huge letters |
-| Colours | Deep pine green, cream, apricot button | White paper, plum ink, raspberry | Marigold and black |
-| Letters | Readex Pro | El Messiri for titles, Almarai for text | Lalezar for titles, Rubik for text |
-| Shapes | Round, soft | Thin lines, small corners | Hard edges, full blocks |
-| Today | Large moving picture, then this week's count | Date, the week, then a written list | The workout's name fills the screen |
-| Workout | Picture on top, weight and reps in two bubbles | All sets as rows, you fill in the current one | Black block with giant numbers |
-| Rest | The light drains down the stage | A line that shortens under the clock | A scoreboard |
+| | |
+|---|---|
+| Colours | Deep pine green, cream, apricot button. **No blue**, the owner's wish |
+| Letters | Readex Pro, stored inside the app. Normal text 16 to 18, small text 13 or more, main button 20 |
+| Shapes | Round and soft |
+| Today | Large moving picture, the workout's name and its rough length, this week's count, then small pictures of the exercises |
+| Workout | Picture on top, the muscles in one quiet line, weight and reps in two bubbles |
+| Rest | The light drains down the stage |
 
-**Why look 1:** the exercise is easiest to see there, one glance is enough, and dark green with a warm button stays easy on the eyes in a dim gym. **(my call)**
-
-Rules for all three:
-- **No blue.** The owner's wish.
-- One colour for what you press. Warm-up has its own colour, so nobody mistakes it for a normal set. Orange-red in a picture is only the working muscle.
+Rules:
+- One colour for what you press. Warm-up has its own colour, so nobody mistakes it for a normal set.
+- **In an exercise picture, only muscles are warm.** Equipment and plates are green there. Apricot plates appear only in pictures of equipment alone. So the eye finds the muscles at once.
 - Green, grey and red with a word are only for advice (section 3).
-- Letters are stored inside the app. Normal text 16 to 18, small text 13 or more, main button 20.
+- Text over a picture always sits on a fade to the plain stage colour.
 - Every button at least 44 by 44, workout buttons at least 50 high (46 on very small phones).
 - Light and dark versions. Contrast at least 4.5 to 1, checked by a test.
 
@@ -54,7 +51,6 @@ People should see the recommendation before they read it.
 - **It depends on the person's answers.** Five days is red for a beginner and grey for someone experienced.
 - **Red never blocks.** The person can still choose it, and sees one short sentence with the reason.
 - **Three levels only.** No yellow, because yellow is rest and warm-up.
-- Muscle colours in look 2 never use green, red or yellow, so they can't be mistaken for advice.
 - Used on: training days, schedules, today's weight, the exercise list, bench angles, and lesson answers.
 
 ## 4. The Arabic
@@ -124,9 +120,9 @@ Why: guessing before seeing the answer helps people remember that answer. A revi
 ## 7. Pictures and the exercise guide
 
 **No people and no animals in any picture, icon, intro or photo.** The owner's rule. It also suits people who avoid pictures of living beings. In detail:
-- **Draw:** equipment, food that is no animal shape, objects, charts, and for movements only plain lines and dots.
-- **Never draw:** a head, neck, face, eyes, hands with fingers, skin, hair, clothes, a statue, a cartoon, or a complete figure made of lines.
-- **Only the parts the exercise needs.** Bench press: arms and back line. Squat: legs and back line. Push-up: arms and one straight line to the floor. If a small picture still looks like a little person, remove more.
+- **Draw:** equipment, food that is no animal shape, objects, charts, and for movements one plain ivory stand, like the ones tailors use: a trunk closed by a flat dark lid, smooth limbs, balls for hands.
+- **Never draw:** a head, neck, face, eyes, fingers, skin, hair, clothes, a statue or a cartoon.
+- **Only the parts the exercise needs.** Bench press: trunk and arms. Leg press: trunk and legs. Triceps: trunk and arms.
 - Icons too: the account icon is two sliders, not a head and shoulders.
 - Photos of machines without people are fine.
 
@@ -137,10 +133,12 @@ How the guide works:
 4. **Say which one it is before the movement starts** [21] summary. Red frame, cross and "خطأ شائع", or green frame, tick and "الصحيح". Never colour alone.
 5. **Change only the wrong thing**, so the eye sees one difference. A circle marks the place. Angles are measured from the model itself and written in degrees.
 6. **A new sentence must be impossible to miss:** the text panel slides in, its colour changes, the camera moves and the bar above moves on, all together.
-7. The working muscle glows as a band on the line. On the breathing step, "خذ نفساً" and "أخرج النفس" follow the movement.
-8. One sentence per step, about 4.5 seconds. It can be paused, moved by hand and replayed.
-9. If the phone asks for less motion: a still picture, and taps to move on. If 3D doesn't work: the written steps.
-10. Nothing plays while the page is hidden, and only one picture moves at a time, to save battery.
+7. **All the muscles are painted on the stand, in their real place and shape.** They bend with the part they sit on and never slide or stretch. A test checks this. Strong coral works most, soft peach helps, with a thin dark edge so the two differ without colour too.
+8. The last step is "العضلات": the stand still, from the front and the back, with "تعمل أكثر" and "تساعد" in words. The same picture opens from the line under the exercise's name. Many training apps show muscles this way, so people know it [24].
+9. On the breathing step, "خذ نفساً" and "أخرج النفس" follow the movement.
+10. One sentence per step, about 4.5 seconds. It can be paused, moved by hand and replayed.
+11. If the phone asks for less motion: a still picture, and taps to move on. If 3D doesn't work: the written steps.
+12. Nothing plays while the page is hidden, and only one picture moves at a time, to save battery.
 
 Moving pictures teach movements better than still ones: a medium to small effect overall, a large one for physical movements [18][19] summary.
 
@@ -166,7 +164,7 @@ About 8 seconds, shown once, with "تخطَّ" from the first moment. Only a bar
 
 | People in one test rated tasks easier when they had skipped the tutorial (5.49 against 4.92 of 7, 70 people). | One study | [4] summary |
 | Pairs of similar colours are seen as more harmonious, and a lighter shape on a darker ground is liked more. Tested on coloured squares, not on apps. | Good studies of taste | [22] summary |
-| Lines and dots teach a movement about as well as video: results are mixed, with no clear winner. | Several small studies | [23] summary |
+| A simple shape teaches a movement about as well as video: results are mixed, with no clear winner. Tested with dots and lines, not with our stand. | Several small studies | [23] summary |
 
 "Summary" means I read a search summary, not the full page. I found no good study of right-to-left phone layouts in gyms, or of whether plus and minus should swap sides in Arabic, so those are my choices and we test them.
 
@@ -195,3 +193,4 @@ A useful warning: an open fitness app had "cardio" translated as "عضلة ال�
 21. [Telling watchers what they will see, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4732016/) (summary)
 22. Schloss and Palmer 2011, colour pairs: [PMC3037488](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3037488/) (summary)
 23. Studies comparing dots, stick lines and video for learning movements, for example Ghorbani and Bund 2016 (found through search, not read)
+24. Muscle pictures with main and helping muscles, for example [Jefit](https://www.jefit.com/features/bodymap) (company page, shows it is common, not that it works better)

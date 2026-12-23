@@ -1,7 +1,7 @@
 # Training Log: spec for the new app
 
-Status: **eighth draft, waiting for the owner's approval.** Nothing is built yet.
-New in this draft: no people or animals in any picture, the exercise lesson never opens by itself, far fewer questions during training, Today says which day and workout it is and handles missed, extra and swapped days, no blue, and three looks that really differ.
+Status: **ninth draft, waiting for the owner's approval.** Nothing is built yet.
+New in this draft: every exercise shows all the muscles it works, painted in place on a plain stand that has no head, one workout a day, any forgotten day of the last five weeks can be added, and one look only.
 
 The training advice and its sources are in [`TRAINING.md`](TRAINING.md). Food, muscle and rest lessons are in [`LEARN.md`](LEARN.md). The rules for screens and Arabic wording are in [`DESIGN.md`](DESIGN.md). A clickable model is in [`sketch/`](sketch/README.md).
 
@@ -121,22 +121,30 @@ Skipping the question changes nothing, and they can always type another weight. 
 | Skipped one, or changed the order | The one left out comes next |
 | Same muscles trained yesterday | Shows rest, says why and when the next one is. "I want to train today" still works |
 | Trained more than planned | Counted. Once the week is done, more is called extra, not a duty |
-| Trained without logging | "I trained and didn't log it": pick the day and the workout. The plan moves on |
+| Trained without logging | "I trained and didn't log it" opens a calendar of the last five weeks. Tap the day, then the workout. The plan moves on. Undo is one tap. The app offers this by itself only when more than two days passed |
+| Already trained today | **One workout a day.** No second one can start until tomorrow. "Why?" gives the reason and says it is our choice, not a rule of science |
+| Stopped before the end | It counts. "Finish what is left" opens only the remaining exercises, today only |
+| Did an exercise and forgot to write it | "Add an exercise you forgot" joins it to today's workout. It is not a second workout |
 | Away 3 weeks or more | "Welcome back", weights about 10% lighter, then built up again |
 | Changed the plan or number of days | Starts from what is most rested. Weights and history stay |
+
+**Not forgetting comes first.** Every set is saved at once, and a workout left open closes itself and counts. So there is rarely anything to add by hand. A reminder on training days exists on the Android app only, and it is off until the person turns it on. **(my call, evidence in `TRAINING.md`, section 12)**
+
+A day holds one workout, so a day that already has one can't take another, and neither can a future day. Weights from memory are never asked for and never change a suggestion. They can be added by hand.
 
 The week starts on Sunday, or on the day chosen in the account. No streaks. The only count is "3 of 4 this week".
 
 **Personal bests.** Heaviest weight, and best estimated maximum from sets of 10 reps or fewer. Warm-up sets never count.
 
-**Weekly sets per muscle.** A set counts 1 for the main muscle and one half for a helping muscle.
+**Weekly sets per muscle.** A set counts 1 for a main muscle and one half for a helping muscle. Which muscles each exercise works is in `TRAINING.md`, section 11.
 
 **Health.** The app gives general training information, not medical advice, and says so once. Accounts are for adults of 18 or over **(my call, because the guidelines used are for healthy adults)**.
 
 ## 7. Content, all new
 
 - **Exercises:** about 80 at launch, down from 120. **(my call: each one now needs full setup, position, mistakes and safety details, and careful beats many.)** What each must contain is in `TRAINING.md`, section 4. All written new.
-- **Pictures: no people and no animals, anywhere.** The app draws the equipment in 3D, the joints that move as plain lines and dots, and the working muscle as a glowing band. Never a head, face, hands, skin or whole body. The exact rule is in `DESIGN.md`, section 7. This suits everyone, also people who avoid pictures of living beings. The engine and movements were written for this project (`sketch/engine.js`, `sketch/moves.js`). An exercise is two positions, so adding one takes about 10 to 20 lines, not new artwork.
+- **Pictures: no people and no animals, anywhere.** The app draws the equipment in 3D, and a plain ivory stand like a tailor's, showing only the parts the exercise needs. Every working muscle is painted on it and never leaves its place: strong colour for the ones that work most, soft colour for the ones that help. Never a head, neck, face, fingers or skin. The exact rule is in `DESIGN.md`, section 7. This suits everyone, also people who avoid pictures of living beings. The engine and movements were written for this project (`sketch/engine.js`, `sketch/moves.js`). An exercise is two positions, so adding one takes about 10 to 20 lines, not new artwork.
+- **Muscles in words and in a still picture.** Each exercise names its muscles under its title. A tap shows them from the front and the back. Today's list shows all of today's muscles together.
 - **Licence:** everything is drawn by our own code, so there is nothing to credit. The body model of the seventh draft is gone.
 - **Size and battery:** about 30 KB of code instead of the earlier 200 KB body. One moving picture at a time, stopped when the page is hidden. **Not yet measured on a real phone.** If it is too slow on the owner's phone, we make ready-made still and moving pictures from the same model.
 - **Checked one by one** against the text, from the side and the front. You can report any that look wrong. A trainer's look is still the best check.
@@ -146,7 +154,7 @@ The week starts on Sunday, or on the day chosen in the account. No streaks. The 
 
 ## 8. Look
 
-- **Three looks to choose from**, different in layout, letters and colours, not only in colour. No blue in any of them. Each has a light and a dark version that follows the phone. Look 1 is recommended.
+- **One look: the stage.** Deep green, cream, apricot button, no blue. A light and a dark version follow the phone. The owner chose it on 23 December 2026. The other two are gone.
 - Colours, letters, sizes, button places and wording rules are in `DESIGN.md`.
 - **Scrolling:** workout screens never scroll, even on small phones. Elsewhere the scroll bar is thin and quiet and never moves the page. The main button never covers what you are reading.
 - **Contrast:** at least 4.5 to 1 for all text, checked by an automatic test.
@@ -297,7 +305,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 
 - **Rules:** tests for every line in section 6, every row of the "Which workout is today" table, and every plan rule in `TRAINING.md`.
 - **Exercise content:** an automatic check refuses an exercise with a missing setup, mistake, substitute, safety level or source.
-- **3D guide:** tests that the picture really moves, that the lesson never opens by itself, that every mistake is followed by its fix, and that everything still works without 3D and with less motion.
+- **3D guide:** tests that the picture really moves, that the lesson never opens by itself, that a muscle keeps its place in every position, that every exercise names its muscles, that every mistake is followed by its fix, and that everything still works without 3D and with less motion.
 - **Updates:** tests for a new version, a refused update, internet lost before, during and after the download, and a popup held back during a workout.
 - **Installing:** a test that Chrome finds no install problem, on every build.
 - **No lost data:** tests that close the app mid-set, go offline, use two devices, fill the storage, and break the server.

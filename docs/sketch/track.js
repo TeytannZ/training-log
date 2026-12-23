@@ -16,7 +16,9 @@ const TRACK = (() => {
     else if (clear > 0) o.k = 'rest'; else if (n >= goal) o.k = 'full'; else o.k = gap >= LATE ? 'late' : 'go';
     return o;
   };
+  // one workout a day, never in the future
+  const can = (hist, day) => day <= 0 && !hist.some(x => x.day === day);
   const ago = d => d === 0 ? 'اليوم' : d === 1 ? 'أمس' : d === 2 ? 'قبل يومين' : d <= 10 ? `قبل ${d} أيام` : d < 14 ? `قبل ${d} يوماً` : d < 21 ? 'قبل أسبوعين' : d < 28 ? 'قبل 3 أسابيع' : d < 60 ? 'قبل شهر تقريباً' : 'قبل شهرين أو أكثر';
   const soon = d => d <= 0 ? 'اليوم' : d === 1 ? 'غداً' : 'بعد غد';
-  return { now, same, list, ago, soon };
+  return { now, can, same, list, ago, soon };
 })();

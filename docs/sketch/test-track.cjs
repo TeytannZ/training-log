@@ -20,5 +20,6 @@ eq('3 weeks away: lighter weights', g(st(UL, [[-21, 'ع']]), 'k', 'light'), ['ba
 eq('new plan after a long history starts at its first workout', st('عس-دحر-', [[-9, 'ك'], [-7, 'ك'], [-5, 'ك']]).w, 'ع');
 eq('5 days: never the same muscles two days running', (() => { const h = [[-20, 'ع']]; for (let d = -19; d <= 0; d++) { const x = T.now(P5, h.map(([a, w]) => ({ day: a - d, w })), 3); if (x.k !== 'rest' && x.k !== 'full') h.push([d, x.w]); } return h.slice(1).every(([d, w], i) => d - h[i][0] > 1 || !T.same(w, h[i][1])); })(), true);
 eq('logging a forgotten day changes what is next', st(UL, [[-4, 'س'], [-3, 'ع'], [-2, 'س']]).w, 'ع');
+eq('one workout a day: not twice, not in the future, any empty day before', [T.can([{day:0}],0),T.can([],1),T.can([{day:0}],-1),T.can([{day:-9}],-9),T.can([],0)], [false,false,true,false,true]);
 eq('days in words', [1, 2, 3, 6, 11, 14, 21, 30, 70].map(T.ago), ['أمس', 'قبل يومين', 'قبل 3 أيام', 'قبل 6 أيام', 'قبل 11 يوماً', 'قبل أسبوعين', 'قبل 3 أسابيع', 'قبل شهر تقريباً', 'قبل شهرين أو أكثر']);
 console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);

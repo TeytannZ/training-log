@@ -1,4 +1,4 @@
-// node test-behaviour.cjs [round,update,machine,guide,days,asks,no 3D,light,dark]   needs Playwright and index.html
+// node test-behaviour.cjs [round,update,machine,guide,days,once,muscles,asks,no 3D,light,dark]   needs Playwright and index.html
 const { chromium } = require('playwright');
 const S = __dirname;
 (async () => {
@@ -125,6 +125,36 @@ const S = __dirname;
     await p.click('nav [data-v=plan]'); ok('and is ticked in the week', (await p.$$('.pl.dn')).length === 3);
     ok('no red anywhere for missed days', !(await p.$('.bell .r')));
   };
+  const once = async () => {
+    const p = await mk(calm), sc = k => p.selectOption('#sc', k), h1 = () => T(p, '#m h1');
+    await sc('done'); const acts = await p.$$eval('#app [data-a]', e => e.map(x => x.dataset.a));
+    ok('after today\'s workout no second one can start', !acts.some(a => ['start', 'chg', 'on', 'cont'].includes(a)));
+    await p.click('[data-a=why2]'); ok('and the reason is one tap away', (await T(p, '#sheet')).includes('23 رجلاً')); await p.click('#sheet .go');
+    await p.click('[data-a=add]'); ok('what is already logged today is not offered again', !(await p.$('[data-ad=bench]')));
+    await p.click('[data-ad=dead]'); await p.click('[data-a="aw+"]'); await p.click('[data-a=addok]');
+    ok('a forgotten exercise joins today, still one workout', (await T(p, '#m')).includes('أضفنا ديدلفت') && (await T(p, '.cnt')).includes('3 من 4'));
+    await sc('has'); await p.click('[data-a=start]'); await p.click('[data-a=wgo]'); await p.click('[data-a=go]'); await p.click('[data-a=wdone]'); await p.click('[data-a=wdone]'); await p.click('[data-a=done]'); await p.click('[data-a=skip]');
+    await p.click('[data-a=menu]'); await p.click('#sheet [data-a=finish]'); await p.click('[data-a=fin]');
+    ok('stopped early: counted, and can be continued', (await T(p, '.cnt')).includes('3 من 4') && !!(await p.$('[data-a=cont]')));
+    await p.click('[data-a=cont]'); ok('continuing opens only what is left', (await h1()) === 'سحب أرضي' && (await T(p, '#bar')).includes('1 من 3'));
+    await p.click('[data-a=menu]'); await p.click('#sheet [data-a=finish]'); await p.click('[data-a=fin]');
+    ok('continuing never loses or doubles the day', (await T(p, '.cnt')).includes('3 من 4'));
+    await sc('late'); await p.click('.msg .ln');
+    ok('five weeks to choose from, future days closed', (await p.$$('.c5 [data-lg],.c5 i')).length === 35 && !(await p.$$eval('[data-lg]', e => e.some(x => +x.dataset.lg > 0))));
+    ok('a day with a workout cannot take another', (await p.$$('.c5 i.t')).length > 0 && !(await p.$('[data-lg="-7"]')));
+    await p.click('[data-lg="-2"]'); await p.click('[data-lw="ع"]'); ok('a forgotten day moves the plan on', (await h1()) === 'سفلي');
+    await p.click('[data-a=unlog]'); ok('and can be undone', (await h1()) === 'علوي');
+  };
+  const muscles = async () => {
+    const p = await mk(calm); await p.selectOption('#sc', 'has');
+    const r = await p.evaluate(() => { const { L, mm, MN } = TESTS, o = { none: [], name: [], move: [], ex: 0 };
+      for (const k of Object.keys(L)) { o.ex++; const [a, b] = mm([k]); if (!a.length) o.none.push(k); for (const x of [...a, ...b]) if (!MN[x]) o.name.push(k + ' ' + x); }
+      return o; });
+    ok(`all ${r.ex} exercises have muscles, all with Arabic names`, !r.none.length && !r.name.length);
+    ok('a muscle keeps its place and size on the body in every position', await p.evaluate(() => { const { L, heatOf } = TESTS, at = k => t => { const m = MV[k], P = m.fn ? m.fn(t) : B3.mixP(m.A, m.B || m.A, t); return JSON.stringify(MV.lines(P, B3.solve(P), m.show, heatOf(m), 1).filter(x => x.mus).map(x => x.mus)); }; return Object.keys(L).every(k => { const f = at(k); return f(0).length > 4 && f(0) === f(1) && f(0) === f(.5); }); }));
+    await p.click('nav [data-v=plan]'); await p.click('.dx [data-h=bench]'); for (let i = 0; i < 9 && !(await p.isVisible('#fb')); i++) await p.click('[data-a=pnext]');
+    ok('the lesson has a muscle page, front and back, with names', (await T(p, '.tx')).includes('الصدر') && (await T(p, '.tx')).includes('خلف الذراع'));
+  };
   const asks = async () => {
     const p = await mk(calm), work = async () => { for (const s of ['[data-a=start]', '[data-a=wgo]', '[data-a=go]']) await p.click(s); };
     for (const s of ['[data-x="0"]', '[data-a=nq]', '[data-x="0"]', '[data-x="0"]', '[data-a=take]']) await p.click(s);
@@ -162,16 +192,15 @@ const S = __dirname;
       });
       for (const [t, f, g] of r) {
         const a = lum(f.slice(0, 3)), c = lum(g.slice(0, 3)), x = (Math.max(a, c) + .05) / (Math.min(a, c) + .05);
-        if (x < 4.5) low.push(`${cs} look${l} ${n} "${t}" ${x.toFixed(2)}`);
+        if (x < 4.5) low.push(`${cs} ${n} "${t}" ${x.toFixed(2)}`);
       }
     };
-    for (const l of [1, 2, 3]) {
-      await p.click(`[data-lk="${l}"]`);
+    { const l = 1;
       await p.selectOption('#sc', 'rest'); await p.selectOption('#sc', 'new'); await chk(l, 'intro'); await p.click('.iend .go'); await chk(l, 'question');
       await p.click('[data-x="0"]'); await chk(l, 'days');
       for (const k of ['rest', 'late', 'back', 'done']) { await p.selectOption('#sc', k); await chk(l, k); }
-      await p.selectOption('#sc', 'has'); await chk(l, 'today'); await p.click('[data-a=chg]'); await chk(l, 'change'); await p.keyboard.press('Escape'); await p.click('[data-v=me]'); await chk(l, 'me'); await p.click('#bar [data-a=home]');
-      await p.click('[data-a=start]'); await chk(l, 'warm'); await p.click('[data-a=skipw]'); await chk(l, 'skip'); await p.click('#sheet .q'); await chk(l, 'light set'); await p.click('[data-a=wdone]'); await p.click('[data-a=wdone]'); await chk(l, 'work'); await p.click('.how'); await chk(l, 'guide'); await p.click('[data-a=ch1]'); await chk(l, 'mistake'); await p.click('[data-a=pnext]'); await chk(l, 'fix'); await p.click('#full .go');
+      await p.click('[data-a=add]'); await chk(l, 'add'); await p.click('[data-ad=dead]'); await chk(l, 'add set'); await p.click('[data-a=addok]'); await chk(l, 'added'); await p.selectOption('#sc', 'late'); await p.click('.msg .ln'); await chk(l, 'five weeks'); await p.keyboard.press('Escape'); await p.selectOption('#sc', 'has'); await chk(l, 'today'); await p.click('[data-a=chg]'); await chk(l, 'change'); await p.keyboard.press('Escape'); await p.click('[data-v=me]'); await chk(l, 'me'); await p.click('#bar [data-a=home]');
+      await p.click('[data-a=start]'); await chk(l, 'warm'); await p.click('[data-a=skipw]'); await chk(l, 'skip'); await p.click('#sheet .q'); await chk(l, 'light set'); await p.click('[data-a=wdone]'); await p.click('[data-a=wdone]'); await chk(l, 'work'); await p.click('[data-a=mus]'); await chk(l, 'muscles'); await p.click('#sheet .go'); await p.click('.how'); await chk(l, 'guide'); await p.click('[data-a=ch1]'); await chk(l, 'mistake'); await p.click('[data-a=pnext]'); await chk(l, 'fix'); await p.click('#full .go');
       await p.click('[data-a=done]'); await chk(l, 'rest');
       await p.click('[data-a=skip]'); await p.click('[data-a=home]');
       await p.click('nav [data-v=plan]'); await chk(l, 'plan'); await p.click('[data-a=alt]'); await p.click('[data-p=P6]'); await chk(l, 'plan6'); await p.click('nav [data-v=learn]'); await chk(l, 'learn');
@@ -185,6 +214,6 @@ const S = __dirname;
   };
 
   const want=process.argv[2];const run = (n, f) => want&&!want.split(',').includes(n)?0: f().catch(e => console.log('FAIL', n, 'stopped:', e.message.slice(0, 200)));
-  await Promise.all([run('round', round), run('update', update), run('guide', guide), run('days', days), run('asks', asks), run('machine', machine), run('no 3D', nogl), run('light', () => contrast('light')), run('dark', () => contrast('dark'))]);
+  await Promise.all([run('round', round), run('update', update), run('guide', guide), run('days', days), run('once', once), run('muscles', muscles), run('asks', asks), run('machine', machine), run('no 3D', nogl), run('light', () => contrast('light')), run('dark', () => contrast('dark'))]);
   await b.close();
 })();

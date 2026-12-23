@@ -197,6 +197,47 @@ What the app does:
 5. Never two workouts pushed into one day to "catch up". No streaks, no red days.
 6. **"How was the weight?" is asked only until the weight is found**, then only for a new exercise, after three weeks away, or after missing the reps twice in a row. The weight and reps you log tell the app the rest.
 
+## 11. Which muscles each exercise works
+
+"Works most" and "helps" come from studies that measured muscle activity or growth. **Activity is not the same as growth**, so where both exist, growth decides. Where nobody measured our exact exercise, the row says so.
+
+| Exercise | Works most | Helps | Where it comes from |
+|---|---|---|---|
+| Bench press, dumbbell bench, chest machine | Chest | Front shoulder, back of the arm | [45][46]. The dumbbell and machine versions are taken from the same movement |
+| Incline bench | Upper chest | Middle chest, front shoulder, back of the arm | [15][47] |
+| Push-up | Chest | Back of the arm, front shoulder, belly | [48][49] |
+| Shoulder machine, dumbbell shoulder press | Front and side of the shoulder | Back of the arm, between neck and shoulder, upper chest | [50] |
+| Rope triceps, triceps overhead | Back of the arm | None | One muscle by design. Overhead grew it more [60] |
+| Seated row, dumbbell row | Sides of the back, middle of the back | Back of the shoulder, front of the arm. The dumbbell row adds the lower back | [51][52][53] |
+| Leg press | Front of the thigh | Glutes, inner thigh, calf | [54][55]. Inner thigh is taken from the squat |
+| Squat, goblet squat | Front of the thigh, glutes | Inner thigh, lower back | [56][57]. For the goblet squat only the thigh was measured [58] |
+| Leg curl | Back of the thigh | Calf | [61][62] |
+| Deadlift | Lower back, glutes, back and front of the thigh | Sides of the back, between neck and shoulder, forearm | [59]. The forearm is from the grip, not measured |
+
+Worth teaching: **squats hardly grow the back of the thigh** [56][57]. That is why every plan needs a leg curl or a deadlift too.
+
+The strong or soft colour is a simple cut between "most" and "some". Studies don't draw such a line. **(my call)**
+
+## 12. One workout a day, and workouts nobody wrote down
+
+| What we know | How sure | Source |
+|---|---|---|
+| Doing the same work in two sessions a day gave no more muscle than one. Leg strength rose more. | One small study of trained men | [63] summary |
+| Training on days in a row gave similar results to days spread out. | Some | [64][65] summary |
+| After sets to failure, the body needs 24 to 48 hours longer. | Some | [10] |
+| Beginners who did far too much at once have been harmed. | Case reports only | [66] summary |
+| Diaries filled in later look complete but often aren't what happened. The size of this is disputed. | One known study, not in gyms | [67] summary |
+| Reminders raise use a little on the same day, and people get used to them. | Some, not in gyms | [68][69] summary |
+
+We found no study of a full second workout on the same day for beginners, and none on how well people remember gym weights after some days.
+
+What the app does:
+1. **One workout a day. (my call)** The next can start the next day, even if it is the same muscles. The app then advises rest but never blocks.
+2. A workout stopped early can be finished the same day. A forgotten exercise can be added. Both belong to the same workout.
+3. **A forgotten day can be any of the last five weeks**, picked from a calendar. An earlier version offered only four days, without a good reason. Older days are left out because after three weeks away the plan starts lighter anyway, so they change nothing. Other apps also let people pick a past day [70].
+4. It asks which workout it was, never the weights. Suggestions use only weights written during training.
+5. Preventing it matters more than repairing it: every set is saved at once, an open workout closes itself, and an optional reminder is off by default.
+
 ## Sources
 
 1. [Two or four sessions, same weekly volume](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8766679/)
@@ -243,3 +284,29 @@ What the app does:
 42. Silverman and Barasch, broken streaks (found through search, not read)
 43. [Guessing the reps left, 2022 review](https://link.springer.com/article/10.1186/s40798-022-00526-8)
 44. [Reps left and accuracy, PeerJ](https://peerj.com/articles/4105/)
+45. [Bench press muscles, 2017 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5295722/) (read in part)
+46. [Which muscles grew from bench press, MRI, 24 men, 10 weeks, 2024](https://pubmed.ncbi.nlm.nih.gov/39593465/) (summary)
+47. [Flat or incline, 2023 review](https://www.mdpi.com/2076-3417/13/8/5203/htm) (summary)
+48. [Push-up muscles, review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121296) (summary)
+49. [Push-ups and the belly muscles](https://pubmed.ncbi.nlm.nih.gov/25419894/) (summary)
+50. [Overhead press muscles, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9354811) (read in part)
+51. [Rowing muscles, 2004](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC449729) (read in part)
+52. [Shoulder muscles in rows and presses](https://pubmed.ncbi.nlm.nih.gov/24947920/) (summary)
+53. [Bent-over row and the back, 2009](https://pubmed.ncbi.nlm.nih.gov/19197209/) (summary, with a barbell)
+54. [Leg press muscles, review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7369968/) (read in part)
+55. [Glute growth, review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12018462/) (read in part)
+56. [What squats grow, 10 weeks, 2019](https://link.springer.com/article/10.1007/s00421-019-04181-y) (summary)
+57. [Squat or hip thrust, 2023](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1279170/full) (summary)
+58. [Goblet squat](https://pubmed.ncbi.nlm.nih.gov/34341315/) (summary)
+59. [Deadlift muscles, review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7046193/) (read in part)
+60. [Triceps with arms overhead](https://pubmed.ncbi.nlm.nih.gov/35819335/) (summary)
+61. [Seated or lying leg curl](https://pubmed.ncbi.nlm.nih.gov/33009197/) (summary)
+62. [Calf muscle at the knee](https://pmc.ncbi.nlm.nih.gov/articles/PMC4471746) (summary)
+63. [One or two sessions a day, 8 weeks, 23 trained men](https://pubmed.ncbi.nlm.nih.gov/33634677/) (summary)
+64. [Days in a row or spread out, 12 weeks, 30 men](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6015912/) (summary)
+65. [Days in a row or spread out, 2016](https://pubmed.ncbi.nlm.nih.gov/27682004/) (summary)
+66. [Muscle breakdown after too much too soon, case reports](https://www.racgp.org.au/afp/2016/december/resistance-exercise-induced-rhabdomyolysis-need-fo) (summary)
+67. [Paper diaries filled in later, 2002](https://pmc.ncbi.nlm.nih.gov/articles/PMC111114) (summary)
+68. [App reminders, 1,255 people, 89 days](https://pmc.ncbi.nlm.nih.gov/articles/PMC6293241) (summary)
+69. [Getting used to reminders](https://arxiv.org/pdf/2107.03544) (summary)
+70. [Logging a past workout in Hevy](https://help.hevyapp.com/hc/en-us/articles/35687878672663) (summary)
