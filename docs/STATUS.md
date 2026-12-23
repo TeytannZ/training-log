@@ -4,9 +4,9 @@ Updated: 23 December 2026. This is the only status file. **After every finished 
 
 ## In 30 seconds
 
-- **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with a moving 3D body, finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
+- **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and lines (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** design. **The new app does not exist yet.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** (1) pick look 1, 2 or 3, look 1 is recommended, (2) approve `SPEC.md`, (3) say if these docs may go to `main`.
+- **Waiting for the owner:** (1) pick look 1, 2 or 3 (look 1 is recommended and used if they just say "approved"), (2) approve `SPEC.md`, (3) say if these docs may go to `main`.
 - **Do not build the app before the owner approves.**
 
 ## Continue from a new Claude account
@@ -20,8 +20,8 @@ Updated: 23 December 2026. This is the only status file. **After every finished 
 
 - [x] Audit of the old app. Result: rebuild from zero
 - [x] Research on training, warm-up, learning movements, app design, Android rules and free limits. Sources are in each doc
-- [x] `SPEC.md`, seventh draft, with `TRAINING.md`, `LEARN.md` and `DESIGN.md`
-- [x] Clickable sketch, version 7, in three looks, light and dark. It has: the intro, questions, 1 to 6 days, today, warm-up, workout, busy or missing machine, 3D guide with common mistakes, rest, finish, schedule, 7 rounds of questions, progress, install and update messages
+- [x] `SPEC.md`, eighth draft, with `TRAINING.md`, `LEARN.md` and `DESIGN.md`
+- [x] Clickable sketch, version 8, in three looks that differ in layout, letters and colours, light and dark. It has: the intro, questions, 1 to 6 days, today with the date and handling of missed, extra and swapped days, warm-up, workout, busy or missing machine, 3D guide with common mistakes, rest, finish, schedule, 7 rounds of questions, progress, install and update messages
 
 ## In progress
 
@@ -51,7 +51,11 @@ Nothing half-finished. Waiting for the three answers above.
 | The owner approves each member | Only for people they know, about 50 at most |
 | 1 to 6 days, always with a reason | Weekly work matters more than days. 1 was once left out by mistake |
 | Every workout opens on the warm-up, and skipping shows the reason | Many people skip it. The app says what is proven and what isn't |
-| Our own 3D body instead of drawings | Still drawings were too quiet, and nobody noticed the change. Free of licence duties |
+| No people or animals in any picture. Equipment in 3D, moving joints as lines, never a head or whole body | The owner's rule. Details in `DESIGN.md`, section 7. Also lighter and free of licence duties |
+| The lesson never opens by itself | Forced tutorials annoy and didn't help in tests |
+| "How was the weight?" only until the weight is found | Asking every set is annoying, and weight and reps already tell the app enough |
+| Next workout = the one done longest ago, not tied to weekdays | Missed, moved, swapped and extra days fix themselves |
+| No blue, three looks with different layouts | The owner found the old colours bad and the looks too alike |
 | Mistakes shown wrong, then right | Learning studies favour seeing both. Not tested on weight training |
 | Busy, can't find it, or not in my gym: three different answers | Each needs a different next step |
 | 21 questions in 7 numbered rounds | People must see where they are and that new questions are coming |
@@ -64,7 +68,7 @@ Nothing half-finished. Waiting for the three answers above.
 
 - The old live app has open problems. They will not be fixed there, because it will be replaced.
 - In the sketch, training at home without any equipment has no plan of its own yet. The sketch uses the dumbbell plan. The real app needs both.
-- The sketch has 16 exercises. The real app needs about 80, each with its movement, mistakes and sources.
+- The sketch has 16 exercises. It does not yet show the question coming back after two weak workouts. The real app needs about 80, each with its movement, mistakes and sources.
 - Sources marked "summary" in the docs were only seen as search results. Each must be read before its text ships.
 
 ## What nobody tested
@@ -81,7 +85,7 @@ cd docs/sketch && python3 build.py
 ```
 
 - Look at it: open `docs/sketch/index.html` in a browser.
-- Automatic checks: `node test-screens.cjs A 1` (looks A B C light, a b c small and dark, parts 1 and 2) and `node test-behaviour.cjs`. They need Playwright with Chromium.
+- Automatic checks: `node test-track.cjs`, `node test-screens.cjs A 1` (looks A B C light, a b c small and dark, parts 1 and 2) and `node test-behaviour.cjs`. They need Playwright with Chromium.
 - PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
 
 ## How to release and update

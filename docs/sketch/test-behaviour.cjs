@@ -1,4 +1,4 @@
-// node test-behaviour.cjs [round,update,machine,guide,no 3D,light,dark]   needs Playwright and index.html
+// node test-behaviour.cjs [round,update,machine,guide,days,asks,no 3D,light,dark]   needs Playwright and index.html
 const { chromium } = require('playwright');
 const S = __dirname;
 (async () => {
@@ -53,7 +53,6 @@ const S = __dirname;
     const p = await mk(calm);
     await p.selectOption('#sc', 'has');
     await p.click('[data-a=start]');
-    await p.click('[data-x="0"]');
     ok('warm-up comes first', (await T(p, '#m')).includes('سخّن جسمك أولاً'));
     await p.click('[data-a=skipw]'); ok('skipping gives the reason', (await T(p, '#sheet')).includes('32 دراسة')); await p.click('#sheet .q');
     ok('light set at 40%', (await T(p, '.wu')).includes('25')); await p.click('[data-a=wdone]');
@@ -62,20 +61,20 @@ const S = __dirname;
     await p.selectOption('#sc', 'upd');
     ok('update hidden during a workout', !(await T(p, '#sheet')).includes('التحديث'));
     await p.click('#sheet .go');
-    for (let i = 0; i < 13; i++) { if (await p.isVisible('[data-a=wdone]')) await p.click('[data-a=wdone]'); await p.click('[data-a=done]'); await p.click('[data-a=skip]'); }
+    for (let i = 0; i < 20 && !(await p.$('[data-a=fin]')); i++) { if (await p.isVisible('[data-a=wdone]')) await p.click('[data-a=wdone]'); await p.click('[data-a=done]'); await p.click('[data-a=skip]'); }
     await p.click('[data-a=fin]');
     await p.waitForTimeout(500);
     ok('update appears after the workout', (await T(p, '#sheet')).includes('التحديث جاهز'));
     await p.click('#sheet .q');
-    ok('rest day has no quiz', !(await T(p, '#m')).includes('؟'));
+    ok('finished day is ticked', (await T(p, '#m')).includes('أنهيت تمرينك'));
   };
 
   const machine = async () => {
     const p = await mk(calm);
     await p.selectOption('#sc', 'has');
-    for (const s of ['[data-a=start]', '[data-x="0"]', '[data-a=wgo]', '[data-a=go]']) await p.click(s);
+    for (const s of ['[data-a=start]', '[data-a=wgo]', '[data-a=go]']) await p.click(s);
     await p.click('[data-a=busy]'); await p.click('[data-a=bnow]');
-    ok('busy: the next exercise comes first', (await T(p, '#m h1')) === 'سكوات');
+    ok('busy: the next exercise comes first', (await T(p, '#m h1')) === 'سحب أرضي');
     for (let i = 0; i < 4; i++) { if (await p.isVisible('[data-a=wdone]')) await p.click('[data-a=wdone]'); if (await p.isVisible('[data-a=done]')) { await p.click('[data-a=done]'); await p.click('[data-a=skip]'); } if ((await T(p, '#m h1')) === 'بنش برس') break; }
     ok('busy: then the first one returns', (await T(p, '#m h1')) === 'بنش برس');
     await p.click('[data-a=busy]'); await p.click('[data-a=gone]'); await p.click('[data-a=useit]'); await p.keyboard.press('Escape');
@@ -85,8 +84,10 @@ const S = __dirname;
   const guide = async () => {
     const p = await mk();
     for (const s of ['[data-x="0"]', '[data-a=nq]', '[data-x="0"]', '[data-x="0"]', '[data-a=take]', '[data-a=start]', '[data-a=wgo]', '[data-a=go]']) await p.click(s);
+    ok('the lesson never opens by itself', await p.$eval('#full', e => e.hidden));
+    await p.click('.how.new');
     const a = await T(p, '.tx'), px = () => p.$eval('#g3', c => c.toDataURL().length + c.toDataURL().slice(-3000));
-    const p1 = await px(); await p.waitForTimeout(500); ok('the body really moves', p1 !== await px());
+    const p1 = await px(); await p.waitForTimeout(500); ok('the picture really moves', p1 !== await px());
     await p.waitForTimeout(4800);
     ok('guide plays by itself', a !== await T(p, '.tx'));
     await p.click('[data-a=pp]');
@@ -102,8 +103,40 @@ const S = __dirname;
   const nogl = async () => {
     const x = await b.newContext({ viewport: { width: 390, height: 800 } }), p = await x.newPage(); let er = 0; p.setDefaultTimeout(4000); p.on('pageerror', e => { er++; console.log('ERR', e.message); });
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
-    await p.goto('file://' + S + '/index.html'); await p.waitForTimeout(600); await p.click('.iend .go'); await p.selectOption('#sc', 'has'); await p.click('nav [data-v=plan]'); await p.click('.day [data-h=bench]'); await p.waitForTimeout(400);
+    await p.goto('file://' + S + '/index.html'); await p.waitForTimeout(600); await p.click('.iend .go'); await p.selectOption('#sc', 'has'); await p.click('nav [data-v=plan]'); await p.click('.dx [data-h=bench]'); await p.waitForTimeout(400);
     ok('without 3D support the written steps still work', !er && (await T(p, '.tx')).length > 5 && (await T(p, '.stage')).includes('المكتوبة'));
+  };
+
+  const days = async () => {
+    const p = await mk(calm), sc = k => p.selectOption('#sc', k), body = async () => (await T(p, '#bar')) + ' ' + (await T(p, '#m'));
+    await sc('has'); let t = await body();
+    ok('today shows the date', t.includes('الأربعاء') && t.includes('23') && t.includes('ديسمبر'));
+    ok('and which workout of the week', t.includes('التمرين 3 من 4 هذا الأسبوع') && t.includes('علوي'));
+    await sc('late'); t = await body(); ok('missed days: continues, no blame', t.includes('نكمل من حيث توقفت') && t.includes('علوي'));
+    await sc('back'); t = await body(); ok('a month away: says weights are lighter', t.includes('خفّفنا أوزانك'));
+    await p.click('[data-a=start]'); await p.click('[data-a=skipw]'); await p.click('#sheet .q'); await p.click('[data-a=wdone]'); await p.click('[data-a=wdone]');
+    ok('and they really are (62.5 to 57.5)', (await T(p, '.step')).includes('57.5'));
+    await sc('rest'); t = await body(); ok('same muscles yesterday: rest, and when next', t.includes('راحة') && t.includes('غداً'));
+    await p.click('[data-a=on]'); ok('but you can still train', (await T(p, '#foot')).includes('ابدأ التمرين'));
+    await sc('has'); await p.click('[data-a=chg]'); await p.click('[data-wo="س"]'); ok('order can be changed', (await T(p, '#m h1')) === 'سفلي');
+    await sc('has'); await p.click('[data-a=chg]'); await p.click('#sheet [data-a=lazy]'); ok('can choose rest', (await T(p, '#m h1')) === 'راحة');
+    await sc('has'); await p.click('[data-a=chg]'); await p.click('#sheet [data-a=logp]'); await p.click('[data-lg="-1"]'); await p.click('[data-lw="ع"]'); t = await body();
+    ok('a forgotten workout moves the plan on', (await T(p, '#m h1')) === 'سفلي' && t.includes('4 من 4'));
+    await p.click('nav [data-v=plan]'); ok('and is ticked in the week', (await p.$$('.pl.dn')).length === 3);
+    ok('no red anywhere for missed days', !(await p.$('.bell .r')));
+  };
+  const asks = async () => {
+    const p = await mk(calm), work = async () => { for (const s of ['[data-a=start]', '[data-a=wgo]', '[data-a=go]']) await p.click(s); };
+    for (const s of ['[data-x="0"]', '[data-a=nq]', '[data-x="0"]', '[data-x="0"]', '[data-a=take]']) await p.click(s);
+    await work(); await p.click('[data-a=done]');
+    ok('first time: asks how the weight was', !!(await p.$('[data-e]')));
+    await p.click('[data-e="2"]'); await p.click('[data-a=skip]'); await p.click('[data-a=done]');
+    ok('weight found: never asks again', !(await p.$('[data-e]')));
+    await p.selectOption('#sc', 'has'); await p.click('[data-a=start]');
+    ok('no question before the workout', !(await p.isVisible('#sheet')));
+    await p.click('[data-a=wgo]'); await p.click('[data-a=go]'); await p.click('[data-a=wdone]'); await p.click('[data-a=wdone]'); await p.click('[data-a=done]');
+    ok('known weight: nothing is asked', !(await p.$('[data-e]')));
+    await p.click('[data-a=skip]'); await p.click('[data-a=home]'); await p.click('[data-v=me]'); await p.click('[data-a=tut]'); ok('lesson offer can be turned off', (await p.$eval('[data-a=tut]', e => e.ariaChecked)) === 'false');
   };
 
   const lum = c => {
@@ -134,11 +167,11 @@ const S = __dirname;
     };
     for (const l of [1, 2, 3]) {
       await p.click(`[data-lk="${l}"]`);
-      await p.selectOption('#sc', 'off'); await p.selectOption('#sc', 'new'); await chk(l, 'intro'); await p.click('.iend .go'); await chk(l, 'question');
+      await p.selectOption('#sc', 'rest'); await p.selectOption('#sc', 'new'); await chk(l, 'intro'); await p.click('.iend .go'); await chk(l, 'question');
       await p.click('[data-x="0"]'); await chk(l, 'days');
-      await p.selectOption('#sc', 'off'); await chk(l, 'rest day');
-      await p.selectOption('#sc', 'has'); await chk(l, 'today');
-      await p.click('[data-a=start]'); await p.click('[data-x="0"]'); await chk(l, 'warm'); await p.click('[data-a=skipw]'); await chk(l, 'skip'); await p.click('#sheet .q'); await chk(l, 'light set'); await p.click('[data-a=wdone]'); await p.click('[data-a=wdone]'); await chk(l, 'work'); await p.click('.how'); await chk(l, 'guide'); await p.click('[data-a=ch1]'); await chk(l, 'mistake'); await p.click('[data-a=pnext]'); await chk(l, 'fix'); await p.click('#full .go');
+      for (const k of ['rest', 'late', 'back', 'done']) { await p.selectOption('#sc', k); await chk(l, k); }
+      await p.selectOption('#sc', 'has'); await chk(l, 'today'); await p.click('[data-a=chg]'); await chk(l, 'change'); await p.keyboard.press('Escape'); await p.click('[data-v=me]'); await chk(l, 'me'); await p.click('#bar [data-a=home]');
+      await p.click('[data-a=start]'); await chk(l, 'warm'); await p.click('[data-a=skipw]'); await chk(l, 'skip'); await p.click('#sheet .q'); await chk(l, 'light set'); await p.click('[data-a=wdone]'); await p.click('[data-a=wdone]'); await chk(l, 'work'); await p.click('.how'); await chk(l, 'guide'); await p.click('[data-a=ch1]'); await chk(l, 'mistake'); await p.click('[data-a=pnext]'); await chk(l, 'fix'); await p.click('#full .go');
       await p.click('[data-a=done]'); await chk(l, 'rest');
       await p.click('[data-a=skip]'); await p.click('[data-a=home]');
       await p.click('nav [data-v=plan]'); await chk(l, 'plan'); await p.click('[data-a=alt]'); await p.click('[data-p=P6]'); await chk(l, 'plan6'); await p.click('nav [data-v=learn]'); await chk(l, 'learn');
@@ -152,6 +185,6 @@ const S = __dirname;
   };
 
   const want=process.argv[2];const run = (n, f) => want&&!want.split(',').includes(n)?0: f().catch(e => console.log('FAIL', n, 'stopped:', e.message.slice(0, 200)));
-  await Promise.all([run('round', round), run('update', update), run('guide', guide), run('machine', machine), run('no 3D', nogl), run('light', () => contrast('light')), run('dark', () => contrast('dark'))]);
+  await Promise.all([run('round', round), run('update', update), run('guide', guide), run('days', days), run('asks', asks), run('machine', machine), run('no 3D', nogl), run('light', () => contrast('light')), run('dark', () => contrast('dark'))]);
   await b.close();
 })();

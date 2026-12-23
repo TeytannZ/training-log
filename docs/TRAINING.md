@@ -44,9 +44,9 @@ What the app does:
 | Changing the training automatically from a daily "how recovered are you" score did not beat a normal plan. | Some | [14] summary |
 
 What the app does:
-- Asks one question before a workout, only when the same muscles were trained in the last three days: "Is your body rested?" It can be turned off.
-- One "still sore" only gives calm advice. The app never changes weights or plans on its own because of this answer.
-- Three in a row, or a "no" at the two-week check, brings **one** suggestion, not a list. It picks the first of these that has not been tried. If the person already said that one rest day is not enough, it starts with number 3:
+- **Asks nothing before a workout.** An earlier draft asked "Is your body rested?" each time. It was annoying, and the study above found no gain from such scores.
+- "My body is tired" is always there under "Change today's workout": same workout, one set less.
+- Missing the low number of reps in most exercises two workouts in a row, or a "no" at the two-week check, brings **one** suggestion, not a list. It picks the first of these that has not been tried. If the person already said that one rest day is not enough, it starts with number 3:
   1. Stop 2 or 3 reps before failure.
   2. One set less per exercise for a week.
   3. Same number of days, more rest for each muscle. For a 3-day full body plan that is **full, rest, rest, upper, lower, rest, rest**. Every muscle then gets about 3 days between sessions instead of 2.
@@ -84,7 +84,7 @@ No exercise goes into the app until all of these are filled in:
 7. **Its substitutes, in order** (section 8), and the English name written on the machine.
 8. **Source and how sure**, kept in the file for us and shown under "Why?".
 
-All of it plays as a short 3D show, one movement and one sentence at a time, by itself the first time and whenever "كيف ألعبه؟" is tapped. Nobody has to read a page between sets.
+All of it plays as a short 3D show, one movement and one sentence at a time, whenever "كيف ألعبه؟" is tapped. It never opens by itself. Nobody has to read a page between sets.
 
 **Finding a bench angle.** The app shows degrees, a drawing, and the level to choose. A bench with 9 levels has about 10° each, so 30° is about the third level above flat. "Measure with my phone" uses the phone's tilt sensor: lay it on the bench and read the number. The person can save "my bench: level 3" and their seat heights for each exercise.
 
@@ -176,6 +176,27 @@ Rules:
 
 Most mistakes in the app come from coaches' websites (Renaissance Periodization, BarBend, EliteFTS and others) that agree with each other. **This is common advice, not proven,** and the "i" button in the guide says so. What we do know: in US emergency rooms from 1990 to 2007, 65.5% of weight training injuries came from a weight falling on someone, and 90.4% involved free weights [37] abstract read. So "not alone" stays on the bench press screen itself.
 
+## 10. Which workout is today, and how often we ask
+
+| What we know | How sure | Source |
+|---|---|---|
+| Letting people choose the order of their sessions gave similar strength to a fixed order over 9 weeks. | Some | [38] summary |
+| Strength holds for about 3 weeks without training, then slowly drops. Older work says up to 4. | Some | [39][40] summary |
+| Missing one day hardly affects building a habit. | Some | [41] summary |
+| Seeing a broken streak makes people less likely to go on. | Some, not studied in gyms | [42] summary |
+| People guess about one rep wrong when asked how many they had left, and it differs a lot between people. Experience didn't clearly help. | Strong | [43] summary |
+| Guesses are better close to failure. | Some | [44] summary |
+
+We found no study that tested missed gym days directly, and none on how annoying such questions are.
+
+What the app does:
+1. **The next workout is the one you did longest ago.** It never depends on the weekday. So missed, moved, skipped, swapped and extra days all fix themselves. The rules are in `SPEC.md`, section 6, and tested in `sketch/track.js`.
+2. Same muscles the day before: it shows rest. You can still train.
+3. In plans of up to 4 days, the expected days never show three in a row.
+4. Three weeks or more away: about 10% lighter. **(my call for the number)**
+5. Never two workouts pushed into one day to "catch up". No streaks, no red days.
+6. **"How was the weight?" is asked only until the weight is found**, then only for a new exercise, after three weeks away, or after missing the reps twice in a row. The weight and reps you log tell the app the rest.
+
 ## Sources
 
 1. [Two or four sessions, same weekly volume](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8766679/)
@@ -215,3 +236,10 @@ Most mistakes in the app come from coaches' websites (Renaissance Periodization,
 35. Articles on pulley ratios from repfitness.com and breakingmuscle.com
 36. [Gym nerves survey, PureGym](https://www.puregym.com/blog/how-to-overcome-gymtimidation/)
 37. [Weight training injuries, 2010](https://pubmed.ncbi.nlm.nih.gov/20139328/)
+38. Flexible against fixed order of training days, 9 weeks (found through search, not read)
+39. [Losing strength without training, 2013 review](https://pubmed.ncbi.nlm.nih.gov/23529287/)
+40. [Short breaks from training, 2000 review](https://pubmed.ncbi.nlm.nih.gov/10966148/)
+41. Lally and others 2010, how habits form (found through search, not read)
+42. Silverman and Barasch, broken streaks (found through search, not read)
+43. [Guessing the reps left, 2022 review](https://link.springer.com/article/10.1186/s40798-022-00526-8)
+44. [Reps left and accuracy, PeerJ](https://peerj.com/articles/4105/)

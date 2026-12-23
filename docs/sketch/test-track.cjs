@@ -1,0 +1,24 @@
+// node test-track.cjs   what the app says after missed, moved, extra, swapped or stopped days
+const fs = require('fs'), T = new Function(fs.readFileSync(__dirname + '/track.js', 'utf8') + ';return TRACK')();
+let bad = 0; const eq = (n, a, b) => { const x = JSON.stringify(a) === JSON.stringify(b); if (!x) bad++; console.log(x ? 'PASS' : 'FAIL', n, x ? '' : `got ${JSON.stringify(a)}, wanted ${JSON.stringify(b)}`); };
+const st = (plan, h, dow = 3) => T.now(plan, h.map(([day, w]) => ({ day, w })), dow), g = (o, ...k) => k.map(x => o[x]);
+const UL = 'عس-عس--', FB = 'ك-ك-ك--', P6 = 'دحردحر-', ULF = 'ك--عس--', P5 = 'عس-دحر-';
+eq('brand new: first workout of the plan', g(st(UL, []), 'k', 'w'), ['new', 'ع']);
+eq('in order', g(st(UL, [[-3, 'ع'], [-2, 'س']]), 'k', 'w', 'n', 'goal'), ['go', 'ع', 2, 4]);
+eq('a day passed: continues where you stopped, nothing lost', g(st(UL, [[-8, 'س'], [-6, 'ع']]), 'k', 'w', 'gap'), ['late', 'س', 6]);
+eq('skipped one workout: it comes first', st(P6, [[-6, 'د'], [-5, 'ح'], [-4, 'ر'], [-3, 'د'], [-1, 'ر']]).w, 'ح');
+eq('changed the order: the one left out comes next', st(ULF, [[-4, 'ك'], [-2, 'س']]).w, 'ع');
+eq('same muscles yesterday: rest today', g(st(FB, [[-3, 'ك'], [-1, 'ك']]), 'k', 'next'), ['rest', 1]);
+eq('different muscles yesterday: train', g(st(UL, [[-2, 'س'], [-1, 'ع']]), 'k', 'w'), ['go', 'س']);
+eq('already trained today', g(st(UL, [[-1, 'س'], [0, 'ع']]), 'k', 'w', 'next'), ['done', 'س', 1]);
+eq('trained today, all the same muscles: next in two days', g(st(FB, [[0, 'ك']]), 'k', 'next'), ['done', 2]);
+eq('finished the week: more is extra', g(st(FB, [[-3, 'ك'], [-2, 'ك'], [-2, 'ك']]), 'k', 'n'), ['full', 3]);
+eq('more than planned still counts', st(FB, [[-3, 'ك'], [-3, 'ك'], [-2, 'ك'], [-2, 'ك']]).n, 4);
+eq('new week starts at zero', st(UL, [[-3, 'ع'], [-2, 'س']], 0).n, 0);
+eq('19 days away: same weights', g(st(UL, [[-19, 'ع']]), 'k', 'light'), ['late', false]);
+eq('3 weeks away: lighter weights', g(st(UL, [[-21, 'ع']]), 'k', 'light'), ['back', true]);
+eq('new plan after a long history starts at its first workout', st('عس-دحر-', [[-9, 'ك'], [-7, 'ك'], [-5, 'ك']]).w, 'ع');
+eq('5 days: never the same muscles two days running', (() => { const h = [[-20, 'ع']]; for (let d = -19; d <= 0; d++) { const x = T.now(P5, h.map(([a, w]) => ({ day: a - d, w })), 3); if (x.k !== 'rest' && x.k !== 'full') h.push([d, x.w]); } return h.slice(1).every(([d, w], i) => d - h[i][0] > 1 || !T.same(w, h[i][1])); })(), true);
+eq('logging a forgotten day changes what is next', st(UL, [[-4, 'س'], [-3, 'ع'], [-2, 'س']]).w, 'ع');
+eq('days in words', [1, 2, 3, 6, 11, 14, 21, 30, 70].map(T.ago), ['أمس', 'قبل يومين', 'قبل 3 أيام', 'قبل 6 أيام', 'قبل 11 يوماً', 'قبل أسبوعين', 'قبل 3 أسابيع', 'قبل شهر تقريباً', 'قبل شهرين أو أكثر']);
+console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);

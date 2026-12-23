@@ -11,37 +11,34 @@ Read this before writing any screen or any Arabic text. The clickable model of a
 5. **Undo is a word (تراجع), never the back arrow.** The back arrow must never delete anything.
 6. **One line of explanation at most.** Longer reasons open with "لماذا؟".
 7. **We choose, they can change.** The app shows one suggested schedule. Other schedules are one tap away.
-8. **Teach by showing, not by opening.** "كيف ألعبه؟" is a 3D show that plays by itself, one movement and one sentence at a time (section 7). Nobody has to open rows one by one. It pauses when someone takes over, and does not play by itself when the phone asks for less motion.
-9. **Ask only what changes the answer.** A first-timer gets four questions. The recovery question appears only for people who have trained before.
+8. **Teach by showing, not by opening.** "كيف ألعبه؟" is a short 3D show, one movement and one sentence at a time (section 7). **It never opens by itself.** The first time its button stands out, later it is quiet. Doing nothing skips it. People prefer help they ask for, and forced tutorials didn't help in a test [4].
+9. **Ask only what changes the answer.** A first-timer gets four questions. The recovery question in the first setup appears only for people who have trained before. **During training there is one question at most**, "كيف كان الوزن؟", and only until the app knows the weight. Anything the app can work out from weight and reps is never asked.
 10. **An intro, but no tour.** The intro is a short film that sets the mood (section 8). It never explains buttons. Help sits where it is needed.
 11. **Workout screens never scroll**, even on a 360 by 660 screen with normal text size.
 
-## 2. The weight plate
+## 2. Three looks, the owner picks one
 
-The app has one memorable shape: a round weight plate.
-- The moving 3D body stands in front of it.
-- The ring around it shows the sets. Each finished set fills one part.
-- During rest, the same plate turns yellow and becomes the clock.
-- At the end, the ring shows the exercises finished.
+The words and the place of the main button never change. Everything else does: layout, shapes, letters, colours.
 
-- **The week is the same idea:** a loaded bar. A tall coloured plate is a training day, a small collar is a rest day, a tick means done. Tap a plate and a body turns below it with that day's muscles glowing.
-
-One shape does the work of a picture, a progress bar and a timer, so the eye always looks at the same spot. Everything else stays quiet.
-
-- **Colours:** blue is for what you can press and for progress. Yellow is only rest and warm-up: "not a normal set". Orange-red is only the working muscle and safety. Green means "good for you", "saved" or "correct". See section 3.
-- **Letters:** stored inside the app. Normal text 16 to 18, small text 14 or more, main button 20.
-- **Alignment:** under the plate, titles are centred. Lists and longer text start from the right.
-- **Sizes:** every button at least 44 by 44, workout buttons at least 50 high.
-
-### Three looks, the owner picks one
-
-The sketch shows the same screens in three looks. The screens, words and button places do not change.
-
-| Look | Feeling | Letters | What is special |
+| | Look 1: the stage (recommended) | Look 2: the notebook | Look 3: the poster |
 |---|---|---|---|
-| 1 (recommended) | Strong, like a gym | Alexandria | The top is full blue. During rest it turns full yellow, so you can read the clock from far away |
-| 2 | Friendly and soft | Baloo Bhaijaan 2 | Every muscle group has its own colour. Round buttons |
-| 3 | Quiet | IBM Plex Sans Arabic | White, with very little colour |
+| Idea | The equipment stands on a dark stage that fills the top | A gym diary with dates and ruled lines | A gym wall poster with huge letters |
+| Colours | Deep pine green, cream, apricot button | White paper, plum ink, raspberry | Marigold and black |
+| Letters | Readex Pro | El Messiri for titles, Almarai for text | Lalezar for titles, Rubik for text |
+| Shapes | Round, soft | Thin lines, small corners | Hard edges, full blocks |
+| Today | Large moving picture, then this week's count | Date, the week, then a written list | The workout's name fills the screen |
+| Workout | Picture on top, weight and reps in two bubbles | All sets as rows, you fill in the current one | Black block with giant numbers |
+| Rest | The light drains down the stage | A line that shortens under the clock | A scoreboard |
+
+**Why look 1:** the exercise is easiest to see there, one glance is enough, and dark green with a warm button stays easy on the eyes in a dim gym. **(my call)**
+
+Rules for all three:
+- **No blue.** The owner's wish.
+- One colour for what you press. Warm-up has its own colour, so nobody mistakes it for a normal set. Orange-red in a picture is only the working muscle.
+- Green, grey and red with a word are only for advice (section 3).
+- Letters are stored inside the app. Normal text 16 to 18, small text 13 or more, main button 20.
+- Every button at least 44 by 44, workout buttons at least 50 high (46 on very small phones).
+- Light and dark versions. Contrast at least 4.5 to 1, checked by a test.
 
 ## 3. Colour gives the advice
 
@@ -96,7 +93,6 @@ People should see the recommendation before they read it.
 | Before | After |
 |---|---|
 | كم تكراراً إضافياً كنت تقدر عليه؟ | كيف كان الوزن؟ ثقيل، مناسب، خفيف، خفيف جداً |
-| هل تعافيت من التمرين السابق؟ | هل ارتاح جسمك من آخر تمرين؟ |
 | قارن خططاً أخرى | غيّر الجدول |
 | لا تؤدّه وحدك | لا تلعبه وحدك |
 | قرّب لوحي كتفيك من بعضهما وأبقِهما هكذا | ارجع كتفيك للخلف وثبّتهما على البنش |
@@ -122,27 +118,35 @@ Why: guessing before seeing the answer helps people remember that answer. A revi
 
 ## 6. Before and after a workout
 
-- **Warm-up first, always.** Yellow screen, a walking body, a 5-minute clock, and a red box: "لا تتخطَّ الإحماء". Skipping opens the reason first. Rules and evidence: `TRAINING.md`, section 7.
+- **Warm-up first, always.** Its own warm colour, a treadmill with a running belt, a 5-minute clock, and a red box: "لا تتخطَّ الإحماء". Skipping opens the reason first. Rules and evidence: `TRAINING.md`, section 7.
 - **Machine not available:** one quiet link beside "كيف ألعبه؟", only before the first set. It asks one question with three answers. `TRAINING.md`, section 8.
 
-## 7. The 3D exercise guide
+## 7. Pictures and the exercise guide
 
-Why 3D: the old still drawings changed so quietly that the change was missed. Reviews found moving pictures teach movements better than still ones: a medium to small effect overall, and a large one for physical movements [18][19] summary.
+**No people and no animals in any picture, icon, intro or photo.** The owner's rule. It also suits people who avoid pictures of living beings. In detail:
+- **Draw:** equipment, food that is no animal shape, objects, charts, and for movements only plain lines and dots.
+- **Never draw:** a head, neck, face, eyes, hands with fingers, skin, hair, clothes, a statue, a cartoon, or a complete figure made of lines.
+- **Only the parts the exercise needs.** Bench press: arms and back line. Squat: legs and back line. Push-up: arms and one straight line to the floor. If a small picture still looks like a little person, remove more.
+- Icons too: the account icon is two sliders, not a head and shoulders.
+- Photos of machines without people are fine.
 
-1. **Two tabs: الطريقة and أخطاء شائعة.** The method plays first, then the mistakes follow by themselves.
-2. **A mistake is always followed by the right way, from the same camera.** Studies of learning a movement by watching found that wrong and right together taught better than right alone, and wrong alone was worst [20] read. They were not done on weight training.
-3. **Say which one it is before the movement starts** [21] summary. Red frame, cross and "خطأ شائع", or green frame, tick and "الصحيح". Never colour alone.
-4. **Change only the wrong thing.** The rest of the body stays the same, so the eye sees one difference. A circle marks the place. Angles are measured from the model itself and written in degrees.
-5. **A new sentence must be impossible to miss:** the text panel slides in, its colour changes, the camera moves, the label changes and the bar above moves on, all together.
-6. The working muscle glows. On the breathing step, "خذ نفساً" and "أخرج النفس" follow the body.
-7. One sentence per step, about 4.5 seconds. It can be paused, moved by hand and replayed.
-8. If the phone asks for less motion: a still body in the position that matters, and taps to move on. If 3D doesn't work: the written steps.
-9. Nothing plays while the page is hidden, and only one body moves at a time, to save battery.
-10. The body is a plain statue without a face or hair to notice, so it stays about the movement.
+How the guide works:
+1. **It opens only when tapped**, and one tap closes it.
+2. **Two tabs: الطريقة and أخطاء شائعة.** The method plays first, then the mistakes follow.
+3. **A mistake is always followed by the right way, from the same camera.** Studies of learning a movement by watching found that wrong and right together taught better than right alone, and wrong alone was worst [20] read. They were not done on weight training.
+4. **Say which one it is before the movement starts** [21] summary. Red frame, cross and "خطأ شائع", or green frame, tick and "الصحيح". Never colour alone.
+5. **Change only the wrong thing**, so the eye sees one difference. A circle marks the place. Angles are measured from the model itself and written in degrees.
+6. **A new sentence must be impossible to miss:** the text panel slides in, its colour changes, the camera moves and the bar above moves on, all together.
+7. The working muscle glows as a band on the line. On the breathing step, "خذ نفساً" and "أخرج النفس" follow the movement.
+8. One sentence per step, about 4.5 seconds. It can be paused, moved by hand and replayed.
+9. If the phone asks for less motion: a still picture, and taps to move on. If 3D doesn't work: the written steps.
+10. Nothing plays while the page is hidden, and only one picture moves at a time, to save battery.
+
+Moving pictures teach movements better than still ones: a medium to small effect overall, a large one for physical movements [18][19] summary.
 
 ## 8. The intro
 
-About 8 seconds, shown once, with "تخطَّ" from the first moment. One person lifts the same bar three times and it gets heavier: "ابدأ خفيفاً"، "تعلّم الحركة الصحيحة"، "ثم زد الوزن شيئاً فشيئاً". Then the name and one button. It can be watched again from the account screen. It explains no buttons, because in a test with 70 people tutorials did not help [4].
+About 8 seconds, shown once, with "تخطَّ" from the first moment. Only a barbell: it gets one light plate ("ابدأ خفيفاً"), moves along a straight line ("تعلّم الحركة الصحيحة"), then gets heavier ("ثم زد الوزن شيئاً فشيئاً"). Then the name and one button. It can be watched again from the account screen. It explains no buttons.
 
 ## 9. Where this comes from
 
@@ -159,6 +163,10 @@ About 8 seconds, shown once, with "تخطَّ" from the first moment. One person
 | Splitting a lesson into short parts helps people learn it. Tested on school subjects, not on exercises. | Review of 56 studies, small to medium effect | [12] summary |
 | Explaining why a wrong idea is wrong teaches better than only stating the fact. | Review of 33 studies, medium effect | [13] summary |
 | Buttons should be verbs that say the result, and text should be written in Arabic first. | Agreement between Arabic writing guides | [8][9] read |
+
+| People in one test rated tasks easier when they had skipped the tutorial (5.49 against 4.92 of 7, 70 people). | One study | [4] summary |
+| Pairs of similar colours are seen as more harmonious, and a lighter shape on a darker ground is liked more. Tested on coloured squares, not on apps. | Good studies of taste | [22] summary |
+| Lines and dots teach a movement about as well as video: results are mixed, with no clear winner. | Several small studies | [23] summary |
 
 "Summary" means I read a search summary, not the full page. I found no good study of right-to-left phone layouts in gyms, or of whether plus and minus should swap sides in Arabic, so those are my choices and we test them.
 
@@ -185,3 +193,5 @@ A useful warning: an open fitness app had "cardio" translated as "عضلة ال�
 19. Berney and Bétrancourt 2016, review: g = 0.23 (found through search, not read)
 20. [Learning from right and wrong examples, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8729145/) (read, a hand task)
 21. [Telling watchers what they will see, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4732016/) (summary)
+22. Schloss and Palmer 2011, colour pairs: [PMC3037488](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3037488/) (summary)
+23. Studies comparing dots, stick lines and video for learning movements, for example Ghorbani and Bund 2016 (found through search, not read)
