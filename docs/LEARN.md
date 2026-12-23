@@ -6,14 +6,15 @@ Read this before writing or changing any lesson. The goal: **people leave calmer
 
 ## 1. How we teach
 
-1. **One question, one picture, two sentences.** The person answers yes or no first, then sees the answer. About half a minute.
+1. **One question, one picture, two sentences.** The person chooses an answer first, then sees the right one and why. Rounds of 3. How a question must look is in `DESIGN.md`, section 5.
 2. **No targets.** Never grams per day, calories, or a goal weight. No food diary, no body weight tracking, no streaks for lessons.
 3. **No food is required and no food is evil.** The exceptions are allergy, illness, and what their own doctor told them.
 4. **Never blame.** A wrong answer says "many people think so".
 5. **Cheap food first.** Beans, lentils, eggs and milk before anything sold in a tub.
 6. **"How do we know?"** is one tap away in every lesson: how sure we are, what the study really was, its weak points, and who paid when that matters.
 7. **A danger is shown on the lesson itself**, in the red box, never hidden behind a tap.
-8. **Where the lesson appears:** the Learn tab, and one question on rest days. Never during a workout, never as a notification.
+8. **Where the lesson appears:** the Learn tab only. Not on Today, never during a workout, never as a notification.
+9. **Small effects get a number, not "a little".** See `DESIGN.md`, section 4.
 
 ## 2. What we know
 
@@ -40,7 +41,8 @@ Read this before writing or changing any lesson. The goal: **people leave calmer
 |---|---|---|
 | The body needs about 1 to 3 g a day, and makes about half of it. | Strong | [5] read |
 | Half a kilo of raw beef or fish holds about 1 to 2 g, so 5 g is more than a kilo of meat. | Strong | [5] read |
-| Most reviews find a small to moderate gain with training. | Strong | [6] summary |
+| In 69 studies, creatine with training added 1.4 kg to the bench press and 5.6 kg to the squat, on average. | Strong | [32] read |
+| Another review of 23 studies found more: 4.4 kg for the upper body and 11.4 kg for the lower body. Only 3 of them included women, and women showed no clear gain. | Some | [33] read |
 | A 2025 trial (63 people) found no difference in lean mass after 12 weeks of training. The early gain was probably water. | Some | [7] read |
 | No clear harm in healthy people. People with kidney disease should ask a doctor first. | Strong for healthy people | [5] read, [8] summary |
 
@@ -83,9 +85,22 @@ Read this before writing or changing any lesson. The goal: **people leave calmer
 ### Can we trust studies?
 | What we know | How sure | Source |
 |---|---|---|
-| Trials of drinks: 37% of those without company money had a result against the drink, and 0% of those fully paid by companies. | Some, drinks only, 2007 | [26] read |
+| Out of 1,461 nutrition articles from 2018, 196 had a food company involved. 55.6% of those had results that suited the companies, against 9.7% of the others. **This is what the app shows.** | Strong for that year | [34] read |
+| Older and smaller: in trials about drinks, none of those fully paid by companies had a result against the drink. Without company money, 37% did. The app no longer shows this, because "0%" was easy to read the wrong way round. | Some, drinks only | [26] read |
 | In the 1960s the sugar industry paid for a review that blamed fat and played down sugar, and hid its role. | Strong, from its own documents | [27] read |
 | A 2016 review said there is not enough evidence to measure the problem across all nutrition research. | Strong | [28] summary |
+
+### Breakfast, bread and the food pyramid
+| What we know | How sure | Source |
+|---|---|---|
+| Eating or skipping breakfast made no clear difference to weight or fat in 10 trials, the longest 12 weeks. | Some, short trials | [35] read |
+| The slogan "most important meal" is usually traced to a 1944 cereal advert. We found this in articles, not in the original advert. | Some | [36] summary |
+| Corn flakes began as easy-to-digest food at a health resort. The story that they were invented to stop masturbation is not supported: Kellogg did hold such ideas about plain food, but that aim is not in the patent. **Not used in the app.** | Some | [37] summary |
+| The US withdrew its food pyramid in 1991 after pressure from **meat and dairy** producers. The same department both sells farm products and gives food advice. | Strong | [38] abstract read |
+| Luise Light, who worked on the guide, wrote that her team's 3 to 4 portions of grain became 6 to 11 to please industry. | Her own account, no document found | [39] summary |
+| The US did have huge wheat surpluses and sent them abroad under a 1954 law. We found **no document** linking that surplus to the pyramid. | Surplus: strong. Link: not shown | [40] summary |
+| People have eaten wheat for about 10,000 years, and it gives nearly a fifth of the world's food energy. | Strong | [41] summary |
+| The World Health Organization says carbohydrates should come mainly from whole grains, vegetables, fruit and beans. It sets no amount. | Strong | [42] summary |
 
 ### Does tracking help?
 | What we know | How sure | Source |
@@ -102,18 +117,19 @@ The owner asked for honesty, so the lessons say what the evidence says.
 - **Right:** the big protein numbers are not a condition for progress. Powder and creatine are optional. Industry money does bend research. Nobody needs exact grams or one special food. People differ a lot.
 - **Not quite: "nobody in history ate that much protein".** Some hunting peoples probably ate a lot of meat, and in several countries today the average food supply is about 90 g per person a day. High protein is not impossible. It is just not required.
 - **Not quite: "with half the food you still reach your goal, only slower".** True for strength. Muscle can nearly stop, and eating half of what you need for months can make you ill. The lesson says "slower" and shows the warning signs.
+- **Partly right: "the whole food system is wrong because of American wheat".** Industry did push food advice, and one insider says grain portions were raised. But the pressure we can prove came from meat and dairy, and bread was a main food long before the US existed. The app says exactly this.
 - **Not quite: "the body tells us what it needs".** It is a good guide, and the app follows it. It can also miss, for example no hunger after hard training.
 - **Old strength came from work.** Early farming women had stronger arm bones than today's rowers, from years of hard labour [31] read. Their legs were not stronger. It shows what daily work does, not that food doesn't matter.
 
 ## 4. Lessons
 
-In the sketch now, 17:
-- **Food:** counting protein, a banana every day, a bad eating day, eating little, eating past fullness, scary foods, fasting.
+In the sketch now, 19:
+- **Food:** counting protein, a banana every day, a bad eating day, eating little, eating past fullness, scary foods, bread and rice, breakfast, fasting.
 - **Supplements:** protein powder, creatine, weight gain pills, trusting studies.
 - **Muscles:** growing at rest, soreness, belly fat, a friend who grows faster.
 - **Rest:** two weeks off, training when tired.
 
-To write later: eating right after training, eggs, bread and rice, sweating, steroids, sleep, women and big muscles, muscle turning into fat, why the scale jumps, when to see a doctor.
+To write later: eating right after training, eggs, sweating, steroids, sleep, women and big muscles, muscle turning into fat, why the scale jumps, when to see a doctor.
 
 ## 5. Before a lesson ships
 
@@ -155,3 +171,14 @@ To write later: eating right after training, eggs, bread and rice, sweating, ste
 29. [What works in activity apps, 2026](https://www.jmir.org/2026/1/e88460)
 30. [Calorie apps and eating problems](https://www.sciencedirect.com/science/article/abs/pii/S1471015321000957)
 31. [Prehistoric women's work and bones, 2017](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5710185/)
+32. [Creatine, strength and power, 2025 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12430374/)
+33. [Creatine under 50 years, 2024 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11547435/)
+34. [Food industry in nutrition studies, 2020](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7743938/)
+35. [Eating or skipping breakfast, 2020 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8924556/)
+36. [What we eat for breakfast, Popular Science](https://www.popsci.com/health/the-science-behind-what-we-eat-for-breakfast/)
+37. [Corn flakes fact check, Snopes](https://www.snopes.com/fact-check/kelloggs-corn-flakes-masturbation/)
+38. [Food lobbies and the pyramid, Nestle 1993](https://pubmed.ncbi.nlm.nih.gov/8375951/)
+39. [Luise Light's own account, copy](https://www.platoscave.org/2015/05/a-fatally-flawed-food-guide-by-luise.html)
+40. [US food aid history, State Department](https://2009-2017.state.gov/p/eur/ci/it/milanexpo2015/c67068.htm)
+41. [Wheat and world food, 2013](https://link.springer.com/article/10.1007/s12571-013-0263-y)
+42. [WHO carbohydrate guideline, 2023](https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates)

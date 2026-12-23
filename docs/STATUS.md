@@ -4,16 +4,16 @@ Updated: 23 December 2026
 
 **Stage:** design. The new app is not built. The live website is still the old app.
 
-**Next step:** the owner approves `docs/SPEC.md`. Then build in the order of its section 11.
+**Next step:** the owner picks look 1, 2 or 3 and approves `docs/SPEC.md`. Then build in the order of its section 11.
 
 ## Done
 - [x] Audit of the old app
 - [x] Research on training, apps, Android rules, free limits and design
-- [x] `docs/SPEC.md`: fifth draft
+- [x] `docs/SPEC.md`: sixth draft
 - [x] `docs/TRAINING.md`: what the app teaches, with sources
 - [x] `docs/DESIGN.md`: rules for calm screens and natural Arabic, with the word list
 - [x] `docs/LEARN.md`: food, supplements, muscles and rest, with sources and where the owner's view and the evidence differ
-- [x] Clickable sketch, fifth version (a private Claude page, not in this repo)
+- [x] Clickable sketch, sixth version, in three looks (a private Claude page, not in this repo)
 
 ## Build steps
 - [ ] 1. Project, look, right to left, tests
@@ -34,12 +34,16 @@ Updated: 23 December 2026
 - 2 to 6 training days, always with the reason. One suggested schedule, others one tap away, easy to change.
 - Colour shows what suits the person: green, grey, red, always with a word. Red never blocks.
 - "How do I do it?" plays by itself.
-- A Learn section with short questions. No food tracking, no gram targets.
+- A Learn section that asks, waits, then explains. No question on Today. No food tracking, no gram targets.
+- The website is the main app and is installed from the browser. The Android file is an extra.
+- Updates download first and ask later. They never lock anyone out.
+- Small effects are shown as numbers people can picture.
 - One job per screen, main button always at the bottom, details only when asked.
 - Arabic is written from the meaning, never translated.
 - Final design decisions are Claude's. The owner's ideas are ideas, not orders.
 
 ## Still open
+- Owner's choice of look 1, 2 or 3 (look 1 is recommended)
 - Owner's approval of the spec
 - A native speaker's corrections to the Arabic wording
 - Whether a qualified trainer can read the exercise texts once, and a dietitian or doctor the food lessons

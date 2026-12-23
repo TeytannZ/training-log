@@ -1,11 +1,12 @@
 # Training Log: spec for the new app
 
-Status: **fifth draft, waiting for the owner's approval.** Nothing is built yet.
+Status: **sixth draft, waiting for the owner's approval.** Nothing is built yet.
 Changed after the owner's answers: no coaching, help for people with no plan, weights found per person, drawings for every exercise, and as little upkeep as possible.
 Changed again: full setup and safety details for every exercise, 2 to 6 training days with honest reasons, plans to compare and change, a recovery check, updates that install themselves, and better scrolling.
 
 Changed once more: calmer screens, one fixed place for the main button, and Arabic rewritten from the meaning.
 Changed now: colours show what suits you, a how-to that plays by itself, a clearer way to finish a set, and a Learn section.
+Changed again: the website is the main app and installs without the browser bar, updates that never lock anyone out, real questions in Learn, no question on Today, and three looks to choose from.
 
 The training advice and its sources are in [`TRAINING.md`](TRAINING.md). Food, muscle and rest lessons are in [`LEARN.md`](LEARN.md). The rules for screens and Arabic wording are in [`DESIGN.md`](DESIGN.md).
 
@@ -14,7 +15,7 @@ Lines marked **(my call)** are decisions I made for you. Change any of them.
 
 ## 1. What it is, in one paragraph
 
-A private gym logbook for you and the people you approve. You open it, it shows today's workout, and you record each set in two taps. If someone has no plan, a few short questions help them choose one. It finds the right weights for each person, remembers what they lifted last time, says what to try today, times the rest, and shows whether they are getting stronger. It works with no internet. It runs as a real Android app and as a website.
+A private gym logbook for you and the people you approve. You open it, it shows today's workout, and you record each set in two taps. If someone has no plan, a few short questions help them choose one. It finds the right weights for each person, remembers what they lifted last time, says what to try today, times the rest, and shows whether they are getting stronger. It works with no internet. The website is the main app: people install it from the browser and it opens like any other app. An Android file is an extra for people who want the rest alarm on a locked phone.
 
 ## 2. What must be true when it is finished
 
@@ -22,7 +23,7 @@ A private gym logbook for you and the people you approve. You open it, it shows 
 2. Nothing you record is ever lost: not by closing the app, a dead battery, no internet, or a second phone.
 3. The rest alert sounds on time with the phone locked in your pocket.
 4. Nobody gets in unless you approve them.
-5. A person can install the Android app from a button that works, and nobody stays on an old version by accident.
+5. A person can install the app from a button that works, it opens without a browser bar, nobody stays on an old version by accident, and an update never locks anyone out.
 6. It costs nothing to run.
 7. A person who has never trained can go from opening it to their first set without asking you anything.
 8. It keeps working for months without you touching it (section 9, "Low upkeep").
@@ -71,7 +72,7 @@ Four tabs, always with words: **اليوم (Today), جدولي (My schedule), ت
 
 **First time.** Four short questions, one per screen: trained before, days a week (3 is already chosen), where you train, and a health check. People who have trained before get one more, about recovery, before the days question. **The day numbers are coloured by the answers:** green is the best fit, grey is fine, red is too much for now, each with a word on the button. Every number can still be chosen. Then **one** suggested schedule with its reason, and "show other schedules" for those who want to compare. Always a way out: "I already have a schedule". Details in `TRAINING.md`, sections 1 to 3.
 
-**Today.** The plate with a moving drawing, the workout's name, how long it takes, small pictures of its exercises, and one button: Start. After Start, and only if the same muscles were trained in the last three days, one question: "Is your body rested?" If a workout is unfinished, the button says Continue. On a rest day the screen says so and offers one short question from Learn, with "I want to train today" beside it.
+**Today.** The plate with a moving drawing, the workout's name, how long it takes, small pictures of its exercises, and one button: Start. After Start, and only if the same muscles were trained in the last three days, one question: "Is your body rested?" If a workout is unfinished, the button says Continue. On a rest day the screen says so and shows the week, with "I want to train today" as a quiet link. No questions here: Today has one job.
 
 **Before an exercise.** The first time, "How do I do it?" opens and plays by itself, and the button says "I am ready". Exercises that need a helper always show that one line in red on the workout screen.
 
@@ -85,7 +86,7 @@ Four tabs, always with words: **اليوم (Today), جدولي (My schedule), ت
 
 **My schedule.** The week as seven days, then three rows: change the schedule, share it, all exercises. The editor and your own exercises are inside. Search finds gym names and formal Arabic names.
 
-**Learn.** Four topics: food, supplements, muscles, rest. Each lesson is one question. You answer yes or no, then see the answer with one picture and two sentences. "How do we know?" shows how sure we are and who paid when it matters. No counting, no targets, no goal weight. Rules, evidence and the lesson list are in `LEARN.md`.
+**Learn.** One main button starts a round of 3 questions. Each one says "your turn, choose an answer" and waits: the button stays grey until something is chosen, the choice can be changed, and "I don't know" is always there. Then it says right or wrong, with one picture and two sentences. A round ends with three things to remember. Missed questions come back later. Four topics can also be opened one by one: food, supplements, muscles, rest. "How do we know?" shows how sure we are and who paid when it matters. No counting, no targets, no goal weight. Rules, evidence and the lesson list are in `LEARN.md`.
 
 **My progress.** One sentence ("Your bench went up 10 kilos in two months"), one chart, and the days trained this month. Sets per muscle and personal bests are one tap deeper. Every past workout can be opened and corrected.
 
@@ -226,14 +227,39 @@ users/{user}/settings/main
 
 The app sets an Android alarm for the exact end time, and shows a notification counting down with Skip and 15 seconds more. It rings and vibrates when the phone is locked. On the website, the alert works only while the page is open, and the app says so.
 
-### Android download, updates and Google's new rules
+### Installing the website
 
-- Approved people see a Download button on the website. The file itself is on GitHub, where anyone with the link could fetch it, but it is useless without your approval.
-- **Updates:** the app checks for a new version when it opens and when the internet returns. It downloads it quietly, then shows a popup with what changed: **Update now** or **After my workout**. It never appears during a workout.
+A website cannot hide the browser's bar by itself. Browsers remove it only when the person installs the site. We tested the old live site on 23 December 2026: Chrome found nothing wrong with it, so it could already be installed, but the app never told anyone.
+
+- **No extra app is needed.** We never send people to a third-party "website to app" program. It would see their data and could disappear.
+- **When we ask:** on the first visit, before signing in, because signing in first and installing later can mean signing in twice on iPhone. "Continue in the browser" is always there. We ask once more after the first finished workout, then only in the account screen. **(my call)**
+- **Android (Chrome, Edge, Samsung):** our own Install button opens the phone's question. Done.
+- **Xiaomi phones:** they can block the icon without a message. "The icon didn't appear?" explains the permission to turn on. [24]
+- **iPhone:** Apple allows no button, so we show three steps with pictures.
+- **Computer:** Chrome or Edge. Firefox on Linux may not offer it, so we say so.
+- **Links opened inside WhatsApp or Instagram:** these can't install, so we show "Open in Chrome" or "Open in Safari". Needs testing on real phones.
+- Once installed, the app hides the Install button and never mentions it again.
+
+### Updates
+
+The rule: **an update may ask for a moment, but it may never take the app away.**
+
+1. The app looks for a new version when it opens and when the internet returns. If the check fails, nothing happens and nothing is shown.
+2. It downloads everything quietly, in the background. The version you have keeps working the whole time.
+3. **The message appears only when the new version is completely on the phone.** So losing the internet after seeing it changes nothing. If a download is cut, it starts again later without a word.
+4. **Website:** the new version is used by itself the next time the app is opened, with no question. The message is only for people who keep the app open. So nobody stays behind.
+5. **Android file:** the message returns each time the app opens until it is installed.
+6. Never during a workout. It waits until the workout is finished.
+7. "Later" always works, even for important updates. If an old version can no longer talk to the server safely, only the sync pauses: "Sync is waiting for the update". Training and saving on the phone continue.
+8. The new version reads old data before anything is changed, and keeps a copy until it has worked once.
+
+### Android file and Google's new rules
+
+- The Android file is an extra. The website is the main app (see "Installing the website"). Approved people see a Download button in their account. The file itself is on GitHub, where anyone with the link could fetch it, but it is useless without your approval.
+- **Updates:** see "Updates" above. The Android file follows the same rules.
 - On Android 12 and later, an app may update itself without the system's question if certain conditions are met [22]. We build for that. Where the phone doesn't allow it, the person confirms once with a tap. The first install always needs their permission.
-- "After my workout" brings the popup back when the workout ends. After 7 days it returns each time the app opens. **(my call)**
-- Only a security or data-loss problem makes an update required. Even then, an unfinished workout can be finished and data can be exported. If the check itself fails, the app simply keeps working.
-- The website shows the same popup and refreshes itself.
+- If the phone asks for a confirmation, it is one tap, and only after the file is fully downloaded and checked.
+- Files are downloaded on Wi-Fi by themselves. On mobile data the app waits, and after 3 days it asks and shows the size. **(my call)**
 - **Google's rule change:** worldwide checks begin in January 2027 with seven app stores and widen over the following months [10]. The pages I read do not give an exact date for files downloaded from a website. After that, apps from unregistered developers need a one-time setup with a one-day wait on each phone [9].
 - **Our answer:** you open Google's free "limited distribution" account. It needs a Google account with 2-step sign-in and a payments profile with your legal name and address. It has no fee and asks for no ID document. Each person's phone is then approved once through a link or QR code. The limit is 50 devices. This is for people you know, which is how you plan to use it.
 - **If you ever pass 50:** nothing has to be rebuilt. Extra people use the website, which they can add to their home screen. It has everything except the alarm on a locked phone. Google also has a full developer account without this limit, but you can ignore it unless you need it.
@@ -260,12 +286,13 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 
 - **Rules:** tests for every line in section 6 and every plan rule in `TRAINING.md`.
 - **Exercise content:** an automatic check refuses an exercise with a missing setup, mistake, safety level or source.
-- **Updates:** tests for a new version, a refused update, no internet, and a popup held back during a workout.
+- **Updates:** tests for a new version, a refused update, internet lost before, during and after the download, and a popup held back during a workout.
+- **Installing:** a test that Chrome finds no install problem, on every build.
 - **No lost data:** tests that close the app mid-set, go offline, use two devices, fill the storage, and break the server.
 - **Security:** allowed and refused tests on the local Firebase emulator.
 - **Screens:** whole journeys in a real browser in Arabic and English, light and dark, on small and large phones, with accessibility checks.
 - **Android:** built and started on an emulator by GitHub.
-- **Only you can test:** Google sign-in on a real phone, the alarm while locked, installing and updating, and Google's device approval. You get a short checklist.
+- **Only you can test:** installing the website on a real Android phone and iPhone, Google sign-in on a real phone, the alarm while locked, installing and updating, and Google's device approval. You get a short checklist.
 
 ## 13. What you will need to do
 
@@ -302,3 +329,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 20. [App update practice, 2026](https://www.forasoft.com/blog/article/seamless-app-updates-user-experience)
 21. [Scrolling and scroll bars, Nielsen Norman Group](https://www.nngroup.com/articles/scrolling-and-scrollbars/)
 22. [Android installer rules](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams)
+23. [Installing web apps, web.dev](https://web.dev/articles/promote-install) and [Chrome's install rules](https://developer.chrome.com/blog/update-install-criteria)
+24. [Icon missing on Xiaomi phones, user reports](https://xiaomi.eu/community/threads/chromes-add-to-home-screen-feature-does-not-work.44616/)
+25. [Safe website updates, Chrome developers](https://developer.chrome.com/docs/workbox/handling-service-worker-updates)
+26. [Why "online" can't be trusted, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine)

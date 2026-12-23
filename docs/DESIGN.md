@@ -27,9 +27,19 @@ The app has one memorable shape: a round weight plate.
 One shape does the work of a picture, a progress bar and a timer, so the eye always looks at the same spot. Everything else stays quiet.
 
 - **Colours:** blue is for what you can press and for progress. Yellow is only rest. Orange-red is only the working muscle and safety. Green means "good for you", "saved" or "correct". See section 3.
-- **Letters:** IBM Plex Sans Arabic, stored inside the app. Normal text 17, small text 14 or more, main button 20.
+- **Letters:** stored inside the app. Normal text 16 to 18, small text 14 or more, main button 20.
 - **Alignment:** under the plate, titles are centred. Lists and longer text start from the right.
 - **Sizes:** every button at least 44 by 44, workout buttons at least 50 high.
+
+### Three looks, the owner picks one
+
+The sketch shows the same screens in three looks. The screens, words and button places do not change.
+
+| Look | Feeling | Letters | What is special |
+|---|---|---|---|
+| 1 (recommended) | Strong, like a gym | Alexandria | The top is full blue. During rest it turns full yellow, so you can read the clock from far away |
+| 2 | Friendly and soft | Baloo Bhaijaan 2 | Every muscle group has its own colour. Round buttons |
+| 3 | Quiet | IBM Plex Sans Arabic | White, with very little colour |
 
 ## 3. Colour gives the advice
 
@@ -45,6 +55,7 @@ People should see the recommendation before they read it.
 - **It depends on the person's answers.** Five days is red for a beginner and grey for someone experienced.
 - **Red never blocks.** The person can still choose it, and sees one short sentence with the reason.
 - **Three levels only.** No yellow, because yellow is rest.
+- Muscle colours in look 2 never use green, red or yellow, so they can't be mistaken for advice.
 - Used on: training days, schedules, today's weight, the exercise list, bench angles, and lesson answers.
 
 ## 4. The Arabic
@@ -58,6 +69,9 @@ People should see the recommendation before they read it.
 5. **One word for one thing**, everywhere.
 6. **Numbers agree with the word:** تكرار، تكراران، 3 تكرارات، 11 تكراراً.
 7. **Never blame or scare.** Say what to do.
+8. **Numbers beat words like "a little".** Use a number people can picture: "300 غرام", "6 من كل 10". Always out of 10 or 100, with a picture of it. In studies, readers guessed wrong more often with words like "rare" than with numbers. [14][15]
+9. **If a number is true but sounds bigger than it is, put the plain word first and the number next to it.** Never hide it.
+10. **Never say "many people think so"** or anything else about people without a source.
 
 ### Our words
 
@@ -72,7 +86,7 @@ People should see the recommendation before they read it.
 | كيف ألعبه؟ | كيف أؤدّيه؟، طريقة اللعب | "أؤدّيه" is stiff, "طريقة اللعب" sounds like a video game |
 | أنهيت المجموعة 1 | سجّل المجموعة، تم | You press it after the set, so it says what you just did. "سجّل" sounds like paperwork |
 | كم تكراراً لعبت؟ | سجّل التكرارات | Asked during rest, when the answer is known |
-| زد 30 ثانية | 30 ثانية أكثر | A real sentence |
+| 30 ثانية أخرى | زد 30 ثانية | What a person would say |
 | تراجع | تصغير، رجوع (for undo) | Clear result |
 
 ### Before and after
@@ -89,7 +103,20 @@ People should see the recommendation before they read it.
 
 **Honest limit:** no test can prove that Arabic sounds natural. The owner, or another native speaker, should read the sketch and mark anything odd. Every correction goes into the table above.
 
-## 5. Where this comes from
+## 5. Asking a question
+
+A question must look different from a fact.
+1. The question is large, with a "؟" on its picture.
+2. "دورك. اختر جواباً:" stands above the answers, and each answer has an empty circle.
+3. The main button is grey and says "اختر جواباً أولاً" until something is chosen. Then it says "هذا جوابي".
+4. Choosing shows nothing yet. The person can change their mind.
+5. Then green with a tick, or red with a cross, always in words, with what they chose and why.
+6. "لا أعرف" is always there and is never shown as a mistake.
+7. No score, no streak, no countdown.
+
+Why: guessing before seeing the answer helps people remember that answer. A review of 97 results found a medium effect (g = 0.54), and almost none for things that were not asked. [16] The choose-then-confirm step is how Duolingo works, according to people who studied its screens. [17] We found no study of this exact screen.
+
+## 6. Where this comes from
 
 | Finding | How sure | Source |
 |---|---|---|
@@ -122,3 +149,7 @@ A useful warning: an open fitness app had "cardio" translated as "عضلة ال�
 11. [Food labels and choices, review](https://researchgate.net/publication/287977813_Impact_of_food_labelling_systems_on_food_choices_and_eating_behaviours_a_systematic_review_and_meta-analysis_of_randomized_studies)
 12. [Splitting lessons into parts, 2019 review](https://www.researchgate.net/publication/330143605_A_Meta-analysis_of_the_Segmenting_Effect)
 13. [Correcting wrong ideas, 2022 review](https://www.researchgate.net/publication/358088059_Refutation_Text_Facilitates_Learning_a_Meta-Analysis_of_Between-Subjects_Experiments)
+14. [Words or numbers in health information, 2014 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4153005/) (read)
+15. [Showing health numbers, 2025 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12236432/) (read)
+16. [Guessing before learning, 2023 review](https://pubmed.ncbi.nlm.nih.gov/37640836/) (abstract read)
+17. [Duolingo screen review](https://theuxologist.com/patterns/f0f17ebc-500a-42e5-97cc-6e1dbf572c34) (summary)
