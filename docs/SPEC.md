@@ -52,7 +52,7 @@ How someone gets in: they open the website, sign in with Google and appear on yo
 
 Removing someone blocks them on the server at once. What is already on their phone stays there, because no app can erase a phone from a distance.
 
-**There is no coaching.** Nobody has to send plans or check on anyone. You cannot see other people's workouts, and members never see each other.
+**There is no coaching.** Nobody has to send plans or check on anyone. The app never shows you other people's workouts, and members never see each other. (As owner of the Firebase project you could still open the raw data on Google's website. The app tells people this.)
 
 **Helping someone when you are together:** open a plan, tap Share, and they scan the code from your screen (or open the link). They get their own copy of the plan. Your weights are not included, because theirs will be different. Anyone can share a plan this way, and it needs no server feature.
 
