@@ -25,8 +25,8 @@ The app must never give a limit without its reason. This file holds the reasons,
 What the app does:
 - Offers 2, 3, 4, 5 and 6 days, and "choose for me".
 - For 5 or 6 it says plainly: more days spread the work out, they do not multiply the result. They suit people who like the gym or want shorter sessions.
-- First-timers get 3 days suggested, but can still choose more. **(my call)**
-- If someone taps 7, the app explains that it keeps one free day and offers 6. This is common advice, not proven, and the app says so.
+- 3 days is already chosen, and anyone can change it. **(my call)**
+- 7 is not offered. "Why?" explains that the app keeps one free day, which is common advice, not proven, and says so.
 - Extra days divide the weekly sets. They never quietly add more.
 - It warns when a plan has more than 10 sets for one muscle in a session, or more than 20 in a week, and says why. Helping muscles count as half a set.
 
@@ -41,9 +41,9 @@ What the app does:
 | Changing the training automatically from a daily "how recovered are you" score did not beat a normal plan. | Some | [14] summary |
 
 What the app does:
-- Asks one question before a workout: "Recovered from last time?" Yes, a little, or still sore. It can be skipped or turned off.
+- Asks one question before a workout, only when the same muscles were trained in the last three days: "Is your body rested?" It can be turned off.
 - One "still sore" only gives calm advice. The app never changes weights or plans on its own because of this answer.
-- Three in a row, or a "no" at the two-week check, opens "Let's find what fits you", easiest first:
+- Three in a row, or a "no" at the two-week check, brings **one** suggestion, not a list. It picks the first of these that has not been tried. If the person already said that one rest day is not enough, it starts with number 3:
   1. Stop 2 or 3 reps before failure.
   2. One set less per exercise for a week.
   3. Same number of days, more rest for each muscle. For a 3-day full body plan that is **full, rest, rest, upper, lower, rest, rest**. Every muscle then gets about 3 days between sessions instead of 2.
@@ -53,9 +53,9 @@ What the app does:
 
 ## 3. How a plan is chosen
 
-Six short questions, one per screen, each with the reason for asking: experience, days they can really manage, time per session, equipment, recovery, and a health check. "I don't know" is always allowed.
+Four short questions, one per screen: trained before, days a week, where you train, and a health check. People who have trained before get a fifth: "Is one rest day enough for you?" Time is not asked. The app plans about 45 minutes and shows it, and the schedule can be made shorter later.
 
-Then the app shows **two or three plans side by side**, each with its week drawn as seven days, one good point and one honest weak point. One is suggested, with the reason. The button says "Try it for two weeks", and after two weeks the app asks how it went.
+Then the app shows **one** suggested schedule: its week as seven days and one sentence about why. "Show other schedules" opens the rest, each with one honest sentence. After two weeks the app asks how it went.
 
 | Days | Plans |
 |---|---|
@@ -80,7 +80,7 @@ No exercise goes into the app until all of these are filled in:
 7. **An easier exercise and a similar one** for when the machine is busy.
 8. **Source and how sure**, kept in the file for us and shown under "Why?".
 
-On the workout screen only the three most important settings show. Everything else is one tap away, in four short tabs, so nobody has to read a page between sets.
+The three most important points show before the first set. Everything else is one tap away, in closed rows, so nobody has to read a page between sets.
 
 **Finding a bench angle.** The app shows degrees, a drawing, and the level to choose. A bench with 9 levels has about 10° each, so 30° is about the third level above flat. "Measure with my phone" uses the phone's tilt sensor: lay it on the bench and read the number. The person can save "my bench: level 3" and their seat heights for each exercise.
 

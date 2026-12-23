@@ -1,0 +1,100 @@
+# How the app looks and talks
+
+Read this before writing any screen or any Arabic text. The goal is one sentence: **someone who is tired, new to the gym and holding the phone in one hand always knows the one thing to do next.**
+
+## 1. Keeping it calm
+
+1. **One job per screen.** One picture, one title, one main button. If a screen needs two main buttons, it is two screens.
+2. **The main button never moves.** Full width, at the bottom, same height on every full screen. On the three main tabs it sits just above the tab bar.
+3. **A second choice is plain text above the main button.** Never two coloured buttons together.
+4. **Back is always the arrow at the top right. Less common actions are always behind the three dots at the top left.** Ending a workout early lives there, so nobody taps it by accident.
+5. **Undo is a word (تراجع), never the back arrow.** The back arrow must never delete anything.
+6. **One line of explanation at most.** Longer reasons open with "لماذا؟".
+7. **We choose, they can change.** The app shows one suggested schedule. Other schedules are one tap away.
+8. **Details wait until they are wanted.** Order for each exercise: three short setup points the first time, then "كيف ألعبه؟" with the steps, then closed rows for bench angle, elbows, body, mistakes and safety. Only one row opens at a time.
+9. **Ask only what changes the answer.** A first-timer gets four questions. The recovery question appears only for people who have trained before.
+10. **No tour and no tips on first launch.** Help sits where it is needed.
+11. **Workout screens never scroll**, even on a 360 by 660 screen with normal text size.
+
+## 2. The weight plate
+
+The app has one memorable shape: a round weight plate.
+- The moving drawing sits in the middle.
+- The ring around it shows the sets. Each finished set fills one part.
+- During rest, the same plate turns yellow and becomes the clock.
+- At the end, the ring shows the exercises finished.
+
+One shape does the work of a picture, a progress bar and a timer, so the eye always looks at the same spot. Everything else stays quiet.
+
+- **Colours:** blue is for what you can press and for progress. Yellow is only rest. Orange-red is only the working muscle and safety. Green is only "saved" or "correct".
+- **Letters:** IBM Plex Sans Arabic, stored inside the app. Normal text 17, small text 14 or more, main button 20.
+- **Alignment:** under the plate, titles are centred. Lists and longer text start from the right.
+- **Sizes:** every button at least 44 by 44, workout buttons at least 50 high.
+
+## 3. The Arabic
+
+**Write the meaning in Arabic from the start. Never translate an English sentence.** Test: read it aloud. If you would not say it to a friend at the gym, rewrite it.
+
+1. **Simple written Arabic**, correct but light. No dialect, because users may come from different countries. Gym words stay as people say them.
+2. **Short sentences.** One idea each.
+3. **Buttons say what happens:** "ابدأ المجموعة 2", not "متابعة" or "نعم".
+4. **No "تم" + noun, no "قم بـ", no "يرجى".** Write "حفظنا تمرينك", not "تم حفظ التمرين بنجاح".
+5. **One word for one thing**, everywhere.
+6. **Numbers agree with the word:** تكرار، تكراران، 3 تكرارات، 11 تكراراً.
+7. **Never blame or scare.** Say what to do.
+
+### Our words
+
+| We say | We don't say | Why |
+|---|---|---|
+| جدول | خطة، برنامج | "جدول تمارين" is what people write and search for |
+| بنش برس، سكوات، ديدلفت، ليج برس | ضغط الصدر بالبار، القرفصاء، الرفعة المميتة، ضغط الأرجل | These are the names used in the gym. The library search finds both |
+| سحب أرضي | تجديف بالكيبل جالساً | Same |
+| مجموعة، تكرار | جولة، عدّة | Used in nearly all Arabic training pages. "عدة" without marks can also mean "equipment" or "several" |
+| كيلو | كغ | The spoken word |
+| كوع | مرفق | The everyday word |
+| كيف ألعبه؟ | كيف أؤدّيه؟، طريقة اللعب | "أؤدّيه" is stiff, "طريقة اللعب" sounds like a video game |
+| سجّل المجموعة | أنهيت المجموعة | Says what the button does |
+| زد 30 ثانية | 30 ثانية أكثر | A real sentence |
+| تراجع | تصغير، رجوع (for undo) | Clear result |
+
+### Before and after
+
+| Before | After |
+|---|---|
+| كم تكراراً إضافياً كنت تقدر عليه؟ | كيف كان الوزن؟ ثقيل، مناسب، خفيف، خفيف جداً |
+| هل تعافيت من التمرين السابق؟ | هل ارتاح جسمك من آخر تمرين؟ |
+| قارن خططاً أخرى | غيّر الجدول |
+| لا تؤدّه وحدك | لا تلعبه وحدك |
+| قرّب لوحي كتفيك من بعضهما وأبقِهما هكذا | ارجع كتفيك للخلف وثبّتهما على البنش |
+| ما خبرتك في التمرين؟ | هل تمرّنت من قبل؟ |
+| ماذا يتوفر لديك؟ | أين ستتمرن؟ |
+
+**Honest limit:** no test can prove that Arabic sounds natural. The owner, or another native speaker, should read the sketch and mark anything odd. Every correction goes into the table above.
+
+## 4. Where this comes from
+
+| Finding | How sure | Source |
+|---|---|---|
+| People liked simple pages that look familiar more than complex ones, even after a fraction of a second. | Good study, but of websites and of taste, not of use | [1] summary |
+| Too many choices hurt most when the choice is hard and people don't know what they want. Beginners choosing a schedule fit that. | Review of 99 results. Some researchers disagree on the overall size | [2] summary |
+| Show one question at a time, and only what matters now. | Expert guidance | [3] summary |
+| Tutorials at the start did not help people do tasks better in a test with 70 people. | One study | [4] summary |
+| Hard text is harder to understand on a phone. Short, simple text is fine. | Two studies by the same group | [5] summary |
+| About half of phone users seen in the street held the phone in one hand. A wide button at the bottom suits both hands. | Large but old (2013) | [6] summary |
+| Half of 800 gym members said knowing how to use the machines makes them less nervous. | Company survey | [7] summary |
+| Buttons should be verbs that say the result, and text should be written in Arabic first. | Agreement between Arabic writing guides | [8][9] read |
+
+"Summary" means I read a search summary, not the full page. I found no good study of right-to-left phone layouts in gyms, or of whether plus and minus should swap sides in Arabic, so those are my choices and we test them.
+
+A useful warning: an open fitness app had "cardio" translated as "عضلة القلب" (heart muscle). That is what word-by-word translation does.
+
+1. [First impressions of websites, 2012](https://www.sciencedirect.com/science/article/abs/pii/S1071581912001127)
+2. [Choice overload, 2015 review](https://chernev.com/wp-content/uploads/2017/02/ChoiceOverload_JCP_2015.pdf)
+3. [Reducing effort in forms, Nielsen Norman Group](https://www.nngroup.com/articles/4-principles-reduce-cognitive-load/)
+4. [Mobile onboarding, Nielsen Norman Group](https://www.nngroup.com/articles/mobile-app-onboarding/)
+5. [Reading on phones, Nielsen Norman Group](https://www.nngroup.com/articles/mobile-content-is-twice-as-difficult-2011/)
+6. [Designing for thumbs](https://www.scotthurff.com/posts/how-to-design-for-thumbs-in-the-era-of-huge-screens/)
+7. [Gym nerves survey, PureGym](https://www.puregym.com/blog/how-to-overcome-gymtimidation/)
+8. [Arabic content style guide](https://github.com/UX-Writing/Content-Style-Guide-in-Arabic)
+9. [Saudi UX writer guide](https://github.com/aboalkeer/saudi-ux-writer)

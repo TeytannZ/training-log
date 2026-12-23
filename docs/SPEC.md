@@ -1,10 +1,12 @@
 # Training Log: spec for the new app
 
-Status: **third draft, waiting for the owner's approval.** Nothing is built yet.
+Status: **fourth draft, waiting for the owner's approval.** Nothing is built yet.
 Changed after the owner's answers: no coaching, help for people with no plan, weights found per person, drawings for every exercise, and as little upkeep as possible.
 Changed again: full setup and safety details for every exercise, 2 to 6 training days with honest reasons, plans to compare and change, a recovery check, updates that install themselves, and better scrolling.
 
-The training advice and its sources are in [`TRAINING.md`](TRAINING.md).
+Changed once more: calmer screens, one fixed place for the main button, and Arabic rewritten from the meaning.
+
+The training advice and its sources are in [`TRAINING.md`](TRAINING.md). The rules for screens and Arabic wording are in [`DESIGN.md`](DESIGN.md).
 
 This app is written from zero. No code, text, training plan, exercise list, photo or design from the old app is reused.
 Lines marked **(my call)** are decisions I made for you. Change any of them.
@@ -64,45 +66,38 @@ Removing someone blocks them on the server at once. What is already on their pho
 
 ## 5. Screens
 
-Four tabs, always with words: **Today, Plans, Progress, Me.**
+Three tabs, always with words: **اليوم (Today), جدولي (My schedule), تقدّمي (My progress).** The account opens from the icon at the top of Today. Every screen follows `DESIGN.md`.
 
-**First time.** Six short questions, one per screen, each saying why it is asked: experience, days you can really manage, time, equipment, recovery, and a health check. Then two or three plans side by side with a good and a weak point each, one suggested with its reason. "Try it for two weeks" instead of a final decision. There is always a way out: "I have my own plan". Details in `TRAINING.md`, sections 1 to 3.
+**First time.** Four short questions, one per screen: trained before, days a week (3 is already chosen), where you train, and a health check. People who have trained before get one more, about recovery. Then **one** suggested schedule with its reason, and "show other schedules" for those who want to compare. Always a way out: "I already have a schedule". Details in `TRAINING.md`, sections 1 to 3.
 
-**Today.** The next workout in your plan, with its exercises and expected length. One big button: Start. Above the list, one question: "Recovered from last time?" If the answer is often no, the app helps find a plan that fits better. If a workout is unfinished, the button says Continue. You can pick another day or start an empty workout.
+**Today.** The plate with a moving drawing, the workout's name, how long it takes, small pictures of its exercises, and one button: Start. After Start, and only if the same muscles were trained in the last three days, one question: "Is your body rested?" If a workout is unfinished, the button says Continue.
 
-**Workout.** One exercise fills the screen:
-- a moving drawing of the exercise with the working muscle coloured
-- name, target ("3 sets of 8 to 12") and what you did last time
-- the three settings that matter most, for example bench 0°, elbows about 45°, grip
-- a safety reminder before the first set when the exercise needs a helper
-- "How do I do it?" in four short tabs: Setup, Movement, Mistakes, Safety. Setup has drawings for bench angle and elbow position, and "Measure the bench with my phone"
-- your own saved settings, such as seat height and bench level
-- today's suggestion with its reason in one line
-- weight and reps with large minus and plus buttons; tapping the number opens a number pad
-- one large button: Set done
-- finished sets as short lines below
-- also: skip, swap for a similar exercise, change order, add a set, mark as warm-up, add a note
+**Before an exercise.** The first time, and every time for exercises that need a helper: three short setup points, then "Start set 1".
 
-**Rest.** Starts by itself after a set. The whole screen becomes a yellow field that drains as time runs out, with very large numbers, so you can read it from the bench. Buttons: 15 seconds less, 15 more, Skip. The next set is shown underneath. While the app is still learning a person's weight, this screen also asks one question: "How many more reps could you have done?"
+**Workout.** One exercise, and only these things: the plate, the name, which set, "How do I do it?", weight, reps, one line with the reason for today's weight, and one button: Record the set. Tapping a number opens a number pad.
+- Behind the three dots: swap the exercise, skip it, change order, add a set, mark a warm-up, write a note, correct an earlier set, end the workout.
+- "How do I do it?" opens the moving drawing and up to four steps. Below, closed rows: bench angle, elbows, body position, mistakes, safety. "Measure the bench with my phone" is inside the bench row, with your own saved settings.
 
-**Finish.** Time, sets, total weight and any personal bests. You can finish early: finished sets are kept, and a workout with no finished set is not counted.
+**Rest.** Starts by itself. The same plate turns yellow and becomes the clock. Under it: what comes next, "add 30 seconds", and the main button "Start set 2", which also ends the rest early. Undo is at the top. While the app is still learning a person's weight, this screen asks "How was the weight?"
 
-**Plans.** Your plans, all ready plans, "Compare plans", Share, a plan editor and the exercise library with search by name, muscle and equipment. You can add your own exercise.
+**Finish.** "Well done", one sentence about what improved, and one button. Numbers for those who want them are in the workout's details. You can finish early: finished sets are kept, and a workout with no finished set is not counted.
 
-**Progress.** A calendar of training days, a chart per exercise, sets per muscle each week, and personal bests. Every past workout can be opened and corrected.
+**My schedule.** The week as seven days, then three rows: change the schedule, share it, all exercises. The editor and your own exercises are inside. Search finds gym names and formal Arabic names.
 
-**Me.** Language, light or dark, kg or lb, digits (123 or ١٢٣), the weights your gym has (smallest step for bar, dumbbells and machines), backup, sync state, Android download, sign out, delete my account. For the owner: People.
+**My progress.** One sentence ("Your bench went up 10 kilos in two months"), one chart, and the days trained this month. Sets per muscle and personal bests are one tap deeper. Every past workout can be opened and corrected.
+
+**Account.** People waiting for approval (owner only), your gym's equipment, backup, language, light or dark, kg or lb, digits (123 or ١٢٣), Android download, sign out, delete my account.
 
 ## 6. Rules
 
-**Finding each person's weight.** The first time someone does an exercise, the app says to start light: the empty bar, the lightest dumbbell or the lightest machine setting. If even that is too heavy, it offers an easier exercise. After each set it asks how many more reps they could have done, and sets the next weight:
+**Finding each person's weight.** The first time someone does an exercise, the app says to start light: the empty bar, the lightest dumbbell or the lightest machine setting. If even that is too heavy, it offers an easier exercise. After each set it asks "How was the weight?" and sets the next one. Under the question it says what "right" means: one or two reps left. Four simple words are easier to answer than counting spare reps.
 
 | Answer | Next weight |
 |---|---|
-| None, or they missed the low number of reps | about 10% less, at least one step |
-| 1 or 2 | stays the same: this is their weight, and the question stops |
-| 3 or 4 | about 5% more, at least one step |
-| More | about 20% more, at least two steps |
+| Heavy (ثقيل), or they missed the low number of reps | about 10% less, at least one step |
+| Right (مناسب) | stays the same: this is their weight, and the question stops |
+| Light (خفيف) | about 5% more, at least one step |
+| Very light (خفيف جداً) | about 20% more, at least two steps |
 
 Skipping the question changes nothing, and they can always type another weight. Weights always match what their gym has. After a break of three weeks or more, the app suggests about 10% less and asks again. The percentages are **(my call)**, chosen to be careful, and not taken from one study.
 
@@ -136,11 +131,9 @@ Skipping the question changes nothing, and they can always type another weight. 
 
 ## 8. Look
 
-- **Idea: the drawing leads.** Big moving figures on a strong blue field, then a calm white page with clear lines. Blue is for what you can press. Orange-red is only for the working muscle. Yellow is only for rest. Green is only for done. It also has a full dark version that follows the phone.
-- **Letters:** Readex Pro, made for easy reading in Arabic and Latin. Stored inside the app so it works offline.
-- **Sizes:** normal text at least 16, nothing under 14, buttons at least 48 high, and 64 in the workout.
-- **Scrolling:** the screens used during a workout fit without scrolling, even on small phones. Long content is split into tabs. Where scrolling is needed, the bar is thin and quiet, appears on the correct side, and never moves the page. The main button never covers what you are reading.
-- **The memorable part:** drawings that show the setting itself: the bench tilting to its angle, the elbows seen from above, the week as seven days.
+- **Idea: the weight plate.** One round shape holds the moving drawing, shows finished sets in its ring, and becomes the rest clock. The rest of the screen stays quiet. It also has a full dark version that follows the phone.
+- Colours, letters, sizes, button places and wording rules are in `DESIGN.md`.
+- **Scrolling:** workout screens never scroll, even on small phones. Elsewhere the scroll bar is thin and quiet and never moves the page. The main button never covers what you are reading.
 - **Contrast:** at least 4.5 to 1 for all text, checked by an automatic test.
 - **Right to left** from the first line of code. Numbers with units never get jumbled. Arrows flip; clocks, check marks and charts over time don't.
 - **Works with** screen readers, larger system text and reduced motion. Colour is never the only signal.
@@ -172,7 +165,7 @@ src/content/    exercises, starter plans
 src/i18n/       ar, then en
 android/        the Android project and the rest-alarm part
 firebase/       security rules and their tests
-docs/           SPEC, MAINTENANCE
+docs/           STATUS, SPEC, TRAINING, DESIGN, MAINTENANCE
 ```
 
 Rule: screens never talk to Firebase directly, and `domain` depends on nothing. No file over about 300 lines.
@@ -280,6 +273,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, nutri
 5. Open Google's free limited distribution account.
 6. Test on your phone for about ten minutes.
 7. If you can, ask one qualified trainer to read the exercise texts once.
+8. Read the Arabic once and tell me any word that sounds odd.
 
 ## Sources
 

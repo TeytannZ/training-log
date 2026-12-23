@@ -9,9 +9,10 @@ Updated: 23 December 2026
 ## Done
 - [x] Audit of the old app
 - [x] Research on training, apps, Android rules, free limits and design
-- [x] `docs/SPEC.md`: third draft
+- [x] `docs/SPEC.md`: fourth draft
 - [x] `docs/TRAINING.md`: what the app teaches, with sources
-- [x] Clickable sketch, third version (a private Claude page, not in this repo)
+- [x] `docs/DESIGN.md`: rules for calm screens and natural Arabic, with the word list
+- [x] Clickable sketch, fourth version (a private Claude page, not in this repo)
 
 ## Build steps
 - [ ] 1. Project, look, right to left, tests
@@ -29,11 +30,14 @@ Updated: 23 December 2026
 - Rebuilt from zero. Nothing is copied from the old app.
 - No coaching, community, chat or AI.
 - Only people the owner knows, with approval. Free services only.
-- 2 to 6 training days, always with the reason. Several plans to compare, and easy to change.
+- 2 to 6 training days, always with the reason. One suggested schedule, others one tap away, easy to change.
+- One job per screen, main button always at the bottom, details only when asked.
+- Arabic is written from the meaning, never translated.
 - Final design decisions are Claude's. The owner's ideas are ideas, not orders.
 
 ## Still open
 - Owner's approval of the spec
+- A native speaker's corrections to the Arabic wording
 - Whether a qualified trainer can read the exercise texts once
 
 ## Not to forget
