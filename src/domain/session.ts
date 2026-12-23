@@ -133,7 +133,8 @@ export const reopen = (w: Workout, now: Time): Workout => {
 export const addForgotten = (w: Workout, exercise: string, sets: number, weight: Grams, count: number, now: Time): Workout => {
   const log = Array.from({ length: sets }, () => ({ weight, count, at: now }))
   const item: Item = { exercise, sets, log, warmups: [], warmupsDone: 0, goal: { weight, count, why: 'same' }, weight }
-  return { ...w, items: [...w.items, item], changed: now }
+  const place = w.items.findIndex((i) => i.exercise === exercise && i.log.length === 0)
+  return { ...w, items: place < 0 ? [...w.items, item] : w.items.map((x, i) => (i === place ? item : x)), changed: now }
 }
 
 /** "My body is tired": one set less of everything, but not under two */

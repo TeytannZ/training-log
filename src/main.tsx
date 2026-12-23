@@ -1,0 +1,16 @@
+import '@fontsource-variable/readex-pro/wght.css'
+import './ui/styles/base.css'
+import './ui/styles/parts.css'
+import './ui/styles/screens.css'
+import { Component, StrictMode, type ReactNode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App, Trouble } from './app/App'
+import { t } from './i18n'
+
+/** A mistake in one screen must never leave a white page */
+class Safe extends Component<{ children: ReactNode }, { broken: boolean }> {
+  override state = { broken: false }
+  static getDerivedStateFromError(): { broken: boolean } { return { broken: true } }
+  override render(): ReactNode { return this.state.broken ? <Trouble text={t.error.text} /> : this.props.children }
+}
+createRoot(document.getElementById('root')!).render(<StrictMode><Safe><App /></Safe></StrictMode>)

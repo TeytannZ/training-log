@@ -72,6 +72,9 @@ export class View {
     this.ix = {}
     this.bf = bf
     this.th = { rim: 0.25, al: 0.13 }
+    // size in pixels, and where the light comes from (degrees). null follows the camera
+    this.wh = [0, 0]
+    this.lz = 0
     swell()
     const t = (this.tx = g.createTexture())
     g.bindTexture(g.TEXTURE_2D, t)

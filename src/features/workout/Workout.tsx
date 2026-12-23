@@ -1,0 +1,106 @@
+// One exercise at a time. Everything it does is one change of the saved record, so a reload lands on the same place.
+import { useEffect, useState } from 'react'
+import { keep, useData } from '../../app/live'
+import { go } from '../../app/route'
+import { EXERCISES } from '../../content/exercises'
+import { change, load } from '../../data/store'
+import { current, finish, finishSet, finishWarmup, changeWeight, sessionsOf } from '../../domain/session'
+import { shouldAsk } from '../../domain/suggest'
+import type { Item, Workout as Record } from '../../domain/types'
+import { WARMUP_REPS } from '../../domain/warmup'
+import { hasWeight, snap } from '../../domain/weight'
+import { t } from '../../i18n'
+import { allowSound, keepAwake } from '../../platform/alert'
+import { Icon } from '../../ui/icons'
+import { NumberSheet, Pips, Sheet, Stepper } from '../../ui/parts'
+import { Moving, MuscleMap, MuscleWords } from '../../ui/pictures'
+import { musclesOf } from '../../domain/home'
+import { relation } from './advice'
+import { FixSheet } from './FixSheet'
+import { MachineSheet } from './MachineSheet'
+import { MenuSheet } from './MenuSheet'
+import { Rest } from './Rest'
+
+export const Workout = () => {
+  const { workouts } = useData()
+  const open = workouts.find((x) => x.ended === null)
+  const [id, setId] = useState(open?.id)
+  if (open && open.id !== id) setId(open.id)
+  const w = workouts.find((x) => x.id === id)
+  useEffect(keepAwake, [])
+  useEffect(() => {
+    if (w && w.ended !== null) go({ at: 'finish', id: w.id }, true)
+    // Just started: the record is on the phone a moment before it is on the screen
+    if (!w) void load().then((d) => { if (d.workouts.every((x) => x.ended !== null)) go({ at: 'today' }, true) })
+  }, [w])
+  if (!w || w.ended !== null) return null
+  return w.rest ? <Rest key={`${w.at}-${current(w).log.length}`} w={w} /> : <Playing key={current(w).exercise} w={w} item={current(w)} />
+}
+
+type Open = 'menu' | 'machine' | 'muscles' | 'weight' | 'fix' | null
+const Playing = ({ w, item }: { w: Record; item: Item }) => {
+  const { workouts } = useData()
+  const [open, setOpen] = useState<Open>(null)
+  const e = EXERCISES[item.exercise]!
+  const words = t.exercise(e.id)
+  const muscles = musclesOf([e.id], EXERCISES)
+  const known = !shouldAsk(e, sessionsOf(e.id, workouts), w.day)
+  const advice = relation(e, item, known)
+  const close = (): void => setOpen(null)
+  const act = (how: (x: Record, now: number) => Record): void => { keep(change(w.id, (x) => how(x, Date.now()))) }
+  const setWeight = (weight: number): void => act((x, now) => changeWeight(x, weight, now))
+  const step = (by: number): void => act((x, now) => changeWeight(x, Math.max(e.min, current(x).weight + by), now))
+  const warm = item.warmups[0]
+  const unit = words.eachHand ? t.kgEach : t.kg
+  const n = item.log.length
+
+  return (
+    <>
+      <header className="bar on-stage">
+        <button type="button" aria-label={t.back} onClick={() => go({ at: 'today' }, true)}><Icon name="back" /></button>
+        <span>{t.workout.bar(w.at + 1, w.items.length)}</span>
+        <button type="button" aria-label={t.options} onClick={() => setOpen('menu')}><Icon name="more" /></button>
+      </header>
+      <main className="still">
+        <Moving move={e.id} className="bleed fill" />
+        <div className="exercise-name"><h1>{words.name}</h1><Pips done={n} all={item.sets} label={t.workout.setsDone(n, item.sets)} /></div>
+        <button type="button" className="muscle-line" aria-label={t.workout.musclesOf(t.muscles(muscles.flat()))} onClick={() => setOpen('muscles')}>
+          <i className="dot" />{t.muscles(muscles[0])}{muscles[1].length > 0 ? <span><i className="dot helps" />{t.muscles(muscles[1])}</span> : null}
+        </button>
+        {n === 0 && words.sign ? <button type="button" className="quiet-help" onClick={() => setOpen('machine')}><Icon name="question" />{t.workout.notThere}</button> : null}
+        {warm !== undefined ? (
+          <div className="warm-set">
+            <b><Icon name="fire" />{t.workout.warmupSet(item.warmupsDone + 1, item.warmupsDone + item.warmups.length)}</b>
+            <p><strong><bdi>{t.num.weight(warm)}</bdi></strong> {unit} <span className="times">×</span> <strong><bdi>{WARMUP_REPS}</bdi></strong> {t.num.repsWord(WARMUP_REPS, e.kind)}</p>
+            <span>{t.workout.warmupWhy(t.num.kilos(item.weight))}</span>
+          </div>
+        ) : (
+          <>
+            {words.help ? <p className="careful center help-line">{words.help}</p> : null}
+            <div className="load">
+              {hasWeight(e) ? <Stepper value={t.num.weight(item.weight)} unit={unit} less={t.workout.lessWeight} more={t.workout.moreWeight} tone={advice.tone} typeLabel={t.workout.typeWeight}
+                onLess={() => step(-e.step)} onMore={() => step(e.step)} onType={() => setOpen('weight')} /> : null}
+              <p className="aim"><strong><bdi>{item.goal.count}</bdi></strong>{t.num.repsWord(item.goal.count, e.kind)}</p>
+            </div>
+            <p className={`why ${advice.tone}`} role="status">{t.workout.advice(advice.is, advice.step)}</p>
+          </>
+        )}
+      </main>
+      <div className="foot">
+        {warm !== undefined
+          ? <button type="button" className="go" onClick={() => act(finishWarmup)}>{t.workout.warmupDone}</button>
+          : <>
+              {workouts.length === 1 && n === 0 && w.at === 0 ? <p className="soft center">{t.workout.tapAfter}</p> : null}
+              <button type="button" className="go" onClick={() => { allowSound(); act((x, now) => (current(x).exercise === e.id && current(x).log.length === n && !x.rest ? finishSet(x, EXERCISES, now) : x)) }}>{t.workout.finished(n + 1)}</button>
+            </>}
+      </div>
+      {open === 'menu' ? <MenuSheet w={w} act={act} onClose={close} onSwap={() => setOpen('machine')} onFix={() => setOpen('fix')} onEnd={() => act(finish)} /> : null}
+      {open === 'machine' ? <MachineSheet w={w} act={act} onClose={close} /> : null}
+      {open === 'fix' ? <FixSheet w={w} item={w.at} onClose={close} /> : null}
+      {open === 'weight' ? <NumberSheet title={t.workout.typeWeight} start={t.num.weight(item.weight)} onClose={close} onSave={(kg) => { setWeight(snap({ ...e, step: 250 }, kg * 1000)); close() }} /> : null}
+      {open === 'muscles' ? (
+        <Sheet title={words.name} onClose={close} foot={<button type="button" className="go" onClick={close}>{t.close}</button>}><MuscleMap exercises={[e.id]} /><MuscleWords muscles={muscles} /></Sheet>
+      ) : null}
+    </>
+  )
+}

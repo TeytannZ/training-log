@@ -156,3 +156,10 @@ test('correcting the repetitions after the answer also corrects the next weight'
   expect(fixed.items[0]!.log[0]!.count).toBe(5)
   expect(fixed.items[0]!.weight).toBe(45 * KG)
 })
+test('a forgotten exercise that was planned fills its own place, so nothing is left of it', () => {
+  const w = S.finish(S.endRest(done(begin()), T0), T0)
+  const added = S.addForgotten(w, 'seatedRow', 2, 20 * KG, 10, T0)
+  expect(added.items).toHaveLength(2)
+  expect(added.items[1]).toMatchObject({ sets: 2, exercise: 'seatedRow' })
+  expect(S.unfinished(added).map((i) => i.exercise)).toEqual(['chestMachine'])
+})

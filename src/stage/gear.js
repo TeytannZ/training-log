@@ -15,7 +15,7 @@ export const LN = [1, 1, 1],
 // colours come from the look: metal, dark, pad, plate, moving part, frame, body, helping muscle, main muscle, steadying muscle
 export const theme = (t) => [ME, DK, PA, PL, YE, IR, LN, HE, HO, ST].forEach((a, i) => t[i].forEach((v, j) => (a[j] = v)))
 // side: seen from the side, so plates get small and the near post goes away
-export const opt = { side: 0, big: 1 }
+export const opt = { side: 0, big: 1, t: 0 }
 export const bar = (y, z, w = 1.02, r0 = 0.215, c = PL) => {
   const r = r0 * (opt.side ? 0.42 : 1) * opt.big
   return [

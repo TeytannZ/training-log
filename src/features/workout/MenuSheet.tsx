@@ -1,0 +1,27 @@
+import { addSet, canDoLater, current, later, skip } from '../../domain/session'
+import type { Workout } from '../../domain/types'
+import { t } from '../../i18n'
+import { Icon } from '../../ui/icons'
+import { Sheet } from '../../ui/parts'
+
+export type Act = (how: (w: Workout, now: number) => Workout) => void
+interface Props { w: Workout; act: Act; onClose: () => void; onSwap: () => void; onFix: () => void; onEnd: () => void }
+/** Everything that is needed only sometimes */
+export const MenuSheet = ({ w, act, onClose, onSwap, onFix, onEnd }: Props) => {
+  const item = current(w)
+  const next = w.items.find((x, i) => i > w.at && !x.skipped && x.log.length < x.sets)
+  const run = (how: (x: Workout, now: number) => Workout) => (): void => { onClose(); act(how) }
+  const rows: [name: string, line: string | null, tap: () => void][] = [
+    ...(item.log.length === 0 ? [[t.workout.swap, t.workout.swapLine, onSwap] as [string, string, () => void]] : []),
+    ...(next && canDoLater(w) ? [[t.workout.later, t.workout.laterLine(t.exercise(next.exercise).name), run(later)] as [string, string, () => void]] : []),
+    ...(item.log.length > 0 ? [[t.workout.fix, null, onFix] as [string, null, () => void]] : []),
+    [t.workout.addSet, null, run(addSet)],
+    [t.workout.skip, null, run(skip)],
+    [t.workout.end, t.workout.endLine, () => { onClose(); onEnd() }],
+  ]
+  return (
+    <Sheet title={t.exercise(item.exercise).name} onClose={onClose} foot={<button type="button" className="text" onClick={onClose}>{t.back}</button>}>
+      {rows.map(([name, line, tap]) => <button key={name} type="button" className="row" onClick={tap}><span><b>{name}</b>{line ? <small>{line}</small> : null}</span><Icon name="next" /></button>)}
+    </Sheet>
+  )
+}

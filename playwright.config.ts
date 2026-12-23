@@ -9,7 +9,7 @@ export default defineConfig({
   retries: 0,
   timeout: 45_000,
   reporter: 'line',
-  use: { baseURL: 'http://localhost:4173', locale: 'ar', timezoneId: 'Africa/Cairo', trace: 'off', launchOptions },
+  use: { baseURL: 'http://localhost:4173', locale: 'ar', timezoneId: 'Africa/Cairo', trace: 'off', actionTimeout: 10_000, launchOptions },
   projects: [
     { name: 'small-dark', use: { viewport: { width: 360, height: 660 }, colorScheme: 'dark', hasTouch: true } },
     { name: 'usual-light', use: { viewport: { width: 390, height: 800 }, colorScheme: 'light', hasTouch: true } },

@@ -1,7 +1,7 @@
 # Training Log: spec for the new app
 
-Status: **tenth draft, waiting for the owner's approval.** Nothing is built yet.
-New in this draft: the whole stand is shown in every exercise, muscles have three levels, every lesson sentence is measured against the model, and the last set opens one clear finish screen.
+Status: **approved by the owner on 23 December 2026 (tenth draft).** What is built so far is in `STATUS.md`.
+Last changes: the whole stand is shown in every exercise, muscles have three levels, every lesson sentence is measured against the model, and the last set opens one clear finish screen.
 
 The training advice and its sources are in [`TRAINING.md`](TRAINING.md). Food, muscle and rest lessons are in [`LEARN.md`](LEARN.md). The rules for screens and Arabic wording are in [`DESIGN.md`](DESIGN.md). A clickable model is in [`sketch/`](sketch/README.md).
 
