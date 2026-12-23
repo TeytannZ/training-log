@@ -26,6 +26,7 @@ What the app does:
 - Offers 2, 3, 4, 5 and 6 days, and "choose for me".
 - For 5 or 6 it says plainly: more days spread the work out, they do not multiply the result. They suit people who like the gym or want shorter sessions.
 - 3 days is already chosen, and anyone can change it. **(my call)**
+- The day buttons are coloured. In someone's first training ever, 3 is green, 2 and 4 are grey, 5 and 6 are red ("too much for a start"). Under a year: 3 and 4 green, 6 red. Over a year: 3 and 4 green, the rest grey. If one rest day is not enough for them: 3 green, 5 and 6 red. This is common advice for beginners, not proven, and red never blocks. **(my call)**
 - 7 is not offered. "Why?" explains that the app keeps one free day, which is common advice, not proven, and says so.
 - Extra days divide the weekly sets. They never quietly add more.
 - It warns when a plan has more than 10 sets for one muscle in a session, or more than 20 in a week, and says why. Helping muscles count as half a set.
@@ -80,7 +81,7 @@ No exercise goes into the app until all of these are filled in:
 7. **An easier exercise and a similar one** for when the machine is busy.
 8. **Source and how sure**, kept in the file for us and shown under "Why?".
 
-The three most important points show before the first set. Everything else is one tap away, in closed rows, so nobody has to read a page between sets.
+All of it plays as a short show, one drawing and one sentence at a time, by itself the first time and whenever "كيف ألعبه؟" is tapped. Nobody has to read a page between sets.
 
 **Finding a bench angle.** The app shows degrees, a drawing, and the level to choose. A bench with 9 levels has about 10° each, so 30° is about the third level above flat. "Measure with my phone" uses the phone's tilt sensor: lay it on the bench and read the number. The person can save "my bench: level 3" and their seat heights for each exercise.
 

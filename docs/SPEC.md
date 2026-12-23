@@ -1,12 +1,13 @@
 # Training Log: spec for the new app
 
-Status: **fourth draft, waiting for the owner's approval.** Nothing is built yet.
+Status: **fifth draft, waiting for the owner's approval.** Nothing is built yet.
 Changed after the owner's answers: no coaching, help for people with no plan, weights found per person, drawings for every exercise, and as little upkeep as possible.
 Changed again: full setup and safety details for every exercise, 2 to 6 training days with honest reasons, plans to compare and change, a recovery check, updates that install themselves, and better scrolling.
 
 Changed once more: calmer screens, one fixed place for the main button, and Arabic rewritten from the meaning.
+Changed now: colours show what suits you, a how-to that plays by itself, a clearer way to finish a set, and a Learn section.
 
-The training advice and its sources are in [`TRAINING.md`](TRAINING.md). The rules for screens and Arabic wording are in [`DESIGN.md`](DESIGN.md).
+The training advice and its sources are in [`TRAINING.md`](TRAINING.md). Food, muscle and rest lessons are in [`LEARN.md`](LEARN.md). The rules for screens and Arabic wording are in [`DESIGN.md`](DESIGN.md).
 
 This app is written from zero. No code, text, training plan, exercise list, photo or design from the old app is reused.
 Lines marked **(my call)** are decisions I made for you. Change any of them.
@@ -66,23 +67,25 @@ Removing someone blocks them on the server at once. What is already on their pho
 
 ## 5. Screens
 
-Three tabs, always with words: **اليوم (Today), جدولي (My schedule), تقدّمي (My progress).** The account opens from the icon at the top of Today. Every screen follows `DESIGN.md`.
+Four tabs, always with words: **اليوم (Today), جدولي (My schedule), تعلّم (Learn), تقدّمي (My progress).** The account opens from the icon at the top of Today. Every screen follows `DESIGN.md`.
 
-**First time.** Four short questions, one per screen: trained before, days a week (3 is already chosen), where you train, and a health check. People who have trained before get one more, about recovery. Then **one** suggested schedule with its reason, and "show other schedules" for those who want to compare. Always a way out: "I already have a schedule". Details in `TRAINING.md`, sections 1 to 3.
+**First time.** Four short questions, one per screen: trained before, days a week (3 is already chosen), where you train, and a health check. People who have trained before get one more, about recovery, before the days question. **The day numbers are coloured by the answers:** green is the best fit, grey is fine, red is too much for now, each with a word on the button. Every number can still be chosen. Then **one** suggested schedule with its reason, and "show other schedules" for those who want to compare. Always a way out: "I already have a schedule". Details in `TRAINING.md`, sections 1 to 3.
 
-**Today.** The plate with a moving drawing, the workout's name, how long it takes, small pictures of its exercises, and one button: Start. After Start, and only if the same muscles were trained in the last three days, one question: "Is your body rested?" If a workout is unfinished, the button says Continue.
+**Today.** The plate with a moving drawing, the workout's name, how long it takes, small pictures of its exercises, and one button: Start. After Start, and only if the same muscles were trained in the last three days, one question: "Is your body rested?" If a workout is unfinished, the button says Continue. On a rest day the screen says so and offers one short question from Learn, with "I want to train today" beside it.
 
-**Before an exercise.** The first time, and every time for exercises that need a helper: three short setup points, then "Start set 1".
+**Before an exercise.** The first time, "How do I do it?" opens and plays by itself, and the button says "I am ready". Exercises that need a helper always show that one line in red on the workout screen.
 
-**Workout.** One exercise, and only these things: the plate, the name, which set, "How do I do it?", weight, reps, one line with the reason for today's weight, and one button: Record the set. Tapping a number opens a number pad.
+**Workout.** One exercise, and only these things: the plate, the name, "How do I do it?", the weight, the reps to aim for, and one button for after the set: "I finished set 1" (أنهيت المجموعة 1). The weight box is green at the suggested weight, with its reason, and turns red after a big jump. Tapping a number opens a number pad.
 - Behind the three dots: swap the exercise, skip it, change order, add a set, mark a warm-up, write a note, correct an earlier set, end the workout.
-- "How do I do it?" opens the moving drawing and up to four steps. Below, closed rows: bench angle, elbows, body position, mistakes, safety. "Measure the bench with my phone" is inside the bench row, with your own saved settings.
+- "How do I do it?" is a short show that plays by itself: one drawing and one sentence at a time, for the bench angle, the seat and grip, the elbows, the movement, the common mistake and safety. It can be paused, moved by hand and replayed. If the phone is set to reduce motion, it waits for taps. "Measure the bench with my phone" is on the bench card, with your own saved settings.
 
-**Rest.** Starts by itself. The same plate turns yellow and becomes the clock. Under it: what comes next, "add 30 seconds", and the main button "Start set 2", which also ends the rest early. Undo is at the top. While the app is still learning a person's weight, this screen asks "How was the weight?"
+**Rest.** Starts by itself. The same plate turns yellow and becomes the clock. Below it is the only thing to check: how many reps you did, already filled in, with minus and plus. The main button starts the next set or names the next exercise. "Add 30 seconds" is under the clock. Undo is at the top. While the app is still learning a person's weight, this screen also asks "How was the weight?"
 
 **Finish.** "Well done", one sentence about what improved, and one button. Numbers for those who want them are in the workout's details. You can finish early: finished sets are kept, and a workout with no finished set is not counted.
 
 **My schedule.** The week as seven days, then three rows: change the schedule, share it, all exercises. The editor and your own exercises are inside. Search finds gym names and formal Arabic names.
+
+**Learn.** Four topics: food, supplements, muscles, rest. Each lesson is one question. You answer yes or no, then see the answer with one picture and two sentences. "How do we know?" shows how sure we are and who paid when it matters. No counting, no targets, no goal weight. Rules, evidence and the lesson list are in `LEARN.md`.
 
 **My progress.** One sentence ("Your bench went up 10 kilos in two months"), one chart, and the days trained this month. Sets per muscle and personal bests are one tap deeper. Every past workout can be opened and corrected.
 
@@ -165,7 +168,7 @@ src/content/    exercises, starter plans
 src/i18n/       ar, then en
 android/        the Android project and the rest-alarm part
 firebase/       security rules and their tests
-docs/           STATUS, SPEC, TRAINING, DESIGN, MAINTENANCE
+docs/           STATUS, SPEC, TRAINING, LEARN, DESIGN, MAINTENANCE
 ```
 
 Rule: screens never talk to Firebase directly, and `domain` depends on nothing. No file over about 300 lines.
@@ -238,14 +241,14 @@ The app sets an Android alarm for the exact end time, and shows a notification c
 
 ## 10. Not in the first version
 
-Coaching, seeing other people's workouts, public community, ratings, chat, nutrition, photos and videos of your own, smart watches, AI plans, iPhone app, Windows or Linux programs. iPhone, Windows and Linux people use the website.
+Coaching, seeing other people's workouts, public community, ratings, chat, food or calorie tracking, body weight goals, photos and videos of your own, smart watches, AI plans, iPhone app, Windows or Linux programs. iPhone, Windows and Linux people use the website.
 
 ## 11. Order of work
 
 1. Project, look, right to left, tests and automatic checks
 2. Training rules, with tests
 3. Phone database, today, workout, rest
-4. The questions, plans, sharing by code, library, drawings
+4. The questions, plans, sharing by code, library, drawings, Learn
 5. Progress, backup
 6. Sign-in, approval, sync, security rules
 7. Android app, rest alarm, updates
@@ -272,7 +275,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, nutri
 4. Save the signing key in GitHub's secrets and keep a copy.
 5. Open Google's free limited distribution account.
 6. Test on your phone for about ten minutes.
-7. If you can, ask one qualified trainer to read the exercise texts once.
+7. If you can, ask one qualified trainer to read the exercise texts once, and a dietitian or doctor to read the food lessons once.
 8. Read the Arabic once and tell me any word that sounds odd.
 
 ## Sources

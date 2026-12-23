@@ -9,16 +9,17 @@ Updated: 23 December 2026
 ## Done
 - [x] Audit of the old app
 - [x] Research on training, apps, Android rules, free limits and design
-- [x] `docs/SPEC.md`: fourth draft
+- [x] `docs/SPEC.md`: fifth draft
 - [x] `docs/TRAINING.md`: what the app teaches, with sources
 - [x] `docs/DESIGN.md`: rules for calm screens and natural Arabic, with the word list
-- [x] Clickable sketch, fourth version (a private Claude page, not in this repo)
+- [x] `docs/LEARN.md`: food, supplements, muscles and rest, with sources and where the owner's view and the evidence differ
+- [x] Clickable sketch, fifth version (a private Claude page, not in this repo)
 
 ## Build steps
 - [ ] 1. Project, look, right to left, tests
 - [ ] 2. Training rules
 - [ ] 3. Today, workout, rest
-- [ ] 4. Questions, plans, sharing, exercises
+- [ ] 4. Questions, plans, sharing, exercises, Learn
 - [ ] 5. Progress, backup
 - [ ] 6. Sign-in, approval, sync, security rules
 - [ ] 7. Android app, rest alarm, updates
@@ -31,6 +32,9 @@ Updated: 23 December 2026
 - No coaching, community, chat or AI.
 - Only people the owner knows, with approval. Free services only.
 - 2 to 6 training days, always with the reason. One suggested schedule, others one tap away, easy to change.
+- Colour shows what suits the person: green, grey, red, always with a word. Red never blocks.
+- "How do I do it?" plays by itself.
+- A Learn section with short questions. No food tracking, no gram targets.
 - One job per screen, main button always at the bottom, details only when asked.
 - Arabic is written from the meaning, never translated.
 - Final design decisions are Claude's. The owner's ideas are ideas, not orders.
@@ -38,7 +42,9 @@ Updated: 23 December 2026
 ## Still open
 - Owner's approval of the spec
 - A native speaker's corrections to the Arabic wording
-- Whether a qualified trainer can read the exercise texts once
+- Whether a qualified trainer can read the exercise texts once, and a dietitian or doctor the food lessons
+- Whether the food section should show the verse "وكلوا واشربوا ولا تسرفوا" (owner's choice; not in the sketch)
+- Sources marked "summary" in `LEARN.md` must be read before their lessons ship
 
 ## Not to forget
 - Every push to `main` changes the live website at once.

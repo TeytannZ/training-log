@@ -11,7 +11,7 @@ Read this before writing any screen or any Arabic text. The goal is one sentence
 5. **Undo is a word (تراجع), never the back arrow.** The back arrow must never delete anything.
 6. **One line of explanation at most.** Longer reasons open with "لماذا؟".
 7. **We choose, they can change.** The app shows one suggested schedule. Other schedules are one tap away.
-8. **Details wait until they are wanted.** Order for each exercise: three short setup points the first time, then "كيف ألعبه؟" with the steps, then closed rows for bench angle, elbows, body, mistakes and safety. Only one row opens at a time.
+8. **Teach by showing, not by opening.** "كيف ألعبه؟" is a show that plays by itself, one drawing and one sentence at a time. Nobody has to open rows one by one. It pauses when someone takes over, and does not play by itself when the phone asks for less motion.
 9. **Ask only what changes the answer.** A first-timer gets four questions. The recovery question appears only for people who have trained before.
 10. **No tour and no tips on first launch.** Help sits where it is needed.
 11. **Workout screens never scroll**, even on a 360 by 660 screen with normal text size.
@@ -26,12 +26,28 @@ The app has one memorable shape: a round weight plate.
 
 One shape does the work of a picture, a progress bar and a timer, so the eye always looks at the same spot. Everything else stays quiet.
 
-- **Colours:** blue is for what you can press and for progress. Yellow is only rest. Orange-red is only the working muscle and safety. Green is only "saved" or "correct".
+- **Colours:** blue is for what you can press and for progress. Yellow is only rest. Orange-red is only the working muscle and safety. Green means "good for you", "saved" or "correct". See section 3.
 - **Letters:** IBM Plex Sans Arabic, stored inside the app. Normal text 17, small text 14 or more, main button 20.
 - **Alignment:** under the plate, titles are centred. Lists and longer text start from the right.
 - **Sizes:** every button at least 44 by 44, workout buttons at least 50 high.
 
-## 3. The Arabic
+## 3. Colour gives the advice
+
+People should see the recommendation before they read it.
+
+| Colour | Meaning | Words on it |
+|---|---|---|
+| Green | Best for you now | الأنسب، مناسب، سهل البداية |
+| Grey | Fine | يكفي، ممكن |
+| Red | Not now, or be careful | كثير، مع مدرب، ليس وحدك |
+
+- **Always with a word on it.** Never colour alone, because some people can't tell red from green.
+- **It depends on the person's answers.** Five days is red for a beginner and grey for someone experienced.
+- **Red never blocks.** The person can still choose it, and sees one short sentence with the reason.
+- **Three levels only.** No yellow, because yellow is rest.
+- Used on: training days, schedules, today's weight, the exercise list, bench angles, and lesson answers.
+
+## 4. The Arabic
 
 **Write the meaning in Arabic from the start. Never translate an English sentence.** Test: read it aloud. If you would not say it to a friend at the gym, rewrite it.
 
@@ -54,7 +70,8 @@ One shape does the work of a picture, a progress bar and a timer, so the eye alw
 | كيلو | كغ | The spoken word |
 | كوع | مرفق | The everyday word |
 | كيف ألعبه؟ | كيف أؤدّيه؟، طريقة اللعب | "أؤدّيه" is stiff, "طريقة اللعب" sounds like a video game |
-| سجّل المجموعة | أنهيت المجموعة | Says what the button does |
+| أنهيت المجموعة 1 | سجّل المجموعة، تم | You press it after the set, so it says what you just did. "سجّل" sounds like paperwork |
+| كم تكراراً لعبت؟ | سجّل التكرارات | Asked during rest, when the answer is known |
 | زد 30 ثانية | 30 ثانية أكثر | A real sentence |
 | تراجع | تصغير، رجوع (for undo) | Clear result |
 
@@ -72,7 +89,7 @@ One shape does the work of a picture, a progress bar and a timer, so the eye alw
 
 **Honest limit:** no test can prove that Arabic sounds natural. The owner, or another native speaker, should read the sketch and mark anything odd. Every correction goes into the table above.
 
-## 4. Where this comes from
+## 5. Where this comes from
 
 | Finding | How sure | Source |
 |---|---|---|
@@ -83,6 +100,9 @@ One shape does the work of a picture, a progress bar and a timer, so the eye alw
 | Hard text is harder to understand on a phone. Short, simple text is fine. | Two studies by the same group | [5] summary |
 | About half of phone users seen in the street held the phone in one hand. A wide button at the bottom suits both hands. | Large but old (2013) | [6] summary |
 | Half of 800 gym members said knowing how to use the machines makes them less nervous. | Company survey | [7] summary |
+| Colour labels like traffic lights help people pick better options. Tested on food labels, not on gym apps. | Several reviews | [10][11] summary |
+| Splitting a lesson into short parts helps people learn it. Tested on school subjects, not on exercises. | Review of 56 studies, small to medium effect | [12] summary |
+| Explaining why a wrong idea is wrong teaches better than only stating the fact. | Review of 33 studies, medium effect | [13] summary |
 | Buttons should be verbs that say the result, and text should be written in Arabic first. | Agreement between Arabic writing guides | [8][9] read |
 
 "Summary" means I read a search summary, not the full page. I found no good study of right-to-left phone layouts in gyms, or of whether plus and minus should swap sides in Arabic, so those are my choices and we test them.
@@ -98,3 +118,7 @@ A useful warning: an open fitness app had "cardio" translated as "عضلة ال�
 7. [Gym nerves survey, PureGym](https://www.puregym.com/blog/how-to-overcome-gymtimidation/)
 8. [Arabic content style guide](https://github.com/UX-Writing/Content-Style-Guide-in-Arabic)
 9. [Saudi UX writer guide](https://github.com/aboalkeer/saudi-ux-writer)
+10. [Colour labels on food, 2021 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8491916/)
+11. [Food labels and choices, review](https://researchgate.net/publication/287977813_Impact_of_food_labelling_systems_on_food_choices_and_eating_behaviours_a_systematic_review_and_meta-analysis_of_randomized_studies)
+12. [Splitting lessons into parts, 2019 review](https://www.researchgate.net/publication/330143605_A_Meta-analysis_of_the_Segmenting_Effect)
+13. [Correcting wrong ideas, 2022 review](https://www.researchgate.net/publication/358088059_Refutation_Text_Facilitates_Learning_a_Meta-Analysis_of_Between-Subjects_Experiments)

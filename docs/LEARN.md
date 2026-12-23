@@ -1,0 +1,157 @@
+# What the app teaches about food, muscles and rest
+
+Read this before writing or changing any lesson. The goal: **people leave calmer and knowing more, not with a new rule to obey.**
+
+"Read" means I read the study's summary page and the parts I needed. "Summary" means I only saw a search summary, so it must be read before that lesson ships.
+
+## 1. How we teach
+
+1. **One question, one picture, two sentences.** The person answers yes or no first, then sees the answer. About half a minute.
+2. **No targets.** Never grams per day, calories, or a goal weight. No food diary, no body weight tracking, no streaks for lessons.
+3. **No food is required and no food is evil.** The exceptions are allergy, illness, and what their own doctor told them.
+4. **Never blame.** A wrong answer says "many people think so".
+5. **Cheap food first.** Beans, lentils, eggs and milk before anything sold in a tub.
+6. **"How do we know?"** is one tap away in every lesson: how sure we are, what the study really was, its weak points, and who paid when that matters.
+7. **A danger is shown on the lesson itself**, in the red box, never hidden behind a tap.
+8. **Where the lesson appears:** the Learn tab, and one question on rest days. Never during a workout, never as a notification.
+
+## 2. What we know
+
+### Protein
+| What we know | How sure | Source |
+|---|---|---|
+| In 49 studies (1,863 people), training alone added about 1.1 kg of lean mass in about 13 weeks. Extra protein added 0.3 kg more on average. | Strong | [1] read |
+| The benefit stopped growing at about 1.6 g per kilo of body weight a day. The likely range is wide, 1.0 to 2.2. This is where extra stops helping. It is not a minimum. | Strong that it levels off, weak on the exact point | [1] read |
+| A review of 74 studies also found the extra benefit small. Most people in them already ate at least 1.2 g per kilo, so we know less about people who eat little. | Strong | [2] read |
+| The amount set to cover nearly all healthy adults is 0.83 g per kilo. | Strong | [3] summary |
+| Older people may need more than younger ones. | Some | [2] read |
+
+**Why some are obsessed:** a real but small effect, a number that is easy to repeat, companies that profit from it, and advice made for people chasing the last few percent. One author of [1] received money from the US dairy council, and the paper says so.
+**Why some refuse it:** fear for the kidneys, distrust of companies, and test results about metals. Protein in normal food is not the problem.
+
+### Protein powder
+| What we know | How sure | Source |
+|---|---|---|
+| Consumer Reports (2025) tested 23 products. More than two thirds passed its own daily limit for lead. That limit is very strict. Plant powders had about nine times the lead of dairy ones. Five more tested in 2026 were low. | Some | [4] summary |
+| The US sets no limit for heavy metals in supplements. | Strong | [4] summary |
+
+### Creatine
+| What we know | How sure | Source |
+|---|---|---|
+| The body needs about 1 to 3 g a day, and makes about half of it. | Strong | [5] read |
+| Half a kilo of raw beef or fish holds about 1 to 2 g, so 5 g is more than a kilo of meat. | Strong | [5] read |
+| Most reviews find a small to moderate gain with training. | Strong | [6] summary |
+| A 2025 trial (63 people) found no difference in lean mass after 12 weeks of training. The early gain was probably water. | Some | [7] read |
+| No clear harm in healthy people. People with kidney disease should ask a doctor first. | Strong for healthy people | [5] read, [8] summary |
+
+### Eating less, and eating too much
+| What we know | How sure | Source |
+|---|---|---|
+| People who ate less than they burn still got stronger, but built less muscle. At about 500 calories a day too little, muscle growth nearly stopped. | Strong | [9] summary |
+| Eating far too little for a long time harms hormones, bones and performance, in women and men. | Strong for athletes | [10] summary |
+| Eating 15% extra instead of 5% mostly added fat (17 people, 8 weeks). Their bench press did improve more. | Some | [11] read |
+| In a study of elite athletes, the group that ate more gained much more fat and no clear extra muscle. | Some | [12] summary |
+| People who overeat have bigger stomachs, but no study we found followed people to prove which came first. **So the app does not claim that overeating stretches the stomach for good.** | Weak | [13] summary |
+
+### Weight gain pills
+| What we know | How sure | Source |
+|---|---|---|
+| In one city study of 499 people, 73% had used cyproheptadine to gain weight, and most users mixed it with dexamethasone. | Some, one place | [14] read |
+| Dexamethasone taken for long weakens muscles and bones and can upset blood sugar. **Stopping it suddenly after long use can be dangerous.** | Strong | [15] summary |
+
+### Fear of food
+| What we know | How sure | Source |
+|---|---|---|
+| Out of 50 ordinary cookbook ingredients, 40 had studies linking them to cancer risk, up or down. The effects shrank when studies were combined. | Strong | [16] summary |
+| Substances blamed in beans and greens are mostly removed by cooking, and people who eat these foods are healthier on average. Red kidney beans must be boiled. People with kidney stones need their doctor's advice. | Strong | [17] read |
+
+### Missing food, fasting, missing training
+| What we know | How sure | Source |
+|---|---|---|
+| In 8 studies of long daily fasts with training, muscle was generally kept. | Some | [18] read |
+| Athletes in Ramadan kept their muscle on average and lost a little weight. | Some | [19] summary |
+| Total food matters far more than eating right after training. | Strong | [20] summary |
+| New trainees who stopped for 3 weeks ended level with those who didn't. After 10 weeks off, losses came back quickly. | Some | [21][22] summary |
+
+### Muscles
+| What we know | How sure | Source |
+|---|---|---|
+| Soreness is not needed for growth. | Strong | [23] summary |
+| Training one body part does not burn its fat (13 studies, 1,158 people, trained one arm or leg and compared it with the other). | Strong | [24] summary |
+| The same arm program gave between nothing and 59% more size. Part of that is measuring error. | Strong that people differ | [25] summary |
+
+### Can we trust studies?
+| What we know | How sure | Source |
+|---|---|---|
+| Trials of drinks: 37% of those without company money had a result against the drink, and 0% of those fully paid by companies. | Some, drinks only, 2007 | [26] read |
+| In the 1960s the sugar industry paid for a review that blamed fat and played down sugar, and hid its role. | Strong, from its own documents | [27] read |
+| A 2016 review said there is not enough evidence to measure the problem across all nutrition research. | Strong | [28] summary |
+
+### Does tracking help?
+| What we know | How sure | Source |
+|---|---|---|
+| Keeping a record helps people stay active, a little. Nothing we found tested gym logs on their own. | Some | [29] summary |
+| Calorie apps are linked with eating problems. The few short experiments did not show that the app causes them. | Some | [30] summary |
+
+**So:** yes to a training log, because you can't add weight if you don't remember the last one. No to a food log.
+
+## 3. Where the owner's view and the evidence differ
+
+The owner asked for honesty, so the lessons say what the evidence says.
+
+- **Right:** the big protein numbers are not a condition for progress. Powder and creatine are optional. Industry money does bend research. Nobody needs exact grams or one special food. People differ a lot.
+- **Not quite: "nobody in history ate that much protein".** Some hunting peoples probably ate a lot of meat, and in several countries today the average food supply is about 90 g per person a day. High protein is not impossible. It is just not required.
+- **Not quite: "with half the food you still reach your goal, only slower".** True for strength. Muscle can nearly stop, and eating half of what you need for months can make you ill. The lesson says "slower" and shows the warning signs.
+- **Not quite: "the body tells us what it needs".** It is a good guide, and the app follows it. It can also miss, for example no hunger after hard training.
+- **Old strength came from work.** Early farming women had stronger arm bones than today's rowers, from years of hard labour [31] read. Their legs were not stronger. It shows what daily work does, not that food doesn't matter.
+
+## 4. Lessons
+
+In the sketch now, 17:
+- **Food:** counting protein, a banana every day, a bad eating day, eating little, eating past fullness, scary foods, fasting.
+- **Supplements:** protein powder, creatine, weight gain pills, trusting studies.
+- **Muscles:** growing at rest, soreness, belly fat, a friend who grows faster.
+- **Rest:** two weeks off, training when tired.
+
+To write later: eating right after training, eggs, bread and rice, sweating, steroids, sleep, women and big muscles, muscle turning into fat, why the scale jumps, when to see a doctor.
+
+## 5. Before a lesson ships
+
+- Every source marked "summary" for that lesson is read.
+- The picture shows real numbers, or says it is only an illustration.
+- Best if you can get it: a dietitian or doctor reads the food and pills lessons once. I am not one.
+- Someone who is anxious about food should not feel worse after reading it.
+
+## Sources
+
+1. [Morton 2018, protein and training](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5867436/)
+2. [Nunes 2022, protein, muscle and strength](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8978023/)
+3. [Protein advice for adults, European Commission](https://knowledge4policy.ec.europa.eu/health-promotion-knowledge-gateway/dietary-protein-intake-adults-3_en)
+4. [Lead in protein powders, NPR 2025](https://npr.org/2025/10/16/nx-s1-5576294/protein-powder-lead-consumer-reports)
+5. [Sports nutrition society on creatine, 2017](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5469049/)
+6. [Creatine in young men, 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13099317/), later [corrected](https://pmc.ncbi.nlm.nih.gov/articles/PMC13231500/)
+7. [Creatine trial, 2025](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11944689/)
+8. [Creatine and kidneys, 2023 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10054094/)
+9. [Eating less and training, Murphy and Koehler 2022](https://onlinelibrary.wiley.com/doi/10.1111/sms.14075)
+10. [Olympic Committee on eating too little, 2023](https://www.researchgate.net/publication/374201706_2023_International_Olympic_Committee's_IOC_consensus_statement_on_Relative_Energy_Deficiency_in_Sport_REDs)
+11. [Small and large food surplus, Helms 2023](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10620361/)
+12. Garthe 2013, elite athletes gaining weight, seen through other articles only
+13. [Stomach size, Geliebter](https://www.sciencedirect.com/science/article/abs/pii/0031938488903332)
+14. [Weight gain pills in Kinshasa, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4748556/)
+15. [Dexamethasone side effects, NHS](https://www.nhs.uk/medicines/dexamethasone-tablets-and-liquid/side-effects-of-dexamethasone-tablets-and-liquid)
+16. [Is everything we eat associated with cancer? 2013](https://www.researchgate.net/publication/233798798_Is_everything_we_eat_associated_with_cancer_A_systematic_cookbook_review)
+17. [Are there "anti-nutrients"? 2020 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7600777/)
+18. [Fasting and training, 2020 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7468742/)
+19. [Ramadan and athletes, review](https://pureportal.coventry.ac.uk/en/publications/dietary-intake-and-body-composition-during-ramadan-in-athletes-a-/)
+20. [Protein timing trial, 2024](https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2024.1397090/full)
+21. [Three-week break, 2011](https://pubmed.ncbi.nlm.nih.gov/21771261/)
+22. [Ten-week break, 2024](https://pubmed.ncbi.nlm.nih.gov/39364857/)
+23. [Muscle damage and growth, 2018 review](https://pubmed.ncbi.nlm.nih.gov/29282529/)
+24. [Local training and local fat, 2022 review](https://doi.org/10.5114/HM.2022.110373)
+25. [Differences between people, Hubal 2005](https://hsrc.himmelfarb.gwu.edu/smhs_peds_facpubs/4300/)
+26. [Funding and conclusions, Lesser 2007](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1764435/)
+27. [Sugar industry documents, Kearns 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5099084/)
+28. [Industry money in nutrition studies, Chartres 2016](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2575884)
+29. [What works in activity apps, 2026](https://www.jmir.org/2026/1/e88460)
+30. [Calorie apps and eating problems](https://www.sciencedirect.com/science/article/abs/pii/S1471015321000957)
+31. [Prehistoric women's work and bones, 2017](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5710185/)
