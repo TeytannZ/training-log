@@ -1,0 +1,42 @@
+# Where we are
+
+Updated: 23 December 2026
+
+**Stage:** design. The new app is not built. The live website is still the old app.
+
+**Next step:** the owner approves `docs/SPEC.md`. Then build in the order of its section 11.
+
+## Done
+- [x] Audit of the old app
+- [x] Research on training, apps, Android rules, free limits and design
+- [x] `docs/SPEC.md`: third draft
+- [x] `docs/TRAINING.md`: what the app teaches, with sources
+- [x] Clickable sketch, third version (a private Claude page, not in this repo)
+
+## Build steps
+- [ ] 1. Project, look, right to left, tests
+- [ ] 2. Training rules
+- [ ] 3. Today, workout, rest
+- [ ] 4. Questions, plans, sharing, exercises
+- [ ] 5. Progress, backup
+- [ ] 6. Sign-in, approval, sync, security rules
+- [ ] 7. Android app, rest alarm, updates
+- [ ] 8. English
+- [ ] 9. Check with the owner, merge, publish
+- [ ] 10. `docs/MAINTENANCE.md`
+
+## Decided
+- Rebuilt from zero. Nothing is copied from the old app.
+- No coaching, community, chat or AI.
+- Only people the owner knows, with approval. Free services only.
+- 2 to 6 training days, always with the reason. Several plans to compare, and easy to change.
+- Final design decisions are Claude's. The owner's ideas are ideas, not orders.
+
+## Still open
+- Owner's approval of the spec
+- Whether a qualified trainer can read the exercise texts once
+
+## Not to forget
+- Every push to `main` changes the live website at once.
+- The branch for this work is `claude/upbeat-mendel-y6hnou`.
+- The old app's Firebase project should be deleted after the new app is live. Old accounts and workouts are not carried over.

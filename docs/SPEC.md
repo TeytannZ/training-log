@@ -1,14 +1,17 @@
 # Training Log: spec for the new app
 
-Status: **second draft, waiting for the owner's approval.** Nothing is built yet.
+Status: **third draft, waiting for the owner's approval.** Nothing is built yet.
 Changed after the owner's answers: no coaching, help for people with no plan, weights found per person, drawings for every exercise, and as little upkeep as possible.
+Changed again: full setup and safety details for every exercise, 2 to 6 training days with honest reasons, plans to compare and change, a recovery check, updates that install themselves, and better scrolling.
+
+The training advice and its sources are in [`TRAINING.md`](TRAINING.md).
 
 This app is written from zero. No code, text, training plan, exercise list, photo or design from the old app is reused.
 Lines marked **(my call)** are decisions I made for you. Change any of them.
 
 ## 1. What it is, in one paragraph
 
-A private gym logbook for you and the people you approve. You open it, it shows today's workout, and you record each set in two taps. If someone has no plan, three questions give them one. It finds the right weights for each person, remembers what they lifted last time, says what to try today, times the rest, and shows whether they are getting stronger. It works with no internet. It runs as a real Android app and as a website.
+A private gym logbook for you and the people you approve. You open it, it shows today's workout, and you record each set in two taps. If someone has no plan, a few short questions help them choose one. It finds the right weights for each person, remembers what they lifted last time, says what to try today, times the rest, and shows whether they are getting stronger. It works with no internet. It runs as a real Android app and as a website.
 
 ## 2. What must be true when it is finished
 
@@ -16,7 +19,7 @@ A private gym logbook for you and the people you approve. You open it, it shows 
 2. Nothing you record is ever lost: not by closing the app, a dead battery, no internet, or a second phone.
 3. The rest alert sounds on time with the phone locked in your pocket.
 4. Nobody gets in unless you approve them.
-5. A person can install the Android app from a button that works, and is told when there is a new version.
+5. A person can install the Android app from a button that works, and nobody stays on an old version by accident.
 6. It costs nothing to run.
 7. A person who has never trained can go from opening it to their first set without asking you anything.
 8. It keeps working for months without you touching it (section 9, "Low upkeep").
@@ -30,7 +33,7 @@ A private gym logbook for you and the people you approve. You open it, it shows 
 | About two thirds of health and fitness apps are dropped within 90 days, and the effort of typing in data is one of the reasons. [1][2] | Weight and reps are already filled in from last time. You only change what is different. |
 | People short of breath and using one hand change the wrong set by accident (one user's review). [3] | Finished sets are locked. You tap one to edit it, and every action has Undo. |
 | Hiding text labels on buttons made an app harder to use, while clear, bold key actions were found faster. [4] | One main button on each screen, always with words. |
-| Doing some training regularly matters more than a complicated program. [5] | Simple starter plans. A missed day is never punished, and there are no streaks. |
+| Doing some training regularly matters more than a complicated program. [5] | Plans to compare, with reasons. A missed day is never punished, and there are no streaks. |
 | Resting more than 60 seconds helps muscle growth a little. Beyond about 90 seconds there was no clear extra gain. [6] | Default rest is 90 seconds for small exercises and 150 for big ones **(my call, longer to keep strength up)**. You can change it. |
 | Adding reps and adding weight both work. [7] | "Reps first, then weight" suggestions (section 6). |
 | Formulas that guess your one-rep maximum get unreliable above about 10 reps. [8] | The estimate is shown only for sets of 10 reps or fewer, and is labelled "estimate". |
@@ -39,6 +42,9 @@ A private gym logbook for you and the people you approve. You open it, it shows 
 | Firebase's free plan has no file storage and refuses to host Android app files. [11][12] | No photo uploads. The app file sits on GitHub. |
 | Standard phone reminders fire at most once every 9 minutes while the phone sleeps. [13] | The rest alert uses Android's alarm-clock function through a small part we write ourselves. |
 | The well-known free exercise photo set says its photo rights are unclear. [14] | We don't use it. We use the Everkinetic drawings instead, which have a clear open licence (section 7). [15][16] |
+| Hevy opens a new account on an empty workout page, Strong shows example plans without explaining them, and Fitbod explains its plan but then shows a paid trial with no visible way to close it. (One student's audit with screenshots.) [18] | The first screen helps you choose a plan, explains it, and nothing is ever locked. |
+| Update prompts should let people choose the moment, and block only for real danger. [19][20] | One popup, never during a workout (section 9). |
+| Hidden or decorated scroll bars make people miss content. [21] | Short pages first, then a thin, calm scroll bar (section 8). |
 
 Limits of this research: I read the Android developer pages and the exercise set's own page directly. The rest comes from search summaries of the sources, not the full papers.
 
@@ -60,14 +66,17 @@ Removing someone blocks them on the server at once. What is already on their pho
 
 Four tabs, always with words: **Today, Plans, Progress, Me.**
 
-**First time.** Three questions, one per screen: how much have you trained, how many days a week, and what equipment do you have. The app then shows one plan and the reasons for it. There is always a way out: "I have my own plan".
+**First time.** Six short questions, one per screen, each saying why it is asked: experience, days you can really manage, time, equipment, recovery, and a health check. Then two or three plans side by side with a good and a weak point each, one suggested with its reason. "Try it for two weeks" instead of a final decision. There is always a way out: "I have my own plan". Details in `TRAINING.md`, sections 1 to 3.
 
-**Today.** The next workout in your plan, with its exercises and expected length. One big button: Start. If a workout is unfinished, the button says Continue. You can pick another day or start an empty workout.
+**Today.** The next workout in your plan, with its exercises and expected length. One big button: Start. Above the list, one question: "Recovered from last time?" If the answer is often no, the app helps find a plan that fits better. If a workout is unfinished, the button says Continue. You can pick another day or start an empty workout.
 
 **Workout.** One exercise fills the screen:
 - a moving drawing of the exercise with the working muscle coloured
 - name, target ("3 sets of 8 to 12") and what you did last time
-- "How do I do it?": bigger drawing, three steps and one common mistake
+- the three settings that matter most, for example bench 0°, elbows about 45°, grip
+- a safety reminder before the first set when the exercise needs a helper
+- "How do I do it?" in four short tabs: Setup, Movement, Mistakes, Safety. Setup has drawings for bench angle and elbow position, and "Measure the bench with my phone"
+- your own saved settings, such as seat height and bench level
 - today's suggestion with its reason in one line
 - weight and reps with large minus and plus buttons; tapping the number opens a number pad
 - one large button: Set done
@@ -78,7 +87,7 @@ Four tabs, always with words: **Today, Plans, Progress, Me.**
 
 **Finish.** Time, sets, total weight and any personal bests. You can finish early: finished sets are kept, and a workout with no finished set is not counted.
 
-**Plans.** Your plans, the starter plans, "Help me choose", Share, a plan editor and the exercise library with search by name, muscle and equipment. You can add your own exercise.
+**Plans.** Your plans, all ready plans, "Compare plans", Share, a plan editor and the exercise library with search by name, muscle and equipment. You can add your own exercise.
 
 **Progress.** A calendar of training days, a chart per exercise, sets per muscle each week, and personal bests. Every past workout can be opened and corrected.
 
@@ -117,19 +126,21 @@ Skipping the question changes nothing, and they can always type another weight. 
 
 ## 7. Content, all new
 
-- **Exercises:** about 120 at launch, each with an Arabic name, an English name, main and helping muscles, equipment, three short steps, one common mistake and an easier alternative. All written new.
+- **Exercises:** about 80 at launch, down from 120. **(my call: each one now needs full setup, position, mistakes and safety details, and careful beats many.)** What each must contain is in `TRAINING.md`, section 4. All written new.
 - **Drawings:** every launch exercise has one, showing the start and end positions as a loop. They come from Everkinetic, using the cleaned-up versions by Zekt first [15] and other sets from the same source for what is missing [16], such as deadlifts, pull-ups and planks. I recolour them to one style so they match the app and its dark version. An exercise with no correct drawing is left out of the launch list.
 - **Their licence** is CC BY-SA 4.0. It is free, also inside apps. We must name the makers in the app and say we changed the drawings, and our changed drawings carry the same licence. The rest of the app is not affected.
 - **Checked one by one:** some of these sets label drawings wrongly, so I compare each drawing with its exercise before using it. You can report any that look wrong.
 - **Stored inside the app**, so they work with no internet.
 - **Your own exercises** can use a drawing from the library or none.
-- **Starter plans:** Full body 2 days, Full body 3 days and Upper/Lower 4 days, each in three versions: full gym, dumbbells only, and no equipment. First-timers get fewer, easier exercises. Written new, and based on training each main muscle at least twice a week.
+- **Plans:** 2, 3, 4, 5 and 6 days, for a full gym, dumbbells or no equipment, listed in `TRAINING.md`, section 3. First-timers get fewer, easier exercises, mostly machines when they have them.
 
 ## 8. Look
 
 - **Idea: the drawing leads.** Big moving figures on a strong blue field, then a calm white page with clear lines. Blue is for what you can press. Orange-red is only for the working muscle. Yellow is only for rest. Green is only for done. It also has a full dark version that follows the phone.
 - **Letters:** Readex Pro, made for easy reading in Arabic and Latin. Stored inside the app so it works offline.
 - **Sizes:** normal text at least 16, nothing under 14, buttons at least 48 high, and 64 in the workout.
+- **Scrolling:** the screens used during a workout fit without scrolling, even on small phones. Long content is split into tabs. Where scrolling is needed, the bar is thin and quiet, appears on the correct side, and never moves the page. The main button never covers what you are reading.
+- **The memorable part:** drawings that show the setting itself: the bench tilting to its angle, the elbows seen from above, the week as seven days.
 - **Contrast:** at least 4.5 to 1 for all text, checked by an automatic test.
 - **Right to left** from the first line of code. Numbers with units never get jumbled. Arrows flip; clocks, check marks and charts over time don't.
 - **Works with** screen readers, larger system text and reduced motion. Colour is never the only signal.
@@ -222,7 +233,11 @@ The app sets an Android alarm for the exact end time, and shows a notification c
 ### Android download, updates and Google's new rules
 
 - Approved people see a Download button on the website. The file itself is on GitHub, where anyone with the link could fetch it, but it is useless without your approval.
-- The app checks for a new version when opened and shows an Update button. Android always asks the person to confirm.
+- **Updates:** the app checks for a new version when it opens and when the internet returns. It downloads it quietly, then shows a popup with what changed: **Update now** or **After my workout**. It never appears during a workout.
+- On Android 12 and later, an app may update itself without the system's question if certain conditions are met [22]. We build for that. Where the phone doesn't allow it, the person confirms once with a tap. The first install always needs their permission.
+- "After my workout" brings the popup back when the workout ends. After 7 days it returns each time the app opens. **(my call)**
+- Only a security or data-loss problem makes an update required. Even then, an unfinished workout can be finished and data can be exported. If the check itself fails, the app simply keeps working.
+- The website shows the same popup and refreshes itself.
 - **Google's rule change:** worldwide checks begin in January 2027 with seven app stores and widen over the following months [10]. The pages I read do not give an exact date for files downloaded from a website. After that, apps from unregistered developers need a one-time setup with a one-day wait on each phone [9].
 - **Our answer:** you open Google's free "limited distribution" account. It needs a Google account with 2-step sign-in and a payments profile with your legal name and address. It has no fee and asks for no ID document. Each person's phone is then approved once through a link or QR code. The limit is 50 devices. This is for people you know, which is how you plan to use it.
 - **If you ever pass 50:** nothing has to be rebuilt. Extra people use the website, which they can add to their home screen. It has everything except the alarm on a locked phone. Google also has a full developer account without this limit, but you can ignore it unless you need it.
@@ -237,7 +252,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, nutri
 1. Project, look, right to left, tests and automatic checks
 2. Training rules, with tests
 3. Phone database, today, workout, rest
-4. The three questions, plans, sharing by code, library, drawings
+4. The questions, plans, sharing by code, library, drawings
 5. Progress, backup
 6. Sign-in, approval, sync, security rules
 7. Android app, rest alarm, updates
@@ -247,7 +262,9 @@ Coaching, seeing other people's workouts, public community, ratings, chat, nutri
 
 ## 12. How we know it works
 
-- **Rules:** tests for every line in section 6.
+- **Rules:** tests for every line in section 6 and every plan rule in `TRAINING.md`.
+- **Exercise content:** an automatic check refuses an exercise with a missing setup, mistake, safety level or source.
+- **Updates:** tests for a new version, a refused update, no internet, and a popup held back during a workout.
 - **No lost data:** tests that close the app mid-set, go offline, use two devices, fill the storage, and break the server.
 - **Security:** allowed and refused tests on the local Firebase emulator.
 - **Screens:** whole journeys in a real browser in Arabic and English, light and dark, on small and large phones, with accessibility checks.
@@ -262,6 +279,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, nutri
 4. Save the signing key in GitHub's secrets and keep a copy.
 5. Open Google's free limited distribution account.
 6. Test on your phone for about ten minutes.
+7. If you can, ask one qualified trainer to read the exercise texts once.
 
 ## Sources
 
@@ -282,3 +300,8 @@ Coaching, seeing other people's workouts, public community, ratings, chat, nutri
 15. [Zekt exercise drawings, adapted from Everkinetic](https://github.com/SalvadorRomeroB/zekt-exercise-illustrations)
 16. [Workout Guide drawings](https://github.com/bryllim/workout-guide) and [open-exercise-muscles](https://github.com/ABaiMate/open-exercise-muscles), also from Everkinetic
 17. [Choosing a first weight, Jefit](https://www.jefit.com/blog/how-to-choose-initial-weight-for-beginner-strength-training) and [MacroFactor's help page](https://help.macrofactorapp.com/en/articles/377-how-do-i-know-what-weight-to-start-with)
+18. [Student audit of Hevy, Strong and Fitbod, 2026](https://github.com/Donnie2444/Gym-tracker)
+19. [In-app updates, Android developers](https://developer.android.com/guide/playcore/in-app-updates)
+20. [App update practice, 2026](https://www.forasoft.com/blog/article/seamless-app-updates-user-experience)
+21. [Scrolling and scroll bars, Nielsen Norman Group](https://www.nngroup.com/articles/scrolling-and-scrollbars/)
+22. [Android installer rules](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams)
