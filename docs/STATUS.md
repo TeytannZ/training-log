@@ -100,7 +100,7 @@ npm run check
 npm run e2e
 ```
 
-- `check`: style, 187 rule tests, build. `e2e`: 22 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs both on every push that isn't on `main`.
+- `check`: style, 187 rule tests, build. `e2e`: 29 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs both on every push that isn't on `main`.
 - To look at the app: `npm run dev`, then open the address it prints.
 - The sketch: `cd docs/sketch && python3 build.py`, then open `index.html`. Its own checks are in `sketch/README.md`.
 - PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
