@@ -1,4 +1,4 @@
-// node test-behaviour.cjs [round,update,machine,guide,days,once,muscles,asks,no 3D,light,dark]   needs Playwright and index.html
+// node test-behaviour.cjs [round,update,machine,guide,days,once,muscles,finish,asks,no 3D,light,dark]   needs Playwright and index.html
 const { chromium } = require('playwright');
 const S = __dirname;
 (async () => {
@@ -61,7 +61,7 @@ const S = __dirname;
     await p.selectOption('#sc', 'upd');
     ok('update hidden during a workout', !(await T(p, '#sheet')).includes('التحديث'));
     await p.click('#sheet .go');
-    for (let i = 0; i < 20 && !(await p.$('[data-a=fin]')); i++) { if (await p.isVisible('[data-a=wdone]')) await p.click('[data-a=wdone]'); await p.click('[data-a=done]'); await p.click('[data-a=skip]'); }
+    for (let i = 0; i < 20 && !(await p.$('[data-a=fin]')); i++) { if (await p.isVisible('[data-a=wdone]')) await p.click('[data-a=wdone]'); await p.click('[data-a=done]'); if (await p.isVisible('[data-a=skip]')) await p.click('[data-a=skip]'); }
     await p.click('[data-a=fin]');
     await p.waitForTimeout(500);
     ok('update appears after the workout', (await T(p, '#sheet')).includes('التحديث جاهز'));
@@ -88,11 +88,11 @@ const S = __dirname;
     await p.click('.how.new');
     const a = await T(p, '.tx'), px = () => p.$eval('#g3', c => c.toDataURL().length + c.toDataURL().slice(-3000));
     const p1 = await px(); await p.waitForTimeout(500); ok('the picture really moves', p1 !== await px());
-    await p.waitForTimeout(4800);
+    await p.waitForTimeout(8600);
     ok('guide plays by itself', a !== await T(p, '.tx'));
     await p.click('[data-a=pp]');
     const c = await T(p, '.tx'); await p.waitForTimeout(200); const p2 = await px();
-    await p.waitForTimeout(4700);
+    await p.waitForTimeout(9200);
     ok('pause holds', c === await T(p, '.tx'));
     await p.click('[data-a=ch1]');
     ok('mistakes open on a wrong example', (await T(p, '#chip')) === 'خطأ شائع' && !!(await p.$('.stage.bad2')));
@@ -147,13 +147,25 @@ const S = __dirname;
   };
   const muscles = async () => {
     const p = await mk(calm); await p.selectOption('#sc', 'has');
-    const r = await p.evaluate(() => { const { L, mm, MN } = TESTS, o = { none: [], name: [], move: [], ex: 0 };
-      for (const k of Object.keys(L)) { o.ex++; const [a, b] = mm([k]); if (!a.length) o.none.push(k); for (const x of [...a, ...b]) if (!MN[x]) o.name.push(k + ' ' + x); }
+    const r = await p.evaluate(() => { const { L, mm, MN } = TESTS, o = { bad: [], ex: 0, few: [] };
+      for (const k of Object.keys(L)) { o.ex++; const g = mm([k]); if (!g[0].length) o.bad.push(k); if (g.flat().length < 3) o.few.push(k); for (const x of g.flat()) if (!MN[x] || !B3.MUS[x]) o.bad.push(k + ' ' + x); }
       return o; });
-    ok(`all ${r.ex} exercises have muscles, all with Arabic names`, !r.none.length && !r.name.length);
-    ok('a muscle keeps its place and size on the body in every position', await p.evaluate(() => { const { L, heatOf } = TESTS, at = k => t => { const m = MV[k], P = m.fn ? m.fn(t) : B3.mixP(m.A, m.B || m.A, t); return JSON.stringify(MV.lines(P, B3.solve(P), m.show, heatOf(m), 1).filter(x => x.mus).map(x => x.mus)); }; return Object.keys(L).every(k => { const f = at(k); return f(0).length > 4 && f(0) === f(1) && f(0) === f(.5); }); }));
+    ok(`all ${r.ex} exercises have muscles, and every one is drawn and has an Arabic name`, !r.bad.length && !r.few.length);
+    ok('a muscle keeps its place on the body in every position', await p.evaluate(() => { const { L, heatOf } = TESTS; return Object.keys(L).every(k => { const m = MV[k], f = t => { const P = MV.mix(m.A, m.B, t); return MV.lines(P, B3.solve(P), m.show, heatOf(m)).filter(x => x.part).flatMap(x => [...x.r]); }; const a = f(0), near = b => b.length === a.length && b.every((v, i) => Math.abs(v - a[i]) < .004); return a.length > 1000 && near(f(.5)) && near(f(1)); }); }));
+    ok('steadying muscles are striped, not only another colour', await p.evaluate(() => { const m = MV.bench, k = B3.solve(m.A), h = MV.lines(m.A, k, m.show, TESTS.heatOf(m)).find(x => x.ht).ht; return h.find(x => x[0] === 'rc')[2] === 1 && h.find(x => x[0] === 'chest')[2] === 0; }));
     await p.click('nav [data-v=plan]'); await p.click('.dx [data-h=bench]'); for (let i = 0; i < 9 && !(await p.isVisible('#fb')); i++) await p.click('[data-a=pnext]');
     ok('the lesson has a muscle page, front and back, with names', (await T(p, '.tx')).includes('الصدر') && (await T(p, '.tx')).includes('خلف الذراع'));
+  };
+  // the last set goes straight to one finish screen that says what was done
+  const finish = async () => {
+    const p = await mk(calm); await p.selectOption('#sc', 'has'); for (const s of ['[data-a=start]', '[data-a=wgo]', '[data-a=go]']) await p.click(s);
+    for (let i = 0; i < 30 && !(await p.$('[data-a=fin]')); i++) { if (await p.isVisible('[data-a=wdone]')) await p.click('[data-a=wdone]'); else if (await p.isVisible('[data-a=skip]')) await p.click('[data-a=skip]'); else await p.click('[data-a=done]'); }
+    ok('the last set opens the finish screen at once', (await T(p, '#m h1')) === 'أنهيت تمرين اليوم' && !(await T(p, '#app')).includes('آخر مجموعة'));
+    ok('it lists everything done today', (await p.$$('.did button')).length === 4 && (await T(p, '.did button')).includes('3 مجموعات، 8 تكرارات'));
+    await p.click('[data-fx="3"]'); await p.click('[data-fs="1-"]'); await p.click('#sheet .go');
+    ok('any set can be corrected there', (await T(p, '.did button:last-child')).includes('12 ثم 11'));
+    await p.click('[data-a=unfin]'); ok('and the last tap can be taken back', (await T(p, '#foot')).includes('أنهيت المجموعة 2'));
+    await p.click('[data-a=done]'); await p.click('[data-a=fin]'); ok('then today is ticked', (await T(p, '.cnt')).includes('3 من 4'));
   };
   const asks = async () => {
     const p = await mk(calm), work = async () => { for (const s of ['[data-a=start]', '[data-a=wgo]', '[data-a=go]']) await p.click(s); };
@@ -214,6 +226,6 @@ const S = __dirname;
   };
 
   const want=process.argv[2];const run = (n, f) => want&&!want.split(',').includes(n)?0: f().catch(e => console.log('FAIL', n, 'stopped:', e.message.slice(0, 200)));
-  await Promise.all([run('round', round), run('update', update), run('guide', guide), run('days', days), run('once', once), run('muscles', muscles), run('asks', asks), run('machine', machine), run('no 3D', nogl), run('light', () => contrast('light')), run('dark', () => contrast('dark'))]);
+  await Promise.all([run('round', round), run('update', update), run('guide', guide), run('days', days), run('once', once), run('muscles', muscles), run('finish', finish), run('asks', asks), run('machine', machine), run('no 3D', nogl), run('light', () => contrast('light')), run('dark', () => contrast('dark'))]);
   await b.close();
 })();

@@ -77,7 +77,7 @@ No exercise goes into the app until all of these are filled in:
 
 1. **Setup:** bench angle, seat height, pulley height, where the feet and hands go.
 2. **Body position:** elbows, back, shoulder blades, head, knees.
-3. **The movement** in up to four steps, with breathing.
+3. **The movement** in up to four steps, with a breathing sentence written for that movement. "Breathe in on the way down" is wrong for a machine you push forward or a rope you pull down.
 4. **Where you should feel it.**
 5. **Common mistakes** (usually two or three), each with its fix, and both shown moving in 3D. Always think of these four: too heavy, wrong angle, wrong path, too fast.
 6. **Safety:** alone, with a helper, or learn it with a professional first.
@@ -93,7 +93,7 @@ All of it plays as a short 3D show, one movement and one sentence at a time, whe
 | Point | What the app says | How sure |
 |---|---|---|
 | Bench | Flat works the middle and lower chest most. About 30° works the upper chest most. Above 45° the work moves to the front of the shoulder. | Some. One study of 30 people that measured muscle activity, not growth. Others found different best angles. [15] read |
-| Grip | A little wider than the shoulders, not very wide. A very wide grip puts more pressure on the shoulder joint. | Some. 10 experienced lifters and a computer model. [16] read |
+| Grip | A little wider than the shoulders, under one and a half times their width. A wider grip puts more pressure on the shoulder joint. The 3D model uses the same width. | Some. 10 experienced lifters and a computer model. [16] read |
 | Shoulder blades | Pulled together, which lowered the load on the shoulder in the same study. | Some [16] read |
 | Elbows | About 45° from the body. It mattered less than the grip and shoulder blades. | Common advice, with a little support [16] |
 | Back | A small natural arch, hips stay on the bench. | Common advice |
@@ -126,7 +126,7 @@ The app is general information. It is not a doctor or a coach.
 ## 6. Before an exercise is published
 
 - At least one trustworthy source is read for its setup and its safety level.
-- The 3D movement is compared with the text, from the side and from the front. **Best if a trainer looks at the movements too**, because we made them ourselves.
+- **The model must do what each sentence says.** Every sentence has its own movement, its own camera and a number measured from the model, such as "the bar is 1 cm from the chest" or "the knee bends 95°". A test fails if they disagree. **Best if a trainer looks at the movements too**, because we made them ourselves.
 - The Arabic text is checked for clear, simple words.
 - **Best if you can get it:** a qualified trainer reads the exercise texts once. I can't replace that, and the app must not claim it happened if it didn't.
 
@@ -199,24 +199,37 @@ What the app does:
 
 ## 11. Which muscles each exercise works
 
-"Works most" and "helps" come from studies that measured muscle activity or growth. **Activity is not the same as growth**, so where both exist, growth decides. Where nobody measured our exact exercise, the row says so.
+There are three levels: **works most** (تعمل أكثر), **helps** (تساعد) and **keeps you steady** (تثبّت جسمك). They come from studies that measured muscle activity or growth. **Activity is not the same as growth**, so where both exist, growth decides. Where nobody measured our exact exercise, the row says so.
 
 | Exercise | Works most | Helps | Where it comes from |
 |---|---|---|---|
-| Bench press, dumbbell bench, chest machine | Chest | Front shoulder, back of the arm | [45][46]. The dumbbell and machine versions are taken from the same movement |
+| Bench press, dumbbell bench, chest machine | Chest | Front shoulder, back of the arm, upper chest | [45][46]. The dumbbell and machine versions are taken from the same movement |
 | Incline bench | Upper chest | Middle chest, front shoulder, back of the arm | [15][47] |
-| Push-up | Chest | Back of the arm, front shoulder, belly | [48][49] |
-| Shoulder machine, dumbbell shoulder press | Front and side of the shoulder | Back of the arm, between neck and shoulder, upper chest | [50] |
+| Push-up | Chest | Back of the arm, front shoulder, upper chest, side of the chest | [48][49] |
+| Shoulder machine, dumbbell shoulder press | Front and side of the shoulder | Back of the arm, between neck and shoulder, upper chest, side of the chest | [50] |
 | Rope triceps, triceps overhead | Back of the arm | None | One muscle by design. Overhead grew it more [60] |
-| Seated row, dumbbell row | Sides of the back, middle of the back | Back of the shoulder, front of the arm. The dumbbell row adds the lower back | [51][52][53] |
-| Leg press | Front of the thigh | Glutes, inner thigh, calf | [54][55]. Inner thigh is taken from the squat |
-| Squat, goblet squat | Front of the thigh, glutes | Inner thigh, lower back | [56][57]. For the goblet squat only the thigh was measured [58] |
-| Leg curl | Back of the thigh | Calf | [61][62] |
-| Deadlift | Lower back, glutes, back and front of the thigh | Sides of the back, between neck and shoulder, forearm | [59]. The forearm is from the grip, not measured |
+| Seated row, dumbbell row | Sides of the back, middle of the back | Back of the shoulder, front of the arm, forearm, between neck and shoulder | [51][52][53] |
+| Leg press | Front of the thigh | Glutes, inner thigh, back of the thigh, calf | [54][55][78]. Inner thigh is taken from the squat |
+| Squat, goblet squat | Front of the thigh, glutes | Inner thigh, lower back, calf | [56][57]. For the goblet squat only the thigh was measured [58] |
+| Leg curl | Back of the thigh | Calf, inner thigh | [61][62]. Inner thigh is from anatomy, not measured |
+| Deadlift | Lower back, glutes, back and front of the thigh | Inner thigh, middle and sides of the back, between neck and shoulder, forearm | [59]. The forearm is from the grip, not measured |
 
 Worth teaching: **squats hardly grow the back of the thigh** [56][57]. That is why every plan needs a leg curl or a deadlift too.
 
-The strong or soft colour is a simple cut between "most" and "some". Studies don't draw such a line. **(my call)**
+**Muscles that keep you steady.** They hold the body or the weight still while others move it. They are striped in the picture and don't count as a set for that muscle.
+
+| Exercise | Keeps you steady | Where it comes from |
+|---|---|---|
+| Bench presses, chest machine | Back of the shoulder blade, front of the arm, forearm (not the machine) | The shoulder blade muscle was measured [71]. The arm and forearm are from the grip and anatomy, not measured |
+| Push-up | Belly, sides of the belly, front of the thigh, glutes, shoulder blade. The side of the chest (serratus) helps | Belly and serratus measured [48][49][72]. Thigh and glutes are from anatomy |
+| Squat, goblet squat | Back of the thigh, belly, sides of the belly. Barbell: middle of the back. Goblet: arms | Trunk and leg muscles measured in the squat [73][74]. The back and arms are from holding the weight |
+| Deadlift | Belly, sides of the belly, calf | Roles listed by ExRx [75], partly measured [59] |
+| Seated row, dumbbell row | Shoulder blade, lower back. Seated: belly. Dumbbell: glutes, back of the thigh | Roles listed by ExRx [76]. Lower back measured in the bent-over row [53] |
+| Shoulder machine, dumbbell shoulder press | Shoulder blade, forearm. Dumbbell: belly. The side of the chest (serratus) helps | Belly works more when standing than sitting [77]. The rest is anatomy |
+| Rope triceps, triceps overhead | Forearm, belly. Rope: sides of the back. Overhead: shoulder | **No study found.** From anatomy only |
+| Leg press, leg curl | None shown. Leg press also trains the back of the thigh a little, and leg curl trains it most | [78] |
+
+The three levels are a simple cut. Studies don't draw such lines. **(my call)**
 
 ## 12. One workout a day, and workouts nobody wrote down
 
@@ -310,3 +323,11 @@ What the app does:
 68. [App reminders, 1,255 people, 89 days](https://pmc.ncbi.nlm.nih.gov/articles/PMC6293241) (summary)
 69. [Getting used to reminders](https://arxiv.org/pdf/2107.03544) (summary)
 70. [Logging a past workout in Hevy](https://help.hevyapp.com/hc/en-us/articles/35687878672663) (summary)
+71. [Shoulder blade muscles in pressing and rowing](https://pubmed.ncbi.nlm.nih.gov/21978788/) (summary)
+72. [Push-up and belly muscles](https://pubmed.ncbi.nlm.nih.gov/16540847/) and [a second study](https://pubmed.ncbi.nlm.nih.gov/26488636/) (summary)
+73. [Trunk muscles in the squat](https://pubmed.ncbi.nlm.nih.gov/24662228/) and [a second study](https://pubmed.ncbi.nlm.nih.gov/25226330/) (summary)
+74. [Leg and trunk muscles in the squat](https://pmc.ncbi.nlm.nih.gov/articles/PMC7241624) (summary)
+75. [Deadlift, muscle roles, ExRx](https://exrx.net/Kinesiology/Deadlift) (summary, a reference site, not a study)
+76. [Seated row, muscle roles, ExRx](https://exrx.net/WeightExercises/BackGeneral/CBWideGripStrBackSeatedRow) (summary, a reference site, not a study)
+77. [Shoulder press sitting or standing](https://pubmed.ncbi.nlm.nih.gov/21877146/) (summary)
+78. [Back of the thigh in leg press and leg curl](https://pubmed.ncbi.nlm.nih.gov/38006325/) (summary)

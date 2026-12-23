@@ -1,7 +1,7 @@
 # Training Log: spec for the new app
 
-Status: **ninth draft, waiting for the owner's approval.** Nothing is built yet.
-New in this draft: every exercise shows all the muscles it works, painted in place on a plain stand that has no head, one workout a day, any forgotten day of the last five weeks can be added, and one look only.
+Status: **tenth draft, waiting for the owner's approval.** Nothing is built yet.
+New in this draft: the whole stand is shown in every exercise, muscles have three levels, every lesson sentence is measured against the model, and the last set opens one clear finish screen.
 
 The training advice and its sources are in [`TRAINING.md`](TRAINING.md). Food, muscle and rest lessons are in [`LEARN.md`](LEARN.md). The rules for screens and Arabic wording are in [`DESIGN.md`](DESIGN.md). A clickable model is in [`sketch/`](sketch/README.md).
 
@@ -78,9 +78,9 @@ Four tabs, always with words: **اليوم (Today), جدولي (My schedule), ت
 - "Machine not available?" asks one question: busy now, can't find it, or my gym doesn't have it. Each answer leads to one clear next step (`TRAINING.md`, section 8).
 - "How do I do it?" is a short 3D show that plays by itself, one movement and one sentence at a time: seat and grip, the movement, breathing, angles, the working muscle. Then the common mistakes, each wrong and then right (`DESIGN.md`, section 7). It can be paused, moved by hand and replayed. If the phone is set to reduce motion, it waits for taps. "Measure the bench with my phone" is on the bench card, with your own saved settings.
 
-**Rest.** Starts by itself. A large clock fills the picture's place. Below it is the only thing to check: how many reps you did, already filled in, with minus and plus. The main button starts the next set or names the next exercise. "Add 30 seconds" is under the clock. Undo is at the top. Only while the app is still finding a person's weight for that exercise, usually one or two sets, this screen also asks "How was the weight?" and says why. After that it never asks again, except in the cases in section 6.
+**Rest.** Starts by itself. A large clock fills the picture's place. Below it is the only thing to check, asked as a question: "How many reps did you do?" (كم تكراراً لعبت؟), already filled in, with minus and plus. The main button starts the next set or names the next exercise. "Add 30 seconds" is under the clock. Undo is at the top. Only while the app is still finding a person's weight for that exercise, usually one or two sets, this screen also asks "How was the weight?" and says why. After that it never asks again, except in the cases in section 6.
 
-**Finish.** "Well done", one sentence about what improved, and one button. Numbers for those who want them are in the workout's details. You can finish early: finished sets are kept, and a workout with no finished set is not counted.
+**Finish.** Finishing the last set opens it at once, with no screen between. "You finished today's workout" (أنهيت تمرين اليوم), today's muscles, one line for each exercise with its sets, reps and weight, this week's count, the next workout, and one button: Done (تم). Tapping an exercise corrects its reps. Undo is at the top. You can finish early: finished sets are kept, and a workout with no finished set is not counted.
 
 **My schedule.** This week with real dates: a tick for days you trained, an outline for what is expected next, nothing for the other days. A missed day is never red. Tapping a day shows its exercises, or "I trained and didn't log it" for a day that passed. The expected days move by themselves when your week changes. Three buttons below: change the schedule, share it, all exercises. The editor and your own exercises are inside. Search finds gym names and formal Arabic names.
 
@@ -136,14 +136,14 @@ The week starts on Sunday, or on the day chosen in the account. No streaks. The 
 
 **Personal bests.** Heaviest weight, and best estimated maximum from sets of 10 reps or fewer. Warm-up sets never count.
 
-**Weekly sets per muscle.** A set counts 1 for a main muscle and one half for a helping muscle. Which muscles each exercise works is in `TRAINING.md`, section 11.
+**Weekly sets per muscle.** A set counts 1 for a main muscle, one half for a helping muscle and nothing for one that only keeps you steady. Which muscles each exercise works is in `TRAINING.md`, section 11.
 
 **Health.** The app gives general training information, not medical advice, and says so once. Accounts are for adults of 18 or over **(my call, because the guidelines used are for healthy adults)**.
 
 ## 7. Content, all new
 
 - **Exercises:** about 80 at launch, down from 120. **(my call: each one now needs full setup, position, mistakes and safety details, and careful beats many.)** What each must contain is in `TRAINING.md`, section 4. All written new.
-- **Pictures: no people and no animals, anywhere.** The app draws the equipment in 3D, and a plain ivory stand like a tailor's, showing only the parts the exercise needs. Every working muscle is painted on it and never leaves its place: strong colour for the ones that work most, soft colour for the ones that help. Never a head, neck, face, fingers or skin. The exact rule is in `DESIGN.md`, section 7. This suits everyone, also people who avoid pictures of living beings. The engine and movements were written for this project (`sketch/engine.js`, `sketch/moves.js`). An exercise is two positions, so adding one takes about 10 to 20 lines, not new artwork.
+- **Pictures: no people and no animals, anywhere.** The app draws the equipment in 3D, and a plain ivory stand like a tailor's, shown whole in every exercise. Every working muscle is painted on it and never leaves its place: coral for the ones that work most, peach for the ones that help, striped sand for the ones that keep you steady. Never a head, neck, face, fingers or skin. The exact rule is in `DESIGN.md`, section 7. This suits everyone, also people who avoid pictures of living beings. The engine and movements were written for this project (`sketch/engine.js`, `sketch/moves.js`). An exercise is a few positions and one measured movement for each sentence, so adding one takes about 30 to 40 lines, not new artwork.
 - **Muscles in words and in a still picture.** Each exercise names its muscles under its title. A tap shows them from the front and the back. Today's list shows all of today's muscles together.
 - **Licence:** everything is drawn by our own code, so there is nothing to credit. The body model of the seventh draft is gone.
 - **Size and battery:** about 30 KB of code instead of the earlier 200 KB body. One moving picture at a time, stopped when the page is hidden. **Not yet measured on a real phone.** If it is too slow on the owner's phone, we make ready-made still and moving pictures from the same model.
@@ -305,7 +305,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 
 - **Rules:** tests for every line in section 6, every row of the "Which workout is today" table, and every plan rule in `TRAINING.md`.
 - **Exercise content:** an automatic check refuses an exercise with a missing setup, mistake, substitute, safety level or source.
-- **3D guide:** tests that the picture really moves, that the lesson never opens by itself, that a muscle keeps its place in every position, that every exercise names its muscles, that every mistake is followed by its fix, and that everything still works without 3D and with less motion.
+- **3D guide:** a test that measures the model against every sentence of every lesson, tests that the picture really moves, that the lesson never opens by itself, that a muscle keeps its place in every position, that every exercise names its muscles, that every mistake is followed by its fix, and that everything still works without 3D and with less motion.
 - **Updates:** tests for a new version, a refused update, internet lost before, during and after the download, and a popup held back during a workout.
 - **Installing:** a test that Chrome finds no install problem, on every build.
 - **No lost data:** tests that close the app mid-set, go offline, use two devices, fill the storage, and break the server.

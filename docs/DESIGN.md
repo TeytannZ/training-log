@@ -117,12 +117,15 @@ Why: guessing before seeing the answer helps people remember that answer. A revi
 - **Warm-up first, always.** Its own warm colour, a treadmill with a running belt, a 5-minute clock, and a red box: "لا تتخطَّ الإحماء". Skipping opens the reason first. Rules and evidence: `TRAINING.md`, section 7.
 - **Machine not available:** one quiet link beside "كيف ألعبه؟", only before the first set. It asks one question with three answers. `TRAINING.md`, section 8.
 
+- **After the last set there is one screen, not two.** An extra "last set" screen with only a number and "finish" was tried, and the owner couldn't tell what it was for. Now the last set opens "أنهيت تمرين اليوم": today's muscles, what was done in each exercise, and "تم". Something wrong? Tap that exercise and correct it.
+- **A number to check always stands under a question,** such as "كم تكراراً لعبت؟". A number alone explains nothing.
+
 ## 7. Pictures and the exercise guide
 
 **No people and no animals in any picture, icon, intro or photo.** The owner's rule. It also suits people who avoid pictures of living beings. In detail:
 - **Draw:** equipment, food that is no animal shape, objects, charts, and for movements one plain ivory stand, like the ones tailors use: a trunk closed by a flat dark lid, smooth limbs, balls for hands.
 - **Never draw:** a head, neck, face, eyes, fingers, skin, hair, clothes, a statue or a cartoon.
-- **Only the parts the exercise needs.** Bench press: trunk and arms. Leg press: trunk and legs. Triceps: trunk and arms.
+- **The whole stand in every exercise:** trunk, arms, legs and feet. Drawing only some parts looked strange and hid muscles. Where a neck would start there is only a flat green lid, and the joints are plain green caps.
 - Icons too: the account icon is two sliders, not a head and shoulders.
 - Photos of machines without people are fine.
 
@@ -133,10 +136,10 @@ How the guide works:
 4. **Say which one it is before the movement starts** [21] summary. Red frame, cross and "خطأ شائع", or green frame, tick and "الصحيح". Never colour alone.
 5. **Change only the wrong thing**, so the eye sees one difference. A circle marks the place. Angles are measured from the model itself and written in degrees.
 6. **A new sentence must be impossible to miss:** the text panel slides in, its colour changes, the camera moves and the bar above moves on, all together.
-7. **All the muscles are painted on the stand, in their real place and shape.** They bend with the part they sit on and never slide or stretch. A test checks this. Strong coral works most, soft peach helps, with a thin dark edge so the two differ without colour too.
-8. The last step is "العضلات": the stand still, from the front and the back, with "تعمل أكثر" and "تساعد" in words. The same picture opens from the line under the exercise's name. Many training apps show muscles this way, so people know it [24].
-9. On the breathing step, "خذ نفساً" and "أخرج النفس" follow the movement.
-10. One sentence per step, about 4.5 seconds. It can be paused, moved by hand and replayed.
+7. **All the muscles are painted on the stand, in their real place and outline.** They bend with the part they sit on and never slide or stretch. A test checks this. Coral works most, peach helps, sand with stripes keeps you steady, each with a thin edge. The stripes and the words mean nobody has to tell colours apart.
+8. The last step is "العضلات": the stand still, from the front and the back, with "تعمل أكثر", "تساعد" and "تثبّت جسمك" in words. The same picture opens from the line under the exercise's name. Many training apps show muscles this way, so people know it [24].
+9. **The model does exactly what the sentence says, and only that.** Each sentence has its own movement, camera and mark: a ring on the place, a line for a width, or a label. "خذ نفساً" and "أخرج النفس" follow the movement. `test-lessons.cjs` measures the model against every sentence, so text and picture can't drift apart.
+10. One sentence per step, and its movement plays twice, about 5 to 9 seconds. Between rounds it fades. It never plays backwards. It can be paused, moved by hand and replayed.
 11. If the phone asks for less motion: a still picture, and taps to move on. If 3D doesn't work: the written steps.
 12. Nothing plays while the page is hidden, and only one picture moves at a time, to save battery.
 

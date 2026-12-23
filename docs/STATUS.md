@@ -20,8 +20,8 @@ Updated: 23 December 2026. This is the only status file. **After every finished 
 
 - [x] Audit of the old app. Result: rebuild from zero
 - [x] Research on training, warm-up, learning movements, app design, Android rules and free limits. Sources are in each doc
-- [x] `SPEC.md`, ninth draft, with `TRAINING.md`, `LEARN.md` and `DESIGN.md`
-- [x] Clickable sketch, version 9, one look ("the stage", chosen by the owner), light and dark. It has: the intro, questions, 1 to 6 days, today with the date and handling of missed, extra, swapped and forgotten days, one workout a day, the muscles of every exercise from the front and the back, warm-up, workout, busy or missing machine, 3D guide with common mistakes, rest, finish, schedule, 7 rounds of questions, progress, install and update messages
+- [x] `SPEC.md`, tenth draft, with `TRAINING.md`, `LEARN.md` and `DESIGN.md`
+- [x] Clickable sketch, version 10, one look ("the stage", chosen by the owner), light and dark. It has: the intro, questions, 1 to 6 days, today with the date and handling of missed, extra, swapped and forgotten days, one workout a day, the whole stand with every muscle in three levels, lessons where the model does what each sentence says, warm-up, workout, busy or missing machine, 3D guide with common mistakes, rest, one finish screen where reps can be corrected, schedule, 7 rounds of questions, progress, install and update messages
 
 ## In progress
 
@@ -55,7 +55,9 @@ Nothing half-finished. Waiting for the two answers above.
 | The lesson never opens by itself | Forced tutorials annoy and didn't help in tests |
 | "How was the weight?" only until the weight is found | Asking every set is annoying, and weight and reps already tell the app enough |
 | Next workout = the one done longest ago, not tied to weekdays | Missed, moved, swapped and extra days fix themselves |
-| Muscles painted on the stand, all of them, strong for most and soft for helping | The owner found too few muscles, and they slid around. The list and its sources are in `TRAINING.md`, section 11 |
+| Muscles painted on the whole stand in three levels: works most, helps, keeps you steady | The owner still missed muscles. Lists, sources and what nobody measured are in `TRAINING.md`, section 11 |
+| Every lesson sentence has its own movement and a measured check | The owner saw the text say one thing and the model do another |
+| The last set opens the finish screen at once | The owner couldn't tell what the old "last set" screen was for |
 | One look, green and apricot, no blue | The owner chose look 1. The other two were removed |
 | One workout a day | The owner's wish. Finishing or completing today's record is still allowed. `TRAINING.md`, section 12 |
 | A forgotten day: any of the last five weeks, from a calendar | Four days had no good reason. Older days change nothing |
@@ -89,7 +91,7 @@ cd docs/sketch && python3 build.py
 ```
 
 - Look at it: open `docs/sketch/index.html` in a browser.
-- Automatic checks: `node test-track.cjs`, `node test-screens.cjs A 1` (A light, a small and dark, parts 1 and 2) and `node test-behaviour.cjs`. They need Playwright with Chromium.
+- Automatic checks: `node test-track.cjs`, `node test-lessons.cjs` (does the model do what the text says), `node test-screens.cjs A 1` (A light, a small and dark, parts 1 and 2) and `node test-behaviour.cjs`. They need Playwright with Chromium.
 - PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
 
 ## How to release and update
