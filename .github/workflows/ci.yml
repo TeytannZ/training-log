@@ -36,8 +36,10 @@ jobs:
       - run: npm ci --prefix firebase
       - run: npx playwright install --with-deps chromium
       - run: npm run build:server
-      - run: npx firebase emulators:exec --project demo-training-log "cd .. && npx playwright test --config playwright.server.config.ts --project usual-light --trace off tmp"
+      - run: nproc; free -m; (top -b -d 8 -n 14 -w 200 -c > /tmp/top.txt &) ; npx firebase emulators:exec --project demo-training-log "cd .. && npx playwright test --config playwright.server.config.ts --project usual-light --trace off --repeat-each 4 tmp"
         working-directory: firebase
+      - if: always()
+        run: grep -A7 '%CPU' /tmp/top.txt | cut -c1-190
       - name: What was on the screen when a test failed
         if: failure()
         run: for f in test-results/*/error-context.md; do echo "== $f"; sed -n '/^# Error details/,/^# Test source/p' "$f"; done
