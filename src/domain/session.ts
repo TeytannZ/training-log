@@ -90,6 +90,11 @@ export const undo = (w: Workout, now: Time): Workout => {
   return last ? { ...setItem(w, w.at, { log: log.slice(0, -1), weight: last.weight }, now), rest: null, ended: null } : w
 }
 
+/** The last set was only a warm-up, so it stops counting */
+export const wasWarmup = (w: Workout, now: Time): Workout => {
+  const { log, warmupsDone } = current(w)
+  return log.length > 0 ? setItem(w, w.at, { log: log.slice(0, -1), warmupsDone: warmupsDone + 1 }, now) : w
+}
 /** The machine is busy: the next exercise first, then back to this one */
 export const later = (w: Workout, now: Time): Workout => {
   const next = w.items.findIndex((x, i) => i > w.at && !isDone(x))

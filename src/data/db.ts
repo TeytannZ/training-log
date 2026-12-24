@@ -15,6 +15,10 @@ export interface Settings {
   firstWeekday: number
   /** Offer "First time? See the movement" */
   offerLesson: boolean
+  /** Exercises whose lesson was opened */
+  seen?: string[]
+  /** What the person wrote about an exercise: the seat, the level of the bench */
+  notes?: Record<string, string>
   look?: 'light' | 'dark' | undefined
   changed: number
 }

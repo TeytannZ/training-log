@@ -163,3 +163,9 @@ test('a forgotten exercise that was planned fills its own place, so nothing is l
   expect(added.items[1]).toMatchObject({ sets: 2, exercise: 'seatedRow' })
   expect(S.unfinished(added).map((i) => i.exercise)).toEqual(['chestMachine'])
 })
+test('a set that was only a warm-up stops counting', () => {
+  const w = S.endRest(done(begin()), T0)
+  const back = S.wasWarmup(w, T0)
+  expect(back.items[0]).toMatchObject({ log: [], warmupsDone: 1, warmups: [] })
+  expect(S.wasWarmup(back, T0)).toBe(back)
+})

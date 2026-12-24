@@ -42,7 +42,7 @@
 .picture.fill { flex: 1 1 0; min-height: 90px; }
 .muscle-map { height: clamp(200px, 36vh, 310px); }
 .muscle-map.short { height: clamp(104px, 21vh, 230px); }
-.muscle-map .sides { position: absolute; inset: auto 0 8px; display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: 0.9375rem; color: var(--on-stage-soft); }
+.sides { position: absolute; inset: auto 0 8px; display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: 0.9375rem; color: var(--on-stage-soft); }
 .dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--works); vertical-align: -1px; margin-inline-end: 7px; }
 .dot.helps { background: var(--helps); box-shadow: inset 0 0 0 1.5px #b3602f; }
 .dot.steadies { background: repeating-linear-gradient(45deg, var(--steadies) 0 2.5px, #a68f62 2.5px 4.5px); box-shadow: inset 0 0 0 1.5px #8a7448; }

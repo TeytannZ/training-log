@@ -74,6 +74,7 @@ export const M = {}
       ]
     })
   M.chestMachine = {
+    pad: -8,
     A,
     B,
     low: { ...A, r: [0, 0.42, 0] },

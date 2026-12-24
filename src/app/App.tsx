@@ -16,6 +16,7 @@ const WorkoutEditor = lazy(() => import('../features/plan/WorkoutEditor').then((
 const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })))
 const ExercisePage = lazy(() => import('../features/library/ExercisePage').then((m) => ({ default: m.ExercisePage })))
 const OwnForm = lazy(() => import('../features/library/OwnForm').then((m) => ({ default: m.OwnForm })))
+const Lesson = lazy(() => import('../features/lesson/Lesson').then((m) => ({ default: m.Lesson })))
 const Share = lazy(() => import('../features/share/Share').then((m) => ({ default: m.Share })))
 const Received = lazy(() => import('../features/share/Received').then((m) => ({ default: m.Received })))
 const Account = lazy(() => import('../features/account/Account').then((m) => ({ default: m.Account })))
@@ -38,6 +39,7 @@ const Screen = ({ route: { at, id } }: { route: Route }) => {
     case 'library': return <Library key={id} id={id} />
     case 'exercise': return <ExercisePage key={id} id={id ?? ''} />
     case 'own': return <OwnForm key={id} id={id} />
+    case 'lesson': return <Lesson key={id} id={id ?? ''} />
     case 'share': return <Share />
     case 'get': return <Received key={id} text={id ?? ''} />
     case 'account': return <Account />

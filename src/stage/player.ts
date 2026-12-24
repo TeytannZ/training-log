@@ -16,7 +16,7 @@ export interface Scene {
   /** thumb: small and close. today: leaves room for the title below it */
   as?: 'thumb' | 'today'
 }
-type Cam = [turn: number, height: number, distance: number, target: number[], shift?: number[]]
+export type Cam = [turn: number, height: number, distance: number, target: number[], shift?: number[]]
 interface Move { A: object; B?: object; up?: number; show?: string; cam: Cam; gear: (p: object, k: object) => object[] }
 
 const colours = (hex: string): number[][] => hex.split(' ').map((x) => [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255))
@@ -38,6 +38,8 @@ const surface = (): InstanceType<typeof View> | null => {
   return view
 }
 export const works = (): boolean => surface() !== null
+/** The last picture that was drawn, to find where a joint is on the screen */
+export const seen = (): InstanceType<typeof View> | null => view
 
 const heatOf = (m: Muscles | undefined): { n: string; k: number }[] => (m ? m.flatMap((list, level) => list.map((n) => ({ n, k: [1, 0.45, 0.2][level]! }))) : [])
 const sizeOf = (c: HTMLCanvasElement): [number, number] => {
@@ -50,7 +52,7 @@ const copy = (to: HTMLCanvasElement, w: number, h: number): void => {
   x.clearRect(0, 0, w, h)
   x.drawImage(view!.cv, 0, 0)
 }
-const draw = (c: HTMLCanvasElement, move: Move, at: object, cam: Cam, muscles: Muscles | undefined): void => {
+export const draw = (c: HTMLCanvasElement, move: Move, at: object, cam: Cam, muscles: Muscles | undefined): void => {
   const v = surface()
   const [w, h] = sizeOf(c)
   if (!v || !w || !h) return
@@ -66,7 +68,7 @@ const draw = (c: HTMLCanvasElement, move: Move, at: object, cam: Cam, muscles: M
 }
 
 const stills = new Map<string, HTMLCanvasElement>()
-const moveOf = (id: MoveId): Move => MOVES[id] as unknown as Move
+export const moveOf = (id: MoveId): Move => MOVES[id] as unknown as Move
 const middle = (m: Move): object => mix(m.A, m.B ?? m.A, m.up ? STILL_AT.up : STILL_AT.down)
 export const still = (c: HTMLCanvasElement, { move, muscles, as }: Scene): void => {
   const m = moveOf(move)
@@ -95,7 +97,7 @@ let frame = 0
 let last = 0
 let cost = 0
 const began = performance.now()
-const calm = matchMedia('(prefers-reduced-motion: reduce)')
+export const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const scenePaint = (canvas: HTMLCanvasElement, scene: Scene): Paint => (t) => {
   const m = moveOf(scene.move)
   const wide = canvas.clientWidth / canvas.clientHeight
@@ -117,12 +119,12 @@ const tick = (now: number): void => {
   top((now - began) / 1000)
   cost = cost * 0.9 + (performance.now() - before) * 0.1
 }
-const wake = (): void => {
+export const wake = (): void => {
   cancelAnimationFrame(frame)
   if (calm.matches) { const top = live.at(-1); top?.(1) }
   else if (live.length > 0) frame = requestAnimationFrame(tick)
 }
-const add = (paint: Paint): (() => void) => {
+export const add = (paint: Paint): (() => void) => {
   live.push(paint)
   paint(calm.matches ? 1 : (performance.now() - began) / 1000)
   wake()

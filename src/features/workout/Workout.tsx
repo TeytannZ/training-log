@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { keep, useData } from '../../app/live'
 import { go } from '../../app/route'
-import { change, load } from '../../data/store'
+import { change, load, setNote } from '../../data/store'
 import { current, finish, finishSet, finishWarmup, changeWeight, sessionsOf } from '../../domain/session'
 import { shouldAsk } from '../../domain/suggest'
 import type { Item, Workout as Record } from '../../domain/types'
@@ -12,10 +12,11 @@ import { t } from '../../i18n'
 import { useAll, useWords } from '../../ui/catalogue'
 import { allowSound, keepAwake } from '../../platform/alert'
 import { Icon } from '../../ui/icons'
-import { NumberSheet, Pips, Sheet, Stepper } from '../../ui/parts'
+import { NumberSheet, Pips, Sheet, Stepper, TextSheet } from '../../ui/parts'
 import { Moving, MuscleMap, MuscleWords } from '../../ui/pictures'
 import { musclesOf } from '../../domain/home'
 import { relation } from './advice'
+import { LessonButton } from '../lesson/LessonButton'
 import { FixSheet } from './FixSheet'
 import { MachineSheet } from './MachineSheet'
 import { MenuSheet } from './MenuSheet'
@@ -37,10 +38,10 @@ export const Workout = () => {
   return w.rest ? <Rest key={`${w.at}-${current(w).log.length}`} w={w} /> : <Playing key={current(w).exercise} w={w} item={current(w)} />
 }
 
-type Open = 'menu' | 'machine' | 'muscles' | 'weight' | 'fix' | null
+type Open = 'menu' | 'machine' | 'muscles' | 'weight' | 'fix' | 'note' | null
 const Playing = ({ w, item }: { w: Record; item: Item }) => {
   const all = useAll()
-  const { workouts } = useData()
+  const { workouts, offerLesson, seen, notes } = useData()
   const [open, setOpen] = useState<Open>(null)
   const e = all[item.exercise]!
   const words = useWords()(e.id)
@@ -63,11 +64,15 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
         <button type="button" aria-label={t.options} onClick={() => setOpen('menu')}><Icon name="more" /></button>
       </header>
       <main className="still">
-        <Moving move={e.id} className="bleed fill" />
+        <div className="with-lesson">
+          <Moving move={e.id} className="bleed fill" />
+          {e.own ? null : <LessonButton id={e.id} first={offerLesson && !seen.includes(e.id) && sessionsOf(e.id, workouts).length === 0 && n === 0} />}
+        </div>
         <div className="exercise-name"><h1>{words.name}</h1><Pips done={n} all={item.sets} label={t.workout.setsDone(n, item.sets)} /></div>
         <button type="button" className="muscle-line" aria-label={t.workout.musclesOf(t.muscles(muscles.flat()))} onClick={() => setOpen('muscles')}>
           <i className="dot" />{t.muscles(muscles[0])}{muscles[1].length > 0 ? <span><i className="dot helps" />{t.muscles(muscles[1])}</span> : null}
         </button>
+        {notes[e.id] ? <button type="button" className="note-line" onClick={() => setOpen('note')}><Icon name="note" />{notes[e.id]}</button> : null}
         {n === 0 && words.sign ? <button type="button" className="quiet-help" onClick={() => setOpen('machine')}><Icon name="question" />{t.workout.notThere}</button> : null}
         {warm !== undefined ? (
           <div className="warm-set">
@@ -95,8 +100,9 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
               <button type="button" className="go" onClick={() => { allowSound(); act((x, now) => (current(x).exercise === e.id && current(x).log.length === n && !x.rest ? finishSet(x, all, now) : x)) }}>{t.workout.finished(n + 1)}</button>
             </>}
       </div>
-      {open === 'menu' ? <MenuSheet w={w} act={act} onClose={close} onSwap={() => setOpen('machine')} onFix={() => setOpen('fix')} onEnd={() => act(finish)} /> : null}
+      {open === 'menu' ? <MenuSheet w={w} act={act} onClose={close} onSwap={() => setOpen('machine')} onFix={() => setOpen('fix')} onNote={() => setOpen('note')} onEnd={() => act(finish)} /> : null}
       {open === 'machine' ? <MachineSheet w={w} act={act} onClose={close} /> : null}
+      {open === 'note' ? <TextSheet title={t.workout.note} start={notes[e.id] ?? ''} most={40} onClose={close} onSave={(text) => { keep(setNote(e.id, text, Date.now())); close() }} /> : null}
       {open === 'fix' ? <FixSheet w={w} item={w.at} onClose={close} /> : null}
       {open === 'weight' ? <NumberSheet title={t.workout.typeWeight} start={t.num.weight(item.weight)} onClose={close} onSave={(kg) => { setWeight(snap({ ...e, step: 250 }, kg * 1000)); close() }} /> : null}
       {open === 'muscles' ? (

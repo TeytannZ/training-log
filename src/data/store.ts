@@ -13,6 +13,8 @@ import { db, type Settings } from './db'
 
 export interface Loaded extends AppData {
   offerLesson: boolean
+  seen: readonly string[]
+  notes: Readonly<Record<string, string>>
   look: 'light' | 'dark' | null
   /** Our exercises and the person's own */
   all: Catalogue
@@ -30,7 +32,7 @@ export const load = async (): Promise<Loaded | null> => {
   const own = await db.own.toArray()
   const all = own.length > 0 ? { ...EXERCISES, ...Object.fromEntries(own.map((o) => [o.id, o.exercise])) } : EXERCISES
   const workouts = (await db.workouts.toArray()).filter((w) => !w.deleted)
-  return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson, look: me.look ?? null, all, removed: own.filter((o) => o.removed).map((o) => o.id) }
+  return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson, seen: me.seen ?? [], notes: me.notes ?? {}, look: me.look ?? null, all, removed: own.filter((o) => o.removed).map((o) => o.id) }
 }
 const loaded = async (): Promise<Loaded> => {
   const d = await load()
@@ -100,6 +102,12 @@ export const replaceNow = (id: string, fresh: string, forGood: boolean, now: Tim
 
 export interface Preferences { offerLesson?: boolean; look?: Settings['look']; firstWeekday?: number }
 export const setPreferences = (fresh: Preferences, now: Time): Promise<void> => settings(() => fresh, now)
+export const sawLesson = (id: string, now: Time): Promise<void> => settings((s) => ({ seen: [...new Set([...(s.seen ?? []), id])] }), now)
+/** An empty note is removed */
+export const setNote = (id: string, text: string, now: Time): Promise<void> => settings((s) => {
+  const { [id]: _, ...rest } = s.notes ?? {}
+  return { notes: text.trim() ? { ...rest, [id]: text.trim() } : rest }
+}, now)
 /** Back to an earlier schedule */
 export const switchPlan = (id: string, now: Time): Promise<void> => settings(() => ({ plan: id, choice: null }), now)
 export const changePlan = (how: (p: Plan) => Plan, now: Time): Promise<void> => db.transaction('rw', TABLES, async () => {

@@ -5,6 +5,7 @@ import type { Fit } from '../../domain/plans'
 import type { Relation } from '../../features/workout/advice'
 import { EXERCISE_WORDS, MUSCLE_NAMES, SCHEDULES, SHORT_WORKOUTS, WORKOUT_NAMES } from './names'
 import * as n from './numbers'
+import { FEEL, LESSON, MISTAKES, SAY } from './lessons'
 import { ACCOUNT, LIBRARY, PLAN, SHARE } from './plan'
 
 export interface TodayFacts { mode: Mode; name: string; last: string | null; gap: number; next: string; inDays: number; minutes: number; careful: boolean }
@@ -73,6 +74,7 @@ export const ar = {
   error: { title: 'حدثت مشكلة', text: 'تمارينك محفوظة على هاتفك. أعد فتح التطبيق.', again: 'أعد الفتح', noSpace: 'لم نستطع الحفظ على هاتفك. قد تكون الذاكرة ممتلئة، أو أنك في وضع التصفح الخفي.' },
   schedules: SCHEDULES,
   plan: PLAN, account: ACCOUNT, library: LIBRARY, share: SHARE,
+  lesson: { ...LESSON, say: SAY, mistakes: MISTAKES, feel: FEEL },
   setup: {
     film: ['ابدأ خفيفاً', 'تعلّم الحركة الصحيحة', 'ثم زد الوزن شيئاً فشيئاً'], filmSkip: 'تخطَّ', name: 'تمرينك خطوة بخطوة', begin: 'هيا نبدأ',
     progress: (at: number, all: number) => `السؤال ${at} من ${all}`, next: 'التالي', why: 'لماذا؟',
@@ -133,6 +135,7 @@ export const ar = {
     finished: (set: number) => `أنهيت المجموعة ${set}`, tapAfter: 'اضغط هنا بعد أن تنهيها',
     warmupSet: (i: number, all: number) => (all === 1 ? 'إحماء' : `إحماء ${i} من ${all}`), warmupWhy: (w: string) => `وزن خفيف، ليستعد جسمك لـ ${w}.`, warmupDone: 'أنهيت الإحماء',
     swap: 'بدّل التمرين', swapLine: 'الجهاز غير متاح، أو لا يناسبك', later: 'العبه لاحقاً', laterLine: (x: string) => `العب ${x} أولاً`,
+    note: 'ملاحظتي', noteLine: 'مثل: الكرسي على الدرجة 4', warmupWas: 'آخر مجموعة كانت إحماء', warmupWasLine: 'لا نحسبها',
     addSet: 'أضف مجموعة', fix: 'صحّح مجموعة سابقة', skip: 'تخطَّ هذا التمرين', end: 'أنهِ التمرين الآن', endLine: 'ما أنهيته محفوظ',
     where: 'أين المشكلة؟', busy: 'الجهاز مشغول الآن', busyNext: (x: string) => `العب ${x} أولاً، ثم ارجع إليه`, busySame: 'العب تمريناً يشبهه',
     lost: 'لا أعرف أين هو', lostLine: 'نريك شكله واسمه', gone: 'غير موجود في ناديّ', goneLine: 'نعطيك بديلاً ثابتاً',

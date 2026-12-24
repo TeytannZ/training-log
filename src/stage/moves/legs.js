@@ -114,6 +114,7 @@ export const M = {}
     A = { ...legTo(s, th, [0, -0.12, 1]), fp: 12 },
     B = { ...legTo(s, th, [0, -1, -0.42]), fp: -20 }
   M.legCurl = {
+    pad: -8,
     A,
     B,
     far: { ...A, r: [0, 0.62, 0.11], f: ad(A.f, [0, 0, 0.11]), ax: 0 },
