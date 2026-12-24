@@ -107,3 +107,14 @@ test('owner: only the person who signed in here, and only after they signed in t
   assert.equal(now.code, 0, now.out)
   assert.deepEqual([world.members.x.status, world.members.y.status], ['waiting', 'owner'])
 })
+test('the first time, the address of the sign-in page is also printed, in case no browser opens', async () => {
+  const empty = mkdtempSync(join(tmpdir(), 'setup-test-'))
+  const p = spawn(process.execPath, [new URL('../setup.mjs', import.meta.url).pathname], { env: { PATH: '/nowhere', HOME: empty, TOOL_HOME: empty, FIREBASE_AUTH_URL: url } })
+  let out = ''
+  try {
+    await new Promise((ok, no) => {
+      const late = setTimeout(() => no(new Error(`nothing was printed: ${out}`)), 10_000)
+      for (const x of [p.stdout, p.stderr]) x.on('data', (d) => { out += d; if (out.includes(`${url}/o/oauth2/`)) { clearTimeout(late); ok() } })
+    })
+  } finally { p.kill(); rmSync(empty, { recursive: true }) }
+})

@@ -33,6 +33,9 @@ class Stop extends Error {}
 const who = async () => {
   if (!auth.getGlobalDefaultAccount()) {
     say('Google opens in your browser now. Choose your account and allow it.')
+    // Lets the tool print the address of that page, in case the browser doesn't open
+    process.env.IS_FIREBASE_CLI = 'true'
+    tool('logger').useConsoleLoggers()
     auth.recordCredentials(await auth.loginGoogle(true))
   }
   const { user, tokens } = auth.getGlobalDefaultAccount()
