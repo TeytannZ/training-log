@@ -15,6 +15,8 @@ const SECONDS: Forms = ['# ثانية', 'ثانية واحدة', 'ثانيتان
 const MINUTES: Forms = ['# دقيقة', 'دقيقة واحدة', 'دقيقتان', '# دقائق', '# دقيقة', '# دقيقة']
 const DAYS: Forms = ['# يوم', 'يوم واحد', 'يومان', '# أيام', '# يوماً', '# يوم']
 const EXERCISES: Forms = ['بدون تمارين', 'تمرين واحد', 'تمرينان', '# تمارين', '# تمريناً', '# تمرين']
+const QUESTIONS: Forms = ['# سؤال', 'سؤال واحد', 'سؤالان', '# أسئلة', '# سؤالاً', '# سؤال']
+export const questions = (n: number): string => count(n, QUESTIONS)
 export const days = (n: number): string => count(n, DAYS)
 export const exercises = (n: number): string => count(n, EXERCISES)
 export const reps = (n: number): string => count(n, REPS)

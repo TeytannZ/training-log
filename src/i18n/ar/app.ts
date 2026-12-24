@@ -6,6 +6,7 @@ import type { Relation } from '../../features/workout/advice'
 import { EXERCISE_WORDS, MUSCLE_NAMES, SCHEDULES, SHORT_WORKOUTS, WORKOUT_NAMES } from './names'
 import * as n from './numbers'
 import { FEEL, LESSON, MISTAKES, SAY } from './lessons'
+import { LEARN } from './learn'
 import { ACCOUNT, LIBRARY, PLAN, SHARE } from './plan'
 
 export interface TodayFacts { mode: Mode; name: string; last: string | null; gap: number; next: string; inDays: number; minutes: number; careful: boolean }
@@ -66,6 +67,7 @@ export const ar = {
   workoutName: (key: string) => WORKOUT_NAMES[key] ?? key,
   workoutShort: (key: string) => SHORT_WORKOUTS[key] ?? key,
   tabs: { today: 'اليوم', plan: 'جدولي', learn: 'تعلّم', progress: 'تقدّمي' },
+  learn: LEARN,
   soonHere: 'نبني هذه الصفحة الآن.',
   back: 'رجوع', close: 'إغلاق', undo: 'تراجع', save: 'حفظ', done: 'تم',
   less: 'أقل', more: 'أكثر', kg: 'كيلو', kgEach: 'كيلو لكل يد', options: 'خيارات',

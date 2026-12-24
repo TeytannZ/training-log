@@ -17,6 +17,10 @@ const Library = lazy(() => import('../features/library/Library').then((m) => ({ 
 const ExercisePage = lazy(() => import('../features/library/ExercisePage').then((m) => ({ default: m.ExercisePage })))
 const OwnForm = lazy(() => import('../features/library/OwnForm').then((m) => ({ default: m.OwnForm })))
 const Lesson = lazy(() => import('../features/lesson/Lesson').then((m) => ({ default: m.Lesson })))
+const Learn = lazy(() => import('../features/learn/Learn').then((m) => ({ default: m.Learn })))
+const TopicPage = lazy(() => import('../features/learn/Learn').then((m) => ({ default: m.TopicPage })))
+const Round = lazy(() => import('../features/learn/Round').then((m) => ({ default: m.Round })))
+const One = lazy(() => import('../features/learn/Round').then((m) => ({ default: m.One })))
 const Share = lazy(() => import('../features/share/Share').then((m) => ({ default: m.Share })))
 const Received = lazy(() => import('../features/share/Received').then((m) => ({ default: m.Received })))
 const Account = lazy(() => import('../features/account/Account').then((m) => ({ default: m.Account })))
@@ -44,6 +48,10 @@ const Screen = ({ route: { at, id } }: { route: Route }) => {
     case 'get': return <Received key={id} text={id ?? ''} />
     case 'account': return <Account />
     case 'gym': return <Gym />
+    case 'round': return <Round />
+    case 'question': return <One key={id} id={id ?? ''} />
+    case 'topic': return <TopicPage id={id ?? ''} />
+    case 'learn': return <><Learn /><Tabs now={at} /></>
     case 'today': return <><Today /><Tabs now={at} /></>
     case 'plan': return <><Plan /><Tabs now={at} /></>
     default: return <><main><div className="message"><h1>{t.tabs[at]}</h1><p className="soft">{t.soonHere}</p></div></main><Tabs now={at} /></>

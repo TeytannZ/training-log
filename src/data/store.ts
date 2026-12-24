@@ -2,6 +2,7 @@
 // Each change reads the newest record inside one transaction, so quick taps and two open tabs never lose anything.
 import { EXERCISES, SLOTS } from '../content/exercises'
 import { dayOf } from '../domain/days'
+import { record, type Answer, type Answers } from '../domain/learn'
 import { home, logByHand, pastOf, replaceInPlan, startToday, type AppData, type Choice } from '../domain/home'
 import { buildPlan, substitutes, type Catalogue, type Person } from '../domain/plans'
 import { closeForgotten, counts, current, reopen, replace, sessionsOf } from '../domain/session'
@@ -15,6 +16,7 @@ export interface Loaded extends AppData {
   offerLesson: boolean
   seen: readonly string[]
   notes: Readonly<Record<string, string>>
+  answers: Answers
   look: 'light' | 'dark' | null
   /** Our exercises and the person's own */
   all: Catalogue
@@ -32,7 +34,7 @@ export const load = async (): Promise<Loaded | null> => {
   const own = await db.own.toArray()
   const all = own.length > 0 ? { ...EXERCISES, ...Object.fromEntries(own.map((o) => [o.id, o.exercise])) } : EXERCISES
   const workouts = (await db.workouts.toArray()).filter((w) => !w.deleted)
-  return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson, seen: me.seen ?? [], notes: me.notes ?? {}, look: me.look ?? null, all, removed: own.filter((o) => o.removed).map((o) => o.id) }
+  return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson, seen: me.seen ?? [], notes: me.notes ?? {}, answers: me.answers ?? {}, look: me.look ?? null, all, removed: own.filter((o) => o.removed).map((o) => o.id) }
 }
 const loaded = async (): Promise<Loaded> => {
   const d = await load()
@@ -103,6 +105,7 @@ export const replaceNow = (id: string, fresh: string, forGood: boolean, now: Tim
 export interface Preferences { offerLesson?: boolean; look?: Settings['look']; firstWeekday?: number }
 export const setPreferences = (fresh: Preferences, now: Time): Promise<void> => settings(() => fresh, now)
 export const sawLesson = (id: string, now: Time): Promise<void> => settings((s) => ({ seen: [...new Set([...(s.seen ?? []), id])] }), now)
+export const answerQuestion = (id: string, answer: Answer, now: Time): Promise<void> => settings((s) => ({ answers: record(s.answers ?? {}, id, answer) }), now)
 /** An empty note is removed */
 export const setNote = (id: string, text: string, now: Time): Promise<void> => settings((s) => {
   const { [id]: _, ...rest } = s.notes ?? {}

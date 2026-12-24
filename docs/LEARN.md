@@ -2,14 +2,14 @@
 
 Read this before writing or changing any lesson. The goal: **people leave calmer and knowing more, not with a new rule to obey.**
 
-"Read" means I read the study's summary page and the parts I needed. "Summary" means I only saw a search summary, so it must be read before that lesson ships.
+"Read" means the study's page and the needed parts were read. "Abstract" means the abstract's own sentences and numbers were seen, quoted by a search tool, because the page itself could not be opened from here. "Summary" means only a retelling was seen: **the app uses no fact marked "summary".** The words are in `src/i18n/ar/learn.ts`, the right answers and sources in `src/content/learn.ts`.
 
 ## 1. How we teach
 
 1. **One question, one picture, two sentences.** The person chooses an answer first, then sees the right one and why. Rounds of 3. How a question must look is in `DESIGN.md`, section 5.
 2. **No targets.** Never grams per day, calories, or a goal weight. No food diary, no body weight tracking, no streaks for lessons.
 3. **No food is required and no food is evil.** The exceptions are allergy, illness, and what their own doctor told them.
-4. **Never blame.** A wrong answer says "many people think so".
+4. **Never blame.** A wrong answer says "not correct", what was chosen, and why. Never "many people think so": we have no source for that.
 5. **Cheap food first.** Beans, lentils, eggs and milk before anything sold in a tub.
 6. **"How do we know?"** is one tap away in every lesson: how sure we are, what the study really was, its weak points, and who paid when that matters.
 7. **A danger is shown on the lesson itself**, in the red box, never hidden behind a tap.
@@ -33,8 +33,8 @@ Read this before writing or changing any lesson. The goal: **people leave calmer
 ### Protein powder
 | What we know | How sure | Source |
 |---|---|---|
-| Consumer Reports (2025) tested 23 products. More than two thirds passed its own daily limit for lead. That limit is very strict. Plant powders had about nine times the lead of dairy ones. Five more tested in 2026 were low. | Some | [4] summary |
-| The US sets no limit for heavy metals in supplements. | Strong | [4] summary |
+| Consumer Reports (2025) tested 23 products. More than two thirds passed its own daily limit for lead, 0.5 micrograms. That limit is very strict. Plant powders had about nine times the lead of dairy ones. | Some | [4] abstract |
+| The US sets no limit for heavy metals in supplements. | Strong | [4] abstract |
 
 ### Creatine
 | What we know | How sure | Source |
@@ -44,13 +44,13 @@ Read this before writing or changing any lesson. The goal: **people leave calmer
 | In 69 studies, creatine with training added 1.4 kg to the bench press and 5.6 kg to the squat, on average. | Strong | [32] read |
 | Another review of 23 studies found more: 4.4 kg for the upper body and 11.4 kg for the lower body. Only 3 of them included women, and women showed no clear gain. | Some | [33] read |
 | A 2025 trial (63 people) found no difference in lean mass after 12 weeks of training. The early gain was probably water. | Some | [7] read |
-| No clear harm in healthy people. People with kidney disease should ask a doctor first. | Strong for healthy people | [5] read, [8] summary |
+| No clear harm in healthy people. People with kidney disease should ask a doctor first. One author of [8] received money from a creatine maker, and the app says so. | Strong for healthy people | [5] read, [8] read |
 
 ### Eating less, and eating too much
 | What we know | How sure | Source |
 |---|---|---|
-| People who ate less than they burn still got stronger, but built less muscle. At about 500 calories a day too little, muscle growth nearly stopped. | Strong | [9] summary |
-| Eating far too little for a long time harms hormones, bones and performance, in women and men. | Strong for athletes | [10] summary |
+| People who ate less than they burn built less muscle (effect -0.57). For strength no clear difference was found (-0.31, p = 0.28). At about 500 calories a day too little, muscle growth stopped on average. Most were new to training. | Strong for muscle | [9] abstract |
+| Eating far too little for a long time harms hormones, bones and performance, in women and men. Critics say that the cause is not well proven. | Some, athletes | [10] abstract |
 | Eating 15% extra instead of 5% mostly added fat (17 people, 8 weeks). Their bench press did improve more. | Some | [11] read |
 | In a study of elite athletes, the group that ate more gained much more fat and no clear extra muscle. | Some | [12] summary |
 | People who overeat have bigger stomachs, but no study we found followed people to prove which came first. **So the app does not claim that overeating stretches the stomach for good.** | Weak | [13] summary |
@@ -59,29 +59,30 @@ Read this before writing or changing any lesson. The goal: **people leave calmer
 | What we know | How sure | Source |
 |---|---|---|
 | In one city study of 499 people, 73% had used cyproheptadine to gain weight, and most users mixed it with dexamethasone. | Some, one place | [14] read |
-| Dexamethasone taken for long weakens muscles and bones and can upset blood sugar. **Stopping it suddenly after long use can be dangerous.** | Strong | [15] summary |
+| Dexamethasone taken for long weakens muscles and bones and can upset blood sugar. **Stopping it suddenly after more than 3 weeks can be dangerous.** | Strong | [15] abstract, and the UK product texts |
 
 ### Fear of food
 | What we know | How sure | Source |
 |---|---|---|
-| Out of 50 ordinary cookbook ingredients, 40 had studies linking them to cancer risk, up or down. The effects shrank when studies were combined. | Strong | [16] summary |
-| Substances blamed in beans and greens are mostly removed by cooking, and people who eat these foods are healthier on average. Red kidney beans must be boiled. People with kidney stones need their doctor's advice. | Strong | [17] read |
+| Out of 50 ordinary cookbook ingredients, 40 had studies linking them to cancer risk, up or down. The effects shrank when studies were combined (middle value 0.96, almost none). | Strong | [16] abstract |
+| Substances blamed in beans and greens are mostly removed by cooking, and people who eat these foods are healthier on average. Dry red kidney beans must be soaked, then boiled: at least 10 minutes, and 30 to be sure [44]. People with kidney stones need their doctor's advice. | Strong | [17] read |
 
 ### Missing food, fasting, missing training
 | What we know | How sure | Source |
 |---|---|---|
 | In 8 studies of long daily fasts with training, muscle was generally kept. | Some | [18] read |
-| Athletes in Ramadan kept their muscle on average and lost a little weight. | Some | [19] summary |
+| Athletes in Ramadan kept their muscle on average and lost a little weight and fat. | Some, small studies | [19] abstract |
 | Total food matters far more than eating right after training. | Strong | [20] summary |
-| New trainees who stopped for 3 weeks ended level with those who didn't. After 10 weeks off, losses came back quickly. | Some | [21][22] summary |
+| New trainees who stopped for 3 weeks ended level with those who didn't (15 men). After 10 weeks off (42 people), size fell more than strength, and both came back quickly. | Some | [21][22] abstract |
 
 ### Muscles
 | What we know | How sure | Source |
 |---|---|---|
-| Soreness is not needed for growth. | Strong | [23] summary |
-| Training one body part does not burn its fat (13 studies, 1,158 people, trained one arm or leg and compared it with the other). | Strong | [24] summary |
-| One small trial (16 women, 8 weeks) did find some local fat loss. It goes against the larger review, so the lesson stays, but "How do we know?" should mention it. | Weak, one small trial | [43] summary |
-| The same arm program gave between nothing and 59% more size. Part of that is measuring error. | Strong that people differ | [25] summary |
+| Soreness is not needed for growth. Training that damages muscle less gives similar size and strength. | Strong | [23] abstract |
+| Muscle building stays above rest after one workout: +112% at 3 hours, +65% at 24, +34% at 48 (8 people). | Some, small | [45] abstract |
+| Training one body part does not burn its fat (13 studies, 1,158 people, trained one arm or leg and compared it with the other; effect -0.03, almost nothing). | Strong | [24] abstract |
+| One small trial (16 women, 8 weeks) did find some local fat loss. It goes against the larger review, so the lesson stays, but "How do we know?" mentions it. | Weak, one small trial | [43] abstract |
+| The same 12-week arm program gave 585 people between nothing and 59% more size. Some of that is measuring error, and researchers can't say how much [46]. The average was not found, so the app doesn't show one. | Strong that results differ | [25] abstract |
 
 ### Can we trust studies?
 | What we know | How sure | Source |
@@ -95,13 +96,14 @@ Read this before writing or changing any lesson. The goal: **people leave calmer
 | What we know | How sure | Source |
 |---|---|---|
 | Eating or skipping breakfast made no clear difference to weight or fat in 10 trials, the longest 12 weeks. | Some, short trials | [35] read |
+| A 2019 review found people who skipped breakfast 0.44 kg lighter on average, with trials that disagree. | Some | [47] abstract |
 | The slogan "most important meal" is usually traced to a 1944 cereal advert. We found this in articles, not in the original advert. | Some | [36] summary |
 | Corn flakes began as easy-to-digest food at a health resort. The story that they were invented to stop masturbation is not supported: Kellogg did hold such ideas about plain food, but that aim is not in the patent. **Not used in the app.** | Some | [37] summary |
-| The US withdrew its food pyramid in 1991 after pressure from **meat and dairy** producers. The same department both sells farm products and gives food advice. | Strong | [38] abstract read |
+| The US withdrew its food pyramid in 1991 after pressure from **meat and dairy** producers. The same department both sells farm products and gives food advice. | Strong | [38] abstract |
 | Luise Light, who worked on the guide, wrote that her team's 3 to 4 portions of grain became 6 to 11 to please industry. | Her own account, no document found | [39] summary |
 | The US did have huge wheat surpluses and sent them abroad under a 1954 law. We found **no document** linking that surplus to the pyramid. | Surplus: strong. Link: not shown | [40] summary |
 | People have eaten wheat for about 10,000 years, and it gives nearly a fifth of the world's food energy. | Strong | [41] summary |
-| The World Health Organization says carbohydrates should come mainly from whole grains, vegetables, fruit and beans. It sets no amount. | Strong | [42] summary |
+| The World Health Organization says carbohydrates should come mainly from whole grains, vegetables, fruit and beans. It sets no amount. | Strong | [42] abstract |
 
 ### Does tracking help?
 | What we know | How sure | Source |
@@ -124,7 +126,7 @@ The lessons follow the evidence, also where it is less simple than the belief.
 
 ## 4. Lessons
 
-In the sketch now, 21, in 7 rounds of 3 (`RDS` in `sketch/app.js`). Each round mixes topics, so it feels different from the last:
+In the app now: 21, in 7 rounds of 3 (`ROUNDS` in `src/content/learn.ts`). Each round mixes topics, so it feels different from the last:
 - **Food:** counting protein, a banana every day, a bad eating day, eating little, eating past fullness, scary foods, bread and rice, breakfast, fasting.
 - **Supplements:** protein powder, creatine, weight gain pills, trusting studies.
 - **Muscles:** growing at rest, soreness, belly fat, a friend who grows faster, training once a week.
@@ -134,7 +136,7 @@ To write later: eating right after training, eggs, sweating, steroids, sleep, wo
 
 ## 5. Before a lesson ships
 
-- Every source marked "summary" for that lesson is read.
+- No fact in it stands only on a source marked "summary". Reading the full page is still better: "abstract" ones are the next to check.
 - The picture shows real numbers, or says it is only an illustration.
 - Best if you can get it: a dietitian or doctor reads the food and pills lessons once. I am not one.
 - Someone who is anxious about food should not feel worse after reading it.
@@ -184,3 +186,7 @@ To write later: eating right after training, eggs, sweating, steroids, sleep, wo
 41. [Wheat and world food, 2013](https://link.springer.com/article/10.1007/s12571-013-0263-y)
 42. [WHO carbohydrate guideline, 2023](https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates)
 43. [Local fat loss, small trial](https://pubmed.ncbi.nlm.nih.gov/28497942/)
+44. [Lectins in dry beans, Health Canada](https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/natural-toxins/lectins-legumes.html), and [Ohio State University](https://cfaes.osu.edu/news/articles/chow-line-dry-kidney-beans-need-be-boiled)
+45. [Muscle building after exercise, Phillips 1997](https://pubmed.ncbi.nlm.nih.gov/9252485/)
+46. [How to find true differences between people, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11825802/)
+47. [Breakfast, weight and energy, BMJ 2019](https://pubmed.ncbi.nlm.nih.gov/30700403/)

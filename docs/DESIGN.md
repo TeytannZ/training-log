@@ -108,7 +108,7 @@ A question must look different from a fact.
 6. "لا أعرف" is always there and is never shown as a mistake.
 7. No score, no streak, no countdown.
 8. **Always show where you are.** Seven numbered circles stand for the seven rounds: green tick for done, filled for next. The end screen says "أنهيت الجولة 1 من 7", and the button says "الجولة 2: 3 أسئلة جديدة". The next round shows different pictures.
-9. **Never repeat a question before all are used.** After round 7 the button becomes "راجع أخطائي".
+9. **Never repeat a question before all are used.** After round 7 the button becomes "راجع هذه الأسئلة", and brings back what was wrong or not known. It doesn't say "mistakes", because "لا أعرف" is not one.
 
 Why: guessing before seeing the answer helps people remember that answer. A review of 97 results found a medium effect (g = 0.54), and almost none for things that were not asked. [16] The choose-then-confirm step is how Duolingo works, according to people who studied its screens. [17] We found no study of this exact screen.
 

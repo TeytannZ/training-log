@@ -105,3 +105,11 @@ test('a note and a watched lesson are remembered for each exercise', async () =>
   await store.setNote('legPress', ' ', NOW)
   expect((await now()).notes).toEqual({})
 })
+test('answers of the Learn tab are remembered, and the newest one counts', async () => {
+  await begin()
+  expect((await now()).answers).toEqual({})
+  await store.answerQuestion('sore', 'wrong', NOW)
+  await store.answerQuestion('pow', 'unsure', NOW)
+  await store.answerQuestion('sore', 'right', NOW)
+  expect((await now()).answers).toEqual({ sore: 'right', pow: 'unsure' })
+})

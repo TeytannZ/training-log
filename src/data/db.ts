@@ -2,6 +2,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { Choice } from '../domain/home'
 import type { Person } from '../domain/plans'
+import type { Answers } from '../domain/learn'
 import type { Exercise, Plan, Workout } from '../domain/types'
 
 /** An exercise that the person added. A removed one stays, because old workouts still show its name */
@@ -19,6 +20,8 @@ export interface Settings {
   seen?: string[]
   /** What the person wrote about an exercise: the seat, the level of the bench */
   notes?: Record<string, string>
+  /** The Learn tab */
+  answers?: Answers
   look?: 'light' | 'dark' | undefined
   changed: number
 }
