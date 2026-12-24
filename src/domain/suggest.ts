@@ -9,11 +9,11 @@ const TIMED_STEP = 5
 /** One exercise on one day, without warm-up sets */
 export interface Session { day: Day; planned: number; sets: readonly SetRecord[] }
 
-const inOrder = (all: readonly Session[]): Session[] =>
+export const inOrder = (all: readonly Session[]): Session[] =>
   all.filter((s) => s.sets.length > 0).toSorted((a, b) => daysBetween(b.day, a.day))
 
 /** The weight of that day: the one used most. If all differ, the last one, because the weight was being found */
-const weightOf = (s: Session): number => {
+export const weightOf = (s: Session): number => {
   const times = new Map<number, number>()
   for (const x of s.sets) times.set(x.weight, (times.get(x.weight) ?? 0) + 1)
   return s.sets.reduce((best, x) => ((times.get(x.weight) ?? 0) >= (times.get(best) ?? 0) ? x.weight : best), s.sets[0]!.weight)
@@ -48,9 +48,9 @@ export const suggest = (e: Exercise, history: readonly Session[], today: Day): G
   return { weight, count: Math.min(high, Math.max(low, count)), why: 'same' }
 }
 
-/** "How was the weight?" is asked only until the weight is known. today's own sets belong in the history too */
-export const shouldAsk = (e: Exercise, history: readonly Session[], today: Day): boolean => {
-  if (!hasWeight(e)) return false
+/** first: the day the weight was found for the first time. known: is it still known after the last day? */
+const finding = (e: Exercise, history: readonly Session[]): { first: Day | null; known: boolean; last: Day | null } => {
+  let first: Day | null = null
   let known = false
   let good = 0
   let misses = 0
@@ -60,11 +60,18 @@ export const shouldAsk = (e: Exercise, history: readonly Session[], today: Day):
     if (missed(e, s)) { misses++; good = 0 } else { good++; misses = 0 }
     if (misses >= 2) { known = false; misses = 0 }
     if (good >= 2 || s.sets.some((x) => x.feel === 'right')) known = true
+    if (known) first ??= s.day
     before = s.day
   }
-  if (before && daysBetween(before, today) >= LONG_BREAK) known = false
-  return !known
+  return { first, known, last: before }
 }
+/** "How was the weight?" is asked only until the weight is known. today's own sets belong in the history too */
+export const shouldAsk = (e: Exercise, history: readonly Session[], today: Day): boolean => {
+  if (!hasWeight(e)) return false
+  const { known, last } = finding(e, history)
+  return !known || (last !== null && daysBetween(last, today) >= LONG_BREAK)
+}
+export const foundOn = (e: Exercise, history: readonly Session[]): Day | null => finding(e, history).first
 
 /** Low numbers twice in a row in more than half of the exercises: time for an easier week or more rest */
 export const mostStruggled = (all: readonly (readonly [Exercise, readonly Session[]])[]): boolean => {

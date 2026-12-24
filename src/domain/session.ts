@@ -1,5 +1,5 @@
 // Everything that can happen during a workout, as plain functions: old record in, new record out.
-import { dayOf } from './days'
+import { addDays, dayOf } from './days'
 import type { Catalogue } from './plans'
 import { suggest, type Session } from './suggest'
 import { groupsOf } from './today'
@@ -152,6 +152,8 @@ export const closeForgotten = (w: Workout, now: Time): Workout | null => {
   return now - Math.max(last, w.rest?.ends ?? 0) < FORGOTTEN ? null : { ...finish(w, now), ended: last }
 }
 
+/** Written days after the workout, so from memory. It counts as done, but no suggestion and no chart is built on it */
+const remembered = (w: Workout, at: Time): boolean => dayOf(at) > addDays(w.day, 1)
 /** What was really done of one exercise, day by day */
 export const sessionsOf = (exercise: string, all: readonly Workout[]): Session[] =>
-  all.filter((w) => !w.deleted).flatMap((w) => w.items.filter((i) => i.exercise === exercise && i.log.length > 0).map((i) => ({ day: w.day, planned: i.sets, sets: i.log })))
+  all.filter((w) => !w.deleted).flatMap((w) => w.items.filter((i) => i.exercise === exercise && i.log.length > 0 && !remembered(w, i.log[0]!.at)).map((i) => ({ day: w.day, planned: i.sets, sets: i.log })))

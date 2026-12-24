@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, expect, test } from 'vitest'
 import { db } from '../../src/data/db'
+import * as backup from '../../src/data/backup'
 import * as store from '../../src/data/store'
 import { finishSet } from '../../src/domain/session'
 import { EXERCISES } from '../../src/content/exercises'
@@ -112,4 +113,28 @@ test('answers of the Learn tab are remembered, and the newest one counts', async
   await store.answerQuestion('pow', 'unsure', NOW)
   await store.answerQuestion('sore', 'right', NOW)
   expect((await now()).answers).toEqual({ sore: 'right', pow: 'unsure' })
+})
+
+test('a copy goes to a file and comes back on a new phone, with the schedule and the settings', async () => {
+  await begin()
+  const id = await store.begin(NOW)
+  await store.change(id, (w) => ({ ...finishSet(w, EXERCISES, NOW), ended: NOW, rest: null }))
+  await store.setNote('legPress', 'المقعد 4', NOW)
+  const before = await now()
+  const text = await backup.makeBackup(NOW)
+  await backup.markBackedUp(NOW)
+  expect((await now()).backedUp).toBe(NOW)
+  await db.delete(); await db.open()
+  const file = backup.openBackup(text)
+  if ('problem' in file) throw new Error(file.problem)
+  expect(await backup.freshIn(file.data, NOW)).toBe(1)
+  await backup.restore(file, NOW)
+  expect(await now()).toEqual({ ...before, backedUp: NOW })
+  expect(await backup.freshIn(file.data, NOW)).toBe(0)
+})
+test('a broken file writes nothing', async () => {
+  await begin()
+  const before = await now()
+  expect(backup.openBackup('{"app":"training-log","format":1}')).toEqual({ problem: 'broken' })
+  expect(await now()).toEqual(before)
 })

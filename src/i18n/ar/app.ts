@@ -8,6 +8,7 @@ import * as n from './numbers'
 import { FEEL, LESSON, MISTAKES, SAY } from './lessons'
 import { LEARN } from './learn'
 import { ACCOUNT, LIBRARY, PLAN, SHARE } from './plan'
+import { BACKUP, PROGRESS, RECORD } from './progress'
 
 export interface TodayFacts { mode: Mode; name: string; last: string | null; gap: number; next: string; inDays: number; minutes: number; careful: boolean }
 
@@ -68,14 +69,13 @@ export const ar = {
   workoutShort: (key: string) => SHORT_WORKOUTS[key] ?? key,
   tabs: { today: 'اليوم', plan: 'جدولي', learn: 'تعلّم', progress: 'تقدّمي' },
   learn: LEARN,
-  soonHere: 'نبني هذه الصفحة الآن.',
   back: 'رجوع', close: 'إغلاق', undo: 'تراجع', save: 'حفظ', done: 'تم',
   less: 'أقل', more: 'أكثر', kg: 'كيلو', kgEach: 'كيلو لكل يد', options: 'خيارات',
   front: 'من الأمام', behind: 'من الخلف',
   works: 'تعمل أكثر', helps: 'تساعد', steadies: 'تثبّت جسمك',
   error: { title: 'حدثت مشكلة', text: 'تمارينك محفوظة على هاتفك. أعد فتح التطبيق.', again: 'أعد الفتح', noSpace: 'لم نستطع الحفظ على هاتفك. قد تكون الذاكرة ممتلئة، أو أنك في وضع التصفح الخفي.' },
   schedules: SCHEDULES,
-  plan: PLAN, account: ACCOUNT, library: LIBRARY, share: SHARE,
+  plan: PLAN, account: ACCOUNT, library: LIBRARY, share: SHARE, progress: PROGRESS, record: RECORD, backup: BACKUP,
   lesson: { ...LESSON, say: SAY, mistakes: MISTAKES, feel: FEEL },
   setup: {
     film: ['ابدأ خفيفاً', 'تعلّم الحركة الصحيحة', 'ثم زد الوزن شيئاً فشيئاً'], filmSkip: 'تخطَّ', name: 'تمرينك خطوة بخطوة', begin: 'هيا نبدأ',

@@ -73,7 +73,8 @@ const DayCard = ({ d, today, onLog }: { d: WeekDay; today: string; onLog: () => 
   const nameOf = useWorkoutName()
   const words = useWords()
   const { weekday, day } = t.num.date(d.day)
-  const did = workouts.find((w) => w.day === d.day && w.ended !== null)?.items.filter((i) => i.log.length > 0).map((i) => i.exercise)
+  const done = workouts.find((w) => w.day === d.day && w.ended !== null)
+  const did = done?.items.filter((i) => i.log.length > 0).map((i) => i.exercise)
   const planned = plan.workouts.find((w) => w.key === d.key)?.items.map((i) => i.exercise) ?? []
   const list = d.state === 'done' && did?.length ? did : d.state === 'done' || d.state === 'next' ? planned : []
   const title = d.key ? nameOf(d.key) : d.state === 'none' ? t.plan.none : t.plan.rest
@@ -84,6 +85,7 @@ const DayCard = ({ d, today, onLog }: { d: WeekDay; today: string; onLog: () => 
       <h2>{title}</h2>
       <p className={d.state === 'done' ? 'good' : ''}>{d.state === 'done' ? <Icon name="check" /> : null}{line}</p>
       {list.length > 0 ? <div className="day-list">{list.map((x) => <button key={x} type="button" onClick={() => go({ at: 'exercise', id: x })}><Thumb move={x} /><span>{words(x).name}</span></button>)}</div> : null}
+      {done ? <button type="button" className="text" onClick={() => go({ at: 'record', id: done.id })}>{t.record.open}</button> : null}
       {d.state === 'none' ? <button type="button" className="text" onClick={onLog}>{t.plan.log}</button> : null}
     </section>
   )

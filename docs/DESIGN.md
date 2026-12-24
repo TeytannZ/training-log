@@ -149,7 +149,16 @@ Moving pictures teach movements better than still ones: a medium to small effect
 
 About 8 seconds, shown once, with "تخطَّ" from the first moment. Only a barbell: it gets one light plate ("ابدأ خفيفاً"), moves along a straight line ("تعلّم الحركة الصحيحة"), then gets heavier ("ثم زد الوزن شيئاً فشيئاً"). Then the name and one button. It can be watched again from the account screen. It explains no buttons.
 
-## 9. Where this comes from
+## 9. Progress
+
+- **One sentence, one chart, one month.** Best numbers, sets for each part of the body and past workouts are one tap deeper, on three buttons at the bottom, like in My schedule.
+- **Today is on the right of the chart, so more weight goes up.** Sources disagree. Apple says it depends on the country, and prefers right to left for the days of a battery chart [25]. Datawrapper and a 2024 paper also show time from right to left in Arabic [26][27]. We found no test of what Arabic readers understand better. The owner approved the sketch with today on the right, school maths is drawn that way, and a line that seems to fall is the worst mistake this page could make. So we keep it, write the date under both ends and mark today with a big dot. **(my call)** Bars that show an amount do start from the right.
+- **One line only.** Numbers stand only at both ends. Touching the chart shows any other day.
+- **Nothing red, no minus, no grade.** Zero sets for a part is a grey bar, not a warning.
+- **Correcting is where the workout is:** open it, tap the exercise, change the weight for all sets at once or for each set. Deleting a workout asks first and says what changes.
+- **A backup is one button.** Bringing one back shows what is new in the file before anything is added.
+
+## 10. Where this comes from
 
 | Finding | How sure | Source |
 |---|---|---|
@@ -197,3 +206,6 @@ A useful warning: an open fitness app had "cardio" translated as "عضلة ال�
 22. Schloss and Palmer 2011, colour pairs: [PMC3037488](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3037488/) (summary)
 23. Studies comparing dots, stick lines and video for learning movements, for example Ghorbani and Bund 2016 (found through search, not read)
 24. Muscle pictures with main and helping muscles, for example [Jefit](https://www.jefit.com/features/bodymap) (company page, shows it is common, not that it works better)
+25. [Design for Arabic, Apple, 2022](https://developer.apple.com/videos/play/wwdc2022/10034/) (summary)
+26. [Charts from right to left, Datawrapper](https://www.datawrapper.de/blog/right-to-left-visualizations) (summary)
+27. [Direction in Arabic charts, IEEE VIS 2024](https://discovery.ucl.ac.uk/id/eprint/10194127/) (summary)

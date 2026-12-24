@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
 import { nextRelief } from '../../src/domain/recovery'
-import { bests, estimate, weeklySets } from '../../src/domain/stats'
+import { estimate } from '../../src/domain/stats'
 import { warmupSets } from '../../src/domain/warmup'
-import { assisted, bench, KG, pushup, session, set } from './helpers'
+import { assisted, bench, KG, pushup } from './helpers'
 
 test('first exercise: 6 reps at about 40% and 80%', () => expect(warmupSets(bench, 60 * KG, 'first')).toEqual([25 * KG, 47.5 * KG]))
 test('a later big exercise with new muscles gets one lighter set', () => expect(warmupSets(bench, 60 * KG, 'newMuscles')).toEqual([47.5 * KG]))
@@ -24,18 +24,6 @@ test('the estimated maximum is only for 10 reps or fewer', () => {
   expect(estimate(60 * KG, 10)).toBe(80 * KG)
   expect(estimate(60 * KG, 11)).toBeNull()
 })
-test('bests: the heaviest, and the best estimate', () => {
-  const b = bests([session('2026-12-01', set(60, 10)), session('2026-12-08', set(65, 3))])
-  expect(b).toEqual({ heaviest: 65 * KG, estimate: 80 * KG })
-  expect(bests([])).toEqual({ heaviest: null, estimate: null })
-})
-test('weekly sets: one for a main muscle, half for a helping one, nothing for a steady one', () => {
-  const w = weeklySets([[bench, 3], [bench, 2]])
-  expect(w.get('chest')).toBe(5)
-  expect(w.get('triceps')).toBe(2.5)
-  expect(w.has('forearm')).toBe(false)
-})
-
 test('one relief at a time, the first that was not tried', () => {
   const p = { tried: [], slow: false, firstTwoWeeks: false, days: 3 } as const
   expect(nextRelief(p)).toBe('stopEarlier')

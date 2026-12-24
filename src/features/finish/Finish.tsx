@@ -6,6 +6,7 @@ import { change, remove } from '../../data/store'
 import { home, pastOf } from '../../domain/home'
 import { counts, resume } from '../../domain/session'
 import { t } from '../../i18n'
+import { keepStorage } from '../../platform/file'
 import { useAll, useWords } from '../../ui/catalogue'
 import { Icon } from '../../ui/icons'
 import { Pips } from '../../ui/parts'
@@ -20,6 +21,8 @@ export const Finish = ({ id }: { id: string }) => {
   const time = useNow(20_000)
   const [fix, setFix] = useState<number | null>(null)
   const w = data.workouts.find((x) => x.id === id)
+  // There is something to lose now, so the browser is asked not to clean it away
+  useEffect(() => { void keepStorage() }, [])
   useEffect(() => { if (!w) go({ at: 'today' }, true) }, [w])
   if (!w) return null
   const back = (): void => { keep(change(id, (x) => resume(x, Date.now())).then(() => go({ at: 'workout' }, true))) }

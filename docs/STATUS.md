@@ -5,8 +5,8 @@ Updated: 24 December 2026. This is the only status file. **After every finished 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
-- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 4 of 10 work on the branch.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** nothing. Say "continue" to start step 5.
+- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 5 of 10 work on the branch.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** say "continue" to start step 6. It begins with click-by-click steps for a new, free Firebase project, which only the owner can create.
 
 ## Continue from a new Claude account
 
@@ -22,18 +22,18 @@ Updated: 24 December 2026. This is the only status file. **After every finished 
 - [x] Step 2: training rules with tests: next workout, weights, warm-up sets, plans for 1 to 6 days, missed and extra days, replacements
 - [x] Step 3: phone database, today, forgotten day from the calendar, change today, warm-up, workout, missing machine, rest, finish and correcting it. It survives reloads, midnight, a full phone and no 3D
 - [x] Step 4: the intro, the questions and one suggested schedule. My schedule, its editor, sharing by code or link, all exercises, own exercises, the account's basics. A 3D lesson for each of the 34 exercises, measured against its text. Learn, with 21 questions. Schedules for a gym, dumbbells, or no equipment. A seconds counter for the plank
+- [x] Step 5: My progress (one sentence, one chart, this month), best numbers, sets a week, past workouts that can be corrected or deleted. A backup in one file that is checked before it is added, and a table for Excel
 
 ## In progress
 
 Nothing half-finished. These wait for a later step on purpose:
 
-- The Progress tab shows "we are building this page", and there is no backup yet (step 5).
-- In the account: kg or pounds, kind of digits, people, sign-out (steps 5, 6 and 8).
+- In the account: kg or pounds, kind of digits, people, sign-out (steps 6 and 8).
 - The tab icon and installing the website as an app (step 7).
+- Saving a file from inside the Android app needs its own way (step 7, `src/platform/file.ts`).
 
 ## Next, in order
 
-5. Progress, backup
 6. Sign-in, approval, sync, security rules (the owner creates a new Firebase project from click-by-click steps)
 7. Android app, rest alarm, updates
 8. English
@@ -81,6 +81,12 @@ Nothing half-finished. These wait for a later step on purpose:
 | Schedule edits save at once, with undo. A deleted own exercise stays in old workouts | Nothing to forget, nothing lost |
 | One note for each exercise holds the seat or bench level | One place to look |
 | In Learn, "I don't know" is never counted as a mistake | People stop answering when they feel tested |
+| Progress counts from the day the right weight was found, and never shows a minus | The light first days would make it look bigger than it is. Small ups and downs are normal. `TRAINING.md`, section 13 |
+| On the chart, today is on the right | Sources disagree. The owner approved it so in the sketch. `DESIGN.md`, section 9 |
+| "The most you could lift once" is called a guess | The formula can be wrong, and nobody should try it alone |
+| A forgotten exercise added two days later or more changes no suggestion | Weights from memory are often wrong |
+| Bringing a backup back only adds. A workout deleted on the phone comes back | Nobody should lose anything by opening an old file |
+| The backup ends with .txt and isn't locked with a password | Phones share .txt for sure, and a forgotten password would lose everything. It holds workouts, notes and settings, no health answers |
 | Final design choices are Claude's, after research | The owner's wish |
 
 ## Known problems
@@ -97,6 +103,7 @@ Nothing half-finished. These wait for a later step on purpose:
 - Measuring the bench with a real phone's tilt sensor, and scanning a shared code with a real camera.
 - The sound, the shaking and keeping the screen on: only that they don't break anything.
 - Any browser other than Chromium, so not Safari or Firefox.
+- Sending a backup to another app from a real phone, and opening the table in real Excel.
 - The Arabic, by a native speaker other than the owner.
 - The exercise movements, mistakes and muscle lists, by a trainer. The food lessons, by a dietitian or doctor.
 
@@ -108,7 +115,7 @@ npm run check
 npm run e2e
 ```
 
-- `check`: style, 434 rule tests, build. `e2e`: 59 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs both on every push that isn't on `main`.
+- `check`: style, 500 rule tests, build. `e2e`: 69 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs both on every push that isn't on `main`.
 - To look at the app: `npm run dev`, then open the address it prints.
 - The sketch: `cd docs/sketch && python3 build.py`, then open `index.html`. Its own checks are in `sketch/README.md`.
 - PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
@@ -122,9 +129,9 @@ npm run e2e
 | `src/data` | The phone database |
 | `src/stage` | The 3D drawing. `moves` has one movement per exercise, `lessons` one step for each sentence |
 | `src/i18n/ar` | Every Arabic word, and numbers with their words |
-| `src/features` | The screens: `setup`, `today`, `workout`, `finish`, `plan`, `share`, `library`, `lesson`, `learn`, `account` |
+| `src/features` | The screens: `setup`, `today`, `workout`, `finish`, `plan`, `share`, `library`, `lesson`, `learn`, `progress`, `past`, `account` (with backup) |
 | `src/ui` | Shared pieces, icons, colours (`styles/base.css`) |
-| `src/platform` | Sound, shaking, keeping the screen on |
+| `src/platform` | Sound, shaking, keeping the screen on, sharing, files |
 | `src/app` | Which screen is open, and fresh data for all of them |
 | `tests/unit`, `tests/e2e` | Rule tests, and journeys in a real browser. `tests/unit/measures` checks every lesson sentence against the model |
 
@@ -139,7 +146,8 @@ npm run e2e
 
 - **Code and docs:** GitHub holds everything. A second copy is a `git clone` of the repo.
 - **Old app's data:** it has an export and an import in the app. It will not be moved to the new app.
-- **New app, planned:** export everything to one file, and import checks it before merging. The signing key needs a copy outside GitHub.
+- **New app:** account, "نسخة احتياطية", "احفظ نسخة" saves `training-log-<date>.txt`. To bring it back: the same page, "استرجع نسخة". On a new phone: "عندي نسخة احتياطية" under the first question. The file format is in `src/domain/backup.ts`, its checks in `check.ts`. If the format ever changes, raise `FORMAT` and keep reading the old one.
+- **Signing key (step 7):** needs a copy outside GitHub.
 
 ## Accounts and keys (places only)
 
@@ -153,7 +161,7 @@ npm run e2e
 
 ## Places the app writes to
 
-The old app keeps its data in the browser's storage for the website, and in its Firebase project. Nothing has been installed on the owner's PC by this project. The new app keeps everything in the browser's storage under the name `training-log` (IndexedDB). Clearing the browser's data for the site deletes it, and there is no backup until step 5.
+The old app keeps its data in the browser's storage for the website, and in its Firebase project. Nothing has been installed on the owner's PC by this project. The new app keeps everything in the browser's storage under the name `training-log` (IndexedDB). Clearing the browser's data for the site deletes it, so a backup file matters until sync exists (step 6). Backups and tables go only where the person saves them, usually Downloads, and are safe to delete.
 
 ## Check later
 

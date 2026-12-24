@@ -75,7 +75,7 @@ export const Setup = ({ step }: { step: number }) => {
           ))}</div>
         )}
       </main>
-      {q === 'experience' && !mine && !own && !known ? <div className="foot"><button type="button" className="text" onClick={() => setOwn(true)}>{t.setup.own}</button></div> : null}
+      {q === 'experience' && !mine && !own && !known ? <div className="foot two"><button type="button" className="text" onClick={() => setOwn(true)}>{t.setup.own}</button><button type="button" className="text" onClick={() => go({ at: 'restore' })}>{t.backup.have}</button></div> : null}
       {q === 'days' ? <div className="foot"><button type="button" className="go" onClick={() => say({ days: answers.days ?? 3 })}>{t.setup.next}</button></div> : null}
     </>
   )

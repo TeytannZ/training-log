@@ -275,6 +275,25 @@ What the app does:
 4. It asks which workout it was, never the weights. Suggestions use only weights written during training.
 5. Preventing it matters more than repairing it: every set is saved at once, an open workout closes itself, and an optional reminder is off by default.
 
+## 13. Showing progress
+
+| What we know | How sure | Source |
+|---|---|---|
+| People who watch their progress reach their goals more often. The effect is bigger when it is written down. | Strong (138 studies), but mostly about weight, smoking, food and blood pressure, not lifting | [100] summary |
+| Seeing or guessing the most you could lift once works best from a set of about 5. Above 10 repetitions it gets poor. | One study of 70 people, on two machines | [101] summary |
+| About 10 sets a week per muscle is a common target. Fewer still help. | See section 1 | [8] summary |
+
+We found no study of how much a normal person's weights jump from one week to the next, so the app never calls a small drop a loss.
+
+What the app does. The limits are **(my call)**:
+1. **The sentence starts from the day the weight was found.** The light first days, when the app looks for the right weight, would make progress look bigger than it is. It looks back one year at most.
+2. **A day's weight is the one used in most of its sets**, so one hard try or one light set changes nothing. The same weight with more repetitions counts as progress too. Without weights, the best set counts. On a helping machine, less help is progress.
+3. **Never a minus.** If the weight didn't rise, the app says what it is now and how it grows.
+4. First shown: an exercise done in the last four weeks that went up, big exercises before small ones. The person can choose any other.
+5. **The most you could lift once is called a guess**, comes only from sets of 10 or fewer, is rounded to whole kilos and says not to try it alone. Formula: weight × (1 + repetitions ÷ 30).
+6. **Sets a week** is the average of the last four weeks, or of the weeks since the first workout. It gives no grade.
+7. A forgotten exercise added two days later or more is kept in the record, but no suggestion and no chart uses its weight.
+
 ## Sources
 
 1. [Two or four sessions, same weekly volume](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8766679/)
@@ -376,3 +395,5 @@ What the app does:
 97. [Squat technique, expert commentary](https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/) (abstract)
 98. [Push-ups or a light bench press, 18 men, 8 weeks, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5812864/) and [harder push-ups or bench press, 2018](https://pubmed.ncbi.nlm.nih.gov/29466268/) (abstract)
 99. [Squats with or without weight, 6 weeks, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10439966/) (abstract)
+100. [Does watching your progress help you reach a goal? Harkin and others, 2016](https://eprints.whiterose.ac.uk/91437/) (summary)
+101. [Guessing one repetition from several, Reynolds and others, 2006](https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf) (summary)

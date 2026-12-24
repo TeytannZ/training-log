@@ -86,7 +86,7 @@ Four tabs, always with words: **اليوم (Today), جدولي (My schedule), ت
 
 **Learn.** 21 questions in 7 numbered rounds of 3. The screen always shows which rounds are done, and the button promises new questions. No question repeats until all are used. After the last round it offers the ones you got wrong. Each one says "your turn, choose an answer" and waits: the button stays grey until something is chosen, the choice can be changed, and "I don't know" is always there. Then it says right or wrong, with one picture and two sentences. A round ends with three things to remember. Four topics can also be opened one by one: food, supplements, muscles, rest. "How do we know?" shows how sure we are and who paid when it matters. No counting, no targets, no goal weight. Rules, evidence and the lesson list are in `LEARN.md`.
 
-**My progress.** One sentence ("Your bench went up 10 kilos in two months"), one chart, and the days trained this month. Sets per muscle and personal bests are one tap deeper. Every past workout can be opened and corrected.
+**My progress.** One sentence ("Your bench went up 10 kilos in two months"), one chart, and the days trained this month. Any other exercise can be chosen. Best numbers, sets for each part of the body and past workouts are one tap deeper. Every past workout can be opened, corrected or deleted. How progress is measured is in `TRAINING.md`, section 13.
 
 **Account.** People waiting for approval (owner only), your gym's equipment, offer the lesson the first time (on or off), watch the intro again, backup, language, light or dark, kg or lb, digits (123 or ١٢٣), Android download, sign out, delete my account.
 
@@ -203,7 +203,10 @@ Rule: screens never talk to Firebase directly, and `domain` depends on nothing. 
 - An unfinished workout stays on the device where it was started. **(my call)**
 - Deleting marks a record as deleted, so it does not come back from another device.
 - Signing out warns about unsent changes, then clears the phone. One account's data can never reach another account.
-- **Backup:** export everything to one file and import it. Imports are fully checked first and merged, never replaced blindly. Workouts also export as CSV for spreadsheets.
+- **Backup:** one text file, `training-log-<date>.txt`, saved on the device or sent elsewhere. It ends with .txt because browsers share that kind for sure [27]. An open workout is closed in the file, and deleted ones stay out.
+- **Bringing a backup back:** the whole file is checked first, and anything strange refuses all of it. The app shows how many workouts are new, then adds them in one step, all or nothing. It never deletes. If both have the same workout, the later change stays. A workout deleted on the phone comes back. Schedule and settings come from the file only on a phone where nobody trained yet. A new phone offers it before the questions.
+- **CSV for spreadsheets:** one line for each set. A name can't turn into a formula [28].
+- **Asking the browser to keep the data:** done once a workout is finished. Browsers may say no, and Safari can delete a website's data after seven days without a visit unless it is on the home screen [29]. So the backup matters.
 
 ### Low upkeep
 
@@ -353,3 +356,6 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 24. [Icon missing on Xiaomi phones, user reports](https://xiaomi.eu/community/threads/chromes-add-to-home-screen-feature-does-not-work.44616/)
 25. [Safe website updates, Chrome developers](https://developer.chrome.com/docs/workbox/handling-service-worker-updates)
 26. [Why "online" can't be trusted, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine)
+27. [Sharing files from a website, web.dev](https://web.dev/articles/web-share) (summary)
+28. [Formulas hidden in CSV files, OWASP](https://owasp.org/www-community/attacks/CSV_Injection) (summary)
+29. [When browsers delete data, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) (summary)

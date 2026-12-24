@@ -10,7 +10,8 @@ import { canLog } from '../domain/today'
 import { blank } from '../domain/edit'
 import type { Shared } from '../domain/share'
 import type { Day, Exercise, Plan, TemplateId, Time, Workout } from '../domain/types'
-import { db, type Settings } from './db'
+import type { Settings } from '../domain/records'
+import { db } from './db'
 
 export interface Loaded extends AppData {
   offerLesson: boolean
@@ -18,6 +19,7 @@ export interface Loaded extends AppData {
   notes: Readonly<Record<string, string>>
   answers: Answers
   look: 'light' | 'dark' | null
+  backedUp: Time | null
   /** Our exercises and the person's own */
   all: Catalogue
   /** Removed own exercises: still in old workouts, not in the lists */
@@ -34,7 +36,7 @@ export const load = async (): Promise<Loaded | null> => {
   const own = await db.own.toArray()
   const all = own.length > 0 ? { ...EXERCISES, ...Object.fromEntries(own.map((o) => [o.id, o.exercise])) } : EXERCISES
   const workouts = (await db.workouts.toArray()).filter((w) => !w.deleted)
-  return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson, seen: me.seen ?? [], notes: me.notes ?? {}, answers: me.answers ?? {}, look: me.look ?? null, all, removed: own.filter((o) => o.removed).map((o) => o.id) }
+  return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson, seen: me.seen ?? [], notes: me.notes ?? {}, answers: me.answers ?? {}, look: me.look ?? null, backedUp: me.backedUp ?? null, all, removed: own.filter((o) => o.removed).map((o) => o.id) }
 }
 const loaded = async (): Promise<Loaded> => {
   const d = await load()

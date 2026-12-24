@@ -1,8 +1,9 @@
-// Settings. People, backup and signing out come with steps 5 and 6 of the spec.
+// Settings. People and signing out come with step 6 of the spec.
 import { useState } from 'react'
-import { keep, useData } from '../../app/live'
+import { keep, useData, useNow } from '../../app/live'
 import { back, go } from '../../app/route'
 import { setMissing, setPreferences, type Preferences } from '../../data/store'
+import { dayOf, daysBetween } from '../../domain/days'
 import { EXERCISES } from '../../content/exercises'
 import { t } from '../../i18n'
 import { useWords } from '../../ui/catalogue'
@@ -12,7 +13,8 @@ import { Bar, Sheet, Switch } from '../../ui/parts'
 const a = t.account
 const LOOKS = ['auto', 'light', 'dark'] as const
 export const Account = () => {
-  const { offerLesson, look, firstWeekday, person } = useData()
+  const { offerLesson, look, firstWeekday, person, backedUp } = useData()
+  const today = dayOf(useNow(60_000))
   const [open, setOpen] = useState<'look' | 'week' | null>(null)
   const close = (): void => setOpen(null)
   const set = (x: Preferences): void => { keep(setPreferences(x, Date.now())); close() }
@@ -26,6 +28,7 @@ export const Account = () => {
           <Switch on={offerLesson} title={a.lesson} line={a.lessonLine} onChange={(on) => set({ offerLesson: on })} />
           {row(a.firstDay, t.num.WEEKDAYS[firstWeekday]!, () => setOpen('week'))}
           {row(a.look, a.looks[look ?? 'auto'], () => setOpen('look'))}
+          {row(t.backup.title, t.backup.last(backedUp === null ? null : daysBetween(dayOf(backedUp), today)), () => go({ at: 'backup' }))}
           {row(a.again, a.againLine, () => go({ at: 'setup', id: '1' }))}
           {row(a.film, '', () => go({ at: 'setup' }))}
         </div>

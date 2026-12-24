@@ -24,6 +24,19 @@ export const sets = (n: number): string => count(n, SETS)
 export const seconds = (n: number): string => count(n, SECONDS)
 export const times = (minutes: number): string => count(minutes, MINUTES)
 
+// After a verb, "you gained ..." and "you trained ...", two forms change
+const GAINED_REPS: Forms = ['# تكرار', 'تكراراً واحداً', 'تكرارين', '# تكرارات', '# تكراراً', '# تكرار']
+const GAINED_SECONDS: Forms = ['# ثانية', 'ثانية واحدة', 'ثانيتين', '# ثوانٍ', '# ثانية', '# ثانية']
+const TRAINED_DAYS: Forms = ['# يوم', 'يوماً واحداً', 'يومين', '# أيام', '# يوماً', '# يوم']
+const IN_DAYS: Forms = ['# يوم', 'يوم واحد', 'يومين', '# أيام', '# يوماً', '# يوم']
+const IN_WEEKS: Forms = ['# أسبوع', 'أسبوع', 'أسبوعين', '# أسابيع', '# أسبوعاً', '# أسبوع']
+const IN_MONTHS: Forms = ['# شهر', 'شهر', 'شهرين', '# أشهر', '# شهراً', '# شهر']
+export const gained = (n: number, kind: Kind): string => count(n, kind === 'timed' ? GAINED_SECONDS : GAINED_REPS)
+export const trainedDays = (n: number): string => count(n, TRAINED_DAYS)
+/** After "خلال" */
+export const during = (d: number): string =>
+  d < 7 ? count(d, IN_DAYS) : d < 60 ? count(Math.round(d / 7), IN_WEEKS) : d < 345 ? count(Math.round(d / 30.4), IN_MONTHS) : 'سنة'
+
 /** Under a big number: "2" then "تكرار" */
 const under = (n: number, f: Forms): string => (n <= 2 ? f[0].replace('# ', '') : word(n, f))
 export const repsWord = (n: number, kind: Kind): string => under(n, kind === 'timed' ? SECONDS : REPS)
@@ -45,6 +58,16 @@ const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي�
 export const date = (day: Day): { weekday: string; day: number; month: string } => ({
   weekday: WEEKDAYS[weekday(day)]!, day: Number(day.slice(8)), month: MONTHS[Number(day.slice(5, 7)) - 1]!,
 })
+
+/** "20 ديسمبر", with the year only when it is another one */
+export const dayMonth = (day: Day, today: Day): string => {
+  const d = date(day)
+  return [d.day, d.month, ...(day.slice(0, 4) === today.slice(0, 4) ? [] : [day.slice(0, 4)])].join(' ')
+}
+export const monthYear = (day: Day): string => `${date(day).month} ${day.slice(0, 4)}`
+/** "60 كيلو، 8 تكرارات" */
+export const oneSet = (load: Grams, n: number, kind: Kind): string =>
+  [...(kind === 'weight' || kind === 'assisted' ? [kilos(load)] : []), (kind === 'timed' ? seconds : reps)(n)].join('، ')
 
 /** "3 مجموعات، 10 تكرارات، 60 كيلو" */
 export const setsDone = (log: readonly SetRecord[], kind: Kind): string => {

@@ -4,7 +4,7 @@ import { hasWeight } from '../../src/domain/weight'
 import { TEMPLATES } from '../../src/domain/plans'
 import { MOVES } from '../../src/stage/moves/index.js'
 import { MUS } from '../../src/stage/muscles.js'
-import { ago, clock, date, reps, sets, setsDone, soon, times, weight } from '../../src/i18n/ar/numbers'
+import { ago, clock, date, during, gained, reps, sets, setsDone, soon, times, weight } from '../../src/i18n/ar/numbers'
 import { EXERCISE_WORDS, MUSCLE_NAMES, WORKOUT_NAMES } from '../../src/i18n/ar/names'
 
 describe('Arabic numbers', () => {
@@ -22,6 +22,11 @@ describe('Arabic numbers', () => {
     expect(setsDone([s(20, 10), s(20, 10)], 'weight')).toBe('مجموعتان، 10 تكرارات، 20 كيلو')
     expect(setsDone([s(20, 10), s(25, 8)], 'weight')).toBe('مجموعتان، 10 ثم 8، 25 كيلو')
     expect(setsDone([s(0, 12)], 'body')).toBe('مجموعة واحدة، 12 تكراراً')
+  })
+  test.each([[1, 'يوم واحد'], [2, 'يومين'], [5, '5 أيام'], [7, 'أسبوع'], [16, 'أسبوعين'], [37, '5 أسابيع'], [61, 'شهرين'], [100, '3 أشهر'], [334, '11 شهراً'], [365, 'سنة']])('during %i days', (n, t) => expect(during(n)).toBe(t))
+  test('what was gained', () => {
+    expect([1, 2, 3, 11].map((n) => gained(n, 'body'))).toEqual(['تكراراً واحداً', 'تكرارين', '3 تكرارات', '11 تكراراً'])
+    expect([2, 25].map((n) => gained(n, 'timed'))).toEqual(['ثانيتين', '25 ثانية'])
   })
   test('minutes', () => expect(times(40)).toBe('40 دقيقة'))
 })

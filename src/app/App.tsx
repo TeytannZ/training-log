@@ -26,6 +26,14 @@ const Received = lazy(() => import('../features/share/Received').then((m) => ({ 
 const Account = lazy(() => import('../features/account/Account').then((m) => ({ default: m.Account })))
 const Gym = lazy(() => import('../features/account/Account').then((m) => ({ default: m.Gym })))
 
+const Progress = lazy(() => import('../features/progress/Progress').then((m) => ({ default: m.Progress })))
+const Bests = lazy(() => import('../features/progress/Bests').then((m) => ({ default: m.Bests })))
+const Sets = lazy(() => import('../features/progress/Sets').then((m) => ({ default: m.Sets })))
+const Past = lazy(() => import('../features/past/Past').then((m) => ({ default: m.Past })))
+const Record = lazy(() => import('../features/past/Record').then((m) => ({ default: m.Record })))
+const Backup = lazy(() => import('../features/account/Backup').then((m) => ({ default: m.Backup })))
+const Restore = lazy(() => import('../features/account/Restore').then((m) => ({ default: m.Restore })))
+
 const Tabs = ({ now }: { now: Tab }) => (
   <nav className="tabs">
     {TABS.map((tab) => (
@@ -54,7 +62,13 @@ const Screen = ({ route: { at, id } }: { route: Route }) => {
     case 'learn': return <><Learn /><Tabs now={at} /></>
     case 'today': return <><Today /><Tabs now={at} /></>
     case 'plan': return <><Plan /><Tabs now={at} /></>
-    default: return <><main><div className="message"><h1>{t.tabs[at]}</h1><p className="soft">{t.soonHere}</p></div></main><Tabs now={at} /></>
+    case 'progress': return <><Progress id={id} /><Tabs now={at} /></>
+    case 'bests': return <Bests />
+    case 'sets': return <Sets />
+    case 'past': return <Past />
+    case 'record': return <Record key={id} id={id ?? ''} />
+    case 'backup': return <Backup />
+    case 'restore': return <Restore done={id === 'done'} />
   }
 }
 /** The colours the person chose. Without a choice the phone decides */
@@ -66,7 +80,7 @@ export const Trouble = ({ text }: { text: string }) => (
   <div className="app"><main><div className="message"><h1>{t.error.title}</h1><p>{text}</p></div></main>
     <div className="foot"><button type="button" className="go" onClick={() => location.reload()}>{t.error.again}</button></div></div>
 )
-const NewPhone = ({ route: { at, id } }: { route: Route }) => (at === 'get' && id ? <Received text={id} fresh /> : <Setup step={at === 'setup' ? Number(id) || 0 : 0} />)
+const NewPhone = ({ route: { at, id } }: { route: Route }) => (at === 'restore' ? <Restore done={false} /> : at === 'get' && id ? <Received text={id} fresh /> : <Setup step={at === 'setup' ? Number(id) || 0 : 0} />)
 export const App = () => {
   const route = useRoute()
   const { data, failed } = useLoaded()
