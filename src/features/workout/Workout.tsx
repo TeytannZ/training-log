@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react'
 import { keep, useData } from '../../app/live'
 import { go } from '../../app/route'
-import { EXERCISES } from '../../content/exercises'
 import { change, load } from '../../data/store'
 import { current, finish, finishSet, finishWarmup, changeWeight, sessionsOf } from '../../domain/session'
 import { shouldAsk } from '../../domain/suggest'
@@ -10,6 +9,7 @@ import type { Item, Workout as Record } from '../../domain/types'
 import { WARMUP_REPS } from '../../domain/warmup'
 import { hasWeight, snap } from '../../domain/weight'
 import { t } from '../../i18n'
+import { useAll, useWords } from '../../ui/catalogue'
 import { allowSound, keepAwake } from '../../platform/alert'
 import { Icon } from '../../ui/icons'
 import { NumberSheet, Pips, Sheet, Stepper } from '../../ui/parts'
@@ -39,11 +39,12 @@ export const Workout = () => {
 
 type Open = 'menu' | 'machine' | 'muscles' | 'weight' | 'fix' | null
 const Playing = ({ w, item }: { w: Record; item: Item }) => {
+  const all = useAll()
   const { workouts } = useData()
   const [open, setOpen] = useState<Open>(null)
-  const e = EXERCISES[item.exercise]!
-  const words = t.exercise(e.id)
-  const muscles = musclesOf([e.id], EXERCISES)
+  const e = all[item.exercise]!
+  const words = useWords()(e.id)
+  const muscles = musclesOf([e.id], all)
   const known = !shouldAsk(e, sessionsOf(e.id, workouts), w.day)
   const advice = relation(e, item, known)
   const close = (): void => setOpen(null)
@@ -91,7 +92,7 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
           ? <button type="button" className="go" onClick={() => act(finishWarmup)}>{t.workout.warmupDone}</button>
           : <>
               {workouts.length === 1 && n === 0 && w.at === 0 ? <p className="soft center">{t.workout.tapAfter}</p> : null}
-              <button type="button" className="go" onClick={() => { allowSound(); act((x, now) => (current(x).exercise === e.id && current(x).log.length === n && !x.rest ? finishSet(x, EXERCISES, now) : x)) }}>{t.workout.finished(n + 1)}</button>
+              <button type="button" className="go" onClick={() => { allowSound(); act((x, now) => (current(x).exercise === e.id && current(x).log.length === n && !x.rest ? finishSet(x, all, now) : x)) }}>{t.workout.finished(n + 1)}</button>
             </>}
       </div>
       {open === 'menu' ? <MenuSheet w={w} act={act} onClose={close} onSwap={() => setOpen('machine')} onFix={() => setOpen('fix')} onEnd={() => act(finish)} /> : null}

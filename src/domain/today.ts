@@ -47,7 +47,8 @@ export const whatNow = (plan: Scheme, all: readonly Past[], today: Day, firstWee
   const rested = (w: Scheme['workouts'][number]): number =>
     past.findLast((p) => p.key === w.key)?.ago ?? past.findLast((p) => !known.has(p.key) && share(p.groups, w.groups))?.ago ?? Infinity
   // The later one wins a tie on the same day only by plan order
-  const next = plan.workouts.reduce((a, b) => (rested(b) > rested(a) ? b : a))
+  // A schedule made by hand can still be empty
+  const next = plan.workouts.reduce<Scheme['workouts'][number]>((a, b) => (a.key === '' || rested(b) > rested(a) ? b : a), { key: '', groups: [] })
   const last = past.at(-1)
   const thisWeek = weekOf(today, firstWeekday)[0]!
   const done = new Set(past.filter((p) => p.day >= thisWeek).map((p) => p.day)).size

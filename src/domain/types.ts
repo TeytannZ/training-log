@@ -38,6 +38,8 @@ export interface Exercise {
   steady: readonly Muscle[]
   /** What to do instead, best first */
   instead: readonly string[]
+  /** Added by the person. like: whose movement is drawn */
+  own?: { name: string; like: string | null }
 }
 
 export interface SetRecord {
@@ -93,10 +95,12 @@ export interface Workout {
 }
 
 export interface PlanItem { exercise: string; sets: number }
-export interface PlanWorkout { key: string; items: PlanItem[] }
+/** name: only when the person chose one */
+export interface PlanWorkout { key: string; name?: string; items: PlanItem[] }
 export interface Plan {
   id: string
-  template: TemplateId
+  /** own: the week is not one of ours */
+  template: TemplateId | 'own'
   /** Seven days from the first day of the week. null is rest */
   week: (string | null)[]
   workouts: PlanWorkout[]

@@ -3,14 +3,23 @@
 import { EXERCISES, SLOTS } from '../content/exercises'
 import { dayOf } from '../domain/days'
 import { home, logByHand, pastOf, replaceInPlan, startToday, type AppData, type Choice } from '../domain/home'
-import { buildPlan, type Person } from '../domain/plans'
+import { buildPlan, substitutes, type Catalogue, type Person } from '../domain/plans'
 import { closeForgotten, counts, current, reopen, replace, sessionsOf } from '../domain/session'
 import { canLog } from '../domain/today'
-import type { Day, TemplateId, Time, Workout } from '../domain/types'
+import { blank } from '../domain/edit'
+import type { Shared } from '../domain/share'
+import type { Day, Exercise, Plan, TemplateId, Time, Workout } from '../domain/types'
 import { db, type Settings } from './db'
 
-export interface Loaded extends AppData { offerLesson: boolean }
-const TABLES = [db.workouts, db.plans, db.settings]
+export interface Loaded extends AppData {
+  offerLesson: boolean
+  look: 'light' | 'dark' | null
+  /** Our exercises and the person's own */
+  all: Catalogue
+  /** Removed own exercises: still in old workouts, not in the lists */
+  removed: readonly string[]
+}
+const TABLES = [db.workouts, db.plans, db.settings, db.own]
 const newId = (): string => crypto.randomUUID()
 
 /** null: a new phone. The first questions come first */
@@ -18,19 +27,22 @@ export const load = async (): Promise<Loaded | null> => {
   const me = await db.settings.get('me')
   const plan = me && (await db.plans.get(me.plan))
   if (!me || !plan) return null
+  const own = await db.own.toArray()
+  const all = own.length > 0 ? { ...EXERCISES, ...Object.fromEntries(own.map((o) => [o.id, o.exercise])) } : EXERCISES
   const workouts = (await db.workouts.toArray()).filter((w) => !w.deleted)
-  return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson }
+  return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson, look: me.look ?? null, all, removed: own.filter((o) => o.removed).map((o) => o.id) }
 }
 const loaded = async (): Promise<Loaded> => {
   const d = await load()
   if (!d) throw new Error('There is no schedule yet')
   return d
 }
-/** A new schedule from the answers. Weights, history, missing machines and settings stay */
-export const setUp = (person: Person, template: TemplateId, now: Time): Promise<void> => db.transaction('rw', TABLES, async () => {
+/** Another schedule: one of ours, an empty one of their own, or one that was shared. Weights, history, missing machines and settings stay */
+export const setUp = (person: Person, from: TemplateId | 'own' | Shared, now: Time): Promise<void> => db.transaction('rw', TABLES, async () => {
   const me = await db.settings.get('me')
   const who = { ...person, missing: me?.person.missing ?? [], learned: me?.person.learned ?? [] }
-  const plan = buildPlan(template, who, EXERCISES, SLOTS, now, newId())
+  const plan = typeof from === 'object' ? from.plan : from === 'own' ? blank(newId(), now) : buildPlan(from, who, EXERCISES, SLOTS, now, newId())
+  if (typeof from === 'object') await db.own.bulkPut(from.own.map((exercise) => ({ id: exercise.id, exercise, changed: now })))
   await db.plans.add(plan)
   await db.settings.put({ key: 'me', firstWeekday: 0, offerLesson: true, ...me, person: who, plan: plan.id, choice: null, changed: now })
 })
@@ -51,10 +63,10 @@ export const choose = (choice: Omit<Choice, 'day'>, now: Time): Promise<void> =>
 /** Starts today's workout, or gives the one that is already there */
 export const begin = (now: Time): Promise<string> => db.transaction('rw', TABLES, async () => {
   const d = await loaded()
-  const h = home(d, EXERCISES, now)
+  const h = home(d, d.all, now)
   const there = h.active ?? h.today
   if (there) return there.id
-  const w = startToday(d, EXERCISES, now, newId())
+  const w = startToday(d, d.all, now, newId())
   await db.workouts.add(w)
   await settings((s) => ({ choice: s.choice && { ...s.choice, warmupEnds: 0 } }), now)
   return w.id
@@ -69,7 +81,7 @@ export const goOn = (id: string, now: Time): Promise<void> => change(id, (w) => 
 /** Writes a day that was trained but not logged. null when that day can't take one */
 export const logDay = (day: Day, key: string, now: Time): Promise<string | null> => db.transaction('rw', TABLES, async () => {
   const d = await loaded()
-  if (!canLog(pastOf(d.workouts, EXERCISES), day, dayOf(now), d.firstWeekday)) return null
+  if (!canLog(pastOf(d.workouts, d.all), day, dayOf(now), d.firstWeekday)) return null
   const w = logByHand(newId(), day, key, now)
   await db.workouts.add(w)
   return w.id
@@ -80,8 +92,39 @@ export const replaceNow = (id: string, fresh: string, forGood: boolean, now: Tim
   const w = d.workouts.find((x) => x.id === id)
   if (!w) return
   const old = current(w).exercise
-  await db.workouts.put(replace(w, fresh, EXERCISES, sessionsOf(fresh, d.workouts), now))
+  await db.workouts.put(replace(w, fresh, d.all, sessionsOf(fresh, d.workouts), now))
   if (!forGood) return
   await db.plans.put(replaceInPlan(d.plan, old, fresh, now))
   await settings((s) => ({ person: { ...s.person, missing: [...new Set([...s.person.missing, old])] } }), now)
+})
+
+export interface Preferences { offerLesson?: boolean; look?: Settings['look']; firstWeekday?: number }
+export const setPreferences = (fresh: Preferences, now: Time): Promise<void> => settings(() => fresh, now)
+/** Back to an earlier schedule */
+export const switchPlan = (id: string, now: Time): Promise<void> => settings(() => ({ plan: id, choice: null }), now)
+export const changePlan = (how: (p: Plan) => Plan, now: Time): Promise<void> => db.transaction('rw', TABLES, async () => {
+  const plan = await db.plans.get((await db.settings.get('me'))!.plan)
+  if (plan) await db.plans.put(how(plan))
+  await settings((s) => ({ choice: s.choice && { day: s.choice.day } }), now)
+})
+/** The gym has it, or not. If it is in the schedule, the best substitute takes its place */
+export const setMissing = (id: string, missing: boolean, now: Time): Promise<void> => db.transaction('rw', TABLES, async () => {
+  const d = await loaded()
+  const rest = d.person.missing.filter((x) => x !== id)
+  const person = { ...d.person, missing: missing ? [...rest, id] : rest }
+  await settings(() => ({ person }), now)
+  const fresh = missing && substitutes(id, person, d.all, [])[0]
+  if (fresh) await db.plans.put(replaceInPlan(d.plan, id, fresh, now))
+})
+/** They learned this lift with a trainer, so it may be suggested */
+export const setLearned = (id: string, learned: boolean, now: Time): Promise<void> => settings((s) => {
+  const rest = s.person.learned.filter((x) => x !== id)
+  return { person: { ...s.person, learned: learned ? [...rest, id] : rest } }
+}, now)
+export const saveOwn = (exercise: Exercise, now: Time): Promise<void> => db.own.put({ id: exercise.id, exercise, changed: now }).then(() => {})
+/** It leaves every workout of the schedule. What was done with it stays */
+export const removeOwn = (id: string, now: Time): Promise<void> => db.transaction('rw', TABLES, async () => {
+  const own = await db.own.get(id)
+  if (own) await db.own.put({ ...own, removed: true, changed: now })
+  await changePlan((p) => ({ ...p, changed: now, workouts: p.workouts.map((w) => ({ ...w, items: w.items.filter((i) => i.exercise !== id) })) }), now)
 })

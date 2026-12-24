@@ -1,0 +1,53 @@
+// Settings. People, backup and signing out come with steps 5 and 6 of the spec.
+import { useState } from 'react'
+import { keep, useData } from '../../app/live'
+import { back, go } from '../../app/route'
+import { setMissing, setPreferences, type Preferences } from '../../data/store'
+import { EXERCISES } from '../../content/exercises'
+import { t } from '../../i18n'
+import { useWords } from '../../ui/catalogue'
+import { Icon } from '../../ui/icons'
+import { Bar, Sheet, Switch } from '../../ui/parts'
+
+const a = t.account
+const LOOKS = ['auto', 'light', 'dark'] as const
+export const Account = () => {
+  const { offerLesson, look, firstWeekday, person } = useData()
+  const [open, setOpen] = useState<'look' | 'week' | null>(null)
+  const close = (): void => setOpen(null)
+  const set = (x: Preferences): void => { keep(setPreferences(x, Date.now())); close() }
+  const row = (name: string, line: string, tap: () => void) => <button type="button" className="row" onClick={tap}><span><b>{name}</b><small>{line}</small></span><Icon name="next" /></button>
+  return (
+    <>
+      <Bar title={a.title} onBack={() => back({ at: 'today' })} />
+      <main>
+        <div className="rows">
+          {person.place === 'gym' ? row(a.gym, person.missing.length > 0 ? a.gymMissing(person.missing.length) : a.gymLine, () => go({ at: 'gym' })) : null}
+          <Switch on={offerLesson} title={a.lesson} line={a.lessonLine} onChange={(on) => set({ offerLesson: on })} />
+          {row(a.firstDay, t.num.WEEKDAYS[firstWeekday]!, () => setOpen('week'))}
+          {row(a.look, a.looks[look ?? 'auto'], () => setOpen('look'))}
+          {row(a.again, a.againLine, () => go({ at: 'setup', id: '1' }))}
+          {row(a.film, '', () => go({ at: 'setup' }))}
+        </div>
+        <p className="soft center push" style={{ paddingTop: 16 }}>{a.saved}</p>
+      </main>
+      {open === 'look' ? <Sheet title={a.look} onClose={close}>{LOOKS.map((x) => <button key={x} type="button" className="option" aria-pressed={x === (look ?? 'auto')} onClick={() => set({ look: x === 'auto' ? undefined : x })}>{a.looks[x]}</button>)}</Sheet> : null}
+      {open === 'week' ? <Sheet title={a.firstDay} onClose={close}>{t.num.WEEKDAYS.map((x, i) => <button key={x} type="button" className="option" aria-pressed={i === firstWeekday} onClick={() => set({ firstWeekday: i })}>{x}</button>)}</Sheet> : null}
+    </>
+  )
+}
+/** Machines the gym doesn't have. Switching one off puts a substitute in the schedule */
+export const Gym = () => {
+  const { person } = useData()
+  const words = useWords()
+  const machines = Object.values(EXERCISES).filter((e) => e.places.length === 1 && e.places[0] === 'gym')
+  return (
+    <>
+      <Bar title={a.gym} onBack={() => back({ at: 'account' })} />
+      <main>
+        <p className="soft">{a.gymAsk}</p>
+        <div className="rows">{machines.map((e) => <Switch key={e.id} on={!person.missing.includes(e.id)} title={words(e.id).name} line={words(e.id).sign ?? ''} onChange={(on) => keep(setMissing(e.id, !on, Date.now()))} />)}</div>
+      </main>
+    </>
+  )
+}

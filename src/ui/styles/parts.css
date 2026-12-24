@@ -15,7 +15,7 @@
 
 .row { display: flex; align-items: center; gap: 14px; padding: 9px 0; width: 100%; text-align: start; border-radius: 0; min-height: 62px; line-height: 1.5; }
 .rows > * + *, .row + .row { border-top: 1px solid var(--line); }
-.row > span:not(.thumb) { flex: 1; }
+.row > span:not(.thumb, .tag) { flex: 1; }
 .row b { font-weight: 600; display: block; }
 .row small { font-size: 0.9375rem; display: block; color: var(--soft); }
 .row > .ic { width: 20px; height: 20px; color: var(--soft); }

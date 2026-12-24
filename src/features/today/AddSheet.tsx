@@ -1,37 +1,41 @@
 // Something that was done today and not written down. It joins today's workout, it is not a second one.
 import { useState } from 'react'
 import { keep, useData } from '../../app/live'
-import { EXERCISES } from '../../content/exercises'
 import { change } from '../../data/store'
 import { musclesOf } from '../../domain/home'
 import { addForgotten, sessionsOf } from '../../domain/session'
 import type { Workout } from '../../domain/types'
 import { hasWeight } from '../../domain/weight'
 import { t } from '../../i18n'
+import { useAll, useWords } from '../../ui/catalogue'
 import { Sheet, Stepper } from '../../ui/parts'
 import { Thumb } from '../../ui/pictures'
 
 interface Props { workout: Workout; onClose: () => void; onDone: (text: string, undo: () => void) => void }
 export const AddSheet = ({ workout, onClose, onDone }: Props) => {
+  const { removed } = useData()
+  const all = useAll()
+  const words = useWords()
   const [id, setId] = useState<string | null>(null)
   if (id) return <HowMuch key={id} id={id} workout={workout} onBack={() => setId(null)} onClose={onClose} onDone={onDone} />
   const did = workout.items.filter((i) => i.log.length > 0).map((i) => i.exercise)
   return (
     <Sheet key="list" title={t.today.whatElse} onClose={onClose} foot={<button type="button" className="text" onClick={onClose}>{t.back}</button>}>
-      {Object.keys(EXERCISES).filter((x) => !did.includes(x)).map((x) => (
-        <button key={x} type="button" className="row" onClick={() => setId(x)}><Thumb move={x} /><span><b>{t.exercise(x).name}</b><small>{t.muscles(musclesOf([x], EXERCISES)[0])}</small></span></button>
+      {Object.keys(all).filter((x) => !did.includes(x) && !removed.includes(x)).map((x) => (
+        <button key={x} type="button" className="row" onClick={() => setId(x)}><Thumb move={x} /><span><b>{words(x).name}</b><small>{t.muscles(musclesOf([x], all)[0])}</small></span></button>
       ))}
     </Sheet>
   )
 }
 const HowMuch = ({ id, workout, onBack, onClose, onDone }: Props & { id: string; onBack: () => void }) => {
-  const e = EXERCISES[id]!
+  const all = useAll()
+  const e = all[id]!
   const last = sessionsOf(id, useData().workouts).at(-1)?.sets.at(-1)
   const [sets, setSets] = useState(e.sets)
   const [weight, setWeight] = useState(last?.weight ?? e.min)
   const [count, setCount] = useState(last?.count ?? Math.round((e.range[0] + e.range[1]) / 2))
   const by = e.kind === 'timed' ? 5 : 1
-  const words = t.exercise(id)
+  const words = useWords()(id)
   const save = async (): Promise<void> => {
     const before = workout.items
     await change(workout.id, (w) => addForgotten(w, id, sets, weight, count, Date.now()))

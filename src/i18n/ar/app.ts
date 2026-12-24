@@ -5,6 +5,7 @@ import type { Fit } from '../../domain/plans'
 import type { Relation } from '../../features/workout/advice'
 import { EXERCISE_WORDS, MUSCLE_NAMES, SCHEDULES, SHORT_WORKOUTS, WORKOUT_NAMES } from './names'
 import * as n from './numbers'
+import { ACCOUNT, LIBRARY, PLAN, SHARE } from './plan'
 
 export interface TodayFacts { mode: Mode; name: string; last: string | null; gap: number; next: string; inDays: number; minutes: number; careful: boolean }
 
@@ -19,7 +20,8 @@ const today = (f: TodayFacts): { tag: string; title: string; say: string } => {
     case 'full': return { tag: 'زيادة، وليس واجباً', title: f.name, say: 'أنهيت كل تمارين هذا الأسبوع. ارتح إن أردت.' }
     case 'rest': return { tag: 'اليوم', title: 'راحة', say: `مرّنت نفس العضلات ${n.ago(f.gap)}، فدعها ترتاح. ${next}` }
     case 'lazy': return { tag: 'اليوم', title: 'راحة', say: `ارتح جيداً. تمرينك ينتظرك متى رجعت: ${f.next}.` }
-    case 'done': return { tag: 'اليوم', title: 'أنهيت تمرينك', say: next }
+    case 'empty': return { tag: 'جدولك الخاص', title: 'اختر تمارينك', say: 'جدولك ما زال فارغاً. أضف إليه أول تمرين.' }
+    case 'done': return { tag: 'اليوم', title: 'أنهيت تمرينك', say: f.next ? next : '' }
     case 'go': return {
       tag: plan, title: f.name,
       say: f.careful ? `مرّنت نفس العضلات ${n.ago(f.gap)}. خفّف إن أحسست بالتعب.` : `آخر مرة: ${f.last}، ${n.ago(f.gap)}.`,
@@ -64,13 +66,13 @@ export const ar = {
   workoutShort: (key: string) => SHORT_WORKOUTS[key] ?? key,
   tabs: { today: 'اليوم', plan: 'جدولي', learn: 'تعلّم', progress: 'تقدّمي' },
   soonHere: 'نبني هذه الصفحة الآن.',
-  back: 'رجوع', close: 'إغلاق', undo: 'تراجع', save: 'حفظ', done: 'تم', account: 'حسابي',
+  back: 'رجوع', close: 'إغلاق', undo: 'تراجع', save: 'حفظ', done: 'تم',
   less: 'أقل', more: 'أكثر', kg: 'كيلو', kgEach: 'كيلو لكل يد', options: 'خيارات',
   front: 'من الأمام', behind: 'من الخلف',
   works: 'تعمل أكثر', helps: 'تساعد', steadies: 'تثبّت جسمك',
   error: { title: 'حدثت مشكلة', text: 'تمارينك محفوظة على هاتفك. أعد فتح التطبيق.', again: 'أعد الفتح', noSpace: 'لم نستطع الحفظ على هاتفك. قد تكون الذاكرة ممتلئة، أو أنك في وضع التصفح الخفي.' },
   schedules: SCHEDULES,
-  plan: { now: 'جدولك الآن' },
+  plan: PLAN, account: ACCOUNT, library: LIBRARY, share: SHARE,
   setup: {
     film: ['ابدأ خفيفاً', 'تعلّم الحركة الصحيحة', 'ثم زد الوزن شيئاً فشيئاً'], filmSkip: 'تخطَّ', name: 'تمرينك خطوة بخطوة', begin: 'هيا نبدأ',
     progress: (at: number, all: number) => `السؤال ${at} من ${all}`, next: 'التالي', why: 'لماذا؟',
@@ -89,13 +91,13 @@ export const ar = {
     whyMany: { title: 'هل 6 أيام أفضل من 3؟', text: [
       'قارن باحثون بينهما بنفس كمية التمرين، فكانت النتيجة متقاربة.', 'اختر أياماً أكثر إذا كنت تحب النادي، أو تريد تمريناً أقصر.',
       'ونترك لك يوم راحة واحداً على الأقل. هذه نصيحة شائعة، وليست قاعدة علمية.'] },
-    try: 'جرّبه أسبوعين، وغيّره متى أردت.', others: 'اعرض جداول أخرى', take: 'ابدأ بهذا الجدول', best: 'الأنسب لك', much: 'كثير عليك الآن', choose: 'اختر جدولاً',
+    try: 'جرّبه أسبوعين، وغيّره متى أردت.', others: 'اعرض جداول أخرى', take: 'ابدأ بهذا الجدول', best: 'الأنسب لك', much: 'كثير عليك الآن', choose: 'اختر جدولاً', own: 'عندي جدول جاهز',
   },
   today: {
     facts: today,
     count: (done: number, goal: number, training: boolean) =>
       !training ? `${done} من ${goal} هذا الأسبوع` : done >= goal ? `أنهيت ${done} من ${goal} هذا الأسبوع` : `التمرين ${done + 1} من ${goal} هذا الأسبوع`,
-    start: 'ابدأ التمرين', goOn: 'أكمل التمرين', change: 'غيّر تمرين اليوم',
+    fillPlan: 'أضف تمارينك', start: 'ابدأ التمرين', goOn: 'أكمل التمرين', change: 'غيّر تمرين اليوم',
     notLogged: 'تمرّنت ولم أسجّل', notLoggedAsk: 'تمرّنت ولم تسجّل؟', anyway: 'أريد أن أتمرّن اليوم',
     addForgotten: 'أضف تمريناً نسيته', finishRest: 'أكمل ما بقي من تمرينك', whyOnce: 'لماذا لا أتمرّن مرة ثانية اليوم؟',
     list: 'تمرين اليوم', showList: 'اعرض تمارين اليوم', warmup: 'الإحماء', warmupLine: '5 دقائق مشي، ثم وزن خفيف',

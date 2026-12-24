@@ -2,6 +2,8 @@ import type { Muscle, TemplateId } from '../../domain/types'
 
 export interface ExerciseWords {
   name: string
+  /** Other names people use, for the search */
+  also?: string
   /** What is written on it in the gym */
   sign?: string
   /** The weight is for one hand */
@@ -33,11 +35,14 @@ export const MUSCLE_NAMES: Readonly<Record<Muscle, string>> = {
   forearm: 'الساعد', abs: 'البطن', obliques: 'جانبا البطن', serratus: 'جانب الصدر', quads: 'مقدمة الفخذ', hamstrings: 'خلف الفخذ',
   glutes: 'المؤخرة', innerThigh: 'داخل الفخذ', calves: 'خلف الساق',
 }
+/** a, b, c: workouts of a schedule made by hand */
+const OWN_NUMBERS = Object.fromEntries([...'abcdefg'].map((k, i) => [k, String(i + 1)]))
 export const WORKOUT_NAMES: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(Object.entries(OWN_NUMBERS).map(([k, n]) => [k, `تمرين ${n}`])),
   full: 'جسم كامل', upper: 'علوي', lower: 'سفلي', push: 'دفع', pull: 'سحب', legs: 'أرجل',
 }
 /** Short enough for a small circle */
-export const SHORT_WORKOUTS: Readonly<Record<string, string>> = { ...WORKOUT_NAMES, full: 'كامل' }
+export const SHORT_WORKOUTS: Readonly<Record<string, string>> = { ...WORKOUT_NAMES, full: 'كامل', ...OWN_NUMBERS }
 /** The ready schedules: what is in them, how many days, and one honest sentence */
 export const SCHEDULES: Readonly<Record<TemplateId, { name: string; days: string; why: string }>> = {
   full1: { name: 'جسم كامل', days: 'يوم واحد', why: 'أفضل بكثير من لا شيء.' },

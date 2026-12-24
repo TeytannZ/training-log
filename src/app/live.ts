@@ -1,5 +1,6 @@
 import { liveQuery } from 'dexie'
 import { createContext, use, useEffect, useState } from 'react'
+import { t } from '../i18n'
 import { load, prepare, type Loaded } from '../data/store'
 
 const NOT_SAVED = 'not-saved'
@@ -41,4 +42,10 @@ export const useNow = (every: number): number => {
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick) }
   }, [every])
   return now
+}
+
+/** The name a person gave to a workout, or its usual one */
+export const useWorkoutName = (): ((key: string) => string) => {
+  const { plan } = useData()
+  return (key) => plan.workouts.find((w) => w.key === key)?.name ?? t.workoutName(key)
 }

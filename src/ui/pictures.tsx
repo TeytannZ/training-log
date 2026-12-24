@@ -1,9 +1,11 @@
 // The 3D pictures. They load after the words, and without 3D the screen still works: it shows a simple sign instead.
 import { useEffect, useRef, useState } from 'react'
-import { EXERCISES } from '../content/exercises'
 import { musclesOf, type Muscles } from '../domain/home'
+import { pictureOf } from '../domain/own'
+import type { Catalogue } from '../domain/plans'
 import { t } from '../i18n'
 import type { MoveId, Scene } from '../stage/player'
+import { useAll } from './catalogue'
 import { Icon } from './icons'
 
 type Player = typeof import('../stage/player')
@@ -37,17 +39,20 @@ const Canvas = ({ paint, none }: { paint: Paint; none?: () => void }) => {
   }, [])
   return no3d ? <Icon name="today" /> : <canvas ref={ref} aria-hidden="true" />
 }
-/** What works in an exercise. Equipment alone has none */
-const sceneOf = (move: string, as?: Scene['as']): Scene => ({
-  move: move as MoveId, ...(EXERCISES[move] ? { muscles: musclesOf([move], EXERCISES) } : {}), ...(as ? { as } : {}),
-})
+/** What works in an exercise. Equipment alone has none. An own exercise without a picture gives null */
+const sceneOf = (all: Catalogue, id: string, as?: Scene['as']): Scene | null => {
+  const move = pictureOf(all[id], id) as MoveId | null
+  return move && { move, ...(all[id] ? { muscles: musclesOf([id], all) } : {}), ...(as ? { as } : {}) }
+}
 
-export const Moving = ({ move, className = '', today = false }: { move: string; className?: string; today?: boolean }) => (
-  <div className={`picture ${className}`}><Canvas key={move} paint={(p, c) => p.play(c, sceneOf(move, today ? 'today' : undefined))} /></div>
-)
-export const Thumb = ({ move }: { move: string }) => (
-  <span className={`thumb ${move === 'treadmill' ? 'warm' : ''}`}><Canvas key={move} paint={(p, c) => p.still(c, sceneOf(move, 'thumb'))} /></span>
-)
+export const Moving = ({ move, className = '', today = false }: { move: string; className?: string; today?: boolean }) => {
+  const scene = sceneOf(useAll(), move, today ? 'today' : undefined)
+  return <div className={`picture ${className}`}>{scene ? <Canvas key={move} paint={(p, c) => p.play(c, scene)} /> : <Icon name="today" />}</div>
+}
+export const Thumb = ({ move }: { move: string }) => {
+  const scene = sceneOf(useAll(), move, 'thumb')
+  return <span className={`thumb ${move === 'treadmill' ? 'warm' : ''}`}>{scene ? <Canvas key={move} paint={(p, c) => p.still(c, scene)} /> : <Icon name="today" />}</span>
+}
 
 export const Film = ({ onPart }: { onPart: (part: number) => void }) => <Canvas paint={(p, c) => p.film(c, onPart)} none={() => onPart(3)} />
 
@@ -58,7 +63,7 @@ export const MuscleWords = ({ muscles, levels = 3 }: { muscles: Muscles; levels?
   </div>
 )
 export const MuscleMap = ({ exercises, short = false }: { exercises: readonly string[]; short?: boolean }) => {
-  const muscles = musclesOf(exercises, EXERCISES)
+  const muscles = musclesOf(exercises, useAll())
   const label = LEVELS.flatMap(([, name], i) => (muscles[i]!.length > 0 ? [`${name}: ${t.muscles(muscles[i]!)}`] : [])).join('. ')
   return (
     <div className={`picture card muscle-map ${short ? 'short' : ''}`} role="img" aria-label={label}>

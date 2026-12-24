@@ -1,12 +1,17 @@
 // A new phone: a short film, four or five questions, then one suggested schedule. Nothing is saved before the schedule is chosen.
-import { useEffect, useState, type ReactNode } from 'react'
-import { go } from '../../app/route'
+import { use, useEffect, useState, type ReactNode } from 'react'
+import { Data, keep } from '../../app/live'
+import { back as goBack, go } from '../../app/route'
+import { EXERCISES } from '../../content/exercises'
+import { setUp } from '../../data/store'
 import { dayFit } from '../../domain/plans'
-import { questionsFor, type Answers, type Question } from '../../domain/setup'
+import { personFrom, questionsFor, type Answers, type Question } from '../../domain/setup'
+import type { Shared } from '../../domain/share'
 import { t } from '../../i18n'
 import { Icon } from '../../ui/icons'
 import { Sheet } from '../../ui/parts'
 import { Moving } from '../../ui/pictures'
+import { given } from './given'
 import { Intro } from './Intro'
 import { Suggestion } from './Suggestion'
 
@@ -16,22 +21,34 @@ const PICTURES: Partial<Record<Question, string>> = { experience: 'barbell', rec
 export const Setup = ({ step }: { step: number }) => {
   const [answers, setAnswers] = useState<Partial<Answers>>({})
   const [sick, setSick] = useState(false)
-  const all = questionsFor(answers.experience)
+  const [own, setOwn] = useState(false)
+  const back = <button type="button" aria-label={t.back} onClick={() => goBack({ at: 'today' })}><Icon name="back" /></button>
+  const known = use(Data)
+  const mine = given.get()
+  const all = questionsFor(answers.experience, mine !== null || own)
+  const next = (): void => go({ at: 'setup', id: String(step + 1) })
+  const full: Answers = { experience: 0, slow: false, days: 3, place: 'gym', ...answers }
+  // Someone who already has a schedule needs no suggestion
+  const finish = (): void => {
+    const ready = mine ?? (own ? 'own' : null)
+    if (!ready) { next(); return }
+    given.set(null)
+    const person = personFrom(ready === 'own' ? full : { ...full, place: placeOf(ready) })
+    keep(setUp(person, ready, Date.now()).then(() => go({ at: ready === 'own' ? 'edit' : 'plan' }, true)))
+  }
   // A reload forgets the answers, so it begins with the first question again
   const lost = step > 1 && answers.experience === undefined
-  useEffect(() => { if (lost) go({ at: 'setup', step: 1 }, true) }, [lost])
-  const next = (): void => go({ at: 'setup', step: step + 1 })
-  if (step < 1) return <Intro onEnd={() => go({ at: 'setup', step: 1 }, true)} />
+  useEffect(() => { if (lost) go({ at: 'setup', id: '1' }, true) }, [lost])
+  if (step < 1) return <Intro onEnd={() => (known ? goBack({ at: 'account' }) : go({ at: 'setup', id: '1' }, true))} />
   if (lost) return null
-  const back = <button type="button" aria-label={t.back} onClick={() => history.back()}><Icon name="back" /></button>
-  if (step > all.length + 1) return <Suggestion answers={answers as Answers} back={back} />
+  if (step > all.length + 1) return <Suggestion answers={full} back={back} />
   if (step === all.length + 1) {
-    if (!sick) return <Suggestion answers={answers as Answers} back={back} />
+    if (!sick) return <Suggestion answers={full} back={back} />
     return (
       <>
         <header className="bar">{back}<span /><span /></header>
         <main><h1>{t.setup.doctor.title}</h1><p style={{ marginTop: 10 }}>{t.setup.doctor.text}</p></main>
-        <div className="foot"><button type="button" className="go quiet" onClick={next}>{t.setup.doctor.go}</button></div>
+        <div className="foot"><button type="button" className="go quiet" onClick={finish}>{t.setup.doctor.go}</button></div>
       </>
     )
   }
@@ -41,7 +58,7 @@ export const Setup = ({ step }: { step: number }) => {
   return (
     <>
       <header className="bar">
-        {step > 1 ? back : <span />}
+        {step > 1 || known ? back : <span />}
         <div className="line" role="img" aria-label={t.setup.progress(step, all.length)}><i style={{ width: `${(step / all.length) * 100}%` }} /></div><span />
       </header>
       <main key={q}>
@@ -53,16 +70,21 @@ export const Setup = ({ step }: { step: number }) => {
               if (q === 'experience') say({ experience: i as Answers['experience'] })
               else if (q === 'recovery') say({ slow: i === 1 })
               else if (q === 'place') say({ place: PLACES[i]! })
-              else { setSick(i === 1); next() }
+              else if (i === 1) { setSick(true); next() } else { setSick(false); finish() }
             }}>{text}</button>
           ))}</div>
         )}
       </main>
+      {q === 'experience' && !mine && !own && !known ? <div className="foot"><button type="button" className="text" onClick={() => setOwn(true)}>{t.setup.own}</button></div> : null}
       {q === 'days' ? <div className="foot"><button type="button" className="go" onClick={() => say({ days: answers.days ?? 3 })}>{t.setup.next}</button></div> : null}
     </>
   )
 }
 
+const placeOf = ({ plan }: Shared): Answers['place'] => {
+  const used = plan.workouts.flatMap((w) => w.items.flatMap((i) => EXERCISES[i.exercise] ?? []))
+  return PLACES.findLast((p) => used.every((e) => e.places.includes(p))) ?? 'gym'
+}
 const Health = (): ReactNode => (
   <>
     <h1 style={{ marginTop: 8 }}>{t.setup.health.ask}</h1><p className="soft">{t.setup.health.note}</p>

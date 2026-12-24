@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Finish } from '../features/finish/Finish'
 import { Today } from '../features/today/Today'
 import { t } from '../i18n'
+import { AllExercises } from '../ui/catalogue'
 import { Icon } from '../ui/icons'
 import { Data, useLoaded } from './live'
 import { go, TABS, useRoute, type Route, type Tab } from './route'
@@ -9,6 +10,16 @@ import { go, TABS, useRoute, type Route, type Tab } from './route'
 const Setup = lazy(() => import('../features/setup/Setup').then((m) => ({ default: m.Setup })))
 const Warmup = lazy(() => import('../features/workout/Warmup').then((m) => ({ default: m.Warmup })))
 const Workout = lazy(() => import('../features/workout/Workout').then((m) => ({ default: m.Workout })))
+const Plan = lazy(() => import('../features/plan/Plan').then((m) => ({ default: m.Plan })))
+const Editor = lazy(() => import('../features/plan/Editor').then((m) => ({ default: m.Editor })))
+const WorkoutEditor = lazy(() => import('../features/plan/WorkoutEditor').then((m) => ({ default: m.WorkoutEditor })))
+const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })))
+const ExercisePage = lazy(() => import('../features/library/ExercisePage').then((m) => ({ default: m.ExercisePage })))
+const OwnForm = lazy(() => import('../features/library/OwnForm').then((m) => ({ default: m.OwnForm })))
+const Share = lazy(() => import('../features/share/Share').then((m) => ({ default: m.Share })))
+const Received = lazy(() => import('../features/share/Received').then((m) => ({ default: m.Received })))
+const Account = lazy(() => import('../features/account/Account').then((m) => ({ default: m.Account })))
+const Gym = lazy(() => import('../features/account/Account').then((m) => ({ default: m.Gym })))
 
 const Tabs = ({ now }: { now: Tab }) => (
   <nav className="tabs">
@@ -17,24 +28,43 @@ const Tabs = ({ now }: { now: Tab }) => (
     ))}
   </nav>
 )
-const Screen = ({ route }: { route: Route }) => {
-  if (route.at === 'warmup') return <Warmup />
-  if (route.at === 'workout') return <Workout />
-  if (route.at === 'finish') return <Finish key={route.id} id={route.id} />
-  const tab = route.at === 'setup' ? 'today' : route.at
-  return <>{tab === 'today' ? <Today /> : <main><div className="message"><h1>{t.tabs[tab]}</h1><p className="soft">{t.soonHere}</p></div></main>}<Tabs now={tab} /></>
+const Screen = ({ route: { at, id } }: { route: Route }) => {
+  switch (at) {
+    case 'warmup': return <Warmup />
+    case 'workout': return <Workout />
+    case 'finish': return id ? <Finish key={id} id={id} /> : <Today />
+    case 'setup': return <Setup step={Number(id) || 0} />
+    case 'edit': return id ? <WorkoutEditor key={id} id={id} /> : <Editor />
+    case 'library': return <Library key={id} id={id} />
+    case 'exercise': return <ExercisePage key={id} id={id ?? ''} />
+    case 'own': return <OwnForm key={id} id={id} />
+    case 'share': return <Share />
+    case 'get': return <Received key={id} text={id ?? ''} />
+    case 'account': return <Account />
+    case 'gym': return <Gym />
+    case 'today': return <><Today /><Tabs now={at} /></>
+    case 'plan': return <><Plan /><Tabs now={at} /></>
+    default: return <><main><div className="message"><h1>{t.tabs[at]}</h1><p className="soft">{t.soonHere}</p></div></main><Tabs now={at} /></>
+  }
 }
+/** The colours the person chose. Without a choice the phone decides */
+const useLook = (look: 'light' | 'dark' | null | undefined): void => useEffect(() => {
+  if (look) document.documentElement.dataset.theme = look
+  else delete document.documentElement.dataset.theme
+}, [look])
 export const Trouble = ({ text }: { text: string }) => (
   <div className="app"><main><div className="message"><h1>{t.error.title}</h1><p>{text}</p></div></main>
     <div className="foot"><button type="button" className="go" onClick={() => location.reload()}>{t.error.again}</button></div></div>
 )
+const NewPhone = ({ route: { at, id } }: { route: Route }) => (at === 'get' && id ? <Received text={id} fresh /> : <Setup step={at === 'setup' ? Number(id) || 0 : 0} />)
 export const App = () => {
   const route = useRoute()
   const { data, failed } = useLoaded()
+  useLook(data?.look)
   if (failed) return <Trouble text={t.error.noSpace} />
   return (
     <div className="app">
-      <Suspense>{data ? <Data value={data}><Screen route={route} /></Data> : data === null ? <Setup step={route.at === 'setup' ? route.step : 0} /> : null}</Suspense>
+      <Suspense>{data ? <Data value={data}><AllExercises value={data.all}><Screen route={route} /></AllExercises></Data> : data === null ? <NewPhone route={route} /> : null}</Suspense>
     </div>
   )
 }

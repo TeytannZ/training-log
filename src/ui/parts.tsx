@@ -18,6 +18,13 @@ export const Sheet = ({ title, children, foot, onClose }: { title: string; child
   )
 }
 
+export const Bar = ({ title, onBack, after }: { title: string; onBack?: () => void; after?: ReactNode }) => (
+  <header className="bar">{onBack ? <button type="button" aria-label={t.back} onClick={onBack}><Icon name="back" /></button> : <span />}<span>{title}</span>{after ?? <span />}</header>
+)
+export const Switch = ({ on, title, line, onChange }: { on: boolean; title: string; line: string; onChange: (on: boolean) => void }) => (
+  <button type="button" role="switch" aria-checked={on} className="row switch" onClick={() => onChange(!on)}><span><b>{title}</b><small>{line}</small></span><i /></button>
+)
+
 interface StepProps { value: string; unit: string; less: string; more: string; onLess: () => void; onMore: () => void; onType?: () => void; typeLabel?: string; tone?: string }
 export const Stepper = ({ value, unit, less, more, onLess, onMore, onType, typeLabel, tone = '' }: StepProps) => {
   const inside = <><strong><bdi>{value}</bdi></strong> <span>{unit}</span></>
@@ -58,6 +65,16 @@ export const NumberSheet = ({ title, start, onSave, onClose }: { title: string; 
       <form id="number" onSubmit={(e) => { e.preventDefault(); if (n !== null) onSave(n) }}>
         <input className="keypad-input" aria-label={title} inputMode="decimal" autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} ref={input} />
       </form>
+    </Sheet>
+  )
+}
+export const TextSheet = ({ title, start, most, onSave, onClose }: { title: string; start: string; most: number; onSave: (text: string) => void; onClose: () => void }) => {
+  const [text, setText] = useState(start)
+  const input = useRef<HTMLInputElement>(null)
+  useEffect(() => { input.current?.focus() }, [])
+  return (
+    <Sheet title={title} onClose={onClose} foot={<button type="submit" form="text" className="go">{t.save}</button>}>
+      <form id="text" className="field" onSubmit={(e) => { e.preventDefault(); onSave(text) }}><input aria-label={title} autoComplete="off" maxLength={most} value={text} onChange={(e) => setText(e.target.value)} ref={input} /></form>
     </Sheet>
   )
 }

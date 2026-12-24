@@ -1,18 +1,21 @@
 // The last set opens this at once: what was done, what comes next, and one button.
 import { useEffect, useState } from 'react'
-import { keep, useData, useNow } from '../../app/live'
+import { keep, useData, useNow, useWorkoutName } from '../../app/live'
 import { go } from '../../app/route'
-import { EXERCISES } from '../../content/exercises'
 import { change, remove } from '../../data/store'
 import { home, pastOf } from '../../domain/home'
 import { counts, resume } from '../../domain/session'
 import { t } from '../../i18n'
+import { useAll, useWords } from '../../ui/catalogue'
 import { Icon } from '../../ui/icons'
 import { Pips } from '../../ui/parts'
 import { MuscleMap, Thumb } from '../../ui/pictures'
 import { FixSheet } from '../workout/FixSheet'
 
 export const Finish = ({ id }: { id: string }) => {
+  const all = useAll()
+  const words = useWords()
+  const nameOf = useWorkoutName()
   const data = useData()
   const time = useNow(20_000)
   const [fix, setFix] = useState<number | null>(null)
@@ -31,8 +34,8 @@ export const Finish = ({ id }: { id: string }) => {
     )
   }
   const did = w.items.map((item, i) => ({ item, i })).filter(({ item }) => item.log.length > 0)
-  const { now, next } = home(data, EXERCISES, time)
-  const beginner = pastOf(data.workouts, EXERCISES).length <= 2
+  const { now, next } = home(data, all, time)
+  const beginner = pastOf(data.workouts, all).length <= 2
   return (
     <>
       {bar}
@@ -42,12 +45,12 @@ export const Finish = ({ id }: { id: string }) => {
         <div className="rows">
           {did.map(({ item, i }) => (
             <button key={item.exercise} type="button" className="row" onClick={() => setFix(i)}>
-              <Thumb move={item.exercise} /><span><b>{t.exercise(item.exercise).name}</b><small>{t.num.setsDone(item.log, EXERCISES[item.exercise]!.kind)}</small></span><Icon name="next" />
+              <Thumb move={item.exercise} /><span><b>{words(item.exercise).name}</b><small>{t.num.setsDone(item.log, all[item.exercise]!.kind)}</small></span><Icon name="next" />
             </button>
           ))}
         </div>
         <p className="soft center small">{t.finish.fix}</p>
-        <div className="after push"><div><Pips done={now.done} all={now.goal} /><b>{t.finish.week(now.done, now.goal)}</b></div><p>{t.finish.next(t.workoutName(next.key), next.inDays)}</p></div>
+        <div className="after push"><div><Pips done={now.done} all={now.goal} /><b>{t.finish.week(now.done, now.goal)}</b></div><p>{t.finish.next(nameOf(next.key), next.inDays)}</p></div>
         {beginner ? <p className="soft center small">{t.finish.sore}</p> : null}
       </main>
       <div className="foot"><button type="button" className="go" onClick={() => go({ at: 'today' }, true)}>{t.done}</button></div>

@@ -2,8 +2,10 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { Choice } from '../domain/home'
 import type { Person } from '../domain/plans'
-import type { Plan, Workout } from '../domain/types'
+import type { Exercise, Plan, Workout } from '../domain/types'
 
+/** An exercise that the person added. A removed one stays, because old workouts still show its name */
+export interface Own { id: string; exercise: Exercise; removed?: boolean; changed: number }
 export interface Settings {
   key: 'me'
   person: Person
@@ -13,15 +15,18 @@ export interface Settings {
   firstWeekday: number
   /** Offer "First time? See the movement" */
   offerLesson: boolean
+  look?: 'light' | 'dark' | undefined
   changed: number
 }
 class Phone extends Dexie {
   workouts!: EntityTable<Workout, 'id'>
   plans!: EntityTable<Plan, 'id'>
   settings!: EntityTable<Settings, 'key'>
+  own!: EntityTable<Own, 'id'>
   constructor() {
     super('training-log')
     this.version(1).stores({ workouts: 'id, day, changed', plans: 'id, changed', settings: 'key' })
+    this.version(2).stores({ own: 'id, changed' })
   }
 }
 export const db = new Phone()

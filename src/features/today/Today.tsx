@@ -1,12 +1,13 @@
 // The first screen: what comes today, why, and one button.
 import { useState } from 'react'
 import { go } from '../../app/route'
-import { keep, useData, useNow } from '../../app/live'
-import { EXERCISES } from '../../content/exercises'
+import { keep, useData, useNow, useWorkoutName } from '../../app/live'
 import { choose, goOn, remove } from '../../data/store'
 import { home, type Home } from '../../domain/home'
-import { minutes } from '../../domain/plans'
+import { minutes, type Catalogue } from '../../domain/plans'
 import { t } from '../../i18n'
+import { useAll } from '../../ui/catalogue'
+import { Icon } from '../../ui/icons'
 import { Pips, Said, Sheet } from '../../ui/parts'
 import { Moving, Thumb } from '../../ui/pictures'
 import { AddSheet } from './AddSheet'
@@ -16,20 +17,21 @@ import { LogSheet } from './LogSheet'
 import { WeekRow } from './WeekRow'
 
 type Open = 'change' | 'log' | 'list' | 'add' | 'once' | null
-const RESTING: readonly Home['mode'][] = ['rest', 'lazy', 'done']
+const RESTING: readonly Home['mode'][] = ['rest', 'lazy', 'done', 'empty']
 
-const factsOf = (h: Home) => t.today.facts({
-  mode: h.mode, name: t.workoutName(h.active?.key ?? h.key), last: h.now.last && t.workoutName(h.now.last), gap: h.now.gap ?? 0,
-  next: t.workoutName(h.next.key), inDays: h.next.inDays, minutes: minutes(h.items, EXERCISES), careful: h.sameAsYesterday,
+const factsOf = (h: Home, all: Catalogue, nameOf: (key: string) => string) => t.today.facts({
+  mode: h.mode, name: nameOf(h.active?.key ?? h.key), last: h.now.last && nameOf(h.now.last), gap: h.now.gap ?? 0,
+  next: nameOf(h.next.key), inDays: h.next.inDays, minutes: minutes(h.items, all), careful: h.sameAsYesterday,
 })
 
 export const Today = () => {
   const data = useData()
-  const h = home(data, EXERCISES, useNow(20_000))
+  const all = useAll()
+  const h = home(data, all, useNow(20_000))
   const [open, setOpen] = useState<Open>(null)
   const [note, setNote] = useState<{ text: string; undo: () => void } | null>(null)
   const close = (): void => setOpen(null)
-  const facts = factsOf(h)
+  const facts = factsOf(h, all, useWorkoutName())
   const training = !RESTING.includes(h.mode)
   const items = h.active?.items ?? h.items
   const picture = training ? (items[h.active?.at ?? 0]?.exercise ?? 'barbell') : 'barbell'
@@ -37,7 +39,7 @@ export const Today = () => {
 
   return (
     <>
-      <header className="bar wide on-stage"><span><b>{date.weekday}</b> <bdi>{date.day}</bdi> {date.month}</span></header>
+      <header className="bar wide on-stage"><span><b>{date.weekday}</b> <bdi>{date.day}</bdi> {date.month}</span><button type="button" aria-label={t.account.open} onClick={() => go({ at: 'account' })}><Icon name="account" /></button></header>
       <main>
         <div className="picture bleed today-stage">
           <Moving key={picture} move={picture} today className="cover" />
@@ -55,7 +57,7 @@ export const Today = () => {
           ? <button type="button" className="thumbs" aria-label={t.today.showList} onClick={() => setOpen('list')}><Thumb move="treadmill" />{items.map((i) => <Thumb key={i.exercise} move={i.exercise} />)}</button>
           : <WeekRow day={h.day} />}
       </main>
-      <Buttons h={h} open={setOpen} more={data.plan.workouts.length > 1} />
+      <Buttons h={h} open={setOpen} more={data.plan.workouts.filter((w) => w.items.length > 0).length > 1} />
       {open === 'change' ? <ChangeSheet h={h} onLog={() => setOpen('log')} onClose={close} /> : null}
       {open === 'list' ? <ListSheet items={items} onClose={close} /> : null}
       {open === 'log' ? <LogSheet today={h.day} onClose={close} onDone={(text, id) => { close(); setNote({ text, undo: () => keep(remove(id, Date.now())) }) }} /> : null}
@@ -80,6 +82,7 @@ const Buttons = ({ h, open, more }: { h: Home; open: (o: Open) => void; more: bo
       </div>
     )
   }
+  if (h.mode === 'empty') return <div className="foot"><button type="button" className="go" onClick={() => go({ at: 'edit' })}>{t.today.fillPlan}</button></div>
   if (h.mode === 'rest' || h.mode === 'lazy') {
     return (
       <div className="foot">

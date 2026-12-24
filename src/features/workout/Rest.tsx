@@ -2,12 +2,12 @@
 // When the time is over the screen waits, so the question is never missed while the phone is in a pocket.
 import { useEffect, useRef, useState } from 'react'
 import { keep, useData, useNow } from '../../app/live'
-import { EXERCISES } from '../../content/exercises'
 import { change } from '../../data/store'
 import { answer, correctLast, current, endRest, moreRest, sessionsOf, undo } from '../../domain/session'
 import { shouldAsk } from '../../domain/suggest'
 import type { Feel, Workout } from '../../domain/types'
 import { t } from '../../i18n'
+import { useAll, useWords } from '../../ui/catalogue'
 import { restIsOver } from '../../platform/alert'
 import { Stepper } from '../../ui/parts'
 import { Drain } from './Drain'
@@ -15,9 +15,11 @@ import { Drain } from './Drain'
 const FEELS: readonly Feel[] = ['heavy', 'right', 'light', 'veryLight']
 export const Rest = ({ w }: { w: Workout }) => {
   const { workouts } = useData()
+  const all = useAll()
+  const words = useWords()
   const now = useNow(250)
   const item = current(w)
-  const e = EXERCISES[item.exercise]!
+  const e = all[item.exercise]!
   const last = item.log.at(-1)!
   const complete = item.log.length >= item.sets
   // Decided once, when the rest begins, so the question can't disappear under the finger
@@ -41,19 +43,19 @@ export const Rest = ({ w }: { w: Workout }) => {
           after={<button type="button" className="on-drain" onClick={() => act((x, at) => moreRest(x, 30, at))}>{t.rest.more}</button>} />
         <div className="after-set">
           <p className="center question"><b>{e.kind === 'timed' ? t.rest.howLong : t.rest.how}</b></p>
-          <Stepper value={String(last.count)} unit={t.num.repsWord(last.count, e.kind)} less={t.less} more={t.more} onLess={() => act((x, at) => correctLast(x, EXERCISES, -by, at))} onMore={() => act((x, at) => correctLast(x, EXERCISES, by, at))} />
+          <Stepper value={String(last.count)} unit={t.num.repsWord(last.count, e.kind)} less={t.less} more={t.more} onLess={() => act((x, at) => correctLast(x, all, -by, at))} onMore={() => act((x, at) => correctLast(x, all, by, at))} />
           {ask ? (
             <div className="feel">
               <p id="feel"><b>{t.rest.feel}</b> {last.feel ? null : t.rest.feelWhy}</p>
               <div role="group" aria-labelledby="feel">
-                {FEELS.map((f) => <button key={f} type="button" aria-pressed={last.feel === f} onClick={() => act((x, at) => answer(x, EXERCISES, f, at))}>{t.rest.feels[f]}</button>)}
+                {FEELS.map((f) => <button key={f} type="button" aria-pressed={last.feel === f} onClick={() => act((x, at) => answer(x, all, f, at))}>{t.rest.feels[f]}</button>)}
               </div>
               <p className="good center next-weight" role="status">{last.feel ? (item.weight === last.weight ? t.rest.stay : t.rest.nextWeight(t.num.kilos(item.weight))) : null}</p>
             </div>
           ) : null}
         </div>
       </main>
-      <div className="foot"><button type="button" className={`go ${left ? '' : 'ready'}`} onClick={() => act(endRest)}>{complete ? t.rest.next(t.exercise(next.exercise).name) : t.rest.start(item.log.length + 1)}</button></div>
+      <div className="foot"><button type="button" className={`go ${left ? '' : 'ready'}`} onClick={() => act(endRest)}>{complete ? t.rest.next(words(next.exercise).name) : t.rest.start(item.log.length + 1)}</button></div>
     </>
   )
 }

@@ -4,12 +4,12 @@ import { keep } from '../../app/live'
 import { go } from '../../app/route'
 import { EXERCISES, SLOTS } from '../../content/exercises'
 import { setUp } from '../../data/store'
-import { buildPlan, optionsFor } from '../../domain/plans'
+import { buildPlan, optionsFor, TEMPLATES } from '../../domain/plans'
 import { personFrom, type Answers } from '../../domain/setup'
 import type { TemplateId } from '../../domain/types'
 import { t } from '../../i18n'
 import { Moving } from '../../ui/pictures'
-import { TemplateSheet, templateTag, TemplateWeek } from '../plan/templates'
+import { PlanWeek, TemplateSheet, templateTag } from '../plan/templates'
 
 export const Suggestion = ({ answers, back }: { answers: Answers; back: ReactNode }) => {
   const person = personFrom(answers)
@@ -26,7 +26,7 @@ export const Suggestion = ({ answers, back }: { answers: Answers; back: ReactNod
         <Moving key={first} move={first} className="bleed fill question-picture" />
         <p className="center" style={{ marginTop: 12, minHeight: 28 }}>{templateTag(template, answers.days > 1 ? best[0]! : null, person)}</p>
         <h1 className="center">{words.name}، {words.days}</h1>
-        <TemplateWeek template={template} firstWeekday={0} />
+        <PlanWeek week={TEMPLATES[template]} firstWeekday={0} />
         <p className="center">{words.why}</p><p className="center soft">{t.setup.try}</p>
       </main>
       <div className="foot">

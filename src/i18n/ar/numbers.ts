@@ -13,6 +13,10 @@ const REPS: Forms = ['# تكرار', 'تكرار واحد', 'تكراران', '#
 const SETS: Forms = ['# مجموعة', 'مجموعة واحدة', 'مجموعتان', '# مجموعات', '# مجموعة', '# مجموعة']
 const SECONDS: Forms = ['# ثانية', 'ثانية واحدة', 'ثانيتان', '# ثوانٍ', '# ثانية', '# ثانية']
 const MINUTES: Forms = ['# دقيقة', 'دقيقة واحدة', 'دقيقتان', '# دقائق', '# دقيقة', '# دقيقة']
+const DAYS: Forms = ['# يوم', 'يوم واحد', 'يومان', '# أيام', '# يوماً', '# يوم']
+const EXERCISES: Forms = ['بدون تمارين', 'تمرين واحد', 'تمرينان', '# تمارين', '# تمريناً', '# تمرين']
+export const days = (n: number): string => count(n, DAYS)
+export const exercises = (n: number): string => count(n, EXERCISES)
 export const reps = (n: number): string => count(n, REPS)
 export const sets = (n: number): string => count(n, SETS)
 export const seconds = (n: number): string => count(n, SECONDS)
@@ -27,11 +31,11 @@ export const weight = (g: Grams): string => String(Math.round(g / 10) / 100)
 export const kilos = (g: Grams): string => `${weight(g)} كيلو`
 export const clock = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
-const from = (days: number): string =>
-  days === 2 ? 'قبل يومين' : days <= 10 ? `قبل ${days} أيام` : days < 14 ? `قبل ${days} يوماً` : days < 21 ? 'قبل أسبوعين'
-    : days < 28 ? 'قبل 3 أسابيع' : days < 60 ? 'قبل شهر تقريباً' : 'قبل شهرين أو أكثر'
-export const ago = (days: number): string => (days <= 0 ? 'اليوم' : days === 1 ? 'أمس' : from(days))
-export const soon = (days: number): string => (days <= 0 ? 'اليوم' : days === 1 ? 'غداً' : 'بعد غد')
+const from = (d: number): string =>
+  d === 2 ? 'قبل يومين' : d <= 10 ? `قبل ${d} أيام` : d < 14 ? `قبل ${d} يوماً` : d < 21 ? 'قبل أسبوعين'
+    : d < 28 ? 'قبل 3 أسابيع' : d < 60 ? 'قبل شهر تقريباً' : 'قبل شهرين أو أكثر'
+export const ago = (d: number): string => (d <= 0 ? 'اليوم' : d === 1 ? 'أمس' : from(d))
+export const soon = (d: number): string => (d <= 0 ? 'اليوم' : d === 1 ? 'غداً' : 'بعد غد')
 
 export const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] as const
 export const SHORT_DAYS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'] as const
