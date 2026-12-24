@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { EXERCISES, SLOTS } from '../../src/content/exercises'
+import { hasWeight } from '../../src/domain/weight'
 import { TEMPLATES } from '../../src/domain/plans'
 import { MOVES } from '../../src/stage/moves/index.js'
 import { MUS } from '../../src/stage/muscles.js'
@@ -28,7 +29,7 @@ test('every exercise has a name, a movement, and a sign to look for in the gym',
   for (const id of Object.keys(EXERCISES)) {
     expect(EXERCISE_WORDS[id]?.name, id).toBeTruthy()
     expect(MOVES[id as keyof typeof MOVES], id).toBeTruthy()
-    if (EXERCISES[id]!.kind !== 'body') expect(EXERCISE_WORDS[id]?.sign, id).toBeTruthy()
+    if (hasWeight(EXERCISES[id]!)) expect(EXERCISE_WORDS[id]?.sign, id).toBeTruthy()
     if (EXERCISES[id]!.safety === 'helper') expect(EXERCISE_WORDS[id]?.help, id).toBeTruthy()
   }
 })

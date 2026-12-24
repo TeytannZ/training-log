@@ -27,6 +27,8 @@ export interface Ruler {
   bend: (at: string) => number
   /** Shoulder, hip and foot in one line: 180 */
   line: (at: string) => number
+  /** Shoulder, hip and knee in one line: 180 */
+  hipLine: (at: string) => number
   /** How far a joint travels between two positions */
   travel: (joint: string, a: string, b: string) => number
 }
@@ -56,6 +58,7 @@ export const ruler = (id: string): Ruler => {
     knee: (x) => deg(T[x]!.ulL, T[x]!.KL, T[x]!.footL),
     bend: (x) => Math.abs(P[x].sp.reduce((a: number, b: number) => a + b, 0)),
     line: (x) => deg(T[x]!.uaL, T[x]!.ulL, T[x]!.footL),
+    hipLine: (x) => deg(T[x]!.uaL, T[x]!.ulL, T[x]!.KL),
     travel: (j, a, b) => {
       let far = 0
       for (let i = 0; i <= 20; i++) far = Math.max(far, len(su((solve(mix(P[a], P[b], i / 20)).T as Pose)[j], T[a]![j])))

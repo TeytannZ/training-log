@@ -54,11 +54,13 @@ export const dayFit = (days: number, experience: Experience, slow: boolean): Fit
 }
 
 /** The suggested schedule first, then others worth comparing */
-export const optionsFor = (days: number, experience: Experience, slow: boolean): TemplateId[] => {
+export const optionsFor = (days: number, experience: Experience, slow: boolean, place: Place = 'gym'): TemplateId[] => {
   if (days <= 1) return ['full1', 'full2']
   if (days === 2) return ['full2', 'fullUpperLower']
   if (days === 3) return slow ? ['fullUpperLower', 'full3'] : ['full3', 'fullUpperLower']
   if (days === 4) return ['upperLower', 'fullUpperLower']
+  // a day that only pulls would have one exercise in it
+  if (place === 'none') return ['upperLower', 'fullUpperLower', 'full3']
   const many: TemplateId = days === 5 ? 'five' : 'pushPullLegs'
   if (slow) return ['upperLower', many, 'fullUpperLower']
   return experience ? [many, 'upperLower', 'fullUpperLower'] : [many, 'full3', 'upperLower']

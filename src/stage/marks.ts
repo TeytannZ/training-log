@@ -11,6 +11,7 @@ const DARK = '#0A2422'
 const LOOK: Readonly<Record<string, string>> = {
   bounce: 'hand', heavy: 'pelvis', shrug: 'ua', half: 'hand', lift: 'spB', lowback: 'pelvis', knees: 'K', lock: 'K', heels: 'foot', round: 'spB',
   swing: 'chest', arch: 'spA', elbowmove: 'E', sag: 'pelvis', far: 'hand', liftoff: 'pelvis',
+  behind: 'hand', hurry: 'foot', kneesbend: 'K', hipsdrop: 'pelvis', hipsup: 'pelvis', toohigh: 'spA', situp: 'chest', chestlift: 'chest',
 }
 interface Scene {
   x: CanvasRenderingContext2D

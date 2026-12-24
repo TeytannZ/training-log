@@ -5,8 +5,8 @@ Updated: 24 December 2026. This is the only status file. **After every finished 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
-- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 3 of 10 work on the branch.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** nothing. Say "continue" to start step 4.
+- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 4 of 10 work on the branch.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** nothing. Say "continue" to start step 5.
 
 ## Continue from a new Claude account
 
@@ -20,20 +20,19 @@ Updated: 24 December 2026. This is the only status file. **After every finished 
 - [x] Audit of the old app, research, `SPEC.md`, `TRAINING.md`, `LEARN.md`, `DESIGN.md`, clickable sketch version 10 (one look, light and dark)
 - [x] Step 1: new project, colours, right to left, the font inside the app, tests, automatic checks on GitHub
 - [x] Step 2: training rules with tests: next workout, weights, warm-up sets, plans for 1 to 6 days, missed and extra days, replacements
-- [x] Step 3: phone database, today, forgotten day from the calendar, change today, warm-up, workout, missing machine, rest, finish and correcting it. The 3D drawing with 16 exercises. It survives reloads, midnight, a full phone and no 3D
+- [x] Step 3: phone database, today, forgotten day from the calendar, change today, warm-up, workout, missing machine, rest, finish and correcting it. It survives reloads, midnight, a full phone and no 3D
+- [x] Step 4: the intro, the questions and one suggested schedule. My schedule, its editor, sharing by code or link, all exercises, own exercises, the account's basics. A 3D lesson for each of the 34 exercises, measured against its text. Learn, with 21 questions. Schedules for a gym, dumbbells, or no equipment. A seconds counter for the plank
 
 ## In progress
 
-Nothing half-finished. These parts of steps 1 to 3 wait for a later step on purpose:
+Nothing half-finished. These wait for a later step on purpose:
 
-- The app starts everyone on a beginner plan (whole body, 3 days, gym) until the questions exist (step 4).
-- "How do I do it?" lessons, and the pages My plan, Learn and Progress, show "we are building this page" (steps 4 and 5).
-- A note on an exercise, and marking a set as a warm-up, from the three dots menu (step 4).
+- The Progress tab shows "we are building this page", and there is no backup yet (step 5).
+- In the account: kg or pounds, kind of digits, people, sign-out (steps 5, 6 and 8).
 - The tab icon and installing the website as an app (step 7).
 
 ## Next, in order
 
-4. Intro, questions, plans, sharing, exercises, 3D guide, Learn
 5. Progress, backup
 6. Sign-in, approval, sync, security rules (the owner creates a new Firebase project from click-by-click steps)
 7. Android app, rest alarm, updates
@@ -73,20 +72,29 @@ Nothing half-finished. These parts of steps 1 to 3 wait for a later step on purp
 | A workout left open closes itself after 3 hours, and one that passes midnight stays on the day it began | One workout must never become two or block tomorrow |
 | Saved on the phone first (IndexedDB with Dexie). The screen shows a number only after it is saved | What people see is never lost. If saving fails, the app says so |
 | The new app writes its own small 3D code, no 3D library | 17 KB instead of several hundred, and the shape follows the owner's rule |
+| 34 exercises now, not 80 | Every one has a lesson measured against the model. They fill every schedule, and people can add their own. More can be added later |
+| Without equipment: never 5 or 6 days, and the app says the back and front of the arm are hard to train | Pulling needs something to pull. A day of only pulling would hold one exercise |
+| The plank has a counter, and the seconds really held are saved | Nobody can count seconds and hold at once. It rings at the goal but never stops the person |
+| A health answer "yes" says ask your doctor first, and never locks the app or saves the answer | It is private, and adults decide |
+| Shared schedules carry no weights. On a new phone they still ask experience and health | Weights differ between people |
+| Exercise codes in shared links are places in `src/content/codes.ts`: only add at the end | Otherwise old links open the wrong exercises |
+| Schedule edits save at once, with undo. A deleted own exercise stays in old workouts | Nothing to forget, nothing lost |
+| One note for each exercise holds the seat or bench level | One place to look |
+| In Learn, "I don't know" is never counted as a mistake | People stop answering when they feel tested |
 | Final design choices are Claude's, after research | The owner's wish |
 
 ## Known problems
 
 - The old live app has open problems. They will not be fixed there, because it will be replaced.
-- Training at home without any equipment has no plan yet. It comes in step 4 (one test is marked "todo" for it).
-- The app has 16 exercises. It needs about 80, each with its movement, mistakes and sources (step 4).
 - The old website left an offline helper (`sw.js`) in people's browsers. The new website must ship its own `sw.js` at the same address, or some people keep seeing the old app. Test this before publishing (steps 7 and 9).
-- Sources marked "summary" in the docs were only seen as search results. Each must be read before its text ships.
+- Sources marked "summary" or "abstract" in the docs were not read in full, because many sites block reading from here. Learn uses no fact that stands only on a "summary".
+- No study was found for the pike push-up, the two-dumbbell Romanian deadlift, or the best plank time. `TRAINING.md`, section 11 says so.
 
 ## What nobody tested
 
 - The 3D on a real phone: speed, heat and battery. Only a computer browser without a graphics card was used.
 - The new app and the sketch on any real phone, or by anyone new to the gym.
+- Measuring the bench with a real phone's tilt sensor, and scanning a shared code with a real camera.
 - The sound, the shaking and keeping the screen on: only that they don't break anything.
 - Any browser other than Chromium, so not Safari or Firefox.
 - The Arabic, by a native speaker other than the owner.
@@ -100,7 +108,7 @@ npm run check
 npm run e2e
 ```
 
-- `check`: style, 187 rule tests, build. `e2e`: 29 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs both on every push that isn't on `main`.
+- `check`: style, 434 rule tests, build. `e2e`: 59 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs both on every push that isn't on `main`.
 - To look at the app: `npm run dev`, then open the address it prints.
 - The sketch: `cd docs/sketch && python3 build.py`, then open `index.html`. Its own checks are in `sketch/README.md`.
 - PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
@@ -110,15 +118,15 @@ npm run e2e
 | Folder | What |
 |---|---|
 | `src/domain` | The training rules. Depends on nothing |
-| `src/content` | The exercises |
+| `src/content` | The exercises, their codes for sharing, the Learn questions |
 | `src/data` | The phone database |
-| `src/stage` | The 3D drawing. `moves` has one movement per exercise |
+| `src/stage` | The 3D drawing. `moves` has one movement per exercise, `lessons` one step for each sentence |
 | `src/i18n/ar` | Every Arabic word, and numbers with their words |
-| `src/features` | The screens: `today`, `workout`, `finish` |
+| `src/features` | The screens: `setup`, `today`, `workout`, `finish`, `plan`, `share`, `library`, `lesson`, `learn`, `account` |
 | `src/ui` | Shared pieces, icons, colours (`styles/base.css`) |
 | `src/platform` | Sound, shaking, keeping the screen on |
 | `src/app` | Which screen is open, and fresh data for all of them |
-| `tests/unit`, `tests/e2e` | Rule tests, and journeys in a real browser |
+| `tests/unit`, `tests/e2e` | Rule tests, and journeys in a real browser. `tests/unit/measures` checks every lesson sentence against the model |
 
 ## How to release and update
 
@@ -153,7 +161,7 @@ The old app keeps its data in the browser's storage for the website, and in its 
 |---|---|
 | January 2027 | Google's developer checks for Android apps begin. Read the current rules before building the Android file (links 9 and 10 in `SPEC.md`) |
 | Before step 6 | Firebase's free limits (link 11 in `SPEC.md`) |
-| Before step 4 | Read every "summary" source used in a lesson or an exercise |
+| Before release | Try again to read in full the sources marked "summary" or "abstract" |
 | When the new app is live and the owner agrees | Delete the old Firebase project and old branches |
 | Once a year | Does the app still install on new phones, and is everything still free? |
 

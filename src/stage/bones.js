@@ -109,9 +109,9 @@ export const solve = (P) => {
     Q['ll1' + s] = Q['ll2' + s] = kq
     T['ll1' + s] = T['ll2' + s] = l.E
     T['foot' + s] = l.W
-    Q['foot' + s] = qm(qa([0, 1, 0], (m ? -1 : 1) * (P.fy == null ? 8 : P.fy)), qa(X, -(P.fp || 0)))
+    Q['foot' + s] = qm(qa([0, 1, 0], (m ? -1 : 1) * (P.fy == null ? 8 : P.fy)), qa(X, -((m ? P.fpR : null) ?? P.fp ?? 0)))
     if (P.fl) Q['foot' + s] = qm(Q['foot' + s], qa([0, 0, 1], (m ? -1 : 1) * P.fl))
-    ch('toe' + s, 'foot' + s, qa(X, P.tp || 0))
+    ch('toe' + s, 'foot' + s, qa(X, (m ? P.tpR : null) ?? P.tp ?? 0))
     T['E' + s] = r.E
     T['K' + s] = l.E
   }

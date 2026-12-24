@@ -1,7 +1,7 @@
 // Opens the real app with made-up data only. The clock says Wednesday 23 December 2026, 18:00.
 import { expect, type Page } from '@playwright/test'
 import { EXERCISES, SLOTS } from '../../src/content/exercises.ts'
-import type { Workout } from '../../src/domain/types.ts'
+import type { Place, Workout } from '../../src/domain/types.ts'
 import { buildPlan } from '../../src/domain/plans.ts'
 import type { TemplateId } from '../../src/domain/types.ts'
 
@@ -23,8 +23,10 @@ const record = ([ago, key, kilos, count = 8]: Past, items: readonly { exercise: 
   }
 }
 /** fresh: a new phone, before the questions. Without a template: a beginner, whole body, 3 days */
-export interface Start { fresh?: boolean; template?: TemplateId; past?: Past[]; at?: Date }
-export const open = async (page: Page, { fresh, template, past = [], at = NOW }: Start = {}): Promise<string[]> => {
+export interface Start { fresh?: boolean; template?: TemplateId; past?: Past[]; at?: Date; place?: Place
+  /** Every workout has only these */
+  only?: string[] }
+export const open = async (page: Page, { fresh, template, past = [], at = NOW, place = 'gym', only }: Start = {}): Promise<string[]> => {
   const problems: string[] = []
   page.on('pageerror', (e) => problems.push(e.message))
   page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()) })
@@ -32,8 +34,9 @@ export const open = async (page: Page, { fresh, template, past = [], at = NOW }:
   await page.goto('/')
   await expect(page.locator('.intro')).toBeVisible()
   if (fresh) return problems
-  const person = { experience: template ? 2 as const : 0 as const, slow: false, place: 'gym' as const, missing: [], learned: [] }
+  const person = { experience: template ? 2 as const : 0 as const, slow: false, place, missing: [], learned: [] }
   const plan = buildPlan(template ?? 'full3', person, EXERCISES, SLOTS, NOW.getTime(), 'test-plan')
+  if (only) for (const w of plan.workouts) w.items = only.map((exercise) => ({ exercise, sets: 3 }))
   const workouts = past.map((p, i) => record(p, plan.workouts.find((w) => w.key === p[1])?.items ?? [], i))
   await page.evaluate(async (x) => {
     const db = await new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open('training-log'); r.addEventListener('success', () => ok(r.result)); r.addEventListener('error', () => no(r.error)) })

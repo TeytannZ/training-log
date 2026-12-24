@@ -26,6 +26,12 @@ export const PUSH = {
     move('backUntilStretch', slow('B', 'A')),
     breathe('outPushInBack', outThenIn),
   ],
+  inclineDumbbell: [
+    before('benchThirty', [['flat', 0, 0.7], ['A', 1.6, 1.8]], { cam: 'side', tilt: true }),
+    move('dumbbellsBesideChest', slow(), { mark: { ring: hand, atEnd: true } }),
+    move('pushStraight', quick(), { mark: { ring: 'E', atEnd: true } }),
+    breathe('inDownOutPush', inThenOut),
+  ],
   dumbbellBench: [
     before('sitThenLie', [['S', 0, 1.2], ['B', 2.2, 1]], { cam: 'side', mark: { ring: [hand, ''] } }),
     before('feetOnFloor', still('B'), { mark: { ring: 'foot' } }),

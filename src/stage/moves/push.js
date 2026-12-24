@@ -4,6 +4,8 @@ import { elbow, reach, touch } from '../reach.js'
 import { box, rod } from '../shapes.js'
 
 export const M = {}
+/** A straight body turning around the toes, for the other push-ups */
+export const FLOOR = {}
 
 // bench press. R: the bar still on its hooks
 {
@@ -98,6 +100,29 @@ export const M = {}
   }
 }
 
+// incline dumbbell bench: the same bench, one dumbbell in each hand
+{
+  const from = M.inclineBench,
+    tilt = (a, w) => {
+      const P = from.tilt(a, w)
+      return w
+        ? { ...P, g: [0.36, P.r[1] + 0.47 * Math.sin(a * D) + 0.12, P.r[2] - 0.47 * Math.cos(a * D) + 0.1], gp: [0.95, -1, 0.8] }
+        : reach({ ...P, g: [0.24, 1, P.g[2]] }, 1, P.g[1] - 0.2, P.g[1] + 0.2, 170)
+    }
+  M.inclineDumbbell = {
+    A: tilt(30, 0),
+    B: tilt(30, 1),
+    flat: tilt(1, 0),
+    up: 1,
+    ang: 30,
+    tilt,
+    gear: (P) => [...benchG(90 + P.p), ...(P.bare ? [] : two(P, (g) => db(g)))],
+    cam: from.cam,
+    cams: from.cams,
+    er: [{ k: 'steep', cam: 'side', W: { A: tilt(60, 0), B: tilt(60, 1), heat: ['frontDelt'] }, ang: 2 }],
+  }
+}
+
 // dumbbell bench. S: sitting with the dumbbells on the thighs
 {
   const s = { ...lie, pro: -8 },
@@ -118,10 +143,10 @@ export const M = {}
 
 // push-up. T: hands on a bench, which is easier
 {
-  const s = { fp: -72, fy: 0, tp: 55, c: 0, gh: [0, 0, 1.2], kp: [0, -1, 0.1] },
-    T = (y, p, g, x = {}) => ({ ...s, r: [0, y, 0], p, f: [0.1, 0.135, -0.86], g, gp: [0.9, 0.55, -1], ...x })
+  const s = { fp: -66, fy: 0, tp: 52, c: 0, gh: [0, 0, 1.2], kp: [0, -1, 0.1] },
+    T = (y, p, g, x = {}) => ({ ...s, r: [0, y, 0], p, f: [0.1, 0.158, -0.86], g, gp: [0.9, 0.55, -1], ...x })
   // a straight body turning around the toes. th is its angle to the floor
-  const pl = (th, g, x) => T(0.135 + 0.862 * Math.sin(th * D), 90 - th, g, { ...x, r: [0, 0.135 + 0.862 * Math.sin(th * D), -0.86 + 0.862 * Math.cos(th * D)] }),
+  const pl = (th, g, x) => T(0.158 + 0.862 * Math.sin(th * D), 90 - th, g, { ...x, r: [0, 0.158 + 0.862 * Math.sin(th * D), -0.86 + 0.862 * Math.cos(th * D)] }),
     up = (g, x, lo = 5, hi = 50) => {
       for (let n = 0; n < 16; n++) {
         const m = (lo + hi) / 2
@@ -129,8 +154,9 @@ export const M = {}
       }
       return pl(lo, g, x)
     }
+  Object.assign(FLOOR, { s, pl, up })
   const A = up([0.29, 0.035, 0.42]),
-    B = pl(2.2, [0.29, 0.035, 0.42])
+    B = pl(1.2, [0.29, 0.035, 0.42])
   M.pushUp = {
     A,
     B,

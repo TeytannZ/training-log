@@ -1,6 +1,6 @@
 // One exercise at a time. Everything it does is one change of the saved record, so a reload lands on the same place.
 import { useEffect, useState } from 'react'
-import { keep, useData } from '../../app/live'
+import { keep, useData, useNow } from '../../app/live'
 import { go } from '../../app/route'
 import { change, load, setNote } from '../../data/store'
 import { current, finish, finishSet, finishWarmup, changeWeight, sessionsOf } from '../../domain/session'
@@ -10,7 +10,7 @@ import { WARMUP_REPS } from '../../domain/warmup'
 import { hasWeight, snap } from '../../domain/weight'
 import { t } from '../../i18n'
 import { useAll, useWords } from '../../ui/catalogue'
-import { allowSound, keepAwake } from '../../platform/alert'
+import { allowSound, keepAwake, restIsOver } from '../../platform/alert'
 import { Icon } from '../../ui/icons'
 import { NumberSheet, Pips, Sheet, Stepper, TextSheet } from '../../ui/parts'
 import { Moving, MuscleMap, MuscleWords } from '../../ui/pictures'
@@ -38,11 +38,21 @@ export const Workout = () => {
   return w.rest ? <Rest key={`${w.at}-${current(w).log.length}`} w={w} /> : <Playing key={current(w).exercise} w={w} item={current(w)} />
 }
 
+/** Counts the seconds of a set, and rings once at the goal */
+const Count = ({ from, goal }: { from: number; goal: number }) => {
+  const seconds = Math.max(0, Math.floor((useNow(250) - from) / 1000))
+  const there = seconds >= goal
+  useEffect(() => { if (there) restIsOver() }, [there])
+  return <strong role="timer" className={there ? 'good' : ''}>{t.num.clock(seconds)}</strong>
+}
+
 type Open = 'menu' | 'machine' | 'muscles' | 'weight' | 'fix' | 'note' | null
 const Playing = ({ w, item }: { w: Record; item: Item }) => {
   const all = useAll()
   const { workouts, offerLesson, seen, notes } = useData()
   const [open, setOpen] = useState<Open>(null)
+  /** When a timed set began */
+  const [from, setFrom] = useState<number | null>(null)
   const e = all[item.exercise]!
   const words = useWords()(e.id)
   const muscles = musclesOf([e.id], all)
@@ -86,7 +96,10 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
             <div className="load">
               {hasWeight(e) ? <Stepper value={t.num.weight(item.weight)} unit={unit} less={t.workout.lessWeight} more={t.workout.moreWeight} tone={advice.tone} typeLabel={t.workout.typeWeight}
                 onLess={() => step(-e.step)} onMore={() => step(e.step)} onType={() => setOpen('weight')} /> : null}
-              <p className="aim"><strong><bdi>{item.goal.count}</bdi></strong>{t.num.repsWord(item.goal.count, e.kind)}</p>
+              <p className="aim">
+                {from === null ? <strong><bdi>{item.goal.count}</bdi></strong> : <Count from={from} goal={item.goal.count} />}
+                {from === null ? t.num.repsWord(item.goal.count, e.kind) : t.workout.goalIs(item.goal.count)}{words.eachLeg ? <small>{t.workout.eachLeg}</small> : null}
+              </p>
             </div>
             <p className={`why ${advice.tone}`} role="status">{t.workout.advice(advice.is, advice.step)}</p>
           </>
@@ -97,7 +110,13 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
           ? <button type="button" className="go" onClick={() => act(finishWarmup)}>{t.workout.warmupDone}</button>
           : <>
               {workouts.length === 1 && n === 0 && w.at === 0 ? <p className="soft center">{t.workout.tapAfter}</p> : null}
-              <button type="button" className="go" onClick={() => { allowSound(); act((x, now) => (current(x).exercise === e.id && current(x).log.length === n && !x.rest ? finishSet(x, all, now) : x)) }}>{t.workout.finished(n + 1)}</button>
+              {e.kind === 'timed' && from === null
+                ? <button type="button" className="go" onClick={() => { allowSound(); setFrom(Date.now()) }}>{t.workout.count}</button>
+                : <button type="button" className="go" onClick={() => {
+                    allowSound()
+                    const held = from === null ? undefined : Math.max(1, Math.round((Date.now() - from) / 1000))
+                    act((x, now) => (current(x).exercise === e.id && current(x).log.length === n && !x.rest ? finishSet(x, all, now, held) : x))
+                  }}>{t.workout.finished(n + 1)}</button>}
             </>}
       </div>
       {open === 'menu' ? <MenuSheet w={w} act={act} onClose={close} onSwap={() => setOpen('machine')} onFix={() => setOpen('fix')} onNote={() => setOpen('note')} onEnd={() => act(finish)} /> : null}

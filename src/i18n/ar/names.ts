@@ -8,6 +8,8 @@ export interface ExerciseWords {
   sign?: string
   /** The weight is for one hand */
   eachHand?: boolean
+  /** The count is for one leg, then the other */
+  eachLeg?: boolean
   /** Always shown in red */
   help?: string
 }
@@ -28,6 +30,24 @@ export const EXERCISE_WORDS: Readonly<Record<string, ExerciseWords>> = {
   dumbbellPress: { name: 'كتف بالدمبل', sign: 'Dumbbells', eachHand: true },
   ropeTriceps: { name: 'ترايسبس بالحبل', sign: 'Cable Machine' },
   dumbbellTriceps: { name: 'ترايسبس بالدمبل', sign: 'Dumbbells' },
+  inclineDumbbell: { name: 'بنش مائل بالدمبل', also: 'صدر علوي', sign: 'Dumbbells', eachHand: true },
+  latPulldown: { name: 'سحب علوي', also: 'ظهر لات', sign: 'Lat Pulldown' },
+  dumbbellCurl: { name: 'بايسبس بالدمبل', sign: 'Dumbbells', eachHand: true },
+  cableCurl: { name: 'بايسبس بالكيبل', sign: 'Cable Machine' },
+  lateralRaise: { name: 'رفع جانبي للكتف', sign: 'Dumbbells', eachHand: true },
+  legExtension: { name: 'جهاز الفخذ الأمامي', sign: 'Leg Extension' },
+  dumbbellRomanian: { name: 'ديدلفت روماني بالدمبل', sign: 'Dumbbells', eachHand: true },
+  calfMachine: { name: 'جهاز السمانة', also: 'بطة الساق', sign: 'Calf Raise' },
+  calfRaise: { name: 'رفع الكعبين', also: 'سمانة بطة الساق' },
+  bodySquat: { name: 'سكوات بدون وزن' },
+  splitSquat: { name: 'لانجز في مكانك', also: 'طعن سبليت سكوات', eachLeg: true },
+  gluteBridge: { name: 'رفع الحوض', also: 'جسر المؤخرة' },
+  longBridge: { name: 'رفع الحوض بقدمين بعيدتين', also: 'جسر فخذ خلفي' },
+  crunch: { name: 'كرنش', also: 'بطن' },
+  plank: { name: 'بلانك', also: 'بطن' },
+  proneRaise: { name: 'رفع الذراعين على البطن', also: 'ظهر' },
+  closePushUp: { name: 'ضغط ضيّق', also: 'ترايسبس' },
+  pikePushUp: { name: 'ضغط الكتف', also: 'بايك' },
 }
 export const MUSCLE_NAMES: Readonly<Record<Muscle, string>> = {
   chest: 'الصدر', upperChest: 'أعلى الصدر', lats: 'جانبا الظهر', midBack: 'وسط الظهر', traps: 'بين الرقبة والكتف', lowerBack: 'أسفل الظهر',

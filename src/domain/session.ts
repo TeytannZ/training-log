@@ -46,9 +46,10 @@ export const start = ({ id, key, items, all, history, now }: StartInput): Workou
   return { id, day: dayOf(now), key, items: made, at: 0, rest: null, started: now, ended: null, changed: now }
 }
 
-export const finishSet = (w: Workout, all: Catalogue, now: Time): Workout => {
+/** held: the seconds of a timed set, counted by the phone */
+export const finishSet = (w: Workout, all: Catalogue, now: Time, held?: number): Workout => {
   const item = current(w)
-  const next = setItem(w, w.at, { log: [...item.log, { weight: item.weight, count: item.goal.count, at: now }] }, now)
+  const next = setItem(w, w.at, { log: [...item.log, { weight: item.weight, count: held ?? item.goal.count, at: now }] }, now)
   if (nextOpen(next) < 0) return { ...next, rest: null, ended: now }
   const total = all[item.exercise]!.rest
   return { ...next, rest: { ends: now + total * 1000, total } }

@@ -169,3 +169,11 @@ test('a set that was only a warm-up stops counting', () => {
   expect(back.items[0]).toMatchObject({ log: [], warmupsDone: 1, warmups: [] })
   expect(S.wasWarmup(back, T0)).toBe(back)
 })
+
+test('a timed set keeps the seconds that were really held, not the goal', () => {
+  const all = { ...EXERCISES }
+  const w = { id: 'x', day: '2026-12-23', key: 'full', at: 0, rest: null, started: 0, ended: null, changed: 0,
+    items: [{ exercise: 'plank', sets: 3, warmups: [], warmupsDone: 0, weight: 0, goal: { weight: 0, count: 20, why: 'first' as const }, log: [] }] }
+  expect(S.finishSet(w, all, 5, 34).items[0]!.log[0]!.count).toBe(34)
+  expect(S.finishSet(w, all, 5).items[0]!.log[0]!.count).toBe(20)
+})

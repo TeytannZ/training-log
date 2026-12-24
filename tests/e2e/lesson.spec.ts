@@ -32,6 +32,8 @@ test('the offer can be turned off', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'كيف ألعبه؟' })).toBeVisible()
 })
 test('it moves, goes on by itself, and can be stopped, moved by hand and played again', async ({ page }) => {
+  // Half a minute of drawing without a graphics card takes about as long as the usual limit
+  test.slow()
   await open(page)
   await toChest(page)
   await tap(page, 'كيف ألعبه؟')
@@ -67,7 +69,7 @@ test('mistakes: each wrong way is followed by its fix, in words too', async ({ p
   await expect(say(page)).toHaveText('ترفع كتفيك إلى أذنيك')
   await tap(page, 'التالي')
   await expect(page.locator('.guide.right')).toContainText('الصحيح')
-  await expect(say(page)).toHaveText('أنزل كتفيك، ثم ادفع')
+  await expect(say(page)).toHaveText('أنزل كتفيك، ثم ابدأ')
   await tap(page, 'من أين هذه النصائح؟')
   await expect(page.getByRole('dialog')).toContainText('نصائح شائعة')
 })

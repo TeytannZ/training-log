@@ -95,7 +95,7 @@ export const ar = {
     whyMany: { title: 'هل 6 أيام أفضل من 3؟', text: [
       'قارن باحثون بينهما بنفس كمية التمرين، فكانت النتيجة متقاربة.', 'اختر أياماً أكثر إذا كنت تحب النادي، أو تريد تمريناً أقصر.',
       'ونترك لك يوم راحة واحداً على الأقل. هذه نصيحة شائعة، وليست قاعدة علمية.'] },
-    try: 'جرّبه أسبوعين، وغيّره متى أردت.', others: 'اعرض جداول أخرى', take: 'ابدأ بهذا الجدول', best: 'الأنسب لك', much: 'كثير عليك الآن', choose: 'اختر جدولاً', own: 'عندي جدول جاهز',
+    try: 'جرّبه أسبوعين، وغيّره متى أردت.', others: 'اعرض جداول أخرى', take: 'ابدأ بهذا الجدول', best: 'الأنسب لك', noKit: 'بدون معدات، يصعب تمرين الظهر ومقدمة الذراع.', much: 'كثير عليك الآن', choose: 'اختر جدولاً', own: 'عندي جدول جاهز',
   },
   today: {
     facts: today,
@@ -134,7 +134,7 @@ export const ar = {
     setsDone: (done: number, all: number) => `أنهيت ${done} من ${n.sets(all).replace('مجموعتان', 'مجموعتين')}`,
     musclesOf: (list: string) => `العضلات: ${list}`,
     notThere: 'الجهاز غير متاح؟', lessWeight: 'أنقص الوزن', moreWeight: 'زد الوزن', typeWeight: 'اكتب الوزن', advice,
-    finished: (set: number) => `أنهيت المجموعة ${set}`, tapAfter: 'اضغط هنا بعد أن تنهيها',
+    finished: (set: number) => `أنهيت المجموعة ${set}`, tapAfter: 'اضغط هنا بعد أن تنهيها', eachLeg: 'لكل ساق', count: 'ابدأ العد', goalIs: (s: number) => `هدفك ${n.seconds(s)}`,
     warmupSet: (i: number, all: number) => (all === 1 ? 'إحماء' : `إحماء ${i} من ${all}`), warmupWhy: (w: string) => `وزن خفيف، ليستعد جسمك لـ ${w}.`, warmupDone: 'أنهيت الإحماء',
     swap: 'بدّل التمرين', swapLine: 'الجهاز غير متاح، أو لا يناسبك', later: 'العبه لاحقاً', laterLine: (x: string) => `العب ${x} أولاً`,
     note: 'ملاحظتي', noteLine: 'مثل: الكرسي على الدرجة 4', warmupWas: 'آخر مجموعة كانت إحماء', warmupWasLine: 'لا نحسبها',

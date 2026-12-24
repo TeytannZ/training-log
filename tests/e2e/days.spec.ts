@@ -51,7 +51,7 @@ test('an exercise that was forgotten joins the finished workout', async ({ page 
   await open(page, { template: 'upperLower', past: [[2, 'lower', 80], [0, 'upper', 60]] })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('أنهيت تمرينك')
   await tap(page, 'أضف تمريناً نسيته')
-  await tap(page, /^ديدلفت/)
+  await tap(page, /^ديدلفت(?! روماني)/)
   await tap(page, 'أضفه إلى تمرين اليوم')
   await expect(page.getByText('أضفنا ديدلفت إلى تمرين اليوم.')).toBeVisible()
   await expect(page.getByText('2 من 4 هذا الأسبوع')).toBeVisible()

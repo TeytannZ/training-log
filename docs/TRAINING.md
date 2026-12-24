@@ -7,7 +7,7 @@ The app must never give a limit without its reason. This file holds the reasons,
 - **Some:** one study, or studies that disagree.
 - **Common advice:** what coaches usually teach, without good proof. The app never calls this "science".
 
-"Read" means I read the study's abstract and the parts I needed. "Summary" means I only saw a search summary, so it must be read again before its text goes into the app.
+"Read" means I read the study's abstract and the parts I needed. "Abstract" means I saw the abstract's own sentences and numbers through a search tool, because the page could not be opened from here. "Summary" means I only saw a search summary, so it must be read again before its text goes into the app.
 
 ## 1. How many days a week
 
@@ -70,6 +70,10 @@ Then the app shows **one** suggested schedule: its week as seven days and one se
 | 6 | Push / Pull / Legs twice |
 
 Plans are built from movements (push, pull, squat, hinge, and so on), and each movement is filled with an exercise that fits the person's equipment and experience. So one plan works in a full gym, with dumbbells, or with nothing.
+
+**At home without equipment** the app says it plainly on the suggestion: the back and the front of the arm are hard to train. Pulling needs something to pull, so nothing fills the pulldown, the front of the arm and the upper chest. A day of only pulling would hold one exercise, so 5 and 6 days get Upper / Lower, 4 days, instead. **(my call)** What we know about training without weights:
+- Push-ups and an equally hard, light bench press gave similar growth in 18 men over 8 weeks [98] abstract.
+- Squats without weight gave similar thigh growth to barbell squats in inactive young women over 6 weeks [99] abstract. Nobody has shown this holds for years.
 
 ## 4. What every exercise must explain
 
@@ -212,6 +216,22 @@ There are three levels: **works most** (تعمل أكثر), **helps** (تساع�
 | Leg press | Front of the thigh | Glutes, inner thigh, back of the thigh, calf | [54][55][78]. Inner thigh is taken from the squat |
 | Squat, goblet squat | Front of the thigh, glutes | Inner thigh, lower back, calf | [56][57]. For the goblet squat only the thigh was measured [58] |
 | Leg curl | Back of the thigh | Calf, inner thigh | [61][62]. Inner thigh is from anatomy, not measured |
+| Incline dumbbell bench | Upper chest | Middle chest, front shoulder, back of the arm | [15][47], from the barbell version |
+| Lat pulldown | Sides of the back | Front of the arm, middle of the back, back of the shoulder, forearm | [79][80][81]. Seven grips made no clear difference in the newest one |
+| Dumbbell curl, cable curl | Front of the arm | Forearm | Palms up worked it most [82]. Whether pulldowns alone grow it as much is disputed [83] |
+| Lateral raise | Side of the shoulder | Front shoulder, between neck and shoulder | [84], 10 bodybuilders |
+| Leg extension | Front of the thigh | None | [85]. Squats hardly grow its middle part [56], so this comes first after the squat |
+| Dumbbell Romanian deadlift | Back of the thigh, glutes | Lower back, inner thigh | [59][86], from the barbell version. **No study of the two-dumbbell version found** |
+| Calf machine, calf raise | Calf | None | Standing grew the outer calf far more than sitting (about 9 to 12% against 1 to 2%) in 12 weeks [87]. So both are done standing |
+| Bodyweight squat | Front of the thigh, glutes | Inner thigh, lower back, calf | [99], and the squat rows above |
+| Split squat | Front of the thigh, glutes | Inner thigh, back of the thigh | [88][89]. A longer step works the hip more |
+| Glute bridge | Glutes | Back of the thigh | [90][91]. Feet close to the hips |
+| Long bridge (feet far) | Back of the thigh | Glutes, lower back | [91], 25 men: straighter knees move the work to the back of the thigh |
+| Crunch | Belly | Sides of the belly | [92]. Less work for the hip than a full sit-up |
+| Plank | Belly, sides of the belly | None | [93]. **No proof for any best number of seconds.** 20 to 60 is my call |
+| Lying T raise | Middle of the back | Back of the shoulder, between neck and shoulder | [94] |
+| Close push-up | Back of the arm | Chest, front and side of the chest | [95] |
+| Pike push-up | Front and side of the shoulder | Back of the arm, between neck and shoulder, upper chest, side of the chest | **No study found.** From the shoulder press and an exercise library [96] |
 | Deadlift | Lower back, glutes, back and front of the thigh | Inner thigh, middle and sides of the back, between neck and shoulder, forearm | [59]. The forearm is from the grip, not measured |
 
 Worth teaching: **squats hardly grow the back of the thigh** [56][57]. That is why every plan needs a leg curl or a deadlift too.
@@ -228,6 +248,10 @@ Worth teaching: **squats hardly grow the back of the thigh** [56][57]. That is w
 | Shoulder machine, dumbbell shoulder press | Shoulder blade, forearm. Dumbbell: belly. The side of the chest (serratus) helps | Belly works more when standing than sitting [77]. The rest is anatomy |
 | Rope triceps, triceps overhead | Forearm, belly. Rope: sides of the back. Overhead: shoulder | **No study found.** From anatomy only |
 | Leg press, leg curl | None shown. Leg press also trains the back of the thigh a little, and leg curl trains it most | [78] |
+
+For the 18 exercises added last, the steadying muscles are from anatomy and from the same movement in the rows above. Nobody measured them for these exact exercises.
+
+**Technique papers behind the lessons:** squat, an expert commentary that gives stance and depth ranges [97]. Leg press, 12 studies in which moving the feet changed little to somewhat [54]. Overhead press, 8 bodybuilders [50]. Deadlift [59]. The rest of the lesson advice is common advice from coaches.
 
 The three levels are a simple cut. Studies don't draw such lines. **(my call)**
 
@@ -331,3 +355,24 @@ What the app does:
 76. [Seated row, muscle roles, ExRx](https://exrx.net/WeightExercises/BackGeneral/CBWideGripStrBackSeatedRow) (summary, a reference site, not a study)
 77. [Shoulder press sitting or standing](https://pubmed.ncbi.nlm.nih.gov/21877146/) (summary)
 78. [Back of the thigh in leg press and leg curl](https://pubmed.ncbi.nlm.nih.gov/38006325/) (summary)
+79. [Pulldown grip, 2010](https://pubmed.ncbi.nlm.nih.gov/20543740/) (abstract)
+80. [Pulldown in front or behind the neck, 2009](https://pubmed.ncbi.nlm.nih.gov/19855327/) (abstract)
+81. [Seven kinds of pulldown, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12452428/) (abstract)
+82. [Curl grips, 2023](https://pubmed.ncbi.nlm.nih.gov/36976950/) and [an earlier study, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6047503/) (abstract)
+83. [Pulldown or curl for the arm, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4592763/) found them similar. Mannarino and others 2021 found the curl better (summary)
+84. [Kinds of lateral raise, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7503819/) (abstract)
+85. [Leg extension and the angle of the hip](https://pubmed.ncbi.nlm.nih.gov/39699974/) and [squat or leg extension, 24 people, 2026](https://link.springer.com/article/10.1007/s00421-026-06391-7) (abstract)
+86. [Kinds of Romanian deadlift, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8835508/) (abstract)
+87. [Calf raise standing or sitting, 2023](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1272106/full) (abstract)
+88. [Step length in the split squat, 20 men](https://pmc.ncbi.nlm.nih.gov/articles/PMC10667687/) (abstract)
+89. [Lunges in trained women](https://pmc.ncbi.nlm.nih.gov/articles/PMC8136561/) and [leaning the body in a lunge](https://pubmed.ncbi.nlm.nih.gov/18591759/) (abstract)
+90. [Bridge muscles, 22 men, 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5080170/) (abstract)
+91. [Bridge and the bend of the knee, 25 men, 2020](https://repository.vtc.edu.hk/thei-fac-man-hos-sp/153/) and [on one leg](https://pmc.ncbi.nlm.nih.gov/articles/PMC5534144/) (abstract)
+92. [Belly exercises compared](https://pubmed.ncbi.nlm.nih.gov/16494072/), [a second](https://pubmed.ncbi.nlm.nih.gov/19376473/) and [a third](https://pubmed.ncbi.nlm.nih.gov/16649890/) (abstract)
+93. [Core exercises, 2020 review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7345922/) (abstract)
+94. [Exercises for the shoulder blade muscles, 2003](https://pubmed.ncbi.nlm.nih.gov/12774999/) (abstract)
+95. [Push-up hand width and muscles](https://pmc.ncbi.nlm.nih.gov/articles/PMC4732391/) and [a second study](https://pubmed.ncbi.nlm.nih.gov/26488636/) (abstract)
+96. [Pike push-up, NASM exercise library](https://www.nasm.org/resource-center/exercise-library/pike-push-up) (summary, a reference site, not a study)
+97. [Squat technique, expert commentary](https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/) (abstract)
+98. [Push-ups or a light bench press, 18 men, 8 weeks, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5812864/) and [harder push-ups or bench press, 2018](https://pubmed.ncbi.nlm.nih.gov/29466268/) (abstract)
+99. [Squats with or without weight, 6 weeks, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10439966/) (abstract)
