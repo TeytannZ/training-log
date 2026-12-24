@@ -1,17 +1,17 @@
 # Status: read this first
 
-Updated: 23 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
+Updated: 24 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 3 of 10 work on the branch.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** may the docs go to `main` without changing the website? Nothing else.
+- **Waiting for the owner:** nothing. Say "continue" to start step 4.
 
 ## Continue from a new Claude account
 
 1. Connect GitHub and open this repo.
-2. All the new work is on the branch `claude/upbeat-mendel-y6hnou`, not on `main` yet. Say: "open the branch claude/upbeat-mendel-y6hnou, read CLAUDE.md and continue".
+2. `main` has these docs and the old app. **The new app's code is only on the branch `claude/upbeat-mendel-y6hnou`**, and its copy of this file is the newest. Say: "open the branch claude/upbeat-mendel-y6hnou, read CLAUDE.md and continue".
 3. Read `CLAUDE.md`, this file, then the doc that fits the task: `SPEC.md` (what we build), `TRAINING.md` (exercises, plans, warm-up), `LEARN.md` (food, muscles, rest), `DESIGN.md` (screens and Arabic), `sketch/README.md` (the clickable model: the look to follow for screens not built yet).
 4. Nothing needed lives only in the old account. The private page with the sketch and the private audit stay there. The sketch can be rebuilt from `docs/sketch`. The audit was about the old app and isn't needed for the new one.
 
@@ -123,7 +123,7 @@ npm run e2e
 ## How to release and update
 
 - **Any push to `main` rebuilds and replaces the live website** (`.github/workflows/deploy.yml`). Always ask the owner first.
-- For documents only, put `[skip ci]` in the message of the last commit pushed. GitHub then doesn't start the build. Still ask first.
+- For documents only, put `[skip ci]` in the message of the last commit pushed. GitHub then doesn't start the build. Done once on 24 December 2026 with the owner's yes. Still ask first each time.
 - The new app's release steps don't exist yet. They will be written in `MAINTENANCE.md`.
 - There are no Android releases yet.
 
@@ -159,6 +159,5 @@ The old app keeps its data in the browser's storage for the website, and in its 
 
 ## Open questions for the owner
 
-1. May the docs go to `main` without changing the website?
-2. Later: can a trainer look at the exercises once, and a dietitian or doctor at the food lessons?
-3. Later: should the food section show a quotation? It isn't in the sketch.
+1. Later: can a trainer look at the exercises once, and a dietitian or doctor at the food lessons?
+2. Later: should the food section show a quotation? It isn't in the sketch.
