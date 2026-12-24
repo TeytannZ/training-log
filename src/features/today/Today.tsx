@@ -1,7 +1,7 @@
 // The first screen: what comes today, why, and one button.
 import { useState } from 'react'
 import { go } from '../../app/route'
-import { keep, useData, useNow, useWorkoutName } from '../../app/live'
+import { keep, useAttention, useData, useNow, useWorkoutName } from '../../app/live'
 import { choose, goOn, remove } from '../../data/store'
 import { home, type Home } from '../../domain/home'
 import { minutes, type Catalogue } from '../../domain/plans'
@@ -31,6 +31,7 @@ export const Today = () => {
   const [open, setOpen] = useState<Open>(null)
   const [note, setNote] = useState<{ text: string; undo: () => void } | null>(null)
   const close = (): void => setOpen(null)
+  const attention = useAttention()
   const facts = factsOf(h, all, useWorkoutName())
   const training = !RESTING.includes(h.mode)
   const items = h.active?.items ?? h.items
@@ -39,7 +40,7 @@ export const Today = () => {
 
   return (
     <>
-      <header className="bar wide on-stage"><span><b>{date.weekday}</b> <bdi>{date.day}</bdi> {date.month}</span><button type="button" aria-label={t.account.open} onClick={() => go({ at: 'account' })}><Icon name="account" /></button></header>
+      <header className="bar wide on-stage"><span><b>{date.weekday}</b> <bdi>{date.day}</bdi> {date.month}</span><button type="button" aria-label={attention ?? t.account.open} className={attention ? 'needs-you' : ''} onClick={() => go({ at: 'account' })}><Icon name="account" /></button></header>
       <main>
         <div className="picture bleed today-stage">
           <Moving key={picture} move={picture} today className="cover" />

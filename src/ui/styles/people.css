@@ -1,0 +1,16 @@
+/* Signing in, the account and the owner's list */
+.points { padding-inline-start: 22px; margin: 0; display: grid; gap: 10px; line-height: 1.6; list-style: disc; }
+.points li::marker { color: var(--accent); }
+.care { color: var(--care); line-height: 1.55; }
+.option.danger { color: var(--care); }
+.yes-no { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 12px; }
+.yes-no .option { margin: 0; text-align: center; }
+.message .line { width: 160px; margin: 8px auto; }
+.line.working i { width: 40%; animation: working 1.2s ease-in-out infinite alternate; }
+@keyframes working { from { margin-inline-start: 0; } to { margin-inline-start: 60%; } }
+/* Something needs a look. The words are in the button's name too */
+.needs-you { position: relative; }
+.needs-you::after { content: ''; position: absolute; inset-block-start: 8px; inset-inline-end: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--go); }
+.day-card bdi, .message bdi { overflow-wrap: anywhere; }
+.day-card .option { background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .line.working i { animation: none; width: 100%; } }

@@ -13,12 +13,15 @@
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "e2e": "playwright test",
-    "check": "npm run lint && npm run test && npm run build"
+    "e2e": "vite build --mode alone --outDir dist-alone && playwright test",
+    "check": "npm run lint && npm run test && npm run build",
+    "build:server": "vite build --mode emulator --outDir dist-server",
+    "e2e:server": "npm run build:server && npm --prefix firebase run test:all"
   },
   "dependencies": {
     "@fontsource-variable/readex-pro": "5.3.1",
     "dexie": "4.4.7",
+    "firebase": "13.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "uqr": "0.1.3"

@@ -149,7 +149,7 @@ test('an own exercise without a similar one, then changed and removed', async ({
 })
 test('the account: a missing machine is replaced in the schedule, colours and the first day of the week', async ({ page }) => {
   await open(page)
-  await tap(page, 'حسابي')
+  await tap(page, 'الإعدادات')
   await tap(page, /^أجهزة ناديك/)
   await page.getByRole('switch', { name: /^ليج برس/ }).click()
   await expect(page.getByRole('switch', { name: /^ليج برس/ })).toHaveAttribute('aria-checked', 'false')

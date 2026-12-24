@@ -1,0 +1,60 @@
+rules_version = '2';
+// Who may read and write what on the server. Default: nobody, nothing. Tests: firebase/tests/rules.test.mjs
+//
+// members/{person}                name, email, status: waiting / approved / removed / owner
+//                                 "owner" can only be written by hand in the Firebase website
+// users/{person}/records/{id}     one workout, schedule, own exercise, or the settings
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function self(person) {
+      return signedIn() && request.auth.uid == person;
+    }
+    function status() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid)).data.status;
+    }
+
+    match /members/{person} {
+      allow get: if self(person) || (signedIn() && status() == 'owner');
+      allow list: if signedIn() && status() == 'owner';
+
+      // Asking to come in: always "waiting", with the name and address that Google confirms
+      allow create: if self(person)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'status', 'asked'])
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.name == request.auth.token.get('name', '')
+        && request.resource.data.email == request.auth.token.get('email', '')
+        && request.resource.data.asked == request.time;
+
+      // Only the owner decides, only yes or no, and never about an owner
+      allow update: if signedIn() && status() == 'owner'
+        && resource.data.status != 'owner'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decided'])
+        && request.resource.data.status in ['approved', 'removed']
+        && request.resource.data.decided == request.time;
+
+      // Leaving. Someone who was removed can't delete that decision and ask again
+      allow delete: if self(person) && resource.data.status in ['waiting', 'approved'];
+    }
+
+    match /users/{person}/records/{id} {
+      function member() {
+        return self(person) && status() in ['approved', 'owner'];
+      }
+      function wellMade(x) {
+        return id.matches('(workout|plan|own|settings)_[A-Za-z0-9_-]{1,64}')
+          && x.keys().hasAll(['v', 'changed', 'at', 'data']) && x.keys().hasOnly(['v', 'changed', 'at', 'data'])
+          && x.v is int && x.v >= 1
+          && x.changed is int && x.changed >= 0
+          && x.at == request.time
+          && x.data is string && x.data.size() > 0 && x.data.size() <= 200000;
+      }
+      allow read: if member();
+      allow create, update: if member() && wellMade(request.resource.data);
+      // Everybody can take their own things away, also after being removed
+      allow delete: if self(person);
+    }
+  }
+}

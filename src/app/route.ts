@@ -5,7 +5,7 @@ export const TABS = ['today', 'plan', 'learn', 'progress'] as const
 export type Tab = (typeof TABS)[number]
 /** id: which workout, exercise, question, or the text of a shared schedule */
 export interface Route { at: Tab | (typeof MORE)[number]; id?: string }
-const MORE = ['warmup', 'workout', 'finish', 'setup', 'edit', 'library', 'exercise', 'own', 'share', 'get', 'account', 'gym', 'lesson', 'round', 'topic', 'question', 'bests', 'sets', 'past', 'record', 'backup', 'restore'] as const
+const MORE = ['warmup', 'workout', 'finish', 'setup', 'edit', 'library', 'exercise', 'own', 'share', 'get', 'account', 'gym', 'lesson', 'round', 'topic', 'question', 'bests', 'sets', 'past', 'record', 'backup', 'restore', 'me', 'people', 'kept'] as const
 
 const NAMES: readonly string[] = [...TABS, ...MORE]
 export const read = (hash: string): Route => {

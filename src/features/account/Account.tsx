@@ -1,6 +1,6 @@
-// Settings. People and signing out come with step 6 of the spec.
+// Settings, and the way to the person's own account.
 import { useState } from 'react'
-import { keep, useData, useNow } from '../../app/live'
+import { keep, useAccount, useData, useNow, useSaved, useSync } from '../../app/live'
 import { back, go } from '../../app/route'
 import { setMissing, setPreferences, type Preferences } from '../../data/store'
 import { dayOf, daysBetween } from '../../domain/days'
@@ -15,6 +15,9 @@ const LOOKS = ['auto', 'light', 'dark'] as const
 export const Account = () => {
   const { offerLesson, look, firstWeekday, person, backedUp } = useData()
   const today = dayOf(useNow(60_000))
+  const me = useAccount()
+  const saved = useSaved()
+  const { asking } = useSync()
   const [open, setOpen] = useState<'look' | 'week' | null>(null)
   const close = (): void => setOpen(null)
   const set = (x: Preferences): void => { keep(setPreferences(x, Date.now())); close() }
@@ -24,6 +27,8 @@ export const Account = () => {
       <Bar title={a.title} onBack={() => back({ at: 'today' })} />
       <main>
         <div className="rows">
+          {me?.status === 'owner' ? row(t.people.list.title, t.people.list.asking(asking), () => go({ at: 'people' })) : null}
+          {me ? row(me.name || t.people.me.title, t.people.me.saved[saved], () => go({ at: 'me' })) : null}
           {person.place === 'gym' ? row(a.gym, person.missing.length > 0 ? a.gymMissing(person.missing.length) : a.gymLine, () => go({ at: 'gym' })) : null}
           <Switch on={offerLesson} title={a.lesson} line={a.lessonLine} onChange={(on) => set({ offerLesson: on })} />
           {row(a.firstDay, t.num.WEEKDAYS[firstWeekday]!, () => setOpen('week'))}
@@ -32,7 +37,7 @@ export const Account = () => {
           {row(a.again, a.againLine, () => go({ at: 'setup', id: '1' }))}
           {row(a.film, '', () => go({ at: 'setup' }))}
         </div>
-        <p className="soft center push" style={{ paddingTop: 16 }}>{a.saved}</p>
+        {me === null ? <p className="soft center push" style={{ paddingTop: 16 }}>{a.saved}</p> : null}
       </main>
       {open === 'look' ? <Sheet title={a.look} onClose={close}>{LOOKS.map((x) => <button key={x} type="button" className="option" aria-pressed={x === (look ?? 'auto')} onClick={() => set({ look: x === 'auto' ? undefined : x })}>{a.looks[x]}</button>)}</Sheet> : null}
       {open === 'week' ? <Sheet title={a.firstDay} onClose={close}>{t.num.WEEKDAYS.map((x, i) => <button key={x} type="button" className="option" aria-pressed={i === firstWeekday} onClick={() => set({ firstWeekday: i })}>{x}</button>)}</Sheet> : null}

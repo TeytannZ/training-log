@@ -9,6 +9,7 @@ import { FEEL, LESSON, MISTAKES, SAY } from './lessons'
 import { LEARN } from './learn'
 import { ACCOUNT, LIBRARY, PLAN, SHARE } from './plan'
 import { BACKUP, PROGRESS, RECORD } from './progress'
+import { PEOPLE } from './people'
 
 export interface TodayFacts { mode: Mode; name: string; last: string | null; gap: number; next: string; inDays: number; minutes: number; careful: boolean }
 
@@ -75,7 +76,7 @@ export const ar = {
   works: 'تعمل أكثر', helps: 'تساعد', steadies: 'تثبّت جسمك',
   error: { title: 'حدثت مشكلة', text: 'تمارينك محفوظة على هاتفك. أعد فتح التطبيق.', again: 'أعد الفتح', noSpace: 'لم نستطع الحفظ على هاتفك. قد تكون الذاكرة ممتلئة، أو أنك في وضع التصفح الخفي.' },
   schedules: SCHEDULES,
-  plan: PLAN, account: ACCOUNT, library: LIBRARY, share: SHARE, progress: PROGRESS, record: RECORD, backup: BACKUP,
+  plan: PLAN, account: ACCOUNT, library: LIBRARY, share: SHARE, progress: PROGRESS, record: RECORD, backup: BACKUP, people: PEOPLE,
   lesson: { ...LESSON, say: SAY, mistakes: MISTAKES, feel: FEEL },
   setup: {
     film: ['ابدأ خفيفاً', 'تعلّم الحركة الصحيحة', 'ثم زد الوزن شيئاً فشيئاً'], filmSkip: 'تخطَّ', name: 'تمرينك خطوة بخطوة', begin: 'هيا نبدأ',

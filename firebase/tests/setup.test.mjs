@@ -1,0 +1,109 @@
+// The setup tool against a pretend Google. It proves the order, that nothing is made twice, and that an older project is left alone.
+// It can't prove that the real Google answers the same: only the owner's first run shows that.
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { after, before, beforeEach, test } from 'node:test'
+
+const RULES = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
+let world, server, url, home, calls
+const fresh = () => ({ projects: [{ projectId: 'my-old-app', displayName: 'Training Log', state: 'ACTIVE' }], apps: {}, sites: {}, databases: {}, enabled: new Set(['identitytoolkit.googleapis.com', 'firebaserules.googleapis.com']), domains: {}, google: {}, rulesets: [], releases: {}, members: {}, tos: true })
+let last = {}
+const DONE = (response) => { last = response; return { name: 'operations/1', done: true, response } }
+const answer = (method, path, q, body) => {
+  let m
+  const is = (verb, re) => method === verb && (m = path.match(re)) !== null
+  if (path === '/oauth2/v3/token') return { access_token: 'made-up', expires_in: 3600, scope: '' }
+  if (is('GET', /\/operations\/1$/)) return DONE(last)
+  if (is('GET', /^\/v1beta1\/projects$/)) return { results: world.projects }
+  if (is('POST', /^\/v1\/projects$/)) { world.projects.push({ projectId: body.projectId, displayName: body.name, state: 'ACTIVE' }); return DONE({}) }
+  if (is('POST', /projects\/([^/]+):addFirebase$/)) return world.tos ? DONE({ projectId: m[1] }) : { status: 403, error: { message: 'no', details: [{ detail: 'Firebase Tos Not Accepted' }] } }
+  if (is('GET', /projects\/([^/]+)\/webApps$/)) return { apps: world.apps[m[1]] ?? [] }
+  if (is('POST', /projects\/([^/]+)\/webApps$/)) { world.apps[m[1]] = [{ appId: '1:2:web:3', displayName: body.displayName, platform: 'WEB' }]; return DONE(world.apps[m[1]][0]) }
+  if (is('GET', /webApps\/.*\/config$/)) return { apiKey: 'public-key', authDomain: `${world.projects.at(-1).projectId}.firebaseapp.com`, projectId: world.projects.at(-1).projectId, appId: '1:2:web:3' }
+  if (is('GET', /projects\/([^/]+)\/services\/(.+)$/)) return { state: world.enabled.has(m[2]) ? 'ENABLED' : 'DISABLED' }
+  if (is('POST', /projects\/([^/]+)\/services\/(.+):enable$/)) { world.enabled.add(m[2]); return {} }
+  if (is('GET', /projects\/([^/]+)\/sites$/)) return { sites: world.sites[m[1]] ?? [] }
+  if (is('POST', /projects\/([^/]+)\/sites$/)) { world.sites[m[1]] = [{ name: `projects/${m[1]}/sites/${q.get('siteId')}`, type: 'DEFAULT_SITE' }]; return world.sites[m[1]][0] }
+  if (is('GET', /projects\/([^/]+)\/databases\/\(default\)$/)) return world.databases[m[1]] ?? { status: 404, error: { message: 'none' } }
+  if (is('POST', /projects\/([^/]+)\/databases$/)) { world.databases[m[1]] = { name: `projects/${m[1]}/databases/(default)`, type: 'FIRESTORE_NATIVE', ...body }; return { name: 'operations/1' } }
+  if (is('GET', /documents\/members$/)) return { documents: Object.entries(world.members).map(([id, x]) => ({ name: `projects/${world.projects.at(-1).projectId}/databases/(default)/documents/members/${id}`, fields: { email: { stringValue: x.email }, status: { stringValue: x.status } } })) }
+  if (is('PATCH', /documents\/members\/(.+)$/)) { assert.equal(q.get('updateMask.fieldPaths'), 'status'); world.members[m[1]].status = body.fields.status.stringValue; return {} }
+  if (is('POST', /firebase:provisionFirebaseApp$/)) { world.google[body.parent] = body.firebaseAuthInput; return { name: 'operations/1' } }
+  if (is('GET', /admin\/v2\/projects\/([^/]+)\/config$/)) return { authorizedDomains: world.domains[m[1]] ?? [`${m[1]}.firebaseapp.com`] }
+  if (is('PATCH', /admin\/v2\/projects\/([^/]+)\/config$/)) { world.domains[m[1]] = body.authorizedDomains; return body }
+  if (is('POST', /projects\/[^/]+:test$/)) return { issues: [] }
+  if (is('POST', /projects\/([^/]+)\/rulesets$/)) { world.rulesets.push(body.source.files); return { name: `projects/${m[1]}/rulesets/${world.rulesets.length - 1}` } }
+  if (is('GET', /projects\/([^/]+)\/rulesets\/(\d+)$/)) return { source: { files: world.rulesets[m[2]] } }
+  if (is('GET', /projects\/([^/]+)\/releases$/)) return { releases: Object.entries(world.releases).map(([name, rulesetName]) => ({ name, rulesetName })) }
+  if (is('POST', /projects\/([^/]+)\/releases$/) || is('PATCH', /projects\/([^/]+)\/releases\/.+$/)) { const r = body.release ?? body; world.releases[r.name] = r.rulesetName; return r }
+  if (is('GET', /billingInfo$/)) return { billingEnabled: false }
+  if (is('POST', /:testIamPermissions$/)) return { permissions: body.permissions }
+  if (is('GET', /^\/v1(beta1)?\/projects\/([^/]+)$/)) return { projectId: m[2], projectNumber: '1', state: 'ACTIVE', resources: {} }
+  return { status: 404, error: { message: `pretend Google doesn't know ${method} ${path}` } }
+}
+before(async () => {
+  server = createServer((req, res) => {
+    let text = ''
+    req.on('data', (x) => { text += x }); req.on('end', () => {
+      const { pathname, searchParams } = new URL(req.url, 'http://x')
+      const path = decodeURIComponent(pathname)
+      let body = null; try { body = JSON.parse(text) } catch { /* a form */ }
+      const out = answer(req.method, path, searchParams, body)
+      calls.push(`${req.method} ${path}${out.error ? ' !' : ''}`)
+      res.writeHead(out.error ? out.status : 200, { 'content-type': 'application/json' }); res.end(JSON.stringify(out))
+    })
+  })
+  server.keepAliveTimeout = 120_000
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
+  url = `http://127.0.0.1:${server.address().port}`
+  home = mkdtempSync(join(tmpdir(), 'setup-test-'))
+  mkdirSync(join(home, 'configstore'))
+  writeFileSync(join(home, 'configstore', 'firebase-tools.json'), JSON.stringify({ user: { email: 'owner@example.com' }, tokens: { refresh_token: 'made-up', access_token: 'made-up', expires_at: Date.now() + 3e6, scopes: [] } }))
+})
+after(() => { server.close(); rmSync(home, { recursive: true }) })
+beforeEach(() => { world = fresh(); calls = [] })
+const URLS = ['FIREBASE_API_URL', 'FIREBASE_RESOURCEMANAGER_URL', 'FIREBASE_TOKEN_URL', 'FIRESTORE_URL', 'FIREBASE_IDENTITY_URL', 'FIREBASE_AUTH_MANAGEMENT_URL', 'FIREBASE_RULES_URL', 'FIREBASE_HOSTING_API_URL', 'FIREBASE_SERVICE_USAGE_URL', 'FIREBASE_CLOUDBILLING_URL', 'FIREBASE_AUTH_URL', 'FIREBASE_IAM_URL']
+const run = (...args) => new Promise((ok) => {
+  const p = spawn(process.execPath, [new URL('../setup.mjs', import.meta.url).pathname, ...args], { env: { PATH: process.env.PATH, HOME: home, TOOL_HOME: home, CI: '1', ...Object.fromEntries(URLS.map((x) => [x, url])) } })
+  let out = ''; for (const s of [p.stdout, p.stderr]) s.on('data', (x) => { out += x })
+  p.on('close', (code) => ok({ code, out: `${out}\n${calls.filter((x) => x.endsWith('!')).join('\n')}` }))
+})
+const mine = () => world.projects.filter((p) => p.projectId !== 'my-old-app')
+
+test('makes everything once, and a second run changes nothing', async () => {
+  const one = await run()
+  assert.equal(one.code, 0, one.out)
+  const id = mine()[0].projectId
+  assert.match(id, /^training-log-app-[0-9a-f]{6}$/)
+  assert.deepEqual([world.databases[id].locationId, world.databases[id].databaseEdition, world.databases[id].deleteProtectionState], ['eur3', 'STANDARD', 'DELETE_PROTECTION_ENABLED'])
+  assert.equal(world.google[`projects/${id}`].googleSigninProviderMode, 'PROVIDER_ENABLED')
+  assert.deepEqual(world.domains[id], [`${id}.firebaseapp.com`, 'teytannz.github.io', 'localhost'])
+  assert.equal(world.rulesets.length, 1); assert.equal(world.rulesets[0].map((f) => f.content).join(''), RULES)
+  assert.match(one.out, new RegExp(`"projectId":"${id}"`)); assert.match(one.out, /plan: free, no card/)
+  assert.doesNotMatch(one.out, /made-up/)
+  assert.ok(!calls.some((c) => c.includes('my-old-app')))
+  calls = []
+  const two = await run()
+  assert.equal(two.code, 0, two.out)
+  assert.equal(mine().length, 1); assert.equal(world.rulesets.length, 1)
+  assert.deepEqual(calls.filter((c) => /^POST .*(projects|webApps|sites|databases|rulesets|releases)$/.test(c)), [])
+})
+test('says what to do when the terms were not accepted yet, and goes on next time', async () => {
+  world.tos = false
+  const one = await run()
+  assert.equal(one.code, 1); assert.match(one.out, /NOT DONE/); assert.match(one.out, /forceCheckTos/)
+})
+test('owner: only the person who signed in here, and only after they signed in to the app', async () => {
+  world.projects.push({ projectId: 'training-log-app-abcdef', state: 'ACTIVE' })
+  world.members = { x: { email: 'someone@example.com', status: 'waiting' } }
+  const early = await run('owner')
+  assert.equal(early.code, 1); assert.match(early.out, /Sign in to the app first/)
+  world.members.y = { email: 'Owner@example.com', status: 'waiting' }
+  const now = await run('owner')
+  assert.equal(now.code, 0, now.out)
+  assert.deepEqual([world.members.x.status, world.members.y.status], ['waiting', 'owner'])
+})

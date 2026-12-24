@@ -1,0 +1,122 @@
+// Sets up the server of the app in the owner's own Google account, with Google's official tool (firebase-tools).
+//   node setup.mjs           makes everything. Whatever exists already is left as it is, so it can be run again at any time
+//   node setup.mjs owner     makes the person who signed in here the owner of the app (after they signed in to the app once)
+//   node setup.mjs leave     signs this computer out of the tool
+// It never links a payment card, so the project stays on the free plan. What it prints is public, never a password or key to keep.
+import { spawnSync } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const need = createRequire(import.meta.url)
+// The tool remembers the sign-in in a file. TOOL_HOME keeps it in our own test folder, and the browser that opens must not notice
+const { TOOL_HOME, XDG_CONFIG_HOME } = process.env
+if (TOOL_HOME) process.env.XDG_CONFIG_HOME = TOOL_HOME
+const tool = (x) => need(`firebase-tools/lib/${x}`)
+const auth = tool('auth'), projects = tool('management/projects'), apps = tool('management/apps'), hosting = tool('hosting/api')
+const { requireAuth } = tool('requireAuth'), { ensure } = tool('ensureApiEnabled'), { provisionFirebaseApp } = tool('management/provisioning/provision')
+const { Client } = tool('apiv2'), api = tool('api'), rules = tool('gcp/rules'), billing = tool('gcp/cloudbilling')
+if (TOOL_HOME) { if (XDG_CONFIG_HOME === undefined) delete process.env.XDG_CONFIG_HOME; else process.env.XDG_CONFIG_HOME = XDG_CONFIG_HOME }
+const HERE = dirname(fileURLToPath(import.meta.url))
+const PREFIX = 'training-log-app-'
+const NAME = 'Training Log'
+/** Many countries of Europe at once, and it can never be changed later */
+const PLACE = 'eur3'
+/** Where people may sign in: the website, and this computer for trying it */
+const SITES = ['teytannz.github.io', 'localhost']
+const store = new Client({ urlPrefix: api.firestoreOrigin(), apiVersion: 'v1', auth: true })
+const say = (x) => console.log(`  ${x}`)
+class Stop extends Error {}
+
+const who = async () => {
+  if (!auth.getGlobalDefaultAccount()) {
+    say('Google opens in your browser now. Choose your account and allow it.')
+    auth.recordCredentials(await auth.loginGoogle(true))
+  }
+  const { user, tokens } = auth.getGlobalDefaultAccount()
+  await requireAuth({ user, tokens, projectRoot: null })
+  return user.email
+}
+/** Only projects this tool made. An older project of the owner is never touched */
+const ours = async () => (await projects.listFirebaseProjects()).find((p) => p.projectId.startsWith(PREFIX) && (p.state ?? 'ACTIVE') === 'ACTIVE')?.projectId
+const project = async () => {
+  const there = await ours()
+  if (there) return there
+  const id = PREFIX + randomBytes(3).toString('hex')
+  try { await projects.createFirebaseProjectAndLog(id, { displayName: NAME }) } catch (e) {
+    throw new Stop(`Google did not make the project: ${e.message}\n  Open https://console.firebase.google.com/?forceCheckTos=true in your browser, accept the terms if it asks, then paste the same block again.`)
+  }
+  return id
+}
+const app = async (id) => {
+  const there = (await apps.listFirebaseApps(id, apps.AppPlatform.WEB))[0]
+  return (there ?? (await apps.createWebApp(id, { displayName: NAME }))).appId
+}
+/** Google's sign-in window comes from this address of the project, though our website is elsewhere */
+const windowSite = async (id) => { if (!(await hosting.listSites(id)).some((s) => s.type === hosting.SiteType.DEFAULT_SITE)) await hosting.createSite(id, id) }
+const database = async (id) => {
+  const read = async () => { try { return (await store.get(`/projects/${id}/databases/(default)`)).body } catch (e) { if (e.status === 404) return null; throw e } }
+  if (await read()) return
+  await store.post(`/projects/${id}/databases`, { locationId: PLACE, type: 'FIRESTORE_NATIVE', databaseEdition: 'STANDARD', deleteProtectionState: 'DELETE_PROTECTION_ENABLED' }, { queryParams: { databaseId: '(default)' } })
+  for (let i = 0; i < 90; i++) { if (await read()) return; await new Promise((ok) => setTimeout(ok, 2000)) }
+  throw new Stop('The database is not ready yet. Wait two minutes, then paste the same block again.')
+}
+const google = (id, appId, email) => provisionFirebaseApp({
+  project: { parent: { type: 'existing_project', projectId: id } }, app: { platform: apps.AppPlatform.WEB, appId },
+  features: { firebaseAuthInput: { googleSigninProviderMode: 'PROVIDER_ENABLED', googleSigninProviderConfig: { publicDisplayName: NAME, customerSupportEmail: email } } },
+})
+const RELEASE = 'cloud.firestore'
+const liveRules = async (id) => {
+  const set = await rules.getLatestRulesetName(id, RELEASE, await rules.listAllReleases(id))
+  return set ? (await rules.getRulesetContent(set)).map((f) => f.content).join('') : null
+}
+const guard = async (id) => {
+  const wanted = readFileSync(join(HERE, 'firestore.rules'), 'utf8')
+  if ((await liveRules(id)) === wanted) return
+  const r = spawnSync(process.execPath, [need.resolve('firebase-tools/lib/bin/firebase.js'), 'deploy', '--only', 'firestore:rules', '--project', id, '--non-interactive'], { cwd: HERE, encoding: 'utf8', env: { ...process.env, ...(TOOL_HOME ? { XDG_CONFIG_HOME: TOOL_HOME } : {}) } })
+  if ((await liveRules(id)) !== wanted) throw new Stop(`The security rules were not accepted.\n${r.stdout}\n${r.stderr}`)
+}
+
+const make = async () => {
+  const email = await who()
+  const id = await project(); say(`1 of 7  project: ${id}`)
+  for (const x of ['firestore', 'identitytoolkit', 'firebaserules']) await ensure(id, `https://${x}.googleapis.com`, 'setup', true)
+  const appId = await app(id); say('2 of 7  the website is known to it')
+  await windowSite(id); say('3 of 7  the address of the sign-in window')
+  await database(id); say('4 of 7  the database')
+  await guard(id); say('5 of 7  the security rules, read back and the same as ours')
+  await google(id, appId, email); say('6 of 7  signing in with Google')
+  const domains = (await hosting.addAuthDomains(id, SITES)) ?? []
+  if (!SITES.every((x) => domains.includes(x))) throw new Stop('The website was not added to the allowed addresses.')
+  say('7 of 7  the website may use it')
+  const paid = await billing.checkBillingEnabled(id).catch(() => null)
+  const { apiKey, authDomain, projectId } = await apps.getAppConfig(appId, apps.AppPlatform.WEB)
+  console.log('\nRESULT (none of this is secret)')
+  console.log(JSON.stringify({ apiKey, authDomain, projectId, appId }))
+  console.log(paid === null ? 'plan: could not be read' : paid ? 'plan: A PAYMENT CARD IS LINKED. Tell Claude' : 'plan: free, no card')
+}
+const owner = async () => {
+  const email = await who()
+  const id = await ours()
+  if (!id) throw new Stop('There is no project yet. Run the first block.')
+  const { documents = [] } = (await store.get(`/projects/${id}/databases/(default)/documents/members`, { queryParams: { pageSize: '300' } })).body
+  const mine = documents.find((d) => d.fields.email?.stringValue?.toLowerCase() === email.toLowerCase())
+  if (!mine) throw new Stop('Sign in to the app first, with the same Google account. Then paste this again.')
+  await store.patch(`/${mine.name}`, { fields: { status: { stringValue: 'owner' } } }, { queryParams: { 'updateMask.fieldPaths': 'status' } })
+  console.log('\nRESULT\nYou are the owner now. Close the app and open it again.')
+}
+const leave = async () => {
+  const account = auth.getGlobalDefaultAccount()
+  if (account) await auth.logout(account.tokens.refresh_token)
+  console.log('\nRESULT\nThis computer is signed out of the tool.')
+}
+const what = { undefined: make, owner, leave }[process.argv[2]]
+try { if (!what) throw new Stop('Use: node setup.mjs, node setup.mjs owner or node setup.mjs leave'); await what(); process.exit(0) } catch (e) {
+  console.log(`\nRESULT\nNOT DONE: ${e.message}`)
+  // The reason Google gave. It holds no key
+  const why = e.original?.message ?? e.context?.body?.error?.message
+  if (why && why !== e.message) console.log(`why: ${why}`)
+  process.exit(1)
+}

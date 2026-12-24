@@ -1,7 +1,10 @@
 import { liveQuery } from 'dexie'
-import { createContext, use, useEffect, useState } from 'react'
+import { createContext, use, useEffect, useState, useSyncExternalStore } from 'react'
 import { t } from '../i18n'
+import type { Account } from '../data/db'
+import { now as syncNow, watch, type State } from '../data/engine'
 import { load, prepare, type Loaded } from '../data/store'
+import { accountNow, unsent } from '../data/sync'
 
 const NOT_SAVED = 'not-saved'
 /** Every tap that writes goes through here, so a full phone is noticed */
@@ -48,4 +51,27 @@ export const useNow = (every: number): number => {
 export const useWorkoutName = (): ((key: string) => string) => {
   const { plan } = useData()
   return (key) => plan.workouts.find((w) => w.key === key)?.name ?? t.workoutName(key)
+}
+
+/** Any question to the phone, asked again after every change. undefined: not read yet */
+export const useLive = <T>(question: () => Promise<T>): T | undefined => {
+  const [answer, setAnswer] = useState<T>()
+  const [asked] = useState(() => question)
+  useEffect(() => { const w = liveQuery(asked).subscribe({ next: setAnswer, error: () => dispatchEvent(new Event(NOT_SAVED)) }); return () => w.unsubscribe() }, [asked])
+  return answer
+}
+/** null: nobody signed in */
+export const useAccount = (): Account | null | undefined => useLive(accountNow)
+export const useSync = (): State => useSyncExternalStore(watch, syncNow)
+/** The one honest sentence about where the workouts are */
+export const useSaved = (): keyof typeof t.people.me.saved => {
+  const { busy, trouble } = useSync()
+  const waiting = useLive(async () => (await unsent()).length) ?? 0
+  return busy ? 'busy' : (trouble ?? (waiting > 0 ? 'soon' : 'synced'))
+}
+/** Something in the account needs the person. Said in the name of the account button, and shown as a dot */
+export const useAttention = (): string | null => {
+  const { trouble, asking } = useSync()
+  if (asking > 0) return `${t.account.open}، ${t.people.list.asking(asking)}`
+  return trouble === 'signIn' || trouble === 'newer' || trouble === 'refused' ? `${t.account.open}، ${t.people.me.saved[trouble]}` : null
 }

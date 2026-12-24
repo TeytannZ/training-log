@@ -16,3 +16,23 @@ jobs:
       - run: npm run check
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+  # Security rules, signing in, approval and sync, against Google's test server. No real account and no key is used
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            firebase/package-lock.json
+      # Google's test server needs this version of Java
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - run: npm ci
+      - run: npm ci --prefix firebase
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:server
+      - run: npm --prefix firebase run test:setup

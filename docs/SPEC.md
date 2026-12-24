@@ -53,9 +53,11 @@ Limits of this research: I read the Android developer pages and the exercise set
 - **Member:** someone you approved.
 - **Waiting:** someone who signed in and is not approved yet. They see only a "waiting for approval" screen.
 
-How someone gets in: they open the website, sign in with Google and appear on your People screen. You tap Approve. No codes and no typing email addresses. **(my call)**
+How someone gets in: they open the website, sign in with Google and appear on your People screen. You tap Approve. No codes and no typing email addresses. **(my call)** Google's window is used, not a page change, because a page change does not work in today's browsers for a website outside Firebase [30].
 
-Removing someone blocks them on the server at once. What is already on their phone stays there, because no app can erase a phone from a distance.
+Before signing in, one tap shows what is kept about a person: name, email, workouts, who can see them, how to delete them, and that the app is for adults.
+
+Removing someone blocks them on the server at once. What is already on their phone stays there, because no app can erase a phone from a distance. They see that their access stopped, and can save a copy. They can still delete their workouts from the server. Their name and email stay until you delete them on Google's website, so that they can't simply ask again.
 
 **There is no coaching.** Nobody has to send plans or check on anyone. The app never shows you other people's workouts, and members never see each other. (As owner of the Firebase project you could still open the raw data on Google's website. The app tells people this.)
 
@@ -197,12 +199,13 @@ Rule: screens never talk to Firebase directly, and `domain` depends on nothing. 
 
 - The phone's own database is what the app reads and writes. Every tap is saved there first, so the app never waits for the internet.
 - Each workout, plan and custom exercise is a separate record with its own ID and change time. Two devices adding workouts can never overwrite each other.
-- If the same record was edited on two devices, the later edit wins and the earlier one is kept for 30 days on the device that lost, with a Restore button.
-- Changes wait in a queue until the server confirms them. The app shows one honest state: Saved on this phone, Synced, or Needs attention.
+- If the same record was edited on two devices, the later edit wins and the earlier one is kept for 30 days, with a Restore button, on the device that noticed it. Notes and Learn answers of both are joined instead. An open workout is never replaced.
+- Changes wait in a queue until the server confirms them. The app shows one honest sentence: where the workouts are, and what to do if they are not in the account yet.
 - Only changes since the last sync are downloaded, with a small overlap so none is missed.
 - An unfinished workout stays on the device where it was started. **(my call)**
 - Deleting marks a record as deleted, so it does not come back from another device.
-- Signing out warns about unsent changes, then clears the phone. One account's data can never reach another account.
+- If another phone has a newer version of the app, only the sync waits for the update. Nothing is overwritten.
+- Signing out tries to send first, warns if something would be lost and offers a copy, then clears the phone. One account's data can never reach another account.
 - **Backup:** one text file, `training-log-<date>.txt`, saved on the device or sent elsewhere. It ends with .txt because browsers share that kind for sure [27]. An open workout is closed in the file, and deleted ones stay out.
 - **Bringing a backup back:** the whole file is checked first, and anything strange refuses all of it. The app shows how many workouts are new, then adds them in one step, all or nothing. It never deletes. If both have the same workout, the later change stays. A workout deleted on the phone comes back. Schedule and settings come from the file only on a phone where nobody trained yet. A new phone offers it before the questions.
 - **CSV for spreadsheets:** one line for each set. A name can't turn into a formula [28].
@@ -222,24 +225,22 @@ You asked for a finished app you don't have to keep fixing. So:
 
 ### Free limits
 
-Firebase's free plan allows 50,000 reads and 20,000 writes a day and 1 GB of data [11]. Expected use is around 100 reads and 20 writes per person per day, so 50 people use about a tenth of the reads and a twentieth of the writes. If a limit is ever reached, the app keeps working on the phone and syncs the next day.
+Firebase's free plan allows 50,000 reads and 20,000 writes a day and 1 GB of data [11]. Read on 24 December 2026: one free database for each project, and the count starts again around midnight Pacific time. No payment card is linked, so nothing can ever be charged [31]. Expected use is around 100 reads and 20 writes per person per day, so 50 people use about a tenth of the reads and a twentieth of the writes. This is an estimate. If a limit is ever reached, the app keeps working on the phone and syncs the next day.
 
 ### Server records
 
 ```
-config/owner                      who the owner is; set once by hand in the Firebase website
-members/{user}                    name, status: waiting / approved / removed
-users/{user}/workouts/{id}
-users/{user}/plans/{id}
-users/{user}/exercises/{id}
-users/{user}/settings/main
+members/{user}                    name, email, status: waiting / approved / removed / owner, asked, decided
+users/{user}/records/{kind}_{id}  v (shape), changed (on the phone), at (the server's clock), data (text)
 ```
+
+`kind` is workout, plan, own or settings. One list instead of four means one question to the server instead of four. The owner is the person whose status is `owner`. Only the owner's own Google account can set that, from outside the app (`firebase/setup.mjs owner`).
 
 ### Security
 
 - Rules on the server decide everything. The app hiding a button is never the protection.
 - Default is no access. A member can touch only their own records and only while approved. The owner can see the list of people and approve or remove them, but cannot read their workouts through the app.
-- Nobody can approve themselves or become owner. The owner record cannot be changed from any app.
+- Nobody can approve themselves or become owner. The owner's record cannot be changed from any app.
 - Every write is checked for shape and size.
 - Every rule has a test for "allowed" and a test for "refused", and publishing is blocked if one fails.
 - The Android app's phone backup is off, and all connections are encrypted.
@@ -320,8 +321,8 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 ## 13. What you will need to do
 
 1. Approve this spec.
-2. Create the Firebase project from my click-by-click steps and paste its public settings. They are not secret.
-3. Paste the security rules into the Firebase website, and mark yourself as owner there.
+2. Paste one block on your PC, sign in on Google's page, and send me the RESULT. It makes the free Firebase project, the rules and Google sign-in. What it prints is not secret [32].
+3. Sign in to the app once, then paste a second block that makes you the owner.
 4. Save the signing key in GitHub's secrets and keep a copy.
 5. Open Google's free limited distribution account.
 6. Test on your phone for about ten minutes.
@@ -359,3 +360,6 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 27. [Sharing files from a website, web.dev](https://web.dev/articles/web-share) (summary)
 28. [Formulas hidden in CSV files, OWASP](https://owasp.org/www-community/attacks/CSV_Injection) (summary)
 29. [When browsers delete data, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) (summary)
+30. [Signing in on browsers that block third-party storage, Firebase](https://firebase.google.com/docs/auth/web/redirect-best-practices)
+31. [Free plan, Firebase](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans)
+32. [Why these settings are public, Firebase](https://firebase.google.com/docs/projects/api-keys)

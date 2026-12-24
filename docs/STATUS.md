@@ -5,8 +5,8 @@ Updated: 24 December 2026. This is the only status file. **After every finished 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
-- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 5 of 10 work on the branch.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** say "continue" to start step 6. It begins with click-by-click steps for a new, free Firebase project, which only the owner can create.
+- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 5 of 10 work on the branch. Step 6 is built and tested against Google's test server, but the real server doesn't exist yet.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** paste the setup block (below, "The server") on their PC and send back the RESULT.
 
 ## Continue from a new Claude account
 
@@ -24,17 +24,37 @@ Updated: 24 December 2026. This is the only status file. **After every finished 
 - [x] Step 4: the intro, the questions and one suggested schedule. My schedule, its editor, sharing by code or link, all exercises, own exercises, the account's basics. A 3D lesson for each of the 34 exercises, measured against its text. Learn, with 21 questions. Schedules for a gym, dumbbells, or no equipment. A seconds counter for the plank
 - [x] Step 5: My progress (one sentence, one chart, this month), best numbers, sets a week, past workouts that can be corrected or deleted. A backup in one file that is checked before it is added, and a table for Excel
 
+- [x] Step 6, the app's part: signing in with Google, waiting, the owner's list of people, sync between phones, earlier versions kept for 30 days, signing out, deleting the account, security rules, and a tool that sets up the server
+
 ## In progress
 
-Nothing half-finished. These wait for a later step on purpose:
+**Step 6, the real server.** Left to do, in this order:
 
-- In the account: kg or pounds, kind of digits, people, sign-out (steps 6 and 8).
+1. The owner runs the setup block. Put the four values it prints into `REAL` in `src/config.ts`. Until then the app works without signing in.
+2. Push, then the owner runs `try` and signs in at `http://localhost:4173`, then runs `owner`.
+3. Check together: sign in, approve a second Google account, the same workout on two devices, sign out.
+
+## The server
+
+For the owner, on the PC. It opens Google's own page once. Nothing is installed, and everything stays in `~/Testing/training-log`. Running it twice is harmless:
+
+```bash
+mkdir -p ~/Testing/training-log/code && cd ~/Testing/training-log && curl -fsSL https://codeload.github.com/TeytannZ/training-log/tar.gz/refs/heads/claude/upbeat-mendel-y6hnou | tar xz -C code --strip-components=1 && bash code/firebase/pc.sh setup
+```
+
+The same block with another last word: `try` opens the app on the PC with the real server, `owner` makes the signed-in person the owner, `clean` signs the PC out of Google's tool. To remove everything after that: delete the folder `~/Testing/training-log`.
+
+If the rules in `firebase/firestore.rules` change, `setup` sends the new ones and reads them back. **Changing them reaches real users at once, so ask first.**
+
+These wait for a later step on purpose:
+
+- In the settings: kg or pounds, kind of digits (step 8).
 - The tab icon and installing the website as an app (step 7).
 - Saving a file from inside the Android app needs its own way (step 7, `src/platform/file.ts`).
 
 ## Next, in order
 
-6. Sign-in, approval, sync, security rules (the owner creates a new Firebase project from click-by-click steps)
+6. The real server (see "In progress")
 7. Android app, rest alarm, updates
 8. English
 9. Check with the owner, merge, publish
@@ -87,6 +107,14 @@ Nothing half-finished. These wait for a later step on purpose:
 | A forgotten exercise added two days later or more changes no suggestion | Weights from memory are often wrong |
 | Bringing a backup back only adds. A workout deleted on the phone comes back | Nobody should lose anything by opening an old file |
 | The backup ends with .txt and isn't locked with a password | Phones share .txt for sure, and a forgotten password would lose everything. It holds workouts, notes and settings, no health answers |
+| Google's window for signing in, not a page change | Google says a page change fails in today's browsers for a website outside Firebase. `SPEC.md`, link 30 |
+| The owner is marked from outside the app, with the owner's own Google account | No app and no member can ever make an owner |
+| One list of records for each person, and each record is one text | A quarter of the questions to the server, and one check for its shape |
+| When two phones changed the same thing, the later one stays and the earlier can be brought back for 30 days | Nobody has to choose in the middle of training, and nothing is lost |
+| An open workout is never sent or replaced | It would change under the fingers |
+| One broken record is left out. One from a newer app stops the sync until the update | One mistake must not block everything, and an old app must not spoil new data |
+| The screen for the app's options is called "الإعدادات", and the person's own page "حسابي" | Two pages with nearly the same name confused |
+| The server's place is `eur3` (several countries in Europe). It can never be changed | Google keeps copies in more than one country. The app doesn't wait for the server, so distance matters little |
 | Final design choices are Claude's, after research | The owner's wish |
 
 ## Known problems
@@ -102,7 +130,8 @@ Nothing half-finished. These wait for a later step on purpose:
 - The new app and the sketch on any real phone, or by anyone new to the gym.
 - Measuring the bench with a real phone's tilt sensor, and scanning a shared code with a real camera.
 - The sound, the shaking and keeping the screen on: only that they don't break anything.
-- Any browser other than Chromium, so not Safari or Firefox.
+- Any browser other than Chromium, so not Safari or Firefox. Safari is the strictest about windows such as Google's.
+- **The real Google server.** Rules, approval and sync ran against Google's test server, and the setup tool against a pretend Google. Signing in with a real Google account was never tried.
 - Sending a backup to another app from a real phone, and opening the table in real Excel.
 - The Arabic, by a native speaker other than the owner.
 - The exercise movements, mistakes and muscle lists, by a trainer. The food lessons, by a dietitian or doctor.
@@ -113,9 +142,12 @@ Nothing half-finished. These wait for a later step on purpose:
 npm ci
 npm run check
 npm run e2e
+npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test:setup
 ```
 
-- `check`: style, 500 rule tests, build. `e2e`: 69 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs both on every push that isn't on `main`.
+- `check`: style, 537 rule tests, build. `e2e`: 69 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`.
+- `e2e:server`: 20 tests of the security rules, then 10 journeys with made-up people and several phones, against Google's test server on this computer. It needs Java 25. `test:setup`: the setup tool.
+- `e2e` uses a build without a server, and `e2e:server` one with the test server. No test ever reaches the real one.
 - To look at the app: `npm run dev`, then open the address it prints.
 - The sketch: `cd docs/sketch && python3 build.py`, then open `index.html`. Its own checks are in `sketch/README.md`.
 - PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
@@ -126,14 +158,16 @@ npm run e2e
 |---|---|
 | `src/domain` | The training rules. Depends on nothing |
 | `src/content` | The exercises, their codes for sharing, the Learn questions |
-| `src/data` | The phone database |
+| `src/data` | The phone database. `sync.ts` joins phone and server, `engine.ts` decides when, `server.ts` is the only file that talks to Firebase |
+| `src/config.ts` | Where the server is (public settings) |
+| `firebase` | The security rules and their tests, the setup tool, and `pc.sh` for the owner's PC |
 | `src/stage` | The 3D drawing. `moves` has one movement per exercise, `lessons` one step for each sentence |
 | `src/i18n/ar` | Every Arabic word, and numbers with their words |
-| `src/features` | The screens: `setup`, `today`, `workout`, `finish`, `plan`, `share`, `library`, `lesson`, `learn`, `progress`, `past`, `account` (with backup) |
+| `src/features` | The screens: `setup`, `today`, `workout`, `finish`, `plan`, `share`, `library`, `lesson`, `learn`, `progress`, `past`, `account` (settings and backup), `people` (signing in, waiting, the person's page, the owner's list) |
 | `src/ui` | Shared pieces, icons, colours (`styles/base.css`) |
 | `src/platform` | Sound, shaking, keeping the screen on, sharing, files |
 | `src/app` | Which screen is open, and fresh data for all of them |
-| `tests/unit`, `tests/e2e` | Rule tests, and journeys in a real browser. `tests/unit/measures` checks every lesson sentence against the model |
+| `tests/unit`, `tests/e2e`, `tests/server` | Rule tests, journeys in a real browser, and journeys with a server. `tests/unit/measures` checks every lesson sentence against the model |
 
 ## How to release and update
 
@@ -155,20 +189,20 @@ npm run e2e
 |---|---|
 | Code, website hosting, builds | GitHub, `TeytannZ/training-log` |
 | Old app's Firebase project | Firebase website, in the owner's Google account. Its public settings are in the old app's `src/App.jsx`, on `main` (commit `f4b416b`) |
-| New Firebase project | Not created yet. Created by the owner in the Firebase website |
+| New Firebase project | Not created yet. The setup block makes it in the owner's Google account, with a name that begins with `training-log-app-`. Its public settings go in `src/config.ts`. There is no secret key |
 | Android signing key and its password | Not created yet. Will be in GitHub's repository secrets, plus one copy the owner keeps offline |
 | Google account for Android installs (limited distribution) | Not opened yet. Opened by the owner |
 
 ## Places the app writes to
 
-The old app keeps its data in the browser's storage for the website, and in its Firebase project. Nothing has been installed on the owner's PC by this project. The new app keeps everything in the browser's storage under the name `training-log` (IndexedDB). Clearing the browser's data for the site deletes it, so a backup file matters until sync exists (step 6). Backups and tables go only where the person saves them, usually Downloads, and are safe to delete.
+The old app keeps its data in the browser's storage for the website, and in its Firebase project. Nothing has been installed on the owner's PC by this project. The setup block writes only into `~/Testing/training-log`: the code, Node if the PC has none that fits, Google's tool and its sign-in. All of it is safe to delete after `clean`. The new app keeps everything in the browser's storage under the name `training-log` (IndexedDB). Clearing the browser's data for the site deletes it. With a server, Google's sign-in is kept there too (`firebaseLocalStorageDb`), and everything except an open workout also stands in the person's records on the server. The shape is in `SPEC.md`, "Server records". Backups and tables go only where the person saves them, usually Downloads, and are safe to delete.
 
 ## Check later
 
 | When | What |
 |---|---|
 | January 2027 | Google's developer checks for Android apps begin. Read the current rules before building the Android file (links 9 and 10 in `SPEC.md`) |
-| Before step 6 | Firebase's free limits (link 11 in `SPEC.md`) |
+| Before release | Remove `localhost` from the allowed addresses in Firebase (Authentication, Settings, Authorized domains) |
 | Before release | Try again to read in full the sources marked "summary" or "abstract" |
 | When the new app is live and the owner agrees | Delete the old Firebase project and old branches |
 | Once a year | Does the app still install on new phones, and is everything still free? |

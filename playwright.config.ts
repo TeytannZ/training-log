@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test'
 
-// Runs against the built app, the same files people get. Sizes are the smallest and a usual phone
+// Runs against the built app, without its server (signing in is tested in tests/server). Sizes are the smallest and a usual phone
 const launchOptions = { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -14,5 +14,5 @@ export default defineConfig({
     { name: 'small-dark', use: { viewport: { width: 360, height: 660 }, colorScheme: 'dark', hasTouch: true } },
     { name: 'usual-light', use: { viewport: { width: 390, height: 800 }, colorScheme: 'light', hasTouch: true } },
   ],
-  webServer: { command: 'npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173', reuseExistingServer: !process.env.CI },
+  webServer: { command: 'npx vite preview --outDir dist-alone --port 4173 --strictPort', url: 'http://localhost:4173', reuseExistingServer: !process.env.CI },
 })

@@ -44,12 +44,12 @@ export const merge = (phone: Everything, file: Everything, now: Time): Merged =>
   const back = file.workouts.filter(lost).map((w) => ({ ...w, changed: now }))
   const workouts = [...later(phone.workouts, file.workouts.filter((w) => !lost(w))), ...back]
   return {
-    settings: phone.settings && file.settings ? mergeSettings(phone.settings, file.settings, phone.workouts.some(counts), now) : file.settings,
+    settings: phone.settings && file.settings ? (phone.workouts.some(counts) ? joinSettings(phone.settings, file.settings, now) : { ...file.settings, changed: now }) : file.settings,
     plans: later(phone.plans, file.plans), workouts, own: later(phone.own, file.own), fresh: workouts.filter((w) => !mine.has(w.id)).length + back.length,
   }
 }
-const mergeSettings = (mine: Settings, theirs: Settings, inUse: boolean, now: Time): Settings | null => {
-  if (!inUse) return { ...theirs, changed: now }
+/** Notes, answers and seen lessons of both. Everything else as in mine. null: theirs adds nothing */
+export const joinSettings = (mine: Settings, theirs: Settings, now: Time): Settings | null => {
   const seen = [...new Set([...(mine.seen ?? []), ...(theirs.seen ?? [])])]
   const notes = { ...theirs.notes, ...mine.notes }
   const answers = { ...theirs.answers, ...mine.answers }

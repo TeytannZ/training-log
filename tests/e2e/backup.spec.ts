@@ -10,7 +10,7 @@ const give = async (page: Page, text: string) => page.locator('input[type=file]'
 
 test('a copy is saved, and brings everything back on another phone', async ({ page, browser }) => {
   const problems = await open(page, { past: [[9, 'full', 50], [2, 'full', 60]] })
-  await tap(page, 'حسابي')
+  await tap(page, 'الإعدادات')
   await expect(page.getByText('لم تحفظ نسخة بعد')).toBeVisible()
   await tap(page, /^نسخة احتياطية/)
   const { name, text } = await save(page, 'احفظ نسخة')

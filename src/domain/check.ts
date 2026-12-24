@@ -58,7 +58,7 @@ const workoutOf = (x: unknown): Workout => {
   const items = list(o.items, itemOf, 60)
   return {
     id: id(o.id), day: day(o.day), key: id(o.key), items, at: whole(o.at, 0, Math.max(0, items.length - 1)), rest: null,
-    started: num(o.started), ended: num(o.ended), ...maybe(o, 'byHand', yes), changed: num(o.changed),
+    started: num(o.started), ended: num(o.ended), ...maybe(o, 'byHand', yes), ...maybe(o, 'deleted', yes), changed: num(o.changed),
   }
 }
 const planOf = (x: unknown): Plan => {
@@ -102,6 +102,18 @@ const ownOf = (x: unknown): Own => {
   return own
 }
 
+type Known = (exercise: string) => boolean
+const used = (x: Plan | Workout): string[] => ('week' in x ? x.workouts.flatMap((w) => w.items) : x.items).map((i) => i.exercise)
+const onlyKnown = (names: readonly string[], known: Known): void => { if (!names.every(known)) throw new Newer() }
+
+/** One record that came from the server */
+export const checkRecord = {
+  own: (x: unknown, known: Known): Own => { const own = ownOf(x); onlyKnown(own.exercise.own!.like ? [own.exercise.own!.like] : [], known); return own },
+  plan: (x: unknown, known: Known): Plan => { const plan = planOf(x); onlyKnown(used(plan), known); return plan },
+  workout: (x: unknown, known: Known): Workout => { const w = workoutOf(x); onlyKnown(used(w), known); return w },
+  settings: (x: unknown): Settings => settingsOf(x),
+}
+
 export const checkEverything = (file: unknown, ours: Catalogue): { made: Time; data: Everything } => {
   const o = obj(file)
   const own = unique(list(o.own, ownOf, 1000))
@@ -109,9 +121,9 @@ export const checkEverything = (file: unknown, ours: Catalogue): { made: Time; d
   const workouts = unique(list(o.workouts, workoutOf, 50_000))
   const settings = settingsOf(o.settings)
   const made = num(o.made)
-  must(!own.some((x) => Object.hasOwn(ours, x.id)) && plans.some((p) => p.id === settings.plan) && dayOf(made) !== '')
+  must(!own.some((x) => Object.hasOwn(ours, x.id)) && !workouts.some((w) => w.deleted) && plans.some((p) => p.id === settings.plan) && dayOf(made) !== '')
   const known = (x: string): boolean => Object.hasOwn(ours, x) || own.some((e) => e.id === x)
-  const used = [...plans.flatMap((p) => p.workouts.flatMap((w) => w.items)), ...workouts.flatMap((w) => w.items)].map((i) => i.exercise)
-  if (!used.every(known) || !own.every((e) => e.exercise.own!.like === null || Object.hasOwn(ours, e.exercise.own!.like))) throw new Newer()
+  onlyKnown([...plans, ...workouts].flatMap(used), known)
+  onlyKnown(own.flatMap((e) => e.exercise.own!.like ?? []), (x) => Object.hasOwn(ours, x))
   return { made, data: { settings, plans, workouts, own } }
 }

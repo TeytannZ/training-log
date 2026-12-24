@@ -1,6 +1,6 @@
 // Everything in one file, kept somewhere else than this phone. SPEC, section 9.
 import { useState } from 'react'
-import { keep, useData, useNow, useWorkoutName } from '../../app/live'
+import { keep, useAccount, useData, useNow, useWorkoutName } from '../../app/live'
 import { back, go } from '../../app/route'
 import { makeBackup, markBackedUp } from '../../data/backup'
 import { dayOf, daysBetween } from '../../domain/days'
@@ -31,6 +31,7 @@ const saveTable = (text: string): void => saveFile(nameOfFile('csv'), text, 'tex
 export const Backup = () => {
   const { backedUp, workouts } = useData()
   const all = useAll()
+  const account = useAccount()
   const words = useWords()
   const nameOf = useWorkoutName()
   const today = dayOf(useNow(60_000))
@@ -41,7 +42,7 @@ export const Backup = () => {
     <>
       <Bar title={b.title} onBack={() => back({ at: 'account' })} />
       <main>
-        <p>{b.why}</p>
+        <p>{account ? b.whySynced : b.why}</p>
         <p className="soft gap" style={{ marginTop: 8 }}>{b.last(backedUp === null ? null : daysBetween(dayOf(backedUp), today))}</p>
         {note ? <p className="said" role="status"><Icon name="check" /><span>{note}</span></p> : null}
         <div className="rows">

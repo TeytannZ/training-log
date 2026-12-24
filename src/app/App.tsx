@@ -1,4 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
+import { SERVER } from '../config'
+import { start } from '../data/engine'
 import { Finish } from '../features/finish/Finish'
 import { Today } from '../features/today/Today'
 import { t } from '../i18n'
@@ -33,6 +35,11 @@ const Past = lazy(() => import('../features/past/Past').then((m) => ({ default: 
 const Record = lazy(() => import('../features/past/Record').then((m) => ({ default: m.Record })))
 const Backup = lazy(() => import('../features/account/Backup').then((m) => ({ default: m.Backup })))
 const Restore = lazy(() => import('../features/account/Restore').then((m) => ({ default: m.Restore })))
+
+const Gate = lazy(() => import('../features/people/Gate').then((m) => ({ default: m.Gate })))
+const Me = lazy(() => import('../features/people/Me').then((m) => ({ default: m.Me })))
+const People = lazy(() => import('../features/people/People').then((m) => ({ default: m.People })))
+const Kept = lazy(() => import('../features/people/Kept').then((m) => ({ default: m.Kept })))
 
 const Tabs = ({ now }: { now: Tab }) => (
   <nav className="tabs">
@@ -69,6 +76,9 @@ const Screen = ({ route: { at, id } }: { route: Route }) => {
     case 'record': return <Record key={id} id={id ?? ''} />
     case 'backup': return <Backup />
     case 'restore': return <Restore done={id === 'done'} />
+    case 'me': return <Me data />
+    case 'people': return <People />
+    case 'kept': return <Kept />
   }
 }
 /** The colours the person chose. Without a choice the phone decides */
@@ -80,15 +90,16 @@ export const Trouble = ({ text }: { text: string }) => (
   <div className="app"><main><div className="message"><h1>{t.error.title}</h1><p>{text}</p></div></main>
     <div className="foot"><button type="button" className="go" onClick={() => location.reload()}>{t.error.again}</button></div></div>
 )
-const NewPhone = ({ route: { at, id } }: { route: Route }) => (at === 'restore' ? <Restore done={false} /> : at === 'get' && id ? <Received text={id} fresh /> : <Setup step={at === 'setup' ? Number(id) || 0 : 0} />)
+/** With a server the film was already shown before signing in */
+const FIRST = SERVER ? 1 : 0
+const NewPhone = ({ route: { at, id } }: { route: Route }) => (at === 'restore' ? <Restore done={false} /> : at === 'get' && id ? <Received text={id} fresh /> : <Setup step={at === 'setup' ? Number(id) || FIRST : FIRST} />)
 export const App = () => {
   const route = useRoute()
   const { data, failed } = useLoaded()
   useLook(data?.look)
+  useEffect(start, [])
   if (failed) return <Trouble text={t.error.noSpace} />
-  return (
-    <div className="app">
-      <Suspense>{data ? <Data value={data}><AllExercises value={data.all}><Screen route={route} /></AllExercises></Data> : data === null ? <NewPhone route={route} /> : null}</Suspense>
-    </div>
-  )
+  if (data === undefined) return null
+  const inside = data ? <Data value={data}><AllExercises value={data.all}><Screen route={route} /></AllExercises></Data> : <NewPhone route={route} />
+  return <div className="app"><Suspense>{SERVER ? <Gate route={route} data={data !== null}>{inside}</Gate> : inside}</Suspense></div>
 }
