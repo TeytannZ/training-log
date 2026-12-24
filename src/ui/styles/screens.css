@@ -112,3 +112,29 @@
   .feel button { min-height: 48px; }
   .next-weight { margin-top: 2px; }
 }
+
+/* the intro and the first questions */
+.intro { position: absolute; inset: 0; background: var(--stage); color: var(--on-stage); overflow: hidden; z-index: 2; }
+.intro > canvas { position: absolute; inset: 0; }
+.intro > .ic { position: absolute; inset: 0 0 30%; margin: auto; width: 110px; height: 110px; }
+.intro-skip { position: absolute; inset-block-start: calc(8px + env(safe-area-inset-top)); inset-inline-end: 10px; font-weight: 600; z-index: 1; }
+.intro-text { position: absolute; inset: auto 20px 15%; text-align: center; font-size: 1.75rem; line-height: 1.4; font-weight: 700; animation: rise 0.45s ease-out; }
+.intro-end { position: absolute; inset: auto var(--side) 26px; text-align: center; animation: rise 0.5s ease-out; }
+.intro-end h1 { font-size: 2.375rem; }
+.intro-end p { font-size: 1.1875rem; margin-bottom: 26px; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.line { height: 6px; border-radius: 9px; background: var(--line); overflow: hidden; }
+.line i { display: block; height: 100%; border-radius: 9px; background: var(--accent); transition: width 0.3s; }
+.question-picture { max-height: 300px; }
+.answers { margin-top: auto; padding-top: 14px; }
+.dots { margin-top: 18px; display: grid; gap: 12px; }
+.dots li { padding-inline-start: 20px; position: relative; }
+.dots li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.7em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.numbers button { background: var(--pan); font-size: 1.625rem; font-weight: 700; line-height: 1.25; min-height: 72px; border-radius: 20px; }
+.numbers small { display: block; font-size: 0.9375rem; font-weight: 600; }
+.numbers .good { background: var(--good-bg); }
+.numbers .careful { background: var(--care-bg); }
+.numbers [aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.days-line { margin-top: 12px; min-height: 3.4em; }
+.week.plain { margin: 14px -8px; }

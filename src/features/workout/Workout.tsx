@@ -31,7 +31,7 @@ export const Workout = () => {
   useEffect(() => {
     if (w && w.ended !== null) go({ at: 'finish', id: w.id }, true)
     // Just started: the record is on the phone a moment before it is on the screen
-    if (!w) void load().then((d) => { if (d.workouts.every((x) => x.ended !== null)) go({ at: 'today' }, true) })
+    if (!w) void load().then((d) => { if (d?.workouts.every((x) => x.ended !== null)) go({ at: 'today' }, true) })
   }, [w])
   if (!w || w.ended !== null) return null
   return w.rest ? <Rest key={`${w.at}-${current(w).log.length}`} w={w} /> : <Playing key={current(w).exercise} w={w} item={current(w)} />

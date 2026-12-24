@@ -22,17 +22,18 @@ const record = ([ago, key, kilos, count = 8]: Past, items: readonly { exercise: 
     }),
   }
 }
-export interface Start { template?: TemplateId; past?: Past[]; at?: Date }
-export const open = async (page: Page, { template, past = [], at = NOW }: Start = {}): Promise<string[]> => {
+/** fresh: a new phone, before the questions. Without a template: a beginner, whole body, 3 days */
+export interface Start { fresh?: boolean; template?: TemplateId; past?: Past[]; at?: Date }
+export const open = async (page: Page, { fresh, template, past = [], at = NOW }: Start = {}): Promise<string[]> => {
   const problems: string[] = []
   page.on('pageerror', (e) => problems.push(e.message))
   page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()) })
   await page.clock.install({ time: at })
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  if (!template) return problems
-  const person = { experience: 2 as const, slow: false, place: 'gym' as const, missing: [], learned: [] }
-  const plan = buildPlan(template, person, EXERCISES, SLOTS, NOW.getTime(), 'test-plan')
+  await expect(page.locator('.intro')).toBeVisible()
+  if (fresh) return problems
+  const person = { experience: template ? 2 as const : 0 as const, slow: false, place: 'gym' as const, missing: [], learned: [] }
+  const plan = buildPlan(template ?? 'full3', person, EXERCISES, SLOTS, NOW.getTime(), 'test-plan')
   const workouts = past.map((p, i) => record(p, plan.workouts.find((w) => w.key === p[1])?.items ?? [], i))
   await page.evaluate(async (x) => {
     const db = await new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open('training-log'); r.addEventListener('success', () => ok(r.result)); r.addEventListener('error', () => no(r.error)) })
@@ -43,6 +44,7 @@ export const open = async (page: Page, { template, past = [], at = NOW }: Start 
     await new Promise((ok) => { t.addEventListener('complete', ok) })
     db.close()
   }, { plan, workouts, person })
+  await page.goto('/#/today')
   await page.reload()
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   return problems

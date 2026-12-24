@@ -6,9 +6,9 @@ const NOT_SAVED = 'not-saved'
 /** Every tap that writes goes through here, so a full phone is noticed */
 export const keep = (saving: Promise<unknown>): void => { saving.catch(() => dispatchEvent(new Event(NOT_SAVED))) }
 
-/** Everything on the phone, fresh after every change, also from another tab */
-export const useLoaded = (): { data: Loaded | null; failed: boolean } => {
-  const [data, setData] = useState<Loaded | null>(null)
+/** Everything on the phone (undefined: not read yet, null: a new phone), fresh after every change, also from another tab */
+export const useLoaded = (): { data: Loaded | null | undefined; failed: boolean } => {
+  const [data, setData] = useState<Loaded | null | undefined>()
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let stop = (): void => {}

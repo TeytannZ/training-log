@@ -8,9 +8,10 @@ import { Icon } from './icons'
 
 type Player = typeof import('../stage/player')
 type Paint = (p: Player, c: HTMLCanvasElement) => (() => void) | void
-const Canvas = ({ paint }: { paint: Paint }) => {
+const Canvas = ({ paint, none }: { paint: Paint; none?: () => void }) => {
   const ref = useRef<HTMLCanvasElement>(null)
   const how = useRef(paint)
+  const without = useRef(none)
   const [no3d, setNo3d] = useState(false)
   useEffect(() => { how.current = paint })
   useEffect(() => {
@@ -20,7 +21,7 @@ const Canvas = ({ paint }: { paint: Paint }) => {
     const begin = async (): Promise<void> => {
       const player = await import('../stage/player')
       if (gone || !ref.current) return
-      if (!player.works()) { setNo3d(true); return }
+      if (!player.works()) { setNo3d(true); without.current?.(); return }
       stop = how.current(player, ref.current)
       if (stop) return
       let width = ref.current.clientWidth
@@ -31,7 +32,7 @@ const Canvas = ({ paint }: { paint: Paint }) => {
       })
       watch.observe(ref.current)
     }
-    begin().catch(() => setNo3d(true))
+    begin().catch(() => { setNo3d(true); without.current?.() })
     return () => { gone = true; stop?.(); watch?.disconnect() }
   }, [])
   return no3d ? <Icon name="today" /> : <canvas ref={ref} aria-hidden="true" />
@@ -47,6 +48,8 @@ export const Moving = ({ move, className = '', today = false }: { move: string; 
 export const Thumb = ({ move }: { move: string }) => (
   <span className={`thumb ${move === 'treadmill' ? 'warm' : ''}`}><Canvas key={move} paint={(p, c) => p.still(c, sceneOf(move, 'thumb'))} /></span>
 )
+
+export const Film = ({ onPart }: { onPart: (part: number) => void }) => <Canvas paint={(p, c) => p.film(c, onPart)} none={() => onPart(3)} />
 
 const LEVELS = [['', t.works], ['helps', t.helps], ['steadies', t.steadies]] as const
 export const MuscleWords = ({ muscles, levels = 3 }: { muscles: Muscles; levels?: number }) => (

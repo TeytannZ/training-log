@@ -80,9 +80,6 @@ export const M = {}
         box([d * 0.48, 1.02, 0.05], [0.05, 0.05, 0.16], YE),
       ])
       .concat(rod([-0.48, 1.5, -0.05], [0.48, 1.5, -0.05], 0.024, IR))
-  opt.n = 3
-  opt.y = 0
-  opt.path = 0
   M.barbell = {
     A: s,
     B: s,

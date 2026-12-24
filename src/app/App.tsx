@@ -6,6 +6,7 @@ import { Icon } from '../ui/icons'
 import { Data, useLoaded } from './live'
 import { go, TABS, useRoute, type Route, type Tab } from './route'
 
+const Setup = lazy(() => import('../features/setup/Setup').then((m) => ({ default: m.Setup })))
 const Warmup = lazy(() => import('../features/workout/Warmup').then((m) => ({ default: m.Warmup })))
 const Workout = lazy(() => import('../features/workout/Workout').then((m) => ({ default: m.Workout })))
 
@@ -20,7 +21,8 @@ const Screen = ({ route }: { route: Route }) => {
   if (route.at === 'warmup') return <Warmup />
   if (route.at === 'workout') return <Workout />
   if (route.at === 'finish') return <Finish key={route.id} id={route.id} />
-  return <>{route.at === 'today' ? <Today /> : <main><div className="message"><h1>{t.tabs[route.at]}</h1><p className="soft">{t.soonHere}</p></div></main>}<Tabs now={route.at} /></>
+  const tab = route.at === 'setup' ? 'today' : route.at
+  return <>{tab === 'today' ? <Today /> : <main><div className="message"><h1>{t.tabs[tab]}</h1><p className="soft">{t.soonHere}</p></div></main>}<Tabs now={tab} /></>
 }
 export const Trouble = ({ text }: { text: string }) => (
   <div className="app"><main><div className="message"><h1>{t.error.title}</h1><p>{text}</p></div></main>
@@ -30,5 +32,9 @@ export const App = () => {
   const route = useRoute()
   const { data, failed } = useLoaded()
   if (failed) return <Trouble text={t.error.noSpace} />
-  return <div className="app">{data ? <Data value={data}><Suspense><Screen route={route} /></Suspense></Data> : null}</div>
+  return (
+    <div className="app">
+      <Suspense>{data ? <Data value={data}><Screen route={route} /></Data> : data === null ? <Setup step={route.at === 'setup' ? route.step : 0} /> : null}</Suspense>
+    </div>
+  )
 }

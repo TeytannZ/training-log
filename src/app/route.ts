@@ -3,15 +3,16 @@ import { useSyncExternalStore } from 'react'
 
 export const TABS = ['today', 'plan', 'learn', 'progress'] as const
 export type Tab = (typeof TABS)[number]
-export type Route = { at: Tab | 'warmup' | 'workout' } | { at: 'finish'; id: string }
+export type Route = { at: Tab | 'warmup' | 'workout' } | { at: 'finish'; id: string } | { at: 'setup'; step: number }
 
 const NAMES: readonly string[] = [...TABS, 'warmup', 'workout']
 export const read = (hash: string): Route => {
   const [at = '', id] = hash.replace(/^#\/?/, '').split('/')
   if (at === 'finish' && id) return { at, id }
+  if (at === 'setup') return { at, step: Number(id) || 0 }
   return NAMES.includes(at) ? ({ at } as Route) : { at: 'today' }
 }
-const write = (r: Route): string => (r.at === 'finish' ? `#/finish/${r.id}` : `#/${r.at}`)
+const write = (r: Route): string => (r.at === 'finish' ? `#/finish/${r.id}` : r.at === 'setup' ? `#/setup/${r.step}` : `#/${r.at}`)
 
 const watch = (changed: () => void): (() => void) => {
   addEventListener('popstate', changed)

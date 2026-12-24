@@ -1,4 +1,4 @@
-import type { Muscle } from '../../domain/types'
+import type { Muscle, TemplateId } from '../../domain/types'
 
 export interface ExerciseWords {
   name: string
@@ -38,3 +38,13 @@ export const WORKOUT_NAMES: Readonly<Record<string, string>> = {
 }
 /** Short enough for a small circle */
 export const SHORT_WORKOUTS: Readonly<Record<string, string>> = { ...WORKOUT_NAMES, full: 'كامل' }
+/** The ready schedules: what is in them, how many days, and one honest sentence */
+export const SCHEDULES: Readonly<Record<TemplateId, { name: string; days: string; why: string }>> = {
+  full1: { name: 'جسم كامل', days: 'يوم واحد', why: 'أفضل بكثير من لا شيء.' },
+  full2: { name: 'جسم كامل', days: 'يومان', why: 'أسهل جدول تلتزم به.' },
+  full3: { name: 'جسم كامل', days: '3 أيام', why: 'تعيد التمرين 3 مرات في الأسبوع، فتتعلّمه أسرع.' },
+  fullUpperLower: { name: 'كامل وعلوي وسفلي', days: '3 أيام', why: 'كل عضلة ترتاح 3 أيام على الأقل.' },
+  upperLower: { name: 'علوي وسفلي', days: '4 أيام', why: 'تمرين أقصر، وكل عضلة مرتين في الأسبوع.' },
+  five: { name: 'علوي وسفلي ودفع وسحب وأرجل', days: '5 أيام', why: 'تمرينك أقصر لأنه موزّع على أيام أكثر.' },
+  pushPullLegs: { name: 'دفع وسحب وأرجل', days: '6 أيام', why: 'تمارين قصيرة لمن يحب النادي كل يوم.' },
+}

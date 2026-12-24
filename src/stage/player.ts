@@ -89,13 +89,14 @@ export const still = (c: HTMLCanvasElement, { move, muscles, as }: Scene): void 
   stills.set(key, keep)
 }
 
-const live: { canvas: HTMLCanvasElement; scene: Scene }[] = []
+type Paint = (t: number) => void
+const live: Paint[] = []
 let frame = 0
 let last = 0
 let cost = 0
 const began = performance.now()
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
-const one = ({ canvas, scene }: (typeof live)[number], t: number): void => {
+const scenePaint = (canvas: HTMLCanvasElement, scene: Scene): Paint => (t) => {
   const m = moveOf(scene.move)
   const wide = canvas.clientWidth / canvas.clientHeight
   const swing = scene.move === 'barbell' || scene.move === 'dumbbell' ? 26 : 9
@@ -113,21 +114,46 @@ const tick = (now: number): void => {
   if (!top || document.hidden || now - last < (cost > 14 ? 40 : 15)) return
   last = now
   const before = performance.now()
-  one(top, (now - began) / 1000)
+  top((now - began) / 1000)
   cost = cost * 0.9 + (performance.now() - before) * 0.1
 }
 const wake = (): void => {
   cancelAnimationFrame(frame)
-  if (calm.matches) { const top = live.at(-1); if (top) one(top, 1) }
+  if (calm.matches) { const top = live.at(-1); top?.(1) }
   else if (live.length > 0) frame = requestAnimationFrame(tick)
 }
-/** Starts a moving picture. Gives back how to stop it */
-export const play = (canvas: HTMLCanvasElement, scene: Scene): (() => void) => {
-  const entry = { canvas, scene }
-  live.push(entry)
-  one(entry, calm.matches ? 1 : (performance.now() - began) / 1000)
+const add = (paint: Paint): (() => void) => {
+  live.push(paint)
+  paint(calm.matches ? 1 : (performance.now() - began) / 1000)
   wake()
-  return () => { live.splice(live.indexOf(entry), 1); wake() }
+  return () => { live.splice(live.indexOf(paint), 1); wake() }
+}
+/** Starts a moving picture. Gives back how to stop it */
+export const play = (canvas: HTMLCanvasElement, scene: Scene): (() => void) => add(scenePaint(canvas, scene))
+
+const ease = (x: number): number => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k) }
+/** The intro: the bar gets one light plate, moves along one straight line, then gets heavier. DESIGN, section 8 */
+export const FILM_PART = 2.5
+export const film = (canvas: HTMLCanvasElement, onPart: (part: number) => void): (() => void) => {
+  const from = performance.now()
+  let part = -1
+  const stop = add(() => {
+    const t = calm.matches ? 99 : (performance.now() - from) / 1000
+    const at = Math.min(3, Math.floor(t / FILM_PART))
+    const u = (t % FILM_PART) / FILM_PART
+    const turn = ease(t / (FILM_PART * 3))
+    let cam: Cam = [64 - 80 * turn, 14 - 6 * turn, 4 - 0.3 * turn, [0, 0.98, 0], [0, 0.1]]
+    Object.assign(opt, { t, n: at === 0 ? ease((u - 0.05) / 0.45) : at === 1 ? 1 : at === 2 ? 1 + 3 * Math.min(1, Math.max(0, u - 0.04) / 0.62) : 4, y: 0, path: 0 })
+    if (at === 1) {
+      const down = u < 0.5 ? ease((u - 0.12) / 0.38) : 1 - ease((u - 0.5) / 0.38)
+      opt.y = -0.62 * down
+      opt.path = u < 0.5 ? down : 1 - ease((u - 0.88) / 0.12)
+    }
+    if (at === 3) cam = [-16 + (calm.matches ? 0 : Math.sin((t - FILM_PART * 3) * 0.5) * 14), 8, 3.9 + 0.3 * ease((t - FILM_PART * 3) / 0.8), [0, 1, 0], [0, 0.3]]
+    draw(canvas, moveOf('barbell'), MOVES.barbell.A, cam, undefined)
+    if (at !== part) { part = at; onPart(at) }
+  })
+  return () => { stop(); Object.assign(opt, { n: 3, y: 0, path: 0 }) }
 }
 
 const LOW: readonly string[] = ['quads', 'hamstrings', 'glutes', 'innerThigh', 'calves']

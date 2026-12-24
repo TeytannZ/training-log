@@ -1,8 +1,9 @@
 // All words of the screens. Written from the meaning, never translated. Rules: docs/DESIGN.md.
 import type { Mode } from '../../domain/home'
 import type { Grams } from '../../domain/types'
+import type { Fit } from '../../domain/plans'
 import type { Relation } from '../../features/workout/advice'
-import { EXERCISE_WORDS, MUSCLE_NAMES, SHORT_WORKOUTS, WORKOUT_NAMES } from './names'
+import { EXERCISE_WORDS, MUSCLE_NAMES, SCHEDULES, SHORT_WORKOUTS, WORKOUT_NAMES } from './names'
 import * as n from './numbers'
 
 export interface TodayFacts { mode: Mode; name: string; last: string | null; gap: number; next: string; inDays: number; minutes: number; careful: boolean }
@@ -46,6 +47,13 @@ const advice = (r: Relation, step: Grams): string => {
   }
 }
 
+const daysLine = (days: number, slow: boolean, much: boolean): string => {
+  if (much) return slow ? 'تحتاج إلى راحة أطول بين التمارين.' : 'كثير على البداية. ابدأ بـ 3، وزد بعد شهرين.'
+  return [
+    'ستصير أقوى حتى بيوم واحد. ويومان أفضل إن قدرت.', 'يكفيان لتصير أقوى، إن داومت.', 'يوم تمرين، ويوم راحة.', 'تمرينك أقصر، وكل عضلة مرتين.',
+  ][days - 1] ?? 'تمرينك أقصر، والنتيجة ليست أسرع.'
+}
+
 export const ar = {
   lang: 'ar', dir: 'rtl',
   num: n,
@@ -61,6 +69,28 @@ export const ar = {
   front: 'من الأمام', behind: 'من الخلف',
   works: 'تعمل أكثر', helps: 'تساعد', steadies: 'تثبّت جسمك',
   error: { title: 'حدثت مشكلة', text: 'تمارينك محفوظة على هاتفك. أعد فتح التطبيق.', again: 'أعد الفتح', noSpace: 'لم نستطع الحفظ على هاتفك. قد تكون الذاكرة ممتلئة، أو أنك في وضع التصفح الخفي.' },
+  schedules: SCHEDULES,
+  plan: { now: 'جدولك الآن' },
+  setup: {
+    film: ['ابدأ خفيفاً', 'تعلّم الحركة الصحيحة', 'ثم زد الوزن شيئاً فشيئاً'], filmSkip: 'تخطَّ', name: 'تمرينك خطوة بخطوة', begin: 'هيا نبدأ',
+    progress: (at: number, all: number) => `السؤال ${at} من ${all}`, next: 'التالي', why: 'لماذا؟',
+    experience: { ask: 'هل تمرّنت من قبل؟', answers: ['لا، هذه أول مرة', 'نعم، أقل من سنة', 'نعم، أكثر من سنة'] },
+    recovery: { ask: 'بعد يوم راحة واحد، كيف يكون جسمك؟', answers: ['مرتاح، وأقدر أن أتمرّن', 'ما زال يؤلمني', 'لا أعرف'] },
+    days: { ask: 'كم يوماً تقدر أن تتمرّن في الأسبوع؟', fit: { best: 'الأنسب', good: 'مناسب', enough: 'يكفي', possible: 'ممكن', tooMuch: 'كثير' } satisfies Record<Fit, string>, line: daysLine },
+    place: { ask: 'أين ستتمرن؟', answers: ['في النادي', 'في البيت، عندي دمبل', 'في البيت، بدون معدات'] },
+    health: {
+      ask: 'هل عندك شيء من هذا؟', note: 'نسألك لسلامتك، ولا نحفظ جوابك.',
+      list: ['مرض في القلب أو الكلى، أو سكري', 'ألم في الصدر، أو إغماء', 'ضيق نفس بدون سبب واضح'], answers: ['لا، ليس عندي', 'نعم، أو لست متأكداً'],
+    },
+    doctor: { title: 'اسأل طبيبك أولاً', text: 'غالباً التمرين مفيد لك، لكن طبيبك يعرف ما يناسب حالتك. اسأله قبل أن تبدأ.', go: 'سألته، أرِني جدولي' },
+    whyOne: { title: 'هل يكفي يوم واحد؟', text: [
+      'تابع باحثون سجلات 14,690 شخصاً تمرّنوا مرة في الأسبوع. زادت قوتهم 30 إلى 50% تقريباً في أول سنة، ثم صارت الزيادة بطيئة جداً.',
+      'لكن منظمة الصحة العالمية تنصح بيومين على الأقل. فابدأ بما تقدر عليه، وزد يوماً حين تستطيع.'] },
+    whyMany: { title: 'هل 6 أيام أفضل من 3؟', text: [
+      'قارن باحثون بينهما بنفس كمية التمرين، فكانت النتيجة متقاربة.', 'اختر أياماً أكثر إذا كنت تحب النادي، أو تريد تمريناً أقصر.',
+      'ونترك لك يوم راحة واحداً على الأقل. هذه نصيحة شائعة، وليست قاعدة علمية.'] },
+    try: 'جرّبه أسبوعين، وغيّره متى أردت.', others: 'اعرض جداول أخرى', take: 'ابدأ بهذا الجدول', best: 'الأنسب لك', much: 'كثير عليك الآن', choose: 'اختر جدولاً',
+  },
   today: {
     facts: today,
     count: (done: number, goal: number, training: boolean) =>

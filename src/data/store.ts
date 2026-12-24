@@ -6,30 +6,36 @@ import { home, logByHand, pastOf, replaceInPlan, startToday, type AppData, type 
 import { buildPlan, type Person } from '../domain/plans'
 import { closeForgotten, counts, current, reopen, replace, sessionsOf } from '../domain/session'
 import { canLog } from '../domain/today'
-import type { Day, Time, Workout } from '../domain/types'
+import type { Day, TemplateId, Time, Workout } from '../domain/types'
 import { db, type Settings } from './db'
 
 export interface Loaded extends AppData { offerLesson: boolean }
 const TABLES = [db.workouts, db.plans, db.settings]
 const newId = (): string => crypto.randomUUID()
 
-/** Until the questions exist (step 4 of the spec), everybody starts as a beginner, three days a week, in a gym */
-const BEGINNER: Person = { experience: 0, slow: false, place: 'gym', missing: [], learned: [] }
-
-export const load = async (): Promise<Loaded> => {
+/** null: a new phone. The first questions come first */
+export const load = async (): Promise<Loaded | null> => {
   const me = await db.settings.get('me')
   const plan = me && (await db.plans.get(me.plan))
-  if (!me || !plan) throw new Error('prepare() has not run')
+  if (!me || !plan) return null
   const workouts = (await db.workouts.toArray()).filter((w) => !w.deleted)
   return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson }
 }
-/** Runs when the app opens: makes the first plan and closes a workout that was left open */
+const loaded = async (): Promise<Loaded> => {
+  const d = await load()
+  if (!d) throw new Error('There is no schedule yet')
+  return d
+}
+/** A new schedule from the answers. Weights, history, missing machines and settings stay */
+export const setUp = (person: Person, template: TemplateId, now: Time): Promise<void> => db.transaction('rw', TABLES, async () => {
+  const me = await db.settings.get('me')
+  const who = { ...person, missing: me?.person.missing ?? [], learned: me?.person.learned ?? [] }
+  const plan = buildPlan(template, who, EXERCISES, SLOTS, now, newId())
+  await db.plans.add(plan)
+  await db.settings.put({ key: 'me', firstWeekday: 0, offerLesson: true, ...me, person: who, plan: plan.id, choice: null, changed: now })
+})
+/** Runs when the app opens: closes a workout that was left open */
 export const prepare = (now: Time): Promise<void> => db.transaction('rw', TABLES, async () => {
-  if (!(await db.settings.get('me'))) {
-    const plan = buildPlan('full3', BEGINNER, EXERCISES, SLOTS, now, newId())
-    await db.plans.add(plan)
-    await db.settings.add({ key: 'me', person: BEGINNER, plan: plan.id, choice: null, firstWeekday: 0, offerLesson: true, changed: now })
-  }
   for (const w of await db.workouts.toArray()) {
     const closed = w.ended === null && !w.deleted ? closeForgotten(w, now) : null
     if (closed) await db.workouts.put(counts(closed) ? closed : { ...closed, deleted: true })
@@ -44,7 +50,7 @@ export const choose = (choice: Omit<Choice, 'day'>, now: Time): Promise<void> =>
 
 /** Starts today's workout, or gives the one that is already there */
 export const begin = (now: Time): Promise<string> => db.transaction('rw', TABLES, async () => {
-  const d = await load()
+  const d = await loaded()
   const h = home(d, EXERCISES, now)
   const there = h.active ?? h.today
   if (there) return there.id
@@ -62,7 +68,7 @@ export const goOn = (id: string, now: Time): Promise<void> => change(id, (w) => 
 
 /** Writes a day that was trained but not logged. null when that day can't take one */
 export const logDay = (day: Day, key: string, now: Time): Promise<string | null> => db.transaction('rw', TABLES, async () => {
-  const d = await load()
+  const d = await loaded()
   if (!canLog(pastOf(d.workouts, EXERCISES), day, dayOf(now), d.firstWeekday)) return null
   const w = logByHand(newId(), day, key, now)
   await db.workouts.add(w)
@@ -70,7 +76,7 @@ export const logDay = (day: Day, key: string, now: Time): Promise<string | null>
 })
 /** Another exercise instead of the one on the screen. forGood: the gym doesn't have that machine */
 export const replaceNow = (id: string, fresh: string, forGood: boolean, now: Time): Promise<void> => db.transaction('rw', TABLES, async () => {
-  const d = await load()
+  const d = await loaded()
   const w = d.workouts.find((x) => x.id === id)
   if (!w) return
   const old = current(w).exercise

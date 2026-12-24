@@ -8,55 +8,58 @@ import { EXERCISES } from '../../src/content/exercises'
 const NOW = new Date(2026, 11, 23, 18).getTime()
 beforeEach(async () => { await db.delete(); await db.open() })
 
+const begin = (): Promise<void> => store.setUp({ experience: 0, slow: false, place: 'gym', missing: [], learned: [] }, 'full3', NOW)
+const now = async (): Promise<store.Loaded> => { const d = await store.load(); if (!d) throw new Error('nothing there'); return d }
+
 test('the first opening makes a plan, the second keeps it', async () => {
-  await store.prepare(NOW)
-  const first = await store.load()
+  await begin()
+  const first = await now()
   expect(first.plan.workouts[0]!.items.length).toBeGreaterThan(3)
   await store.prepare(NOW + 5)
-  expect((await store.load()).plan.id).toBe(first.plan.id)
+  expect((await now()).plan.id).toBe(first.plan.id)
 })
 test('a started workout is on the phone at once, and every tap is added to the last one', async () => {
-  await store.prepare(NOW)
+  await begin()
   const id = await store.begin(NOW)
   await Promise.all([1, 2, 3].map(() => store.change(id, (w) => ({ ...w, items: w.items.map((x, i) => (i ? x : { ...x, weight: x.weight + 1000 })) }))))
-  const w = (await store.load()).workouts[0]!
+  const w = (await now()).workouts[0]!
   expect(w.items[0]!.weight).toBe(20_000 + 3000)
 })
 test('tapping start twice still makes one workout', async () => {
-  await store.prepare(NOW)
+  await begin()
   const [a, b] = await Promise.all([store.begin(NOW), store.begin(NOW)])
   expect(a).toBe(b)
-  expect((await store.load()).workouts).toHaveLength(1)
+  expect((await now()).workouts).toHaveLength(1)
 })
 test('no second workout after today is finished', async () => {
-  await store.prepare(NOW)
+  await begin()
   const id = await store.begin(NOW)
   await store.change(id, (w) => ({ ...finishSet(w, EXERCISES, NOW), rest: null, ended: NOW }))
   expect(await store.begin(NOW + 60_000)).toBe(id)
-  expect((await store.load()).workouts).toHaveLength(1)
+  expect((await now()).workouts).toHaveLength(1)
 })
 test('a workout forgotten yesterday is closed when the app opens', async () => {
-  await store.prepare(NOW)
+  await begin()
   const id = await store.begin(NOW)
   await store.change(id, (w) => finishSet(w, EXERCISES, NOW))
   await store.prepare(NOW + 12 * 3_600_000)
-  expect((await store.load()).workouts[0]!.ended).toBe(NOW)
+  expect((await now()).workouts[0]!.ended).toBe(NOW)
 })
 test('a day takes one workout only, and undo removes it', async () => {
-  await store.prepare(NOW)
+  await begin()
   expect(await store.logDay('2026-12-22', 'full', NOW)).not.toBeNull()
   expect(await store.logDay('2026-12-22', 'full', NOW)).toBeNull()
   expect(await store.logDay('2026-12-24', 'full', NOW)).toBeNull()
-  const [w] = (await store.load()).workouts
+  const [w] = (await now()).workouts
   await store.remove(w!.id, NOW)
-  expect((await store.load()).workouts).toHaveLength(0)
+  expect((await now()).workouts).toHaveLength(0)
   expect(await db.workouts.get(w!.id)).toMatchObject({ deleted: true })
 })
 test("a machine that the gym doesn't have leaves the plan and is remembered", async () => {
-  await store.prepare(NOW)
+  await begin()
   const id = await store.begin(NOW)
   await store.replaceNow(id, 'gobletSquat', true, NOW)
-  const d = await store.load()
+  const d = await now()
   expect(d.person.missing).toEqual(['legPress'])
   expect(d.plan.workouts[0]!.items.map((i) => i.exercise)).toContain('gobletSquat')
   expect(d.workouts[0]!.items[0]!.exercise).toBe('gobletSquat')
