@@ -16,8 +16,12 @@ test('the window opens on the tap. Closing it says so, and choosing an account g
   const opened = page.waitForEvent('popup')
   await tap(page, 'ادخل بحساب Google')
   const second = await opened
-  await second.getByText('Add new account').click()
-  await second.locator('#autogen-button').click()
-  await second.getByRole('button', { name: /sign in with google/i }).click()
+  // That page is not ours. It moves, and it hears a click only after all of it has loaded
+  await expect(async () => {
+    await second.getByText('Add new account').dispatchEvent('click')
+    await second.locator('#autogen-button').dispatchEvent('click')
+    await expect(second.locator('#email-input')).toHaveValue(/@/, { timeout: 1000 })
+  }).toPass()
+  await second.locator('#sign-in').dispatchEvent('click')
   await expect(page.getByRole('heading', { name: 'وصل طلبك' })).toBeVisible({ timeout: 20_000 })
 })

@@ -35,4 +35,7 @@ jobs:
       - run: npm ci --prefix firebase
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e:server
+      - name: What was on the screen when a test failed
+        if: failure()
+        run: for f in test-results/*/error-context.md; do echo "== $f"; sed -n '/^# Error details/,/^# Test source/p' "$f"; done
       - run: npm --prefix firebase run test:setup
