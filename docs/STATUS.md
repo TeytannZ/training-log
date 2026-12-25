@@ -1,12 +1,12 @@
 # Status: read this first
 
-Updated: 24 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
+Updated: 25 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
-- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 5 of 10 work on the branch. Step 6 is built and tested against Google's test server, but the real server doesn't exist yet.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** paste the setup block (below, "The server") on their PC and send back the RESULT.
+- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 5 of 10 work on the branch. Step 6 is built and tested against Google's test server, but the real server is only half made: its project exists.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** paste the setup block again (below, "The server") and send back the RESULT.
 
 ## Continue from a new Claude account
 
@@ -30,9 +30,10 @@ Updated: 24 December 2026. This is the only status file. **After every finished 
 
 **Step 6, the real server.** Left to do, in this order:
 
-1. The owner runs the setup block. Put the four values it prints into `REAL` in `src/config.ts`. Until then the app works without signing in.
+1. The owner ran the setup block once. The free project `training-log-app-ba6619` was made, then Google refused the next step (403), most likely because it needs some minutes to know the owner of a new project. The tool now waits for that. **The owner runs the same block again**, and it goes on with the same project. Put the four values it prints into `REAL` in `src/config.ts`. Until then the app works without signing in.
 2. Push, then the owner runs `try` and signs in at `http://localhost:4173`, then runs `owner`.
 3. Check together: sign in, approve a second Google account, the same workout on two devices, sign out.
+4. **Remind the owner to remove the setup tool's access to their Google account** (they asked for this): the block with `clean`, then https://myaccount.google.com/connections must not show "Firebase CLI" any more. Then delete `~/Testing/training-log`.
 
 ## The server
 
@@ -51,6 +52,8 @@ These wait for a later step on purpose:
 - In the settings: kg or pounds, kind of digits (step 8).
 - The tab icon and installing the website as an app (step 7).
 - Saving a file from inside the Android app needs its own way (step 7, `src/platform/file.ts`).
+
+**GitHub's free minutes:** this repo is public, so its tests and publishing cost nothing (GitHub counted 0 minutes for a run of 8 machines). If it ever becomes private, every run counts against 2,000 free minutes a month, and the six machines for the journeys must become one.
 
 ## Next, in order
 

@@ -10,11 +10,13 @@ import { after, before, beforeEach, test } from 'node:test'
 
 const RULES = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
 let world, server, url, home, calls
-const fresh = () => ({ projects: [{ projectId: 'my-old-app', displayName: 'Training Log', state: 'ACTIVE' }], apps: {}, sites: {}, databases: {}, enabled: new Set(['identitytoolkit.googleapis.com', 'firebaserules.googleapis.com']), domains: {}, google: {}, rulesets: [], releases: {}, members: {}, tos: true })
+const fresh = () => ({ projects: [{ projectId: 'my-old-app', displayName: 'Training Log', state: 'ACTIVE' }], apps: {}, sites: {}, databases: {}, enabled: new Set(['identitytoolkit.googleapis.com', 'firebaserules.googleapis.com']), domains: {}, google: {}, rulesets: [], releases: {}, members: {}, tos: true, notYet: {} })
 let last = {}
 const DONE = (response) => { last = response; return { name: 'operations/1', done: true, response } }
 const answer = (method, path, q, body) => {
   let m
+  // A project that is a few seconds old: Google doesn't know its owner everywhere yet
+  for (const [part, left] of Object.entries(world.notYet)) if (left > 0 && path.includes(part)) { world.notYet[part]--; return { status: 403, error: { code: 403, status: 'PERMISSION_DENIED', message: 'Caller does not have required permission to use project x. Propagation of the new permission may take a few minutes.' } } }
   const is = (verb, re) => method === verb && (m = path.match(re)) !== null
   if (path === '/oauth2/v3/token') return { access_token: 'made-up', expires_in: 3600, scope: '' }
   if (is('GET', /\/operations\/1$/)) return DONE(last)
@@ -67,8 +69,9 @@ before(async () => {
 after(() => { server.close(); rmSync(home, { recursive: true }) })
 beforeEach(() => { world = fresh(); calls = [] })
 const URLS = ['FIREBASE_API_URL', 'FIREBASE_RESOURCEMANAGER_URL', 'FIREBASE_TOKEN_URL', 'FIRESTORE_URL', 'FIREBASE_IDENTITY_URL', 'FIREBASE_AUTH_MANAGEMENT_URL', 'FIREBASE_RULES_URL', 'FIREBASE_HOSTING_API_URL', 'FIREBASE_SERVICE_USAGE_URL', 'FIREBASE_CLOUDBILLING_URL', 'FIREBASE_AUTH_URL', 'FIREBASE_IAM_URL']
-const run = (...args) => new Promise((ok) => {
-  const p = spawn(process.execPath, [new URL('../setup.mjs', import.meta.url).pathname, ...args], { env: { PATH: process.env.PATH, HOME: home, TOOL_HOME: home, CI: '1', ...Object.fromEntries(URLS.map((x) => [x, url])) } })
+const run = (...args) => runWith({}, ...args)
+const runWith = (more, ...args) => new Promise((ok) => {
+  const p = spawn(process.execPath, [new URL('../setup.mjs', import.meta.url).pathname, ...args], { env: { PATH: process.env.PATH, HOME: home, TOOL_HOME: home, CI: '1', SETUP_PAUSE: '20', ...more, ...Object.fromEntries(URLS.map((x) => [x, url])) } })
   let out = ''; for (const s of [p.stdout, p.stderr]) s.on('data', (x) => { out += x })
   p.on('close', (code) => ok({ code, out: `${out}\n${calls.filter((x) => x.endsWith('!')).join('\n')}` }))
 })
@@ -91,6 +94,21 @@ test('makes everything once, and a second run changes nothing', async () => {
   assert.equal(two.code, 0, two.out)
   assert.equal(mine().length, 1); assert.equal(world.rulesets.length, 1)
   assert.deepEqual(calls.filter((c) => /^POST .*(projects|webApps|sites|databases|rulesets|releases)$/.test(c)), [])
+})
+test('a new project is refused for some minutes: it waits, says so once, and finishes', async () => {
+  world.notYet = { '/services/firestore': 3, '/webApps': 2, '/databases/(default)': 2, '/rulesets': 1, '/releases': 2, ':provisionFirebaseApp': 2, '/admin/v2/': 2 }
+  const one = await run()
+  assert.equal(one.code, 0, one.out)
+  assert.equal(one.out.match(/a few minutes/g).length, 1, one.out)
+  assert.equal(mine().length, 1); assert.match(one.out, /RESULT \(none of this is secret\)/)
+})
+test('refused for too long: it stops, and says to paste the same block later', async () => {
+  world.notYet = { '/services/firestore': 1e9 }
+  const one = await runWith({ SETUP_PATIENCE: '300' })
+  assert.equal(one.code, 1); assert.match(one.out, /NOT DONE/); assert.match(one.out, /paste the same block again/)
+  world.notYet = {}
+  const two = await run()
+  assert.equal(two.code, 0, two.out); assert.equal(mine().length, 1)
 })
 test('says what to do when the terms were not accepted yet, and goes on next time', async () => {
   world.tos = false

@@ -30,6 +30,24 @@ const store = new Client({ urlPrefix: api.firestoreOrigin(), apiVersion: 'v1', a
 const say = (x) => console.log(`  ${x}`)
 class Stop extends Error {}
 
+/** Google needs some minutes until every part of it knows who owns a new project, and until a new service is switched on. Until then it refuses (403) */
+const PAUSE = Number(process.env.SETUP_PAUSE ?? 15_000), PATIENCE = Number(process.env.SETUP_PATIENCE ?? 600_000)
+const refused = (e) => [e, e.original].some((x) => x?.status === 403 || x?.context?.response?.statusCode === 403 || /HTTP Error: 403|PERMISSION_DENIED/.test(x?.message ?? ''))
+let told = false
+/** Every step looks first at what is already there, so it can simply be done again */
+const patient = async (step) => {
+  const end = Date.now() + PATIENCE
+  for (;;) {
+    try { return await step() } catch (e) {
+      if (!refused(e)) throw e
+      if (Date.now() > end) throw new Stop(`Google still refuses. Wait half an hour, then paste the same block again. Nothing is made twice.\n  ${e.message}`)
+      if (!told) say('The project is new, and Google needs a few minutes to open it to you. Waiting, up to 10 minutes for each step. Leave this open')
+      told = true
+      await new Promise((ok) => setTimeout(ok, PAUSE))
+    }
+  }
+}
+
 const who = async () => {
   if (!auth.getGlobalDefaultAccount()) {
     say('Google opens in your browser now. Choose your account and allow it.')
@@ -85,17 +103,17 @@ const guard = async (id) => {
 const make = async () => {
   const email = await who()
   const id = await project(); say(`1 of 7  project: ${id}`)
-  for (const x of ['firestore', 'identitytoolkit', 'firebaserules']) await ensure(id, `https://${x}.googleapis.com`, 'setup', true)
-  const appId = await app(id); say('2 of 7  the website is known to it')
-  await windowSite(id); say('3 of 7  the address of the sign-in window')
-  await database(id); say('4 of 7  the database')
-  await guard(id); say('5 of 7  the security rules, read back and the same as ours')
-  await google(id, appId, email); say('6 of 7  signing in with Google')
-  const domains = (await hosting.addAuthDomains(id, SITES)) ?? []
+  for (const x of ['firestore', 'identitytoolkit', 'firebaserules']) await patient(() => ensure(id, `https://${x}.googleapis.com`, 'setup', true))
+  const appId = await patient(() => app(id)); say('2 of 7  the website is known to it')
+  await patient(() => windowSite(id)); say('3 of 7  the address of the sign-in window')
+  await patient(() => database(id)); say('4 of 7  the database')
+  await patient(() => guard(id)); say('5 of 7  the security rules, read back and the same as ours')
+  await patient(() => google(id, appId, email)); say('6 of 7  signing in with Google')
+  const domains = (await patient(() => hosting.addAuthDomains(id, SITES))) ?? []
   if (!SITES.every((x) => domains.includes(x))) throw new Stop('The website was not added to the allowed addresses.')
   say('7 of 7  the website may use it')
   const paid = await billing.checkBillingEnabled(id).catch(() => null)
-  const { apiKey, authDomain, projectId } = await apps.getAppConfig(appId, apps.AppPlatform.WEB)
+  const { apiKey, authDomain, projectId } = await patient(() => apps.getAppConfig(appId, apps.AppPlatform.WEB))
   console.log('\nRESULT (none of this is secret)')
   console.log(JSON.stringify({ apiKey, authDomain, projectId, appId }))
   console.log(paid === null ? 'plan: could not be read' : paid ? 'plan: A PAYMENT CARD IS LINKED. Tell Claude' : 'plan: free, no card')
