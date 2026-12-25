@@ -13,7 +13,7 @@ export const someone = (name: string): Who => ({ id: `p${process.pid}x${Date.now
 
 export interface Handset { page: Page; phone: BrowserContext; problems: string[] }
 export const phoneOf = async (browser: Browser, who: Who): Promise<Handset> => {
-  const phone = await browser.newContext()
+  const phone = await browser.newContext({ reducedMotion: 'reduce' })
   const page = await phone.newPage()
   const problems: string[] = []
   page.on('pageerror', (e) => problems.push(e.message))
@@ -24,7 +24,7 @@ export const tap = (page: Page, name: string | RegExp): Promise<void> => page.ge
 /** From the film to the tap on "sign in" */
 export const signIn = async (page: Page): Promise<void> => {
   await page.goto('/')
-  await tap(page, 'تخطَّ')
+  await tap(page, 'هيا نبدأ')
   await tap(page, 'ادخل بحساب Google')
 }
 const all = async (path: string): Promise<Doc[]> => ((await (await fetch(`${DOCS}/${path}?pageSize=300`, { headers: AS_GOOGLE })).json()) as { documents?: Doc[] }).documents ?? []

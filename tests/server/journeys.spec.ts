@@ -6,7 +6,7 @@ test('a new person signs in, waits, is approved by the owner in the app, and sta
   const [one, two] = [await phoneOf(browser, boss), await phoneOf(browser, sara)]
   await signIn(one.page); await letIn(one.page, boss, 'owner'); await questions(one.page)
 
-  await two.page.goto('/'); await tap(two.page, 'تخطَّ')
+  await two.page.goto('/'); await tap(two.page, 'هيا نبدأ')
   await tap(two.page, 'ماذا نحفظ عنك؟')
   await expect(two.page.getByText('التطبيق لمن عمره 18 سنة أو أكثر.')).toBeVisible()
   await tap(two.page, 'تم'); await tap(two.page, 'ادخل بحساب Google')
@@ -115,7 +115,7 @@ test('signing out empties the phone, and the next person sees nothing of it', as
   expect(left.every((n) => n === 0)).toBe(true)
   await a.page.addInitScript((x) => localStorage.setItem('test-person', x), JSON.stringify(someone('نور')))
   await a.page.reload()
-  await tap(a.page, 'تخطَّ')
+  await tap(a.page, 'هيا نبدأ')
   await tap(a.page, 'ادخل بحساب Google')
   await expect(a.page.getByRole('heading', { name: 'وصل طلبك' })).toBeVisible()
 })

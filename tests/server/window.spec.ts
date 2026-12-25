@@ -6,7 +6,7 @@ const proxy = process.env.HTTPS_PROXY
 test.use({ ignoreHTTPSErrors: !!proxy, launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], ...(proxy ? { proxy: { server: proxy, bypass: 'localhost,127.0.0.1' } } : {}) } })
 test('the window opens on the tap. Closing it says so, and choosing an account goes on', async ({ page }) => {
   await page.goto('/')
-  await tap(page, 'تخطَّ')
+  await tap(page, 'هيا نبدأ')
   const closed = page.waitForEvent('popup')
   await tap(page, 'ادخل بحساب Google')
   const first = await closed
