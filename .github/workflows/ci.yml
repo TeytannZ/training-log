@@ -14,8 +14,19 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run check
+  # One browser on each machine: they have no graphics card, and two browsers drawing at once leave nothing for the rest
+  journeys:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { part: [1, 2, 3, 4, 5, 6] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      - run: npm run e2e -- --workers 1 --shard ${{ matrix.part }}/6
   # Security rules, signing in, approval and sync, against Google's test server. No real account and no key is used
   server:
     runs-on: ubuntu-latest
