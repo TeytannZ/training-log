@@ -109,16 +109,22 @@ test('without 3D the sentences are enough', async ({ page }) => {
   await tap(page, 'التالي')
   await expect(say(page)).toHaveText('ألصق ظهرك كله بالمسند.')
 })
+/** Like a real sensor: it reports again and again, not once */
+const lies = (page: Page, beta: number): Promise<void> => page.evaluate((x) => {
+  const w = window as unknown as { sensor?: ReturnType<typeof setInterval> }
+  clearInterval(w.sensor)
+  w.sensor = setInterval(() => dispatchEvent(new DeviceOrientationEvent('deviceorientation', { beta: x, gamma: 0, alpha: 0 })), 50)
+}, beta)
 test('the phone measures the bench, and a note keeps its level', async ({ page, context }) => {
   await context.grantPermissions(['accelerometer', 'gyroscope'])
   await open(page)
   await page.goto('/#/lesson/inclineBench')
   await tap(page, 'قِس الزاوية بهاتفك')
   await expect(page.getByRole('dialog')).toContainText('ضع هاتفك على المسند')
-  await page.evaluate(() => dispatchEvent(new DeviceOrientationEvent('deviceorientation', { beta: 31, gamma: 0, alpha: 0 })))
+  await lies(page, 31)
   await expect(page.getByRole('dialog')).toContainText('31°')
   await expect(page.getByRole('dialog')).toContainText('ممتاز')
-  await page.evaluate(() => dispatchEvent(new DeviceOrientationEvent('deviceorientation', { beta: 60, gamma: 0, alpha: 0 })))
+  await lies(page, 60)
   await expect(page.getByRole('dialog')).toContainText('أنزله قليلاً')
   await tap(page, 'اكتب رقم الدرجة')
   await page.getByRole('textbox').fill('البنش على 3')
