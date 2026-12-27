@@ -29,11 +29,12 @@ const failed = []
 // ---- A made-up place for new versions. The first download breaks off in the middle
 const body = readFileSync(second)
 const codeOf = () => Number(shell(`dumpsys package ${APP}`).match(/versionCode=(\d+)/)[1])
-let offered = false
+/** The number of the offered version. 0: none. It stays the same after the update, as on the real place */
+let offered = 0
 const ranges = []
 createServer((ask, answer) => {
   if (!offered) { answer.writeHead(404).end(); return }
-  if (ask.url === '/update.json') { answer.end(JSON.stringify({ code: codeOf() + 1, sha256: createHash('sha256').update(body).digest('hex'), bytes: body.length, news: { ar: 'خبر جديد.' } })); return }
+  if (ask.url === '/update.json') { answer.end(JSON.stringify({ code: offered, sha256: createHash('sha256').update(body).digest('hex'), bytes: body.length, news: { ar: 'خبر جديد.' } })); return }
   const from = Number(ask.headers.range?.match(/\d+/)?.[0] ?? 0)
   ranges.push(from)
   answer.writeHead(from ? 206 : 200, { 'content-length': body.length - from })
@@ -169,7 +170,7 @@ await step('a backup is saved where the person says', async () => {
 await step('an update: cut in the middle, goes on, and replaces the app with everything still there', async () => {
   const old = codeOf()
   shell(`appops set ${APP} REQUEST_INSTALL_PACKAGES allow`)
-  offered = true
+  offered = old + 1
   await page.goto('https://localhost/#/today')
   const online = () => page.evaluate(() => { dispatchEvent(new Event('online')) })
   await online()
@@ -190,6 +191,7 @@ await step('an update: cut in the middle, goes on, and replaces the app with eve
   photo('7-updated')
 })
 await step('English in the app makes the words of Android English too', async () => {
+  assert.equal(await page.getByRole('dialog').count(), 0, 'nothing newer is offered after the update')
   await page.goto('https://localhost/#/account')
   await tap(/^اللغة/)
   await tap('English')
