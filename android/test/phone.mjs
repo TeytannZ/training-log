@@ -48,6 +48,21 @@ export const pressNotice = async (/** @type {RegExp} */ button, /** @type {strin
   shell('input keyevent KEYCODE_HOME')
   await wait(1000)
   shell('cmd statusbar expand-notifications')
+  // TEMPORARY: which way of looking works?
+  for (const [name, line] of [
+    ['plain', 'uiautomator dump /sdcard/try.xml 2>&1'],
+    ['still 3', 'P=$(pidof com.android.systemui); echo pid $P; kill -STOP $P; uiautomator dump /sdcard/try.xml 2>&1 & sleep 3; kill -CONT $P; wait'],
+    ['still 5', 'P=$(pidof com.android.systemui); kill -STOP $P; uiautomator dump /sdcard/try.xml 2>&1 & sleep 5; kill -CONT $P; wait'],
+    ['plain again', 'uiautomator dump /sdcard/try.xml 2>&1'],
+    ['events', 'timeout 4 uiautomator events 2>&1 | grep -oE "EventType: [A-Z_]+|PackageName: [a-z.]+" | sort | uniq -c | head -20'],
+  ]) {
+    const from = Date.now()
+    let said = ''
+    try { said = shell(`rm -f /sdcard/try.xml; ${line}`) } catch (e) { said = String(e).slice(0, 300) }
+    const words = [...shell('cat /sdcard/try.xml 2>/dev/null || true').matchAll(/ (?:text|content-desc)="([^"]+)"/g)].map((x) => x[1])
+    console.log(`TRY ${name}: ${Date.now() - from} ms, said ${JSON.stringify(said.trim())}, sees ${JSON.stringify(words.slice(0, 60))}`)
+  }
+  console.log('TRY focus', shell('dumpsys window | grep -E "mCurrentFocus|mFocusedApp" || true').trim())
   await until(`${button} in the panel`, async () => {
     if (seesText(new RegExp(`(text|content-desc)="${button.source.replace(/^\^|\$$/g, '')}"`), true)) return true
     // A quiet notification may be folded
