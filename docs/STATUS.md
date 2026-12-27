@@ -5,8 +5,8 @@ Updated: 27 December 2026. This is the only status file. **After every finished 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
-- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 6 of 10 work on the branch. The real server exists since 27 December 2026. The owner signed in to it with a real Google account and is marked as owner.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** say "continue with step 7", and make the new Google account meanwhile (see "The owner will move").
+- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 7 of 10 work on the branch. The real server exists since 27 December 2026. The owner signed in to it with a real Google account and is marked as owner.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** say "continue with step 8". The new Google account must exist before step 9 (see "The owner will move").
 
 ## Continue from a new Claude account
 
@@ -25,6 +25,8 @@ Updated: 27 December 2026. This is the only status file. **After every finished 
 - [x] Step 5: My progress (one sentence, one chart, this month), best numbers, sets a week, past workouts that can be corrected or deleted. A backup in one file that is checked before it is added, and a table for Excel
 
 - [x] Step 6, with the real server: signing in with Google, waiting, the owner's list of people, sync between phones, earlier versions kept for 30 days, signing out, deleting the account, security rules, and a tool that sets up the server
+
+- [x] Step 7: the website can be installed, opens without internet, and updates itself. An Android app with a rest alarm on a locked phone, a reminder, its own updates and Google's Android sign-in. GitHub builds it on every push and uses it on a made-up phone. The tools for signing and publishing it are ready. **Nothing is published**
 
 ## In progress
 
@@ -59,7 +61,7 @@ The owner asked to be told, because they will forget. **At the end of every step
 
 ## The owner will move to a new Google account
 
-They plan to make a new one for such things. **Best before step 7**, so that Google's Android account is opened with the new one from the start. Nothing here was tried yet, so read Google's page again first (https://firebase.google.com/docs/projects/iam/overview):
+They plan to make a new one for such things. They do this themselves with Claude chat, and asked to be **reminded what to do in this project once the new account exists**: the steps below. Nothing waits for it until step 9, where Google's Android account should be opened with the new one. Nothing here was tried yet, so read Google's page again first (https://firebase.google.com/docs/projects/iam/overview):
 
 1. **Keep the old account until the last step.** A Firebase project needs an owner who can sign in, or nobody can manage it.
 2. In Firebase: Project settings, Users and permissions, add the new account as Owner. Accept the invitation from the new account.
@@ -70,14 +72,11 @@ They plan to make a new one for such things. **Best before step 7**, so that Goo
 These wait for a later step on purpose:
 
 - In the settings: kg or pounds, kind of digits (step 8).
-- The tab icon and installing the website as an app (step 7).
-- Saving a file from inside the Android app needs its own way (step 7, `src/platform/file.ts`).
 
 **GitHub's free minutes:** this repo is public, so its tests and publishing cost nothing (GitHub counted 0 minutes for a run of 8 machines). If it ever becomes private, every run counts against 2,000 free minutes a month, and the six machines for the journeys must become one.
 
 ## Next, in order
 
-7. Android app, rest alarm, updates
 8. English
 9. Check with the owner, merge, publish
 10. `MAINTENANCE.md`
@@ -87,6 +86,10 @@ These wait for a later step on purpose:
 | Decision | Why |
 |---|---|
 | Rebuild from zero, copy nothing | The owner's wish, after the audit |
+| Android's sign-in uses Google's own window on the phone, not a web page | Google refuses its sign-in page inside apps |
+| The signing key is made on the owner's PC and put into GitHub by the owner | Nobody else ever sees it, Claude included |
+| Every Android release waits for the owner's click on GitHub | Installed apps update themselves, so a mistake would reach everybody |
+| Our Android project is written by hand, without Capacitor's own tool | The tool wants a newer Node than ours, and the few files are easy to read |
 | Website first, Android file as an extra | One app for every device. The Android file only adds the alarm on a locked phone |
 | React, TypeScript, Vite, Capacitor, a new Firebase project on the free plan | One codebase, free, testable here |
 | No coaching, chat, community or AI | The owner wants a finished app with almost no upkeep |
@@ -142,13 +145,16 @@ These wait for a later step on purpose:
 ## Known problems
 
 - The old live app has open problems. They will not be fixed there, because it will be replaced.
-- The old website left an offline helper (`sw.js`) in people's browsers. The new website must ship its own `sw.js` at the same address, or some people keep seeing the old app. Test this before publishing (steps 7 and 9).
+- The old website left an offline helper (`sw.js`) in people's browsers. Ours stands at the same address and replaces it. This is tested with a made-up web host and the old helper's behaviour. Look at it once more on the live address in step 9.
 - Sources marked "summary" or "abstract" in the docs were not read in full, because many sites block reading from here. Learn uses no fact that stands only on a "summary".
 - No study was found for the pike push-up, the two-dumbbell Romanian deadlift, or the best plank time. `TRAINING.md`, section 11 says so.
 
 ## What nobody tested
 
 - The 3D on a real phone: speed, heat and battery. Only a computer browser without a graphics card was used.
+- The Android app on any real phone, Xiaomi's above all: they may stop alarms of apps in the background. Google's sign-in inside it, because Google must know the signing key first. An update there: Android may ask for one tap.
+- Installing the website on a real Android phone and iPhone, and from inside WhatsApp or Instagram.
+- The release itself on GitHub. Building, signing and checking the signature run on every push with a key that is thrown away.
 - The new app and the sketch on any real phone, or by anyone new to the gym.
 - Measuring the bench with a real phone's tilt sensor, and scanning a shared code with a real camera.
 - The sound, the shaking and keeping the screen on: only that they don't break anything.
@@ -170,6 +176,7 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 - `check`: style, 537 rule tests, build. `e2e`: 69 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
 - `e2e:server`: 20 tests of the security rules, then 10 journeys with made-up people and several phones, against Google's test server on this computer. It needs Java 25. `test:setup`: the setup tool. The pictures stand still in these journeys, because GitHub's machine has no graphics card and moving ones slowed signing in from 1 to 15 seconds there.
 - `e2e` uses a build without a server, and `e2e:server` one with the test server. No test ever reaches the real one.
+- The Android app (`android/test/run.mjs`) runs only on GitHub: this place has no made-up phone and can't reach Google's building blocks. To see its pictures: the run's page, "android-screens", kept 5 days.
 - To look at the app: `npm run dev`, then open the address it prints.
 - The sketch: `cd docs/sketch && python3 build.py`, then open `index.html`. Its own checks are in `sketch/README.md`.
 - PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
@@ -188,6 +195,10 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 | `src/features` | The screens: `setup`, `today`, `workout`, `finish`, `plan`, `share`, `library`, `lesson`, `learn`, `progress`, `past`, `account` (settings and backup), `people` (signing in, waiting, the person's page, the owner's list) |
 | `src/ui` | Shared pieces, icons, colours (`styles/base.css`) |
 | `src/platform` | Sound, shaking, keeping the screen on, sharing, files |
+| `offline` | The website's offline helper (`sw.js`) and what fills in its list of files |
+| `icon` | The icon's drawing. `node icon/make.mjs` makes all sizes |
+| `android` | The Android app around the page. `app/src/main/java`: one class for each part (alarm, reminder, updates, notifications, the window). `key.sh`, `build.sh`, `signed.sh`, `facts.mjs`: for a release. `test`: the made-up phone |
+| `news.json` | One sentence about what is new, shown with the update |
 | `src/app` | Which screen is open, and fresh data for all of them |
 | `tests/unit`, `tests/e2e`, `tests/server` | Rule tests, journeys in a real browser, and journeys with a server. `tests/unit/measures` checks every lesson sentence against the model |
 
@@ -195,15 +206,22 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 
 - **Any push to `main` rebuilds and replaces the live website** (`.github/workflows/deploy.yml`). Always ask the owner first.
 - For documents only, put `[skip ci]` in the message of the last commit pushed. GitHub then doesn't start the build. Done once on 24 December 2026 with the owner's yes. Still ask first each time.
-- The new app's release steps don't exist yet. They will be written in `MAINTENANCE.md`.
-- There are no Android releases yet.
+- **Website:** raise the number in `package.json`, write `news.json`, merge into `main`. People get it by themselves the next time they open the app.
+- **Android:** the same number, then a tag like `v1.0.1` on `main` (`.github/workflows/release.yml`). All tests run, then GitHub waits for the owner's click, then every installed app finds the update. The file and its facts stand under Releases on GitHub.
+- There are no releases yet. **Before the first one, with the owner, in step 9:**
+  1. The new Google account is in place (see "The owner will move").
+  2. The block of "The server" with the word `key`. It makes the signing key in `~/Keys/training-log` and lets the Android app sign in. The long number after RESULT is public: write its second part into `android/key.sha256`.
+  3. On GitHub: Settings, Environments, a new one named `release`, Required reviewers: the owner. In it a secret named `ANDROID_KEY` with the whole text of `for-github.txt`. The owner pastes it there, never into a chat.
+  4. A copy of `~/Keys/training-log` on a USB stick.
+  5. Google's limited distribution account, if it is open for this country by then. Read the current rules first (`SPEC.md`, links 9 and 10).
+  6. After the first release, write `true` for `RELEASED` in `src/config.ts`, so the website offers the download.
 
 ## Back up and restore
 
 - **Code and docs:** GitHub holds everything. A second copy is a `git clone` of the repo.
 - **Old app's data:** it has an export and an import in the app. It will not be moved to the new app.
 - **New app:** account, "نسخة احتياطية", "احفظ نسخة" saves `training-log-<date>.txt`. To bring it back: the same page, "استرجع نسخة". On a new phone: "عندي نسخة احتياطية" under the first question. The file format is in `src/domain/backup.ts`, its checks in `check.ts`. If the format ever changes, raise `FORMAT` and keep reading the old one.
-- **Signing key (step 7):** needs a copy outside GitHub.
+- **Signing key:** `~/Keys/training-log` on the owner's PC, plus a USB stick. Without it no phone can be updated again, only installed anew.
 
 ## Accounts and keys (places only)
 
@@ -212,12 +230,12 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 | Code, website hosting, builds | GitHub, `TeytannZ/training-log` |
 | Old app's Firebase project | Firebase website, in the owner's Google account. Its public settings are in the old app's `src/App.jsx`, on `main` (commit `f4b416b`) |
 | New Firebase project | `training-log-app-ba6619`, in the owner's Google account. Its public settings are in `src/config.ts`. There is no secret key. GitHub or Google may send a warning about a "Google API key" in this repo: Firebase's own key is meant to be public (`SPEC.md`, link 32) |
-| Android signing key and its password | Not created yet. Will be in GitHub's repository secrets, plus one copy the owner keeps offline |
+| Android signing key and its password | Not created yet. Will be in `~/Keys/training-log` on the owner's PC, on a USB stick, and in GitHub as `ANDROID_KEY` in the environment `release` |
 | Google account for Android installs (limited distribution) | Not opened yet. Opened by the owner |
 
 ## Places the app writes to
 
-The old app keeps its data in the browser's storage for the website, and in its Firebase project. Nothing has been installed on the owner's PC by this project. The setup block writes only into `~/Testing/training-log`: the code, Node if the PC has none that fits, Google's tool and its sign-in. All of it is safe to delete after `clean`. The new app keeps everything in the browser's storage under the name `training-log` (IndexedDB). Clearing the browser's data for the site deletes it. With a server, Google's sign-in is kept there too (`firebaseLocalStorageDb`), and everything except an open workout also stands in the person's records on the server. The shape is in `SPEC.md`, "Server records". Backups and tables go only where the person saves them, usually Downloads, and are safe to delete.
+The old app keeps its data in the browser's storage for the website, and in its Firebase project. Nothing has been installed on the owner's PC by this project. The setup block writes only into `~/Testing/training-log`: the code, Node if the PC has none that fits, Google's tool and its sign-in. All of it is safe to delete after `clean`. The new app keeps everything in the browser's storage under the name `training-log` (IndexedDB). Two small notes stand in the browser's `localStorage`: `training-log-install` (how often we asked to install) and `training-log-reminder` (Android only). The files for opening without internet are in the caches named `training-log-app-…`. Clearing the browser's data for the site deletes it all. The Android app keeps the same things inside itself, plus the running rest, the reminder and a downloaded update. Uninstalling removes everything. The signing key's folder `~/Keys/training-log` is the only thing on the PC that must be kept. With a server, Google's sign-in is kept there too (`firebaseLocalStorageDb`), and everything except an open workout also stands in the person's records on the server. The shape is in `SPEC.md`, "Server records". Backups and tables go only where the person saves them, usually Downloads, and are safe to delete.
 
 ## Check later
 

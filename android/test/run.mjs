@@ -114,8 +114,9 @@ await step('"skip" while the app is closed for good', async () => {
   shell('input keyevent KEYCODE_HOME')
   await wait(1500)
   // As Android does when it needs the memory
-  shell(`am kill ${APP}`)
+  shell(`kill -9 $(pidof ${APP})`)
   await until('closed', () => shell(`pidof ${APP} || true`).trim() === '')
+  assert.ok(notices(APP).some((x) => x.includes('channel=rest')), 'the countdown stays without the app')
   press('skip')
   await until('no countdown', () => notices(APP).length === 0)
   await openApp()

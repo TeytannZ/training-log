@@ -248,7 +248,7 @@ users/{user}/records/{kind}_{id}  v (shape), changed (on the phone), at (the ser
 
 ### Rest alert on Android
 
-The app sets an Android alarm for the exact end time, and shows a notification counting down with Skip and 15 seconds more. It rings and vibrates when the phone is locked. On the website, the alert works only while the page is open, and the app says so.
+The app sets an Android alarm for the exact end time, and shows a notification counting down with Skip and 30 seconds more, the same 30 as in the app. It rings and vibrates when the phone is locked or another app is open. With our app on the screen, the page rings by itself. A tap on Skip or 30 seconds more counts even if Android closed the app meanwhile. On the website, the alert works only while the page is open, and the app says so.
 
 ### Installing the website
 
@@ -274,7 +274,9 @@ The rule: **an update may ask for a moment, but it may never take the app away.*
 5. **Android file:** the message returns each time the app opens until it is installed.
 6. Never during a workout. It waits until the workout is finished.
 7. "Later" always works, even for important updates. If an old version can no longer talk to the server safely, only the sync pauses: "Sync is waiting for the update". Training and saving on the phone continue.
-8. The new version reads old data before anything is changed, and keeps a copy until it has worked once.
+8. The first version that changes the shape of the saved data must keep a copy of the old one until it has worked once. Nothing has changed the shape so far.
+9. **Website:** each file is checked against its fingerprint, and one that is already on the phone isn't downloaded again. **Android file:** the same check, a cut download goes on where it stopped, and Android refuses a file that isn't signed with our key.
+10. What is new, in one short sentence, stands in `news.json`. Empty: the message says only that the update is ready.
 
 ### Android file and Google's new rules
 
@@ -284,6 +286,9 @@ The rule: **an update may ask for a moment, but it may never take the app away.*
 - If the phone asks for a confirmation, it is one tap, and only after the file is fully downloaded and checked.
 - Files are downloaded on Wi-Fi by themselves. On mobile data the app waits, and after 3 days it asks and shows the size. **(my call)**
 - **Google's rule change:** worldwide checks begin in January 2027 with seven app stores and widen over the following months [10]. The pages I read do not give an exact date for files downloaded from a website. After that, apps from unregistered developers need a one-time setup with a one-day wait on each phone [9].
+- **Installing an update:** an app may not open itself again, so after an update a notification says "the app was updated" and opens it.
+- **Reminder on a training day:** Android only, off until the person turns it on. It may come some minutes late, which costs less battery.
+- **What the app asks for:** notifications at the first rest, exact alarms, installing its own updates, internet. Nothing else.
 - **Our answer:** you open Google's free "limited distribution" account. It needs a Google account with 2-step sign-in and a payments profile with your legal name and address. It has no fee and asks for no ID document. Each person's phone is then approved once through a link or QR code. The limit is 50 devices. This is for people you know, which is how you plan to use it.
 - **If you ever pass 50:** nothing has to be rebuilt. Extra people use the website, which they can add to their home screen. It has everything except the alarm on a locked phone. Google also has a full developer account without this limit, but you can ignore it unless you need it.
 - The signing key must be kept safe. If it is lost, installed apps cannot be updated.
