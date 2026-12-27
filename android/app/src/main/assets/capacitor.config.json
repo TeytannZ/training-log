@@ -4,5 +4,5 @@
   "webDir": "public",
   "loggingBehavior": "debug",
   "android": { "backgroundColor": "#123f3a" },
-  "plugins": { "SystemBars": { "initialViewportFitValueHint": "cover" } }
+  "plugins": { "SystemBars": { "initialViewportFitValueHint": "cover", "style": "DARK" } }
 }

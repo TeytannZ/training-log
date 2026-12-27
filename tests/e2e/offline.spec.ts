@@ -10,8 +10,8 @@ const test = plain.extend<{ host: Site }>({
 })
 const MINUTE = 60_000
 /** Our helper has everything and answers for the page */
-const kept = (page: Page): Promise<unknown> => page.waitForFunction(async () => navigator.serviceWorker.controller !== null && (await caches.keys()).some((k) => k.startsWith('training-log-app-')))
-const waiting = (page: Page): Promise<unknown> => page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.waiting != null)
+const kept = (page: Page): Promise<void> => expect.poll(() => page.evaluate(async () => navigator.serviceWorker.controller !== null && (await caches.keys()).some((k) => k.startsWith('training-log-app-')))).toBe(true)
+const waiting = (page: Page): Promise<void> => expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting != null)).toBe(true)
 /** The person comes back to an app that stayed open */
 const comeBack = async (page: Page, after: number): Promise<void> => {
   await page.clock.fastForward(after)

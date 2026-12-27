@@ -26,7 +26,6 @@ const followPhone = (p: Phone): void => {
   }
   let last = 0
   const look = (anyNetwork: boolean): void => { last = Date.now(); p.lookForUpdate({ anyNetwork }).then(hear).catch(() => {}) }
-  p.addListener('update', hear).catch(() => {})
   look(false)
   addEventListener('online', () => look(false))
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last >= HOUR) look(false) })

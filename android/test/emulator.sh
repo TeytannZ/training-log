@@ -19,7 +19,8 @@ for _ in $(seq 120); do
   sleep 2
 done
 ready || { echo "The phone did not start:"; tail -40 emulator.log; exit 1; }
-adb root >/dev/null; adb wait-for-device
+# Right after the start the connection may break once or twice
+for _ in $(seq 10); do adb root >/dev/null 2>&1 && adb wait-for-device && [ "$(adb shell id -u | tr -d '\r')" = 0 ] && break; sleep 3; done
 for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
 adb shell settings put system user_rotation 0
 adb shell getprop ro.build.version.release

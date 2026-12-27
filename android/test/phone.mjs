@@ -36,5 +36,21 @@ export const tapText = (/** @type {RegExp} */ text, seconds = 20) => until(`${te
 export const seesText = (/** @type {RegExp} */ text) => text.test(screen())
 /** Our notifications, as Android lists them */
 export const notices = (/** @type {string} */ app) => shell('dumpsys notification --noredact').split('NotificationRecord(').slice(1).filter((x) => x.includes(`pkg=${app} `) && x.includes('key='))
+/** Presses a button of a notification, as a person does: from the home screen, in the panel that comes from the top */
+export const pressNotice = async (/** @type {RegExp} */ button, /** @type {string} */ picture) => {
+  shell('input keyevent KEYCODE_HOME')
+  await wait(1000)
+  shell('cmd statusbar expand-notifications')
+  await until(`${button} in the panel`, async () => {
+    if (seesText(new RegExp(`(text|content-desc)="${button.source.replace(/^\^|\$$/g, '')}"`))) return true
+    // A quiet notification may be folded
+    await tapText(/^Expand$/, 0).catch(() => shell('cmd statusbar expand-notifications'))
+    return false
+  }, 40)
+  photo(picture)
+  await tapText(button)
+  await wait(500)
+  shell('cmd statusbar collapse')
+}
 export const lock = () => shell('input keyevent KEYCODE_SLEEP')
 export const unlock = () => shell('input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard')

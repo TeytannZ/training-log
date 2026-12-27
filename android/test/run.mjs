@@ -5,19 +5,24 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { _android } from 'playwright'
-import { adb, lock, notices, photo, seesText, shell, tapText, unlock, until, wait } from './phone.mjs'
+import { adb, lock, notices, photo, pressNotice, seesText, shell, tapText, unlock, until, wait } from './phone.mjs'
 
 const APP = 'io.github.teytannz.traininglog.test'
 const [first, second] = ['first.apk', 'second.apk']
 const step = async (/** @type {string} */ name, /** @type {() => Promise<void>} */ work) => {
   const from = Date.now()
   try { await work(); console.log(`ok   ${name} (${Math.round((Date.now() - from) / 1000)} s)`) } catch (e) {
-    console.log(`FAIL ${name}`)
-    photo('failed')
-    console.log(shell(`logcat -d -t 400 | grep -iE "AndroidRuntime|Capacitor|traininglog|chromium" | tail -60 || true`))
-    throw e
+    // The other steps still say something, so they go on
+    failed.push(name)
+    console.log(`FAIL ${name}\n${e}`)
+    photo(`9-failed-${failed.length}`)
+    console.log(notices(APP).map((x) => x.slice(0, 300)).join('\n'), store('rest'))
+    console.log(shell(`logcat -d -t 5000 | grep -iE "AndroidRuntime|traininglog" | tail -40 | cut -c1-300 || true`))
+    await openApp().catch(() => {})
   }
 }
+/** @type {string[]} */
+const failed = []
 
 // ---- A made-up place for new versions. The first download breaks off in the middle
 const body = readFileSync(second)
@@ -45,8 +50,6 @@ const tap = (/** @type {string | RegExp} */ name) => page.getByRole('button', { 
 const store = (/** @type {string} */ name) => shell(`cat /data/data/${APP}/shared_prefs/${name}.xml 2>/dev/null || true`)
 const ends = () => Number(store('rest').match(/name="ends" value="(\d+)"/)?.[1])
 const phoneTime = () => Number(shell('date +%s%3N'))
-/** Presses a button of the notification without looking for it on the screen */
-const press = (/** @type {string} */ action) => shell(`am broadcast -n ${APP}/io.github.teytannz.traininglog.RestAlarm -a ${action}`)
 
 await step('installs and opens', async () => {
   adb('install', '-r', first)
@@ -66,15 +69,12 @@ await step('at the first rest Android asks for permission, and the countdown app
   await tapText(/^Allow$/)
   await until('the countdown', () => notices(APP).some((x) => x.includes('channel=rest') && x.includes('استرح') && x.includes('المجموعة 2 من 3')))
   assert.match(shell('dumpsys alarm'), new RegExp(`${APP.replaceAll('.', '\\.')}.*`), 'an alarm is set')
-  shell('cmd statusbar expand-notifications')
-  await wait(1500)
-  photo('3-countdown')
 })
 await step('the buttons of the notification reach the page', async () => {
   const before = ends()
-  await tapText(/^30 ثانية أخرى$/)
+  await pressNotice(/^30 ثانية أخرى$/, '3-countdown')
   await until('30 seconds more', () => ends() === before + 30_000)
-  shell('cmd statusbar collapse')
+  await openApp()
   // The page heard it, saved it, and set the same alarm again
   await until('the page knows', async () => (await page.evaluate(() => new Promise((ok) => {
     const r = indexedDB.open('training-log')
@@ -82,6 +82,7 @@ await step('the buttons of the notification reach the page', async () => {
   }))) === before + 30_000)
 })
 await step('locked and in deep sleep, it rings at the exact second', async () => {
+  shell('locksettings set-disabled false')
   lock()
   await wait(1000)
   shell('dumpsys battery unplug; dumpsys deviceidle enable; dumpsys deviceidle force-idle')
@@ -117,7 +118,7 @@ await step('"skip" while the app is closed for good', async () => {
   shell(`kill -9 $(pidof ${APP})`)
   await until('closed', () => shell(`pidof ${APP} || true`).trim() === '')
   assert.ok(notices(APP).some((x) => x.includes('channel=rest')), 'the countdown stays without the app')
-  press('skip')
+  await pressNotice(/^تخطَّ.*$/, '5-skip')
   await until('no countdown', () => notices(APP).length === 0)
   await openApp()
   await page.getByRole('button', { name: 'أنهيت المجموعة 3' }).waitFor()
@@ -174,6 +175,6 @@ await step('an update: cut in the middle, goes on, and replaces the app with eve
   await page.getByText('أنهيت تمرينك').first().waitFor()
   photo('7-updated')
 })
-console.log('Everything worked.')
+console.log(failed.length === 0 ? 'Everything worked.' : `${failed.length} failed`)
 await device.close()
-process.exit(0)
+process.exit(failed.length)

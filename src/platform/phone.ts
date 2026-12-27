@@ -26,9 +26,9 @@ export interface Phone {
   shareText: (x: { text: string }) => Promise<void>
   /** Google's window. Refuses with the codes of domain/trouble */
   signIn: (x: { client: string }) => Promise<{ token: string }>
-  /** Looks for a new version and downloads it. Tells 'update' when something changes */
+  /** Looks for a new version and downloads it. Answers when that is finished */
   lookForUpdate: (x: { anyNetwork: boolean }) => Promise<UpdateState>
   installUpdate: () => Promise<void>
-  addListener: ((name: 'rest', hear: () => void) => Promise<PluginListenerHandle>) & ((name: 'update', hear: (s: UpdateState) => void) => Promise<PluginListenerHandle>)
+  addListener: (name: 'rest', hear: () => void) => Promise<PluginListenerHandle>
 }
 export const phone: Phone | null = Capacitor.isNativePlatform() ? registerPlugin<Phone>('Phone') : null
