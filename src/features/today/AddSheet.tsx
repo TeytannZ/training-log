@@ -5,7 +5,7 @@ import { change } from '../../data/store'
 import { musclesOf } from '../../domain/home'
 import { addForgotten, sessionsOf } from '../../domain/session'
 import type { Workout } from '../../domain/types'
-import { hasWeight } from '../../domain/weight'
+import { hasWeight, ours, plus } from '../../domain/weight'
 import { t } from '../../i18n'
 import { useAll, useWords } from '../../ui/catalogue'
 import { Sheet, Stepper } from '../../ui/parts'
@@ -32,7 +32,7 @@ const HowMuch = ({ id, workout, past = false, onBack, onClose, onDone }: Props &
   const e = all[id]!
   const last = sessionsOf(id, useData().workouts).at(-1)?.sets.at(-1)
   const [sets, setSets] = useState(e.sets)
-  const [weight, setWeight] = useState(last?.weight ?? e.min)
+  const [weight, setWeight] = useState(ours(e, last?.weight ?? e.min))
   const [count, setCount] = useState(last?.count ?? Math.round((e.range[0] + e.range[1]) / 2))
   const by = e.kind === 'timed' ? 5 : 1
   const words = useWords()(id)
@@ -43,9 +43,9 @@ const HowMuch = ({ id, workout, past = false, onBack, onClose, onDone }: Props &
   }
   return (
     <Sheet title={words.name} onClose={onClose} foot={<><button type="button" className="text" onClick={onBack}>{t.today.otherExercise}</button><button type="button" className="go" onClick={() => keep(save())}>{past ? t.record.addIt : t.today.addIt}</button></>}>
-      <Stepper value={String(sets)} unit={t.num.setsWord(sets)} less={t.less} more={t.more} onLess={() => setSets(Math.max(1, sets - 1))} onMore={() => setSets(sets + 1)} />
-      {hasWeight(e) ? <Stepper value={t.num.weight(weight)} unit={words.eachHand ? t.kgEach : t.kg} less={t.less} more={t.more} onLess={() => setWeight(Math.max(e.min, weight - e.step))} onMore={() => setWeight(weight + e.step)} /> : null}
-      <Stepper value={String(count)} unit={t.num.repsWord(count, e.kind)} less={t.less} more={t.more} onLess={() => setCount(Math.max(1, count - by))} onMore={() => setCount(count + by)} />
+      <Stepper value={t.num.plain(sets)} unit={t.num.setsWord(sets)} less={t.less} more={t.more} onLess={() => setSets(Math.max(1, sets - 1))} onMore={() => setSets(sets + 1)} />
+      {hasWeight(e) ? <Stepper value={t.num.weight(weight)} unit={words.eachHand ? t.kgEach : t.kg} less={t.less} more={t.more} onLess={() => setWeight(plus(e, weight, -1))} onMore={() => setWeight(plus(e, weight, 1))} /> : null}
+      <Stepper value={t.num.plain(count)} unit={t.num.repsWord(count, e.kind)} less={t.less} more={t.more} onLess={() => setCount(Math.max(1, count - by))} onMore={() => setCount(count + by)} />
       {past && hasWeight(e) ? <p className="soft" style={{ marginTop: 12 }}>{t.record.remembered}</p> : null}
     </Sheet>
   )

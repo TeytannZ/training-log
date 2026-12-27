@@ -7,7 +7,7 @@ import { current, finish, finishSet, finishWarmup, changeWeight, sessionsOf } fr
 import { shouldAsk } from '../../domain/suggest'
 import type { Item, Workout as Record } from '../../domain/types'
 import { WARMUP_REPS } from '../../domain/warmup'
-import { hasWeight, snap } from '../../domain/weight'
+import { hasWeight, plus, typed } from '../../domain/weight'
 import { t } from '../../i18n'
 import { useAll, useWords } from '../../ui/catalogue'
 import { allowSound, keepAwake, restIsOver } from '../../platform/alert'
@@ -61,7 +61,7 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
   const close = (): void => setOpen(null)
   const act = (how: (x: Record, now: number) => Record): void => { keep(change(w.id, (x) => how(x, Date.now()))) }
   const setWeight = (weight: number): void => act((x, now) => changeWeight(x, weight, now))
-  const step = (by: number): void => act((x, now) => changeWeight(x, Math.max(e.min, current(x).weight + by), now))
+  const step = (by: number): void => act((x, now) => changeWeight(x, plus(e, current(x).weight, by), now))
   const warm = item.warmups[0]
   const unit = words.eachHand ? t.kgEach : t.kg
   const n = item.log.length
@@ -87,7 +87,7 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
         {warm !== undefined ? (
           <div className="warm-set">
             <b><Icon name="fire" />{t.workout.warmupSet(item.warmupsDone + 1, item.warmupsDone + item.warmups.length)}</b>
-            <p><strong><bdi>{t.num.weight(warm)}</bdi></strong> {unit} <span className="times">×</span> <strong><bdi>{WARMUP_REPS}</bdi></strong> {t.num.repsWord(WARMUP_REPS, e.kind)}</p>
+            <p><strong><bdi>{t.num.weight(warm)}</bdi></strong> {unit} <span className="times">×</span> <strong><bdi>{t.num.plain(WARMUP_REPS)}</bdi></strong> {t.num.repsWord(WARMUP_REPS, e.kind)}</p>
             <span>{t.workout.warmupWhy(t.num.kilos(item.weight))}</span>
           </div>
         ) : (
@@ -95,9 +95,9 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
             {words.help ? <p className="careful center help-line">{words.help}</p> : null}
             <div className="load">
               {hasWeight(e) ? <Stepper value={t.num.weight(item.weight)} unit={unit} less={t.workout.lessWeight} more={t.workout.moreWeight} tone={advice.tone} typeLabel={t.workout.typeWeight}
-                onLess={() => step(-e.step)} onMore={() => step(e.step)} onType={() => setOpen('weight')} /> : null}
+                onLess={() => step(-1)} onMore={() => step(1)} onType={() => setOpen('weight')} /> : null}
               <p className="aim">
-                {from === null ? <strong><bdi>{item.goal.count}</bdi></strong> : <Count from={from} goal={item.goal.count} />}
+                {from === null ? <strong><bdi>{t.num.plain(item.goal.count)}</bdi></strong> : <Count from={from} goal={item.goal.count} />}
                 {from === null ? t.num.repsWord(item.goal.count, e.kind) : t.workout.goalIs(item.goal.count)}{words.eachLeg ? <small>{t.workout.eachLeg}</small> : null}
               </p>
             </div>
@@ -123,7 +123,7 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
       {open === 'machine' ? <MachineSheet w={w} act={act} onClose={close} /> : null}
       {open === 'note' ? <TextSheet title={t.workout.note} start={notes[e.id] ?? ''} most={40} onClose={close} onSave={(text) => { keep(setNote(e.id, text, Date.now())); close() }} /> : null}
       {open === 'fix' ? <FixSheet w={w} item={w.at} onClose={close} /> : null}
-      {open === 'weight' ? <NumberSheet title={t.workout.typeWeight} start={t.num.weight(item.weight)} onClose={close} onSave={(kg) => { setWeight(snap({ ...e, step: 250 }, kg * 1000)); close() }} /> : null}
+      {open === 'weight' ? <NumberSheet title={t.workout.typeWeight} start={t.num.weight(item.weight)} onClose={close} onSave={(x) => { setWeight(typed(e, x)); close() }} /> : null}
       {open === 'muscles' ? (
         <Sheet title={words.name} onClose={close} foot={<button type="button" className="go" onClick={close}>{t.close}</button>}><MuscleMap exercises={[e.id]} /><MuscleWords muscles={muscles} /></Sheet>
       ) : null}

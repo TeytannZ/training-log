@@ -82,6 +82,12 @@ public class PhonePlugin extends Plugin {
 
     // ---- Notifications
 
+    @PluginMethod
+    public void setLanguage(PluginCall call) {
+        Notices.setLanguage(getContext(), call.getString("language", "ar"));
+        call.resolve();
+    }
+
     private JSObject allowed() {
         boolean on = NotificationManagerCompat.from(getContext()).areNotificationsEnabled();
         PermissionState state = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ? PermissionState.DENIED : getPermissionState("notices");

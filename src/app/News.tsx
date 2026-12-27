@@ -29,7 +29,7 @@ export const News = ({ training, main }: { training: boolean; main: boolean }) =
   const say = bytes !== undefined ? { title: u.big, line: u.bigLine((bytes / 1e6).toFixed(1)), use: u.bigUse } : byItself ? u : { title: u.title, line: u.phoneLine, use: u.phoneUse }
   return (
     <Sheet title={say.title} onClose={close} foot={<><button type="button" className="text" onClick={close}>{u.later}</button><button type="button" className="go" onClick={() => { if (bytes !== undefined) setOpen(false); update.use() }}>{say.use}</button></>}>
-      {news.ar ? <p>{news.ar}</p> : null}<p className="soft">{say.line}</p>
+      {news[t.lang] || news.ar ? <p>{news[t.lang] || news.ar}</p> : null}<p className="soft">{say.line}</p>
     </Sheet>
   )
 }

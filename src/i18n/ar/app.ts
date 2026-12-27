@@ -62,17 +62,17 @@ const daysLine = (days: number, slow: boolean, much: boolean): string => {
 }
 
 export const ar = {
-  lang: 'ar', dir: 'rtl',
+  lang: 'ar', dir: 'rtl', asks: '؟',
   num: n,
   exercise: (id: string) => EXERCISE_WORDS[id] ?? { name: id },
   muscle: MUSCLE_NAMES,
-  muscles: (list: readonly (keyof typeof MUSCLE_NAMES)[]) => list.map((m) => MUSCLE_NAMES[m]).join('، '),
+  muscles: (list: readonly (keyof typeof MUSCLE_NAMES)[]) => n.list(list.map((m) => MUSCLE_NAMES[m])),
   workoutName: (key: string) => WORKOUT_NAMES[key] ?? key,
   workoutShort: (key: string) => SHORT_WORKOUTS[key] ?? key,
   tabs: { today: 'اليوم', plan: 'جدولي', learn: 'تعلّم', progress: 'تقدّمي' },
   learn: LEARN,
   back: 'رجوع', close: 'إغلاق', undo: 'تراجع', save: 'حفظ', done: 'تم',
-  less: 'أقل', more: 'أكثر', kg: 'كيلو', kgEach: 'كيلو لكل يد', options: 'خيارات',
+  less: 'أقل', more: 'أكثر', kg: n.UNIT, kgEach: `${n.UNIT} لكل يد`, options: 'خيارات',
   front: 'من الأمام', behind: 'من الخلف',
   works: 'تعمل أكثر', helps: 'تساعد', steadies: 'تثبّت جسمك',
   install: INSTALL,

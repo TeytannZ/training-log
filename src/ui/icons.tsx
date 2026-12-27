@@ -29,5 +29,6 @@ const PATHS = {
   learn: <path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14" />,
   progress: <path d="M4 19h16M7 15v-4M12 15V6M17 15V9" />,
 } as const
+/** Drawn for right to left. back and next point the other way in English: base.css */
 export type IconName = keyof typeof PATHS
-export const Icon = ({ name }: { name: IconName }) => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">{PATHS[name]}</svg>
+export const Icon = ({ name }: { name: IconName }) => <svg className={name === 'back' || name === 'next' ? 'ic turns' : 'ic'} viewBox="0 0 24 24" aria-hidden="true">{PATHS[name]}</svg>

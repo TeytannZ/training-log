@@ -6,8 +6,10 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
+import java.util.Locale;
 
 /** What all our notifications share. */
 final class Notices {
@@ -19,8 +21,19 @@ final class Notices {
 
     private Notices() {}
 
+    static void setLanguage(Context c, String language) {
+        c.getSharedPreferences("words", Context.MODE_PRIVATE).edit().putString("language", language).apply();
+    }
+
+    /** Our own few words, in the language chosen in the app and not the phone's */
+    static String words(Context c, int id) {
+        Configuration chosen = new Configuration(c.getResources().getConfiguration());
+        chosen.setLocale(Locale.forLanguageTag(c.getSharedPreferences("words", Context.MODE_PRIVATE).getString("language", "ar")));
+        return c.createConfigurationContext(chosen).getString(id);
+    }
+
     private static void channel(Context c, String id, int name, int importance) {
-        NotificationChannel channel = new NotificationChannel(id, c.getString(name), importance);
+        NotificationChannel channel = new NotificationChannel(id, words(c, name), importance);
         channel.setShowBadge(false);
         channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         if (id.equals(OVER)) {

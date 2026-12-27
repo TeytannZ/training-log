@@ -24,7 +24,7 @@ export const Past = () => {
             <h2>{t.num.monthYear(`${m}-01`)}</h2>
             <div className="rows">{done.filter((w) => w.day.startsWith(m)).map((w) => {
               const n = w.items.filter((i) => i.log.length > 0).length
-              return <button key={w.id} type="button" className="row" onClick={() => go({ at: 'record', id: w.id })}><span><b>{nameOf(w.key)}</b><small>{t.num.date(w.day).weekday} {t.num.dayMonth(w.day, today)}، {n > 0 ? t.num.exercises(n) : t.record.noDetails}</small></span><Icon name="next" /></button>
+              return <button key={w.id} type="button" className="row" onClick={() => go({ at: 'record', id: w.id })}><span><b>{nameOf(w.key)}</b><small>{t.num.list([`${t.num.date(w.day).weekday} ${t.num.dayMonth(w.day, today)}`, n > 0 ? t.num.exercises(n) : t.record.noDetails])}</small></span><Icon name="next" /></button>
             })}</div>
           </section>
         ))}

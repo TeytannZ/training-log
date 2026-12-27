@@ -18,8 +18,8 @@ export const Kept = () => {
   const today = dayOf(useNow(60_000))
   const [done, setDone] = useState(false)
   const about = ({ value }: Version): [string, string] => {
-    if ('day' in value) return [`${nameOf(value.key)}، ${t.num.dayMonth(value.day, today)}`, value.deleted ? '' : value.items.filter((i) => i.log.length > 0).map((i) => `${words(i.exercise).name}: ${t.num.sets(i.log.length)}`).join('، ')]
-    return 'week' in value ? [k.plan, value.workouts.map((w) => w.name ?? t.workoutName(w.key)).join('، ')] : [words(value.id).name, '']
+    if ('day' in value) return [t.num.list([nameOf(value.key), t.num.dayMonth(value.day, today)]), value.deleted ? '' : t.num.list(value.items.filter((i) => i.log.length > 0).map((i) => `${words(i.exercise).name}: ${t.num.sets(i.log.length)}`))]
+    return 'week' in value ? [k.plan, t.num.list(value.workouts.map((w) => w.name ?? t.workoutName(w.key)))] : [words(value.id).name, '']
   }
   return (
     <>

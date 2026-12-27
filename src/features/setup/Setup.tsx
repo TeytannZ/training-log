@@ -104,7 +104,7 @@ const Days = ({ answers, onPick }: { answers: Partial<Answers>; onPick: (days: n
     <div className="answers">
       <div className="numbers">{[1, 2, 3, 4, 5, 6].map((d) => {
         const f = dayFit(d, experience, slow)
-        return <button key={d} type="button" className={TONE[f]} aria-pressed={d === days} onClick={() => onPick(d)}>{d}<small>{t.setup.days.fit[f]}</small></button>
+        return <button key={d} type="button" className={TONE[f]} aria-pressed={d === days} onClick={() => onPick(d)}>{t.num.plain(d)}<small>{t.setup.days.fit[f]}</small></button>
       })}</div>
       <p className={`center days-line ${TONE[fit]}`} role="status">
         {t.setup.days.line(days, slow, fit === 'tooMuch')}{days === 1 || days > 4 ? <> <button type="button" className="link" onClick={() => setWhy(true)}>{t.setup.why}</button></> : null}

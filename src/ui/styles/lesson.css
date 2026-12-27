@@ -40,7 +40,7 @@ main.still > .with-lesson { flex: 1 1 0; }
 .lesson-words.careful { color: var(--ink); }
 .lesson-words.right { background: var(--good-bg); color: var(--good); }
 .lesson-words h2 + .levels { margin-top: 2px; }
-@keyframes come { from { transform: translateX(-26px); opacity: 0; } }
+@keyframes come { from { transform: translateX(calc(26px * var(--ahead))); opacity: 0; } }
 .controls { flex: none; display: grid; grid-template-columns: 64px 1fr 64px; }
 .controls button { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--soft); font-weight: 600; }
 .slope { display: flex; flex-direction: column; align-items: center; padding: 18px; font-size: 1.25rem; font-weight: 600; }

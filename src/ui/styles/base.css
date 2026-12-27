@@ -10,7 +10,11 @@
   --works: #ff5630; --helps: #ffb98c; --steadies: #edcc8c;
   --radius: 18px;
   --side: 22px;
+  /* Which way is forward: -1 is to the left */
+  --ahead: -1;
 }
+[dir='ltr'] { --ahead: 1; }
+[dir='ltr'] .ic.turns { transform: scaleX(-1); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
@@ -51,7 +55,7 @@ main { flex: 1; display: flex; flex-direction: column; padding: 0 var(--side) 14
 .push { margin-top: auto; }
 
 .ic { width: 25px; height: 25px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.bar { flex: none; display: grid; grid-template-columns: 84px 1fr 84px; align-items: center; min-height: 56px; padding: 0 8px; padding-top: env(safe-area-inset-top); text-align: center; color: var(--soft); }
+.bar { flex: none; display: grid; grid-template-columns: minmax(56px, auto) 1fr minmax(56px, auto); align-items: center; min-height: 56px; padding: 0 8px; padding-top: env(safe-area-inset-top); text-align: center; color: var(--soft); }
 .bar button { justify-self: start; min-width: 48px; padding: 0 12px; display: grid; place-items: center; color: var(--ink); font-weight: 600; }
 .bar > :last-child:not(:only-child) { justify-self: end; }
 .bar.on-stage { background: var(--stage); color: var(--on-stage-soft); }

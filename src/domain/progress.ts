@@ -5,6 +5,7 @@ import type { Catalogue } from './plans'
 import { counts } from './session'
 import { estimate } from './stats'
 import { foundOn, inOrder, weightOf, type Session } from './suggest'
+import { shown, toGrams } from './units'
 import type { Day, Exercise, Grams, Muscle, Workout } from './types'
 import { hasWeight } from './weight'
 
@@ -65,8 +66,8 @@ export const bestOf = (e: Exercise, history: readonly Session[]): Best | null =>
     const one = e.kind === 'weight' ? estimate(x.weight, x.count) : null
     if (one !== null && one > (top ?? 0)) top = one
   }
-  // Whole kilos: the formula is not finer than that
-  return best && { ...best, estimate: top === null ? null : Math.round(top / 1000) * 1000 }
+  // Whole kilos or pounds: the formula is not finer than that
+  return best && { ...best, estimate: top === null ? null : toGrams(Math.round(shown(top, e.unit ?? 'kg')), e.unit ?? 'kg') }
 }
 
 export interface PartSets { sets: number; muscles: [Muscle, number][] }

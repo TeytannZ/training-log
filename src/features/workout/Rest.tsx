@@ -45,7 +45,7 @@ export const Rest = ({ w }: { w: Workout }) => {
           after={<button type="button" className="on-drain" onClick={() => act((x, at) => moreRest(x, 30, at))}>{t.rest.more}</button>} />
         <div className="after-set">
           <p className="center question"><b>{e.kind === 'timed' ? t.rest.howLong : t.rest.how}</b></p>
-          <Stepper value={String(last.count)} unit={t.num.repsWord(last.count, e.kind)} less={t.less} more={t.more} onLess={() => act((x, at) => correctLast(x, all, -by, at))} onMore={() => act((x, at) => correctLast(x, all, by, at))} />
+          <Stepper value={t.num.plain(last.count)} unit={t.num.repsWord(last.count, e.kind)} less={t.less} more={t.more} onLess={() => act((x, at) => correctLast(x, all, -by, at))} onMore={() => act((x, at) => correctLast(x, all, by, at))} />
           {ask ? (
             <div className="feel">
               <p id="feel"><b>{t.rest.feel}</b> {last.feel ? null : t.rest.feelWhy}</p>

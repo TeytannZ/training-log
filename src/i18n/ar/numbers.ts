@@ -1,6 +1,8 @@
 // Numbers with their words. Arabic has six forms, and the browser knows which one fits.
 import { weekday } from '../../domain/days'
 import type { Day, Grams, Kind, SetRecord } from '../../domain/types'
+import { shown } from '../../domain/units'
+import { choices } from '../../platform/choices'
 
 type Forms = readonly [zero: string, one: string, two: string, few: string, many: string, other: string]
 const RULES = new Intl.PluralRules('ar')
@@ -42,8 +44,13 @@ const under = (n: number, f: Forms): string => (n <= 2 ? f[0].replace('# ', '') 
 export const repsWord = (n: number, kind: Kind): string => under(n, kind === 'timed' ? SECONDS : REPS)
 export const setsWord = (n: number): string => under(n, SETS)
 
-export const weight = (g: Grams): string => String(Math.round(g / 10) / 100)
-export const kilos = (g: Grams): string => `${weight(g)} كيلو`
+/** In the gym people say باوند, also where school says رطل */
+export const UNIT: string = choices.unit === 'lb' ? 'باوند' : 'كيلو'
+export const weight = (g: Grams): string => String(shown(g, choices.unit))
+export const kilos = (g: Grams): string => `${weight(g)} ${UNIT}`
+/** A number that stands alone. Written by a word file, so its digits follow the choice */
+export const plain = (n: number): string => String(n)
+export const list = (all: readonly string[]): string => all.join('، ')
 export const clock = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 const from = (d: number): string =>
@@ -52,8 +59,8 @@ const from = (d: number): string =>
 export const ago = (d: number): string => (d <= 0 ? 'اليوم' : d === 1 ? 'أمس' : from(d))
 export const soon = (d: number): string => (d <= 0 ? 'اليوم' : d === 1 ? 'غداً' : 'بعد غد')
 
-export const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] as const
-export const SHORT_DAYS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'] as const
+export const WEEKDAYS: readonly string[] = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
+export const SHORT_DAYS: readonly string[] = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت']
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'] as const
 export const date = (day: Day): { weekday: string; day: number; month: string } => ({
   weekday: WEEKDAYS[weekday(day)]!, day: Number(day.slice(8)), month: MONTHS[Number(day.slice(5, 7)) - 1]!,
@@ -67,7 +74,7 @@ export const dayMonth = (day: Day, today: Day): string => {
 export const monthYear = (day: Day): string => `${date(day).month} ${day.slice(0, 4)}`
 /** "60 كيلو، 8 تكرارات" */
 export const oneSet = (load: Grams, n: number, kind: Kind): string =>
-  [...(kind === 'weight' || kind === 'assisted' ? [kilos(load)] : []), (kind === 'timed' ? seconds : reps)(n)].join('، ')
+  list([...(kind === 'weight' || kind === 'assisted' ? [kilos(load)] : []), (kind === 'timed' ? seconds : reps)(n)])
 
 /** "3 مجموعات، 10 تكرارات، 60 كيلو" */
 export const setsDone = (log: readonly SetRecord[], kind: Kind): string => {
@@ -75,5 +82,5 @@ export const setsDone = (log: readonly SetRecord[], kind: Kind): string => {
   const same = n.every((x) => x === n[0])
   const how = same ? (kind === 'timed' ? seconds : reps)(n[0] ?? 0) : n.join(' ثم ')
   const last = log.at(-1)
-  return [sets(log.length), how, ...(last && (kind === 'weight' || kind === 'assisted') ? [kilos(last.weight)] : [])].join('، ')
+  return list([sets(log.length), how, ...(last && (kind === 'weight' || kind === 'assisted') ? [kilos(last.weight)] : [])])
 }

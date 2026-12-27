@@ -13,7 +13,7 @@ import { Sheet } from '../../ui/parts'
 
 const dayText = (day: Day, today: Day): string => {
   const d = t.num.date(day)
-  return day === today ? t.tabs.today : t.today.onDay(d.weekday, d.day, d.month)
+  return day === today ? t.num.ago(0) : t.today.onDay(d.weekday, d.day, d.month)
 }
 export const LogSheet = ({ today, start = null, onClose, onDone }: { today: Day; start?: Day | null; onClose: () => void; onDone: (text: string, id: string) => void }) => {
   const { workouts, plan, firstWeekday } = useData()
@@ -42,10 +42,11 @@ export const LogSheet = ({ today, start = null, onClose, onDone }: { today: Day;
         {weekOf(today, firstWeekday).map((d) => <b key={d} aria-hidden="true">{t.num.SHORT_DAYS[new Date(`${d}T12:00:00Z`).getUTCDay()]}</b>)}
         {days.map((d, i) => {
           const { weekday, day: n, month } = t.num.date(d)
+          const full = `${weekday} ${t.num.plain(n)} ${month}`
           const small = i === 0 || n === 1 ? month : d === today ? t.tabs.today : null
-          if (past.some((p) => p.day === d)) return <span key={d} role="img" aria-label={`${weekday} ${n} ${month}، ${t.today.trained}`}><Icon name="check" /></span>
-          if (!canLog(past, d, today, firstWeekday)) return <span key={d} className="later" aria-hidden="true">{n}</span>
-          return <button key={d} type="button" className={d === today ? 'now' : ''} aria-label={`${weekday} ${n} ${month}`} onClick={() => setDay(d)}>{n}{small ? <small>{small}</small> : null}</button>
+          if (past.some((p) => p.day === d)) return <span key={d} role="img" aria-label={t.num.list([full, t.today.trained])}><Icon name="check" /></span>
+          if (!canLog(past, d, today, firstWeekday)) return <span key={d} className="later" aria-hidden="true">{t.num.plain(n)}</span>
+          return <button key={d} type="button" className={d === today ? 'now' : ''} aria-label={full} onClick={() => setDay(d)}>{t.num.plain(n)}{small ? <small>{small}</small> : null}</button>
         })}
       </div>
       <p className="soft center" style={{ marginTop: 8 }}>{t.today.older}</p>

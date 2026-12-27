@@ -1,7 +1,7 @@
 // What to try today, from what was really done. Always only a suggestion, always with its reason.
 import { daysBetween } from './days'
 import type { Day, Exercise, Goal, SetRecord } from './types'
-import { easier, hasWeight, oneStepUp } from './weight'
+import { easier, hasWeight, oneStepUp, ours } from './weight'
 
 export const LONG_BREAK = 21
 const TIMED_STEP = 5
@@ -33,7 +33,7 @@ export const suggest = (e: Exercise, history: readonly Session[], today: Day): G
   const past = inOrder(history)
   const last = past.at(-1)
   if (!last) return { weight: e.min, count: e.kind === 'timed' ? low : Math.round((low + high) / 2), why: 'first' }
-  const weight = weightOf(last)
+  const weight = ours(e, weightOf(last))
   const less = hasWeight(e) ? easier(e, weight) : weight
   if (daysBetween(last.day, today) >= LONG_BREAK) return { weight: less, count: low, why: 'back' }
   const before = past.at(-2)

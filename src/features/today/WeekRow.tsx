@@ -15,11 +15,12 @@ export const WeekRow = ({ day, picked, onPick }: { day: Day; picked?: Day; onPic
   return (
     <ul className="week">
       {expectedWeek(schemeOf(plan, all), pastOf(workouts, all), day, firstWeekday).map((d) => {
-        const { weekday: name, day: number } = t.num.date(d.day)
+        const { weekday: name, day: n } = t.num.date(d.day)
+        const number = t.num.plain(n)
         const what = [t.today.dayState[d.state], ...(d.key ? [nameOf(d.key)] : [])].join(': ')
         const inside = (
           <>
-            <span className="unseen">{`${name} ${number}، ${what}`}</span>
+            <span className="unseen">{t.num.list([`${name} ${number}`, what])}</span>
             <i aria-hidden="true">{d.state === 'done' ? <Icon name="check" /> : d.state === 'next' ? t.workoutShort(d.key!) : null}</i>
             <small aria-hidden="true">{t.num.SHORT_DAYS[weekday(d.day)]}<b>{number}</b></small>
           </>

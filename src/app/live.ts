@@ -73,5 +73,5 @@ export const useSaved = (): keyof typeof t.people.me.saved => {
 export const useAttention = (): string | null => {
   const { trouble, asking } = useSync()
   if (asking > 0) return `${t.account.open}، ${t.people.list.asking(asking)}`
-  return trouble === 'signIn' || trouble === 'newer' || trouble === 'refused' ? `${t.account.open}، ${t.people.me.saved[trouble]}` : null
+  return trouble === 'signIn' || trouble === 'newer' || trouble === 'refused' ? t.num.list([t.account.open, t.people.me.saved[trouble]]) : null
 }

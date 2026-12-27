@@ -62,7 +62,7 @@ const Show = ({ id }: { id: LessonId }) => {
     Promise.all([import('../../stage/guide'), import('../../stage/player')]).then(([g, player]) => {
       if (gone || !canvas.current) return
       if (!player.works()) { setNo3d(true); return }
-      guide.current = g.guide(canvas.current, id, latest.current.muscles, t.lesson.marks, setBreath)
+      guide.current = g.guide(canvas.current, id, latest.current.muscles, { ...t.lesson.marks, dir: t.dir === 'rtl' ? 'rtl' : 'ltr', number: t.num.plain }, setBreath)
       guide.current.show(latest.current.card)
       guide.current.freeze(latest.current.stopped)
     }).catch(() => setNo3d(true))

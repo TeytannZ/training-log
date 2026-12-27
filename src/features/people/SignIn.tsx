@@ -5,6 +5,7 @@ import { notInOf, type NotIn } from '../../domain/trouble'
 import { t } from '../../i18n'
 import { Sheet } from '../../ui/parts'
 import { Moving } from '../../ui/pictures'
+import { OtherLanguage } from '../account/Choices'
 
 const s = t.people.signIn
 /** Google's window has to open in the same moment as the tap, so everything it needs is fetched before */
@@ -28,6 +29,7 @@ export const SignIn = () => {
     <>
       <main>
         <Moving move="barbell" className="bleed fill question-picture" />
+        <OtherLanguage className="on-picture" />
         <h1 className="center" style={{ marginTop: 14 }}>{s.title}</h1>
         <p className="center" style={{ marginTop: 8 }}>{s.line}</p>
         <p className="center care" role="alert">{wrong ? s.notIn[wrong] : null}</p>

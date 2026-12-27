@@ -45,7 +45,7 @@ const Questions = ({ ids, last, onLast }: { ids: readonly string[]; last: string
     <>
       {bar}
       <main className="asking" key={id}>
-        <div className="asked"><span className="plate">{'food' in q.picture ? <FoodPicture food={q.picture.food} /> : <Thumb move={q.picture.move} />}</span><b aria-hidden="true">؟</b></div>
+        <div className="asked"><span className="plate">{'food' in q.picture ? <FoodPicture food={q.picture.food} /> : <Thumb move={q.picture.move} />}</span><b aria-hidden="true">{t.asks}</b></div>
         <h1 id="asked">{words.ask}</h1>
         <div className="answers push">
           <p>{w.turn}</p>

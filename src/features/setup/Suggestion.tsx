@@ -25,7 +25,7 @@ export const Suggestion = ({ answers, back }: { answers: Answers; back: ReactNod
       <main>
         <Moving key={first} move={first} className="bleed fill question-picture" />
         <p className="center" style={{ marginTop: 12, minHeight: 28 }}>{templateTag(template, answers.days > 1 ? best[0]! : null, person)}</p>
-        <h1 className="center">{words.name}، {words.days}</h1>
+        <h1 className="center">{t.num.list([words.name, words.days])}</h1>
         <PlanWeek week={TEMPLATES[template]} firstWeekday={0} />
         <p className="center">{words.why}</p><p className="center soft">{person.place === 'none' ? t.setup.noKit : t.setup.try}</p>
       </main>

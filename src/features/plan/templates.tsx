@@ -26,7 +26,7 @@ const IDS = Object.keys(TEMPLATES) as TemplateId[]
 interface Props { list?: readonly TemplateId[]; best: TemplateId | null; person: Person; now: TemplateId | 'own' | null; onPick: (id: TemplateId) => void }
 export const TemplateOptions = ({ list = IDS, best, person, now, onPick }: Props) => list.map((id) => {
   const words = t.schedules[id]
-  return <button key={id} type="button" className="option" onClick={() => onPick(id)}>{words.name}، {words.days}{id === now ? <span className="tag">{t.plan.now}</span> : templateTag(id, best, person)}<small>{words.why}</small></button>
+  return <button key={id} type="button" className="option" onClick={() => onPick(id)}>{t.num.list([words.name, words.days])}{id === now ? <span className="tag">{t.plan.now}</span> : templateTag(id, best, person)}<small>{words.why}</small></button>
 })
 export const TemplateSheet = ({ onClose, ...props }: Props & { onClose: () => void }) => (
   <Sheet title={t.setup.choose} onClose={onClose} foot={<button type="button" className="text" onClick={onClose}>{t.back}</button>}><TemplateOptions {...props} /></Sheet>

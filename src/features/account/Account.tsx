@@ -9,9 +9,10 @@ import { ANDROID_FILE } from '../../config'
 import { t } from '../../i18n'
 import { androidWebsite, useWay } from '../../platform/install'
 import { phone } from '../../platform/phone'
-import { useWords } from '../../ui/catalogue'
+import { signOf, useWords } from '../../ui/catalogue'
 import { Icon } from '../../ui/icons'
 import { Bar, Sheet, Switch } from '../../ui/parts'
+import { ChoiceSheet, choiceRows, type Asked } from './Choices'
 import { Reminder } from './Reminder'
 
 const a = t.account
@@ -22,7 +23,7 @@ export const Account = () => {
   const me = useAccount()
   const saved = useSaved()
   const { asking } = useSync()
-  const [open, setOpen] = useState<'look' | 'week' | 'android' | null>(null)
+  const [open, setOpen] = useState<'look' | 'week' | 'android' | Asked | null>(null)
   const way = useWay()
   const close = (): void => setOpen(null)
   const set = (x: Preferences): void => { keep(setPreferences(x, Date.now())); close() }
@@ -39,6 +40,7 @@ export const Account = () => {
           {phone ? <Reminder phone={phone} /> : null}
           {row(a.firstDay, t.num.WEEKDAYS[firstWeekday]!, () => setOpen('week'))}
           {row(a.look, a.looks[look ?? 'auto'], () => setOpen('look'))}
+          {choiceRows(row, setOpen)}
           {row(t.backup.title, t.backup.last(backedUp === null ? null : daysBetween(dayOf(backedUp), today)), () => go({ at: 'backup' }))}
           {row(a.again, a.againLine, () => go({ at: 'setup', id: '1' }))}
           {way === 'done' ? null : row(t.install.title, t.install.line, () => go({ at: 'install' }))}
@@ -49,6 +51,7 @@ export const Account = () => {
       </main>
       {open === 'look' ? <Sheet title={a.look} onClose={close}>{LOOKS.map((x) => <button key={x} type="button" className="option" aria-pressed={x === (look ?? 'auto')} onClick={() => set({ look: x === 'auto' ? undefined : x })}>{a.looks[x]}</button>)}</Sheet> : null}
       {open === 'week' ? <Sheet title={a.firstDay} onClose={close}>{t.num.WEEKDAYS.map((x, i) => <button key={x} type="button" className="option" aria-pressed={i === firstWeekday} onClick={() => set({ firstWeekday: i })}>{x}</button>)}</Sheet> : null}
+      {open === 'language' || open === 'unit' || open === 'digits' ? <ChoiceSheet of={open} onClose={close} /> : null}
       {open === 'android' && ANDROID_FILE ? <Sheet title={t.install.android.title} onClose={close} foot={<a className="go" href={ANDROID_FILE} onClick={close}>{t.install.android.go}</a>}><ol className="steps">{t.install.android.steps.map((x) => <li key={x}>{x}</li>)}</ol></Sheet> : null}
     </>
   )
@@ -63,7 +66,7 @@ export const Gym = () => {
       <Bar title={a.gym} onBack={() => back({ at: 'account' })} />
       <main>
         <p className="soft">{a.gymAsk}</p>
-        <div className="rows">{machines.map((e) => <Switch key={e.id} on={!person.missing.includes(e.id)} title={words(e.id).name} line={words(e.id).sign ?? ''} onChange={(on) => keep(setMissing(e.id, !on, Date.now()))} />)}</div>
+        <div className="rows">{machines.map((e) => <Switch key={e.id} on={!person.missing.includes(e.id)} title={words(e.id).name} line={signOf(words(e.id)) ?? ''} onChange={(on) => keep(setMissing(e.id, !on, Date.now()))} />)}</div>
       </main>
     </>
   )

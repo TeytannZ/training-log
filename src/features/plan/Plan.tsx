@@ -81,7 +81,7 @@ const DayCard = ({ d, today, onLog }: { d: WeekDay; today: string; onLog: () => 
   const line = d.state === 'done' ? t.plan.trained : d.state === 'next' ? (d.day === today ? t.plan.isToday : t.plan.expected) : d.state === 'none' ? t.plan.noneLine : t.plan.restLine
   return (
     <section className="day-card">
-      <span className="soft">{weekday} <bdi>{day}</bdi>{d.day === today ? `، ${t.plan.today}` : ''}</span>
+      <span className="soft">{weekday} <bdi>{t.num.plain(day)}</bdi>{d.day === today ? t.num.list(['', t.plan.today]) : ''}</span>
       <h2>{title}</h2>
       <p className={d.state === 'done' ? 'good' : ''}>{d.state === 'done' ? <Icon name="check" /> : null}{line}</p>
       {list.length > 0 ? <div className="day-list">{list.map((x) => <button key={x} type="button" onClick={() => go({ at: 'exercise', id: x })}><Thumb move={x} /><span>{words(x).name}</span></button>)}</div> : null}

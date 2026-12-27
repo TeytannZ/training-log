@@ -97,6 +97,17 @@ People should see the recommendation before they read it.
 
 **Honest limit:** no test can prove that Arabic sounds natural. The owner, or another native speaker, should read the sketch and mark anything odd. Every correction goes into the table above.
 
+### The English
+
+English was added last. It has exactly the words the Arabic has, and TypeScript refuses it if one is missing.
+
+1. **Written from the meaning, like the Arabic.** Plain gym English, short sentences, the same facts and numbers. A test compares the numbers of the Learn questions in both.
+2. **The screen turns around** (left to right). Arrows turn with it. The 3D pictures and the chart don't, so "front" always stands under the right half of the picture.
+3. **The machine's name is shown only when it adds something.** In English it is often the same as the exercise.
+4. **Digits:** 123 or ١٢٣ in Arabic, always 123 in English. With ١٢٣ the point, the comma and the percent sign change too: ٢٢٫٥ and ٥٠٪.
+5. **Pound** is "باوند" in Arabic, as people in gyms say it. The school word "رطل" isn't used.
+6. **Accessibility:** a tool (axe) checks every screen in both languages and both colours: names for screen readers, contrast and more.
+
 ## 5. Asking a question
 
 A question must look different from a fact.

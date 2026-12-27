@@ -1,7 +1,9 @@
 // The exercises: numbers only. Their words are in src/i18n, their movements in src/stage.
 // Muscles and sources: docs/TRAINING.md, section 11. Safety: section 5. Substitutes: section 8.
 import type { Slots } from '../domain/plans'
-import type { Exercise, Grams, Muscle, Place, Safety } from '../domain/types'
+import type { Exercise, Grams, Muscle, Place, Safety, Unit } from '../domain/types'
+import { toGrams } from '../domain/units'
+import { choices } from '../platform/choices'
 
 const kg = (n: number): Grams => n * 1000
 type Rest = Partial<Pick<Exercise, 'kind' | 'big' | 'safety' | 'places'>>
@@ -72,7 +74,20 @@ const LIST: Exercise[] = [
   make('pikePushUp', [5, 12], 2, 90, 0, 0, ['frontDelt', 'sideDelt'], ['triceps', 'traps', 'upperChest', 'serratus'], ['shoulderBlade', 'abs', 'quads'],
     ['dumbbellPress', 'shoulderMachine'], BODY),
 ]
-export const EXERCISES: Readonly<Record<string, Exercise>> = Object.fromEntries(LIST.map((e) => [e.id, e]))
+/** The same machines in a gym that counts in pounds. The numbers are our choice: docs/TRAINING.md, section 11 */
+const LIGHTEST: Readonly<Record<number, number>> = { 0: 0, 2.5: 5, 5: 10, 10: 20, 20: 45, 40: 95 }
+const STEPS: Readonly<Record<number, number>> = { 0: 0, 1: 2.5, 2.5: 5, 5: 10, 10: 20 }
+const inPounds = (e: Exercise): Exercise => ({ ...e, unit: 'lb', min: toGrams(LIGHTEST[e.min / 1000]!, 'lb'), step: toGrams(STEPS[e.step / 1000]!, 'lb') })
+type Ours = Readonly<Record<string, Exercise>>
+export const exercisesIn = (unit: Unit): Ours => Object.fromEntries(LIST.map((e) => [e.id, unit === 'lb' ? inPounds(e) : e]))
+export const EXERCISES: Ours = exercisesIn(choices.unit)
+/** An own exercise may come from a phone with another unit, so its two weights are taken anew */
+export const fit = (e: Exercise, all: Ours = EXERCISES): Exercise => {
+  const like = all[e.own?.like ?? '']
+  const unit = all.benchPress!.unit ?? 'kg'
+  const plain = e.kind === 'weight' ? (unit === 'lb' ? toGrams(5, 'lb') : kg(2.5)) : 0
+  return { ...e, unit, min: like ? like.min : plain, step: like ? like.step : plain }
+}
 export const exercise = (id: string): Exercise => {
   const e = EXERCISES[id]
   if (!e) throw new Error(`No exercise called ${id}`)

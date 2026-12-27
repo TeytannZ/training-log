@@ -150,6 +150,6 @@ public class Updates extends BroadcastReceiver {
     /** The new version is in place. An app may not open itself, so a notification does it */
     static void done(Context c) {
         clean(c, 0);
-        Notices.show(c, Notices.UPDATE, Notices.make(c, Notices.UPDATE, c.getString(R.string.updated), c.getString(R.string.updated_line)).setAutoCancel(true));
+        Notices.show(c, Notices.UPDATE, Notices.make(c, Notices.UPDATE, Notices.words(c, R.string.updated), Notices.words(c, R.string.updated_line)).setAutoCancel(true));
     }
 }

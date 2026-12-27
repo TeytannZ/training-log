@@ -10,7 +10,7 @@
 .chart .now { stroke: var(--stage); stroke-width: 2; }
 .chart .here { stroke: var(--on-stage-soft); stroke-width: 1; stroke-dasharray: 3 4; }
 .chart text { fill: var(--on-stage); font-size: 16px; font-weight: 700; }
-.chart-ends span { direction: rtl; }
+[dir='rtl'] .chart-ends span { direction: rtl; }
 .chart-ends { display: flex; justify-content: space-between; padding: 6px 10px 0; font-size: 0.9375rem; color: var(--soft); }
 .chart-says { text-align: center; font-size: 0.9375rem; line-height: 1.5; min-height: 1.5em; color: var(--soft); }
 .month { margin-top: 12px; }
@@ -18,12 +18,13 @@
 .month + .three { padding-top: 14px; }
 .best-number { font-size: 1.625rem; font-weight: 700; line-height: 1.5; }
 
-.bar-row button { display: grid; grid-template-columns: 4.2rem 1fr 2.6rem; gap: 10px; align-items: center; width: 100%; padding: 8px 0; text-align: start; min-height: 52px; }
+[dir='ltr'] .bar-row { --name: 5.4rem; }
+.bar-row button { display: grid; grid-template-columns: var(--name, 4.2rem) 1fr 2.6rem; gap: 10px; align-items: center; width: 100%; padding: 8px 0; text-align: start; min-height: 52px; }
 .bar-row button:disabled { cursor: default; }
 .bar-row .track { height: 14px; border-radius: 99px; background: var(--pan); overflow: hidden; }
 .bar-row .track i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
 .bar-row strong { text-align: end; }
-.bar-row li { display: flex; justify-content: space-between; padding: 3px 0; padding-inline-start: 4.8rem; color: var(--soft); }
+.bar-row li { display: flex; justify-content: space-between; padding: 3px 0; padding-inline-start: calc(var(--name, 4.2rem) + 0.6rem); color: var(--soft); }
 .past-month + .past-month { margin-top: 18px; }
 .with-remove { display: flex; align-items: center; justify-content: space-between; }
 .with-remove button { min-width: 48px; min-height: 44px; padding: 0; display: grid; place-items: center; color: var(--soft); }

@@ -13,8 +13,12 @@ import { createRoot } from 'react-dom/client'
 import { App, Trouble } from './app/App'
 import { t } from './i18n'
 import './platform/install'
+import { choices } from './platform/choices'
+import { phone } from './platform/phone'
 import { lookForUpdates } from './platform/update'
 
+Object.assign(document.documentElement, { lang: t.lang, dir: t.dir })
+void phone?.setLanguage({ language: choices.language })
 /** A mistake in one screen must never leave a white page */
 class Safe extends Component<{ children: ReactNode }, { broken: boolean }> {
   override state = { broken: false }

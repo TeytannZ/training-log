@@ -40,7 +40,7 @@ export const Today = () => {
 
   return (
     <>
-      <header className="bar wide on-stage"><span><b>{date.weekday}</b> <bdi>{date.day}</bdi> {date.month}</span><button type="button" aria-label={attention ?? t.account.open} className={attention ? 'needs-you' : ''} onClick={() => go({ at: 'account' })}><Icon name="account" /></button></header>
+      <header className="bar wide on-stage"><span><b>{date.weekday}</b> <bdi>{t.num.plain(date.day)}</bdi> {date.month}</span><button type="button" aria-label={attention ?? t.account.open} className={attention ? 'needs-you' : ''} onClick={() => go({ at: 'account' })}><Icon name="account" /></button></header>
       <main>
         <div className="picture bleed today-stage">
           <Moving key={picture} move={picture} today className="cover" />

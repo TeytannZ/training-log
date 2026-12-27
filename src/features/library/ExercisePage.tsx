@@ -6,7 +6,7 @@ import { setLearned, setNote } from '../../data/store'
 import { musclesOf } from '../../domain/home'
 import { LessonButton } from '../lesson/LessonButton'
 import { t } from '../../i18n'
-import { useAll, useWords } from '../../ui/catalogue'
+import { signOf, useAll, useWords } from '../../ui/catalogue'
 import { Icon } from '../../ui/icons'
 import { Bar, Switch, TextSheet } from '../../ui/parts'
 import { Moving, MuscleMap, MuscleWords } from '../../ui/pictures'
@@ -16,6 +16,7 @@ export const ExercisePage = ({ id }: { id: string }) => {
   const [writing, setWriting] = useState(false)
   const all = useAll()
   const words = useWords()(id)
+  const sign = signOf(words)
   const e = all[id]
   const up = (): void => back({ at: 'library' })
   if (!e) return <><Bar title={t.library.title} onBack={up} /><main><p className="center">{t.library.nothing}</p></main></>
@@ -28,7 +29,7 @@ export const ExercisePage = ({ id }: { id: string }) => {
           {e.own ? null : <LessonButton id={id} first={false} />}
         </div>
         <h1 style={{ marginTop: 12 }}>{words.name}</h1>
-        {words.sign ? <p className="soft">{t.library.signLine}: <b dir="ltr" lang="en">{words.sign}</b></p> : null}
+        {sign ? <p className="soft">{t.library.signLine}: <b dir="ltr" lang="en">{sign}</b></p> : null}
         {words.help ? <p className="careful">{words.help}</p> : null}
         <button type="button" className="note-line" onClick={() => setWriting(true)}><Icon name="note" />{notes[id] ?? t.workout.note}</button>
         {e.safety === 'learn' ? <Switch on={person.learned.includes(id)} title={t.library.learned} line={t.library.learnedLine} onChange={(on) => keep(setLearned(id, on, Date.now()))} /> : null}

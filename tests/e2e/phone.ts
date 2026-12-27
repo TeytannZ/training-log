@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import type { Page } from '@playwright/test'
 
 const BRIDGE = readFileSync('node_modules/@capacitor/android/capacitor/src/main/assets/native-bridge.js', 'utf8')
-const METHODS = ['setRest', 'clearRest', 'restNow', 'notifications', 'askNotifications', 'openSettings', 'remind', 'saveFile', 'shareFile', 'shareText', 'signIn', 'lookForUpdate', 'installUpdate', 'addListener', 'removeListener']
+const METHODS = ['setLanguage', 'setRest', 'clearRest', 'restNow', 'notifications', 'askNotifications', 'openSettings', 'remind', 'saveFile', 'shareFile', 'shareText', 'signIn', 'lookForUpdate', 'installUpdate', 'addListener', 'removeListener']
 type Answers = Record<string, unknown>
 /** answers: what the phone says to each question. Without one it says nothing special */
 export const onPhone = async (page: Page, answers: Answers = {}): Promise<void> => {

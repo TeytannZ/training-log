@@ -20,7 +20,7 @@ export const Circles = ({ answers }: { answers: Answers }) => {
   const next = done.indexOf(false)
   return (
     <div className="circles" role="img" aria-label={w.rounds(done.filter(Boolean).length, ROUNDS.length)}>
-      {done.map((d, i) => <i key={i} className={d ? 'done' : i === next ? 'next' : ''}>{d ? <Icon name="check" /> : i + 1}</i>)}
+      {done.map((d, i) => <i key={i} className={d ? 'done' : i === next ? 'next' : ''}>{d ? <Icon name="check" /> : t.num.plain(i + 1)}</i>)}
     </div>
   )
 }

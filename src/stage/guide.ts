@@ -5,7 +5,7 @@ import type { Card } from './lessons/cards'
 import type { Breath, Pose } from './lessons/build'
 import type { LessonId } from './lessons'
 import { at, stillOf, type Moment } from './lessons/play'
-import { drawMarks } from './marks'
+import { drawMarks, type MarkWords } from './marks'
 import { pose } from './pace.js'
 import { add, calm, draw, map, moveOf, seen, wake, type Cam } from './player'
 
@@ -19,7 +19,7 @@ const GLIDE = 0.65
 const ease = (x: number): number => x * x * (3 - 2 * x)
 const middleOf = (card: Card, m: Pose): number => (card.mistake ? ((m.er as Pose[]).find((e) => e.k === card.mistake).at ?? (card.wrong?.B || !card.wrong ? 0.98 : 0.02)) : 0.7)
 
-export const guide = (canvas: HTMLCanvasElement, id: LessonId, muscles: Muscles, words: { eyes: string; handle: string }, onBreath: (b: Breath | null) => void): Guide => {
+export const guide = (canvas: HTMLCanvasElement, id: LessonId, muscles: Muscles, words: MarkWords, onBreath: (b: Breath | null) => void): Guide => {
   const m = moveOf(id) as Pose
   let card: Card | null = null
   let time = 0

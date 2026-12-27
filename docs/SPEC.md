@@ -90,7 +90,7 @@ Four tabs, always with words: **اليوم (Today), جدولي (My schedule), ت
 
 **My progress.** One sentence ("Your bench went up 10 kilos in two months"), one chart, and the days trained this month. Any other exercise can be chosen. Best numbers, sets for each part of the body and past workouts are one tap deeper. Every past workout can be opened, corrected or deleted. How progress is measured is in `TRAINING.md`, section 13.
 
-**Account.** People waiting for approval (owner only), your gym's equipment, offer the lesson the first time (on or off), watch the intro again, backup, language, light or dark, kg or lb, digits (123 or ١٢٣), Android download, sign out, delete my account.
+**Account.** People waiting for approval (owner only), your gym's equipment, offer the lesson the first time (on or off), watch the intro again, backup, language, light or dark, kg or lb, digits (123 or ١٢٣), Android download, sign out, delete my account. Language, unit and digits belong to this phone, not to the account. The app always starts in Arabic, with kilos and 123. A button on the first screen and on the sign-in screen offers English.
 
 ## 6. Rules
 

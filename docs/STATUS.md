@@ -4,9 +4,9 @@ Updated: 27 December 2026. This is the only status file. **After every finished 
 
 ## In 30 seconds
 
-- **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
-- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 7 of 10 work on the branch. The real server exists since 27 December 2026. The owner signed in to it with a real Google account and is marked as owner.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** say "continue with step 8". The new Google account must exist before step 9 (see "The owner will move").
+- **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
+- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 8 of 10 work on the branch. The real server exists since 27 December 2026. The owner signed in to it with a real Google account and is marked as owner.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** the new Google account (see "The owner will move"), then say "continue with step 9". Until it exists, step 10 (`MAINTENANCE.md`) can be written first: say "continue with step 10".
 
 ## Continue from a new Claude account
 
@@ -27,6 +27,8 @@ Updated: 27 December 2026. This is the only status file. **After every finished 
 - [x] Step 6, with the real server: signing in with Google, waiting, the owner's list of people, sync between phones, earlier versions kept for 30 days, signing out, deleting the account, security rules, and a tool that sets up the server
 
 - [x] Step 7: the website can be installed, opens without internet, and updates itself. An Android app with a rest alarm on a locked phone, a reminder, its own updates and Google's Android sign-in. GitHub builds it on every push and uses it on a made-up phone. The tools for signing and publishing it are ready. **Nothing is published**
+
+- [x] Step 8: English for every screen, from left to right. Kilos or pounds, and 123 or ١٢٣. All three belong to the phone and are in the settings. An "English" button on the first screen and on the sign-in screen. Android's own few words follow the chosen language. A tool checks every screen for accessibility
 
 ## In progress
 
@@ -68,15 +70,10 @@ They plan to make a new one for such things. They do this themselves with Claude
 4. Change the support email of Google sign-in to the new one. Check that both the app and Firebase work with the new account.
 5. Only then remove the old account from the project and from the list of people. Everybody else's workouts stay as they are.
 
-These wait for a later step on purpose:
-
-- In the settings: kg or pounds, kind of digits (step 8).
-
 **GitHub's free minutes:** this repo is public, so its tests and publishing cost nothing (GitHub counted 0 minutes for a run of 8 machines). If it ever becomes private, every run counts against 2,000 free minutes a month, and the six machines for the journeys must become one.
 
 ## Next, in order
 
-8. English
 9. Check with the owner, merge, publish
 10. `MAINTENANCE.md`
 
@@ -139,6 +136,9 @@ These wait for a later step on purpose:
 | One broken record is left out. One from a newer app stops the sync until the update | One mistake must not block everything, and an old app must not spoil new data |
 | The screen for the app's options is called "الإعدادات", and the person's own page "حسابي" | Two pages with nearly the same name confused |
 | The server's place is `eur3` (several countries in Europe). It can never be changed | Google keeps copies in more than one country. The app doesn't wait for the server, so distance matters little |
+| Language, unit and digits belong to the phone, and choosing one opens the app again | Two phones of one person may differ, for example one in a gym with pounds. Opening again keeps the code simple |
+| The app always starts in Arabic, also on an English phone | Arabic first is the owner's rule. One tap changes it |
+| Weights are saved in grams, whatever is shown | Changing the unit never changes a workout |
 | Final design choices are Claude's, after research | The owner's wish |
 
 ## Known problems
@@ -161,7 +161,8 @@ These wait for a later step on purpose:
 - Any browser other than Chromium, so not Safari or Firefox. Safari is the strictest about windows such as Google's.
 - **Approval of a second person and sync between two devices on the real server.** They ran only against Google's test server. Signing in and becoming the owner were done for real, on a PC.
 - Sending a backup to another app from a real phone, and opening the table in real Excel.
-- The Arabic, by a native speaker other than the owner.
+- The Arabic, by a native speaker other than the owner. The English, by a native speaker.
+- Pounds in a real gym. The steps are our choice (`TRAINING.md`, section 11).
 - The exercise movements, mistakes and muscle lists, by a trainer. The food lessons, by a dietitian or doctor.
 
 ## How to test
@@ -173,8 +174,8 @@ npm run e2e
 npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test:setup
 ```
 
-- `check`: style, 563 rule tests, build. `e2e`: 93 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
-- `e2e:server`: 20 tests of the security rules, then 10 journeys with made-up people and several phones, against Google's test server on this computer. It needs Java 25. `test:setup`: the setup tool. The pictures stand still in these journeys, because GitHub's machine has no graphics card and moving ones slowed signing in from 1 to 15 seconds there.
+- `check`: style, 590 rule tests, build. `e2e`: 112 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
+- `e2e:server`: 20 tests of the security rules, then 11 journeys with made-up people, one of them in English, and several phones, against Google's test server on this computer. It needs Java 25. `test:setup`: the setup tool. The pictures stand still in these journeys, because GitHub's machine has no graphics card and moving ones slowed signing in from 1 to 15 seconds there.
 - `e2e` uses a build without a server, and `e2e:server` one with the test server. No test ever reaches the real one.
 - The Android app (`android/test/run.mjs`) runs only on GitHub: this place has no made-up phone and can't reach Google's building blocks. To see its pictures: the run's page, "android-screens", kept 5 days.
 - To look at the app: `npm run dev`, then open the address it prints.
@@ -191,14 +192,14 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 | `src/config.ts` | Where the server is (public settings) |
 | `firebase` | The security rules and their tests, the setup tool, and `pc.sh` for the owner's PC |
 | `src/stage` | The 3D drawing. `moves` has one movement per exercise, `lessons` one step for each sentence |
-| `src/i18n/ar` | Every Arabic word, and numbers with their words |
+| `src/i18n` | Every word, and numbers with their words. `ar` is the original, `en` has the same shape. `digits.ts` makes ١٢٣. `android/app/src/main/res/values` and `values-en` hold the few words Android says itself |
 | `src/features` | The screens: `setup`, `today`, `workout`, `finish`, `plan`, `share`, `library`, `lesson`, `learn`, `progress`, `past`, `account` (settings and backup), `people` (signing in, waiting, the person's page, the owner's list) |
 | `src/ui` | Shared pieces, icons, colours (`styles/base.css`) |
 | `src/platform` | Sound, shaking, keeping the screen on, sharing, files |
 | `offline` | The website's offline helper (`sw.js`) and what fills in its list of files |
 | `icon` | The icon's drawing. `node icon/make.mjs` makes all sizes |
 | `android` | The Android app around the page. `app/src/main/java`: one class for each part (alarm, reminder, updates, notifications, the window). `key.sh`, `build.sh`, `signed.sh`, `facts.mjs`: for a release. `test`: the made-up phone |
-| `news.json` | One sentence about what is new, shown with the update |
+| `news.json` | One sentence about what is new, in Arabic and in English, shown with the update |
 | `src/app` | Which screen is open, and fresh data for all of them |
 | `tests/unit`, `tests/e2e`, `tests/server` | Rule tests, journeys in a real browser, and journeys with a server. `tests/unit/measures` checks every lesson sentence against the model |
 
@@ -235,7 +236,7 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 
 ## Places the app writes to
 
-The old app keeps its data in the browser's storage for the website, and in its Firebase project. Nothing has been installed on the owner's PC by this project. The setup block writes only into `~/Testing/training-log`: the code, Node if the PC has none that fits, Google's tool and its sign-in. All of it is safe to delete after `clean`. The new app keeps everything in the browser's storage under the name `training-log` (IndexedDB). Two small notes stand in the browser's `localStorage`: `training-log-install` (how often we asked to install) and `training-log-reminder` (Android only). The files for opening without internet are in the caches named `training-log-app-…`. Clearing the browser's data for the site deletes it all. The Android app keeps the same things inside itself, plus the running rest, the reminder and a downloaded update. Uninstalling removes everything. The signing key's folder `~/Keys/training-log` is the only thing on the PC that must be kept. With a server, Google's sign-in is kept there too (`firebaseLocalStorageDb`), and everything except an open workout also stands in the person's records on the server. The shape is in `SPEC.md`, "Server records". Backups and tables go only where the person saves them, usually Downloads, and are safe to delete.
+The old app keeps its data in the browser's storage for the website, and in its Firebase project. Nothing has been installed on the owner's PC by this project. The setup block writes only into `~/Testing/training-log`: the code, Node if the PC has none that fits, Google's tool and its sign-in. All of it is safe to delete after `clean`. The new app keeps everything in the browser's storage under the name `training-log` (IndexedDB). Three small notes stand in the browser's `localStorage`: `choices` (language, unit, digits), `training-log-install` (how often we asked to install) and `training-log-reminder` (Android only). The files for opening without internet are in the caches named `training-log-app-…`. Clearing the browser's data for the site deletes it all. The Android app keeps the same things inside itself, plus the chosen language, the running rest, the reminder and a downloaded update. Uninstalling removes everything. The signing key's folder `~/Keys/training-log` is the only thing on the PC that must be kept. With a server, Google's sign-in is kept there too (`firebaseLocalStorageDb`), and everything except an open workout also stands in the person's records on the server. The shape is in `SPEC.md`, "Server records". Backups and tables go only where the person saves them, usually Downloads, and are safe to delete.
 
 ## Check later
 

@@ -13,6 +13,7 @@ const LOOK: Readonly<Record<string, string>> = {
   swing: 'chest', arch: 'spA', elbowmove: 'E', sag: 'pelvis', far: 'hand', liftoff: 'pelvis',
   behind: 'hand', hurry: 'foot', kneesbend: 'K', hipsdrop: 'pelvis', hipsup: 'pelvis', toohigh: 'spA', situp: 'chest', chestlift: 'chest',
 }
+export interface MarkWords { eyes: string; handle: string; dir: 'rtl' | 'ltr'; number: (n: number) => string }
 interface Scene {
   x: CanvasRenderingContext2D
   /** Size in points, not in dots */
@@ -24,7 +25,7 @@ interface Scene {
   /** Which way the camera looks */
   turn: number
   time: number
-  words: { eyes: string; handle: string }
+  words: MarkWords
 }
 type Point = [number, number]
 const mirror = (p: Vec): Vec => [-p[0]!, p[1]!, p[2]!]
@@ -80,7 +81,7 @@ export const drawMarks = (s: Scene, card: Card, moment: Moment | null, part: num
     x.strokeStyle = colour
     x.lineWidth = 3
     x.stroke()
-    label(to(where), `${degrees}°`, colour, 20)
+    label(to(where), `${s.words.number(degrees)}°`, colour, 20)
   }
   const along = Array.from({ length: 15 }, (_, i) => i / 14)
   const elbows = (): void => {
@@ -101,7 +102,7 @@ export const drawMarks = (s: Scene, card: Card, moment: Moment | null, part: num
     fan([0.17, 0.45, 0.02], along.map((k) => at(k, 0.5)), at(0.5, 0.66), degrees)
   }
 
-  Object.assign(x, { lineCap: 'round', lineJoin: 'round', textAlign: 'center', textBaseline: 'middle', direction: 'rtl' })
+  Object.assign(x, { lineCap: 'round', lineJoin: 'round', textAlign: 'center', textBaseline: 'middle', direction: s.words.dir })
   const mark = card.step?.mark
   if (mark && moment && (!mark.atEnd || moment.arrived)) {
     const ring = Array.isArray(mark.ring) ? mark.ring[moment.beat] : mark.ring

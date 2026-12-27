@@ -19,7 +19,7 @@ export const Chart = ({ data, today }: { data: Progress; today: Day }) => {
   const line = spots.map((s) => s.map((v) => v.toFixed(1)).join(' ')).join('L')
   const at = picked === null || picked >= points.length ? points.length - 1 : picked
   const say = (i: number): string => p.point(t.num.dayMonth(points[i]!.day, today), p.amount(points[i]!.value, of, kind))
-  const number = (v: number): string => (of === 'weight' ? t.num.weight(v) : String(v))
+  const number = (v: number): string => (of === 'weight' ? t.num.weight(v) : t.num.plain(v))
   const pick = (part: number): void => setPicked(spots.reduce((best, s, i) => (Math.abs(s[0] - part * W) < Math.abs(spots[best]![0] - part * W) ? i : best), 0))
   const [atX, atY] = spots[at]!
   return (

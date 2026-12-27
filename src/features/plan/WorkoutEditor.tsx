@@ -47,7 +47,7 @@ export const WorkoutEditor = ({ id }: { id: string }) => {
       <div className="foot"><button type="button" className="go" onClick={() => go({ at: 'library', id })}>{e.add}</button></div>
       {item ? (
         <Sheet title={words(item.exercise).name} onClose={close} foot={<button type="button" className="go" onClick={close}>{t.done}</button>}>
-          <Stepper value={String(item.sets)} unit={t.num.setsWord(item.sets)} less={t.less} more={t.more}
+          <Stepper value={t.num.plain(item.sets)} unit={t.num.setsWord(item.sets)} less={t.less} more={t.more}
             onLess={() => save((p, now) => edit.setSets(p, id, item.exercise, item.sets - 1, now))} onMore={() => save((p, now) => edit.setSets(p, id, item.exercise, item.sets + 1, now))} />
           <div className="rows" style={{ marginTop: 8 }}>
             {at > 0 ? <button type="button" className="row" onClick={() => save((p, now) => edit.moveExercise(p, id, item.exercise, -1, now))}><Icon name="up" /><span>{e.earlier}</span></button> : null}

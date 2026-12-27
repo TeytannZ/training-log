@@ -24,6 +24,8 @@
 .search input::placeholder { color: var(--soft); opacity: 1; }
 .search .ic { color: var(--soft); }
 .chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+/* English words differ more in length */
+[dir='ltr'] .chips:not(.few) { grid-template-columns: repeat(6, auto); gap: 5px; }
 .chips.few { grid-template-columns: repeat(3, 1fr); }
 .chips button { background: var(--pan); padding: 4px 0; font-weight: 600; font-size: 0.9375rem; }
 .chips [aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }

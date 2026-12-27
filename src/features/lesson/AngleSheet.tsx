@@ -22,7 +22,7 @@ export const AngleSheet = ({ id, onClose }: { id: string; onClose: () => void })
   return (
     <Sheet title={t.lesson.measure} onClose={onClose} foot={<button type="button" className="go" onClick={() => setWriting(true)}>{t.lesson.writeLevel}</button>}>
       <p>{slope === null && none ? t.lesson.measureNone : t.lesson.measureHow}</p>
-      {slope === null ? null : <div className={`slope ${right ? 'good' : 'careful'}`} role="status"><strong dir="ltr">{slope}°</strong><span>{t.lesson.slope(slope)}</span></div>}
+      {slope === null ? null : <div className={`slope ${right ? 'good' : 'careful'}`} role="status"><strong dir="ltr">{t.num.plain(slope)}°</strong><span>{t.lesson.slope(slope)}</span></div>}
     </Sheet>
   )
 }

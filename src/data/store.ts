@@ -1,6 +1,6 @@
 // Everything that is read from or written to the phone. Screens call these and nothing else.
 // Each change reads the newest record inside one transaction, so quick taps and two open tabs never lose anything.
-import { EXERCISES, SLOTS } from '../content/exercises'
+import { EXERCISES, fit, SLOTS } from '../content/exercises'
 import { dayOf } from '../domain/days'
 import { record, type Answer, type Answers } from '../domain/learn'
 import { home, logByHand, pastOf, replaceInPlan, startToday, type AppData, type Choice } from '../domain/home'
@@ -34,7 +34,7 @@ export const load = async (): Promise<Loaded | null> => {
   const plan = me && (await db.plans.get(me.plan))
   if (!me || !plan) return null
   const own = await db.own.toArray()
-  const all = own.length > 0 ? { ...EXERCISES, ...Object.fromEntries(own.map((o) => [o.id, o.exercise])) } : EXERCISES
+  const all = own.length > 0 ? { ...EXERCISES, ...Object.fromEntries(own.map((o) => [o.id, fit(o.exercise)])) } : EXERCISES
   const workouts = (await db.workouts.toArray()).filter((w) => !w.deleted)
   return { person: me.person, plan, workouts, choice: me.choice, firstWeekday: me.firstWeekday, offerLesson: me.offerLesson, seen: me.seen ?? [], notes: me.notes ?? {}, answers: me.answers ?? {}, look: me.look ?? null, backedUp: me.backedUp ?? null, all, removed: own.filter((o) => o.removed).map((o) => o.id) }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Used when the person chose English in the app (Notices.words), not when the phone is English -->
+<resources>
+    <string name="channel_rest">Rest countdown</string>
+    <string name="channel_over">Rest is over</string>
+    <string name="channel_reminder">Workout day</string>
+    <string name="channel_update">App update</string>
+    <string name="updated">The app was updated</string>
+    <string name="updated_line">Tap here to open it.</string>
+    <string name="no_webview_text">The app needs Android System WebView. Update it from Google Play.</string>
+</resources>

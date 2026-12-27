@@ -41,7 +41,7 @@ export const Editor = () => {
           {plan.workouts.map((w) => (
             <button key={w.key} type="button" className="row" onClick={() => go({ at: 'edit', id: w.key })}>
               <Thumb move={w.items[0]?.exercise ?? 'barbell'} />
-              <span><b>{nameOf(w.key)}</b><small>{w.items.length > 0 ? e.about(w.items.length, minutes(w.items, all)) : e.empty}{plan.week.includes(w.key) ? '' : `، ${e.noDay}`}</small></span><Icon name="next" />
+              <span><b>{nameOf(w.key)}</b><small>{t.num.list([w.items.length > 0 ? e.about(w.items.length, minutes(w.items, all)) : e.empty, ...(plan.week.includes(w.key) ? [] : [e.noDay])])}</small></span><Icon name="next" />
             </button>
           ))}
         </div>

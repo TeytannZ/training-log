@@ -10,6 +10,8 @@ export interface RestAlarm { key: string; ends: Time
 /** ready: whole on the phone and checked. ask: it waits for Wi-Fi for days already, so the person decides. bytes: its size */
 export interface UpdateState { state: 'none' | 'ready' | 'ask'; bytes?: number; news?: Record<string, string> }
 export interface Phone {
+  /** For the few words Android writes by itself */
+  setLanguage: (x: { language: 'ar' | 'en' }) => Promise<void>
   setRest: (rest: RestAlarm) => Promise<void>
   clearRest: () => Promise<void>
   /** Empty when no rest is running */

@@ -8,12 +8,18 @@ export const Sheet = ({ title, children, foot, onClose }: { title: string; child
   const id = useId()
   /** Only a press that also began outside closes it. A finger or mouse that slides out of a field must not */
   const outside = useRef(false)
-  useEffect(() => { ref.current?.showModal() }, [])
+  const body = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    ref.current?.showModal()
+    // A long text without a button could not be scrolled with a keyboard in every browser
+    const b = body.current
+    if (b && b.scrollHeight > b.clientHeight && !b.querySelector('button, input, a')) b.tabIndex = 0
+  }, [])
   return (
     <dialog ref={ref} className="sheet" aria-labelledby={id} onClose={onClose} onPointerDown={(e) => { outside.current = e.target === ref.current }} onClick={(e) => { if (e.target === ref.current && outside.current) onClose() }}>
       <div>
         <h1 id={id} tabIndex={-1} style={{ outline: 0 }}>{title}</h1>
-        <div className="sheet-body">{children}</div>
+        <div ref={body} className="sheet-body">{children}</div>
         {foot}
       </div>
     </dialog>
@@ -24,7 +30,7 @@ export const Bar = ({ title, onBack, after }: { title: string; onBack?: () => vo
   <header className="bar">{onBack ? <button type="button" aria-label={t.back} onClick={onBack}><Icon name="back" /></button> : <span />}<span>{title}</span>{after ?? <span />}</header>
 )
 export const Switch = ({ on, title, line, onChange }: { on: boolean; title: string; line: string; onChange: (on: boolean) => void }) => (
-  <button type="button" role="switch" aria-checked={on} className="row switch" onClick={() => onChange(!on)}><span><b>{title}</b><small>{line}</small></span><i /></button>
+  <button type="button" role="switch" aria-checked={on} className="row switch" onClick={() => onChange(!on)}><span><b>{title}</b>{line ? <small>{line}</small> : null}</span><i /></button>
 )
 
 interface StepProps { value: string; unit: string; less: string; more: string; onLess: () => void; onMore: () => void; onType?: () => void; typeLabel?: string; tone?: string }

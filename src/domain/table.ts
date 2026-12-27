@@ -2,6 +2,7 @@
 import type { Catalogue } from './plans'
 import { counts } from './session'
 import type { Workout } from './types'
+import { shown } from './units'
 import { hasWeight } from './weight'
 
 export interface TableWords { head: readonly string[]; exercise: (id: string) => string; workout: (key: string) => string }
@@ -17,7 +18,7 @@ export const table = (workouts: readonly Workout[], all: Catalogue, words: Table
     return w.items.flatMap((i) => i.log.map((s, n) => {
       const e = all[i.exercise]
       const timed = e?.kind === 'timed'
-      return [w.day, words.workout(w.key), words.exercise(i.exercise), n + 1, e && hasWeight(e) ? s.weight / 1000 : '', timed ? '' : s.count, timed ? s.count : '']
+      return [w.day, words.workout(w.key), words.exercise(i.exercise), n + 1, e && hasWeight(e) ? shown(s.weight, e.unit ?? 'kg') : '', timed ? '' : s.count, timed ? s.count : '']
     }))
   })
   // Excel reads Arabic letters only when the file begins with this mark

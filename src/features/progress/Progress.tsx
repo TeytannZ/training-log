@@ -63,8 +63,8 @@ const Month = ({ today }: { today: string }) => {
           if (d === null) return <span key={i} />
           const { weekday, day, month } = t.num.date(d)
           const w = done.get(d)
-          if (w) return <button key={d} type="button" className="trained" aria-label={`${weekday} ${day} ${month}، ${nameOf(w.key)}`} onClick={() => go({ at: 'record', id: w.id })}><Icon name="check" /></button>
-          return <span key={d} className={d === today ? 'now' : 'later'} aria-hidden="true">{day}</span>
+          if (w) return <button key={d} type="button" className="trained" aria-label={t.num.list([`${weekday} ${t.num.plain(day)} ${month}`, nameOf(w.key)])} onClick={() => go({ at: 'record', id: w.id })}><Icon name="check" /></button>
+          return <span key={d} className={d === today ? 'now' : 'later'} aria-hidden="true">{t.num.plain(day)}</span>
         })}
       </div>
     </section>

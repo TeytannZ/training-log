@@ -255,6 +255,10 @@ For the 18 exercises added last, the steadying muscles are from anatomy and from
 
 The three levels are a simple cut. Studies don't draw such lines. **(my call)**
 
+### Pounds
+
+Weights are saved in grams, so changing the unit changes no workout. In pounds the buttons move the way American gyms are built: dumbbells are sold in steps of 5 lb, with half steps from 7.5 to 27.5 lb [102][103], and the smallest usual plate is 2.5 lb, so a bar goes up by 5 [104]. Machines differ by maker, and some have small extra weights of 5 lb [105]. **Which step each exercise uses is our choice**, copied from the kilo steps. Any other weight can be typed. After changing the unit, the next suggestion moves to a weight that exists in the new one, for example 60 kg becomes 125 or 145 lb on the leg press.
+
 ## 12. One workout a day, and workouts nobody wrote down
 
 | What we know | How sure | Source |
@@ -397,3 +401,7 @@ What the app does. The limits are **(my call)**:
 99. [Squats with or without weight, 6 weeks, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10439966/) (abstract)
 100. [Does watching your progress help you reach a goal? Harkin and others, 2016](https://eprints.whiterose.ac.uk/91437/) (summary)
 101. [Guessing one repetition from several, Reynolds and others, 2006](https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf) (summary)
+102. [Dumbbells sold in pounds, Hammer Strength shop](https://shop.lifefitness.com/products/hammer-strength-4-sided-urethane-dumbbells) (maker's page, summary)
+103. [Dumbbells and fixed bars, Life Fitness](https://www.lifefitness.com/en-us/catalog/accessories/dumbbells-fixed-barbells) (maker's page, summary)
+104. [Plates in kilos and pounds, REP Fitness](https://repfitness.com/blogs/guides/kg-to-lbs-plate-conversion) (maker's page, summary)
+105. [Life Fitness machine manual, small extra weights](https://caraudio.manualsonline.com/manuals/mfg/life_fitness/8006348637.html?p=7) (summary)

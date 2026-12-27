@@ -1,5 +1,7 @@
 // Shapes shared by the whole app. Weights are whole grams, so changing kilo to pound never spoils old numbers.
 export type Grams = number
+/** What weights are read and typed in */
+export type Unit = 'kg' | 'lb'
 /** A calendar day on the person's own clock: "2026-12-23" */
 export type Day = string
 /** Milliseconds since 1970 */
@@ -28,6 +30,8 @@ export interface Exercise {
   /** The lightest there is, and the distance between two weights */
   min: Grams
   step: Grams
+  /** The unit of min and step, so every suggestion is a round number. Kilos when it isn't said */
+  unit?: Unit
   /** Big exercises get warm-up sets of their own */
   big: boolean
   safety: Safety
