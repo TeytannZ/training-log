@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Makes the key that signs the Android app, into the folder given. Only this computer ever sees it.
 # Android installs an update only if it is signed with the same key, so it is made once and never replaced.
-# What it prints is public: the key's two fingerprints.
+# What it prints is public: the key's two fingerprints. With "show" it only prints those of the key that is there.
 set -euo pipefail
 umask 077
 DIR="${1:?say in which folder}"
+print() { openssl pkcs12 -in "$DIR/training-log.p12" -passin "file:$DIR/for-github.txt" -nokeys -clcerts | openssl x509 -noout -fingerprint "-$1" | cut -d= -f2 | tr -d ':'; }
+if [ "${2:-}" = show ]; then echo "$(print sha1) $(print sha256)"; exit; fi
 [ ! -e "$DIR/training-log.p12" ] || { echo "RESULT: NOT DONE. There is a key in $DIR already. It was left as it is"; exit 1; }
 mkdir -p "$DIR"; chmod 700 "$DIR"
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
@@ -22,6 +24,5 @@ for-github.txt     its password in the first line, and the key again as text. Th
 T
 # Last, so that a run that broke off can be repeated
 mv "$WORK/training-log.p12" "$DIR/training-log.p12"
-print() { openssl x509 -in "$WORK/certificate" -noout -fingerprint "-$1" | cut -d= -f2 | tr -d ':'; }
 echo "RESULT: the key is in $DIR. Its public fingerprints:"
 echo "$(print sha1) $(print sha256)"

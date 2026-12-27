@@ -6,9 +6,11 @@ import { Icon } from './icons'
 export const Sheet = ({ title, children, foot, onClose }: { title: string; children: ReactNode; foot?: ReactNode; onClose: () => void }) => {
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
+  /** Only a press that also began outside closes it. A finger or mouse that slides out of a field must not */
+  const outside = useRef(false)
   useEffect(() => { ref.current?.showModal() }, [])
   return (
-    <dialog ref={ref} className="sheet" aria-labelledby={id} onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose() }}>
+    <dialog ref={ref} className="sheet" aria-labelledby={id} onClose={onClose} onPointerDown={(e) => { outside.current = e.target === ref.current }} onClick={(e) => { if (e.target === ref.current && outside.current) onClose() }}>
       <div>
         <h1 id={id} tabIndex={-1} style={{ outline: 0 }}>{title}</h1>
         <div className="sheet-body">{children}</div>

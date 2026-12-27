@@ -160,21 +160,37 @@ test('the first time, the address of the sign-in page is also printed, in case n
     })
   } finally { p.kill(); rmSync(empty, { recursive: true }) }
 })
-/** Its own folder, as on the owner's PC: ~/Testing/training-log/code */
-const clean = async (revokes) => {
-  world.revokes = revokes
+/** Its own folder, as on the owner's PC: ~/Testing/training-log/code. look sees the made-up home before it is deleted */
+const onPc = async (word, look, times = 1) => {
   const pc = mkdtempSync(join(tmpdir(), 'setup-pc-')), root = join(pc, 'Testing', 'training-log')
   mkdirSync(join(root, 'google-tool', 'configstore'), { recursive: true }); mkdirSync(join(root, 'code'))
-  const kept = join(root, 'google-tool', 'configstore', 'firebase-tools.json')
-  cpSync(join(home, 'configstore', 'firebase-tools.json'), kept)
-  symlinkSync(new URL('..', import.meta.url).pathname, join(root, 'code', 'firebase'))
-  const p = spawn('bash', [join(root, 'code', 'firebase', 'pc.sh'), 'clean'], { env: { PATH: process.env.PATH, HOME: pc, FIREBASE_AUTH_URL: url } })
-  let out = ''; for (const x of [p.stdout, p.stderr]) x.on('data', (d) => { out += d })
-  const code = await new Promise((ok) => p.on('close', ok))
-  const signedIn = readFileSync(kept, 'utf8').includes('refresh_token')
-  rmSync(pc, { recursive: true })
-  return { code, out, signedIn }
+  cpSync(join(home, 'configstore', 'firebase-tools.json'), join(root, 'google-tool', 'configstore', 'firebase-tools.json'))
+  for (const x of ['firebase', 'android']) symlinkSync(new URL(`../../${x}`, import.meta.url).pathname, join(root, 'code', x))
+  try {
+    const runs = []
+    for (let i = 0; i < times; i++) {
+      const p = spawn('bash', [join(root, 'code', 'firebase', 'pc.sh'), word], { env: { PATH: process.env.PATH, HOME: pc, CI: '1', ...Object.fromEntries(URLS.map((x) => [x, url])) } })
+      let out = ''; for (const x of [p.stdout, p.stderr]) x.on('data', (d) => { out += d })
+      runs.push({ code: await new Promise((ok) => p.on('close', ok)), out, saw: look(pc, root) })
+    }
+    return runs
+  } finally { rmSync(pc, { recursive: true }) }
 }
+const clean = async (revokes) => {
+  world.revokes = revokes
+  const [x] = await onPc('clean', (_, root) => readFileSync(join(root, 'google-tool', 'configstore', 'firebase-tools.json'), 'utf8').includes('refresh_token'))
+  return { ...x, signedIn: x.saw }
+}
+test('key: made once outside the test folder, known to Google, and never printed', async () => {
+  world.projects.push({ projectId: 'training-log-app-abcdef', state: 'ACTIVE' })
+  const [one, two] = await onPc('key', (pc) => readFileSync(join(pc, 'Keys', 'training-log', 'for-github.txt'), 'utf8'), 2)
+  assert.equal(one.code, 0, one.out); assert.equal(two.code, 0, two.out)
+  assert.equal(one.saw, two.saw)
+  const [, print] = one.out.match(/^RESULT.* ([0-9A-F]{64})$/m)
+  assert.match(two.out, new RegExp(print))
+  assert.deepEqual(Object.values(world.keys).map((k) => k[1].shaHash), [print, print])
+  for (const { out } of [one, two]) assert.ok(!out.includes(one.saw.split('\n')[0]))
+})
 test('clean: Google is told to forget this computer, and the sign-in is gone from it', async () => {
   const x = await clean(true)
   assert.equal(x.code, 0, x.out); assert.deepEqual(world.revoked, ['made-up']); assert.equal(x.signedIn, false); assert.match(x.out, /signed out/)

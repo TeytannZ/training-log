@@ -29,6 +29,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e -- --workers 1 --shard ${{ matrix.part }}/6
+      - name: What was on the screen when a journey failed
+        if: failure()
+        run: cat test-results/*/error-context.md
   # Security rules, signing in, approval and sync, against Google's test server. No real account and no key is used
   server:
     runs-on: ubuntu-latest

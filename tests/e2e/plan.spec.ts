@@ -165,3 +165,14 @@ test('the account: a missing machine is replaced in the schedule, colours and th
   await page.goto('/#/plan')
   await expect(page.locator('.week li').first()).toContainText('سبت')
 })
+test('a press that starts inside a sheet and ends outside leaves it open', async ({ page }) => {
+  await open(page)
+  await page.goto('./#/account')
+  await tap(page, /^الألوان/)
+  const box = (await page.getByRole('dialog').getByRole('button').first().boundingBox())!
+  await page.mouse.move(box.x + 40, box.y + 10); await page.mouse.down(); await page.mouse.move(100, 20); await page.mouse.up()
+  await page.waitForTimeout(300)
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.mouse.click(100, 20)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
