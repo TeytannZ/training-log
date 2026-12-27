@@ -5,18 +5,22 @@ import { pictureOf } from '../domain/own'
 import type { Catalogue } from '../domain/plans'
 import { t } from '../i18n'
 import type { MoveId, Scene } from '../stage/player'
+import { leave, turn } from '../stage/turns'
 import { useAll } from './catalogue'
 import { Icon } from './icons'
 
 type Player = typeof import('../stage/player')
 type Paint = (p: Player, c: HTMLCanvasElement) => (() => void) | void
-const Canvas = ({ paint, none }: { paint: Paint; none?: () => void }) => {
+/** scene: one of many small pictures, so it waits for its turn unless it was drawn before */
+const Canvas = ({ paint, none, scene }: { paint: Paint; none?: () => void; scene?: Scene }) => {
   const ref = useRef<HTMLCanvasElement>(null)
   const how = useRef(paint)
   const without = useRef(none)
+  const [one] = useState(scene)
   const [no3d, setNo3d] = useState(false)
   useEffect(() => { how.current = paint })
   useEffect(() => {
+    const canvas = ref.current
     let stop: (() => void) | void
     let watch: ResizeObserver | undefined
     let gone = false
@@ -24,6 +28,8 @@ const Canvas = ({ paint, none }: { paint: Paint; none?: () => void }) => {
       const player = await import('../stage/player')
       if (gone || !ref.current) return
       if (!player.works()) { setNo3d(true); without.current?.(); return }
+      if (one && !player.has(ref.current, one)) await turn(ref.current)
+      if (gone || !ref.current) return
       stop = how.current(player, ref.current)
       if (stop) return
       let width = ref.current.clientWidth
@@ -35,8 +41,8 @@ const Canvas = ({ paint, none }: { paint: Paint; none?: () => void }) => {
       watch.observe(ref.current)
     }
     begin().catch(() => { setNo3d(true); without.current?.() })
-    return () => { gone = true; stop?.(); watch?.disconnect() }
-  }, [])
+    return () => { gone = true; stop?.(); watch?.disconnect(); if (canvas) leave(canvas) }
+  }, [one])
   return no3d ? <Icon name="today" /> : <canvas ref={ref} aria-hidden="true" />
 }
 /** What works in an exercise. Equipment alone has none. An own exercise without a picture gives null */
@@ -51,7 +57,7 @@ export const Moving = ({ move, className = '', today = false }: { move: string; 
 }
 export const Thumb = ({ move }: { move: string }) => {
   const scene = sceneOf(useAll(), move, 'thumb')
-  return <span className={`thumb ${move === 'treadmill' ? 'warm' : ''}`}>{scene ? <Canvas key={move} paint={(p, c) => p.still(c, scene)} /> : <Icon name="today" />}</span>
+  return <span className={`thumb ${move === 'treadmill' ? 'warm' : ''}`}>{scene ? <Canvas key={move} scene={scene} paint={(p, c) => p.still(c, scene)} /> : <Icon name="today" />}</span>
 }
 
 export const Film = ({ onPart }: { onPart: (part: number) => void }) => <Canvas paint={(p, c) => p.film(c, onPart)} none={() => onPart(3)} />

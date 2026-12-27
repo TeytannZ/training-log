@@ -69,10 +69,14 @@ export const draw = (c: HTMLCanvasElement, move: Move, at: object, cam: Cam, mus
 
 const stills = new Map<string, HTMLCanvasElement>()
 export const moveOf = (id: MoveId): Move => MOVES[id] as unknown as Move
+const keyOf = (c: HTMLCanvasElement, { move, as }: Scene): string => [move, ...sizeOf(c), as].join()
+/** Already drawn once in this size, so showing it costs nothing */
+export const has = (c: HTMLCanvasElement, scene: Scene): boolean => stills.has(keyOf(c, scene))
 const middle = (m: Move): object => mix(m.A, m.B ?? m.A, m.up ? STILL_AT.up : STILL_AT.down)
-export const still = (c: HTMLCanvasElement, { move, muscles, as }: Scene): void => {
+export const still = (c: HTMLCanvasElement, scene: Scene): void => {
+  const { move, muscles, as } = scene
   const m = moveOf(move)
-  const key = [move, ...sizeOf(c), as].join()
+  const key = keyOf(c, scene)
   const known = stills.get(key)
   if (known) {
     c.width = known.width
