@@ -1,0 +1,20 @@
+# Only for finding one rare failure. Removed right after
+name: hunt
+on: { push: { branches: ['claude/**'] } }
+permissions: { contents: read }
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix: { clock: [pretend, real], part: [1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx vite build --mode alone --outDir dist-alone
+      - run: npx playwright test -c playwright.hunt.ts --workers 1 --repeat-each 14
+        env: { CLOCK: '${{ matrix.clock }}' }
