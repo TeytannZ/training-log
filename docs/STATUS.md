@@ -5,8 +5,8 @@ Updated: 27 December 2026. This is the only status file. **After every finished 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
-- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 5 of 10 work on the branch. Step 6 is built and tested against Google's test server, and the real server exists since 27 December 2026. The owner signed in to it with a real Google account and is marked as owner.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** paste the block that removes the setup tool's access, and say whether the app opened after they became the owner.
+- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 6 of 10 work on the branch. The real server exists since 27 December 2026. The owner signed in to it with a real Google account and is marked as owner.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** say "continue with step 7", and make the new Google account meanwhile (see "The owner will move").
 
 ## Continue from a new Claude account
 
@@ -24,16 +24,13 @@ Updated: 27 December 2026. This is the only status file. **After every finished 
 - [x] Step 4: the intro, the questions and one suggested schedule. My schedule, its editor, sharing by code or link, all exercises, own exercises, the account's basics. A 3D lesson for each of the 34 exercises, measured against its text. Learn, with 21 questions. Schedules for a gym, dumbbells, or no equipment. A seconds counter for the plank
 - [x] Step 5: My progress (one sentence, one chart, this month), best numbers, sets a week, past workouts that can be corrected or deleted. A backup in one file that is checked before it is added, and a table for Excel
 
-- [x] Step 6, the app's part: signing in with Google, waiting, the owner's list of people, sync between phones, earlier versions kept for 30 days, signing out, deleting the account, security rules, and a tool that sets up the server
+- [x] Step 6, with the real server: signing in with Google, waiting, the owner's list of people, sync between phones, earlier versions kept for 30 days, signing out, deleting the account, security rules, and a tool that sets up the server
 
 ## In progress
 
-**Step 6, the real server.** Left to do, in this order:
+Nothing half-finished. The real server: free project `training-log-app-ba6619`, no card, database in `eur3`, rules read back, Google sign-in on. Its public settings are in `src/config.ts`. Checked from outside: a stranger can read and write nothing, and the key is refused outside Firebase (tried with Google's AI service). The owner signed in with a real Google account, became the owner, and the app went on working. Everything on the PC was removed afterwards.
 
-1. Done: the free project `training-log-app-ba6619`, no card, database in `eur3`, rules read back, Google sign-in on. Its public settings are in `src/config.ts`. Checked from outside: a stranger can read and write nothing, and the key is refused outside Firebase (tried with Google's AI service).
-2. Done on 27 December 2026: the owner ran the block with `try` to its end, which only happens after a real sign-in and the owner step. What they saw afterwards isn't known yet.
-3. Check together: approve a second Google account, the same workout on two devices, sign out.
-4. **Remind the owner to remove the setup tool's access to their Google account** (they asked for this): the block with `clean`, then https://myaccount.google.com/connections must not show "Firebase CLI" any more. Then delete `~/Testing/training-log`.
+**Still to check on the real server, in step 9 with the owner:** approving a second Google account, the same workout on two devices, signing out.
 
 ## The server
 
@@ -54,12 +51,10 @@ If the rules in `firebase/firestore.rules` change, `setup` sends the new ones an
 
 ## Access the owner wants gone when it isn't needed
 
-The owner asked to be told, because they will forget. **At the end of every step, go through this list and say plainly what can go now, with one ready block or exact clicks.** Take a line out only after the owner confirms it is gone.
+The owner asked to be told, because they will forget. **At the end of every step, go through this list and say plainly what can go now, with one ready block or exact clicks.** Take a line out only after the owner confirms it is gone. Gone since 27 December 2026: Google's setup tool and its folder on the PC. Each new use of the setup block brings them back, so add them here again then.
 
 | What | Can go when | How |
 |---|---|---|
-| Google's setup tool ("Firebase CLI") signed in on the PC | The owner is marked and signing in works | The block with `clean`, then check https://myaccount.google.com/connections |
-| The folder `~/Testing/training-log` (it holds that sign-in) | After `clean`, when no more trying is needed | Delete that folder |
 | `localhost` as an allowed address | Before release | Firebase, Authentication, Settings, Authorized domains |
 
 ## The owner will move to a new Google account
@@ -82,7 +77,6 @@ These wait for a later step on purpose:
 
 ## Next, in order
 
-6. The real server (see "In progress")
 7. Android app, rest alarm, updates
 8. English
 9. Check with the owner, merge, publish
@@ -159,7 +153,7 @@ These wait for a later step on purpose:
 - Measuring the bench with a real phone's tilt sensor, and scanning a shared code with a real camera.
 - The sound, the shaking and keeping the screen on: only that they don't break anything.
 - Any browser other than Chromium, so not Safari or Firefox. Safari is the strictest about windows such as Google's.
-- **The real Google server.** Rules, approval and sync ran against Google's test server, and the setup tool against a pretend Google. Signing in with a real Google account was never tried.
+- **Approval of a second person and sync between two devices on the real server.** They ran only against Google's test server. Signing in and becoming the owner were done for real, on a PC.
 - Sending a backup to another app from a real phone, and opening the table in real Excel.
 - The Arabic, by a native speaker other than the owner.
 - The exercise movements, mistakes and muscle lists, by a trainer. The food lessons, by a dietitian or doctor.
