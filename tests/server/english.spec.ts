@@ -7,7 +7,8 @@ let n = 0
 const look = async (page: Page, name: string): Promise<void> => {
   await page.waitForTimeout(300)
   if (shots) await page.screenshot({ path: `${shots}/people-${test.info().project.name}-${n++}-${name}.png` })
-  expect.soft((await read(page, 'en')).filter((w) => ARABIC.test(w)), name).toEqual([])
+  // The people of the other journeys have Arabic names. All made-up names end with a number
+  expect.soft((await read(page, 'en')).filter((w) => ARABIC.test(w) && !/ \d+$/.test(w)), name).toEqual([])
   expect.soft(await barriers(page), name).toEqual([])
 }
 test('signing in, waiting, the list of people and the account in English', async ({ browser }) => {

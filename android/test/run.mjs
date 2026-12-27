@@ -18,6 +18,8 @@ const step = async (/** @type {string} */ name, /** @type {() => Promise<void>} 
     photo(`9-failed-${failed.length}`)
     console.log(notices(APP).map((x) => x.slice(0, 300)).join('\n'), store('rest'))
     console.log(shell(`logcat -d -t 5000 | grep -iE "AndroidRuntime|traininglog" | tail -40 | cut -c1-300 || true`))
+    // A panel left open would cover the next steps
+    shell('cmd statusbar collapse')
     await openApp().catch(() => {})
   }
 }

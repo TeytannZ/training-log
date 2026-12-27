@@ -20,10 +20,17 @@ export const photo = (/** @type {string} */ name) => {
   mkdirSync('test-results', { recursive: true })
   writeFileSync(`test-results/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64e6 }))
 }
-const screen = () => { shell('uiautomator dump /sdcard/screen.xml >/dev/null'); return shell('cat /sdcard/screen.xml') }
+const OLD = 'rm -f /sdcard/screen.xml; '
+const LOOK = 'uiautomator dump /sdcard/screen.xml >/dev/null 2>&1'
+const FOUND = '; cat /sdcard/screen.xml 2>/dev/null || true'
+/** What stands on the screen. Android's tool first waits for one second without any change, and our countdown changes every second.
+    still: the notification bar stands still for that second, and goes on before the tool reads it */
+const screen = (still = false) => shell(still
+  ? `${OLD}P=$(pidof com.android.systemui); kill -STOP $P; ${LOOK} & sleep 3; kill -CONT $P; wait${FOUND}`
+  : `${OLD}${LOOK}${FOUND}`)
 /** Taps something that isn't part of our page: Android's own questions, the buttons of a notification */
-export const tapText = (/** @type {RegExp} */ text, seconds = 20) => until(`${text} to tap`, () => {
-  for (const [node] of screen().matchAll(/<node [^>]*>/g)) {
+export const tapText = (/** @type {RegExp} */ text, seconds = 20, still = false) => until(`${text} to tap`, () => {
+  for (const [node] of screen(still).matchAll(/<node [^>]*>/g)) {
     const words = [...node.matchAll(/ (?:text|content-desc)="([^"]*)"/g)].map((x) => x[1])
     const at = node.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/)
     if (!at || !words.some((w) => text.test(w))) continue
@@ -33,7 +40,7 @@ export const tapText = (/** @type {RegExp} */ text, seconds = 20) => until(`${te
   }
   return false
 }, seconds)
-export const seesText = (/** @type {RegExp} */ text) => text.test(screen())
+export const seesText = (/** @type {RegExp} */ text, still = false) => text.test(screen(still))
 /** Our notifications, as Android lists them */
 export const notices = (/** @type {string} */ app) => shell('dumpsys notification --noredact').split('NotificationRecord(').slice(1).filter((x) => x.includes(`pkg=${app} `) && x.includes('key='))
 /** Presses a button of a notification, as a person does: from the home screen, in the panel that comes from the top */
@@ -42,13 +49,13 @@ export const pressNotice = async (/** @type {RegExp} */ button, /** @type {strin
   await wait(1000)
   shell('cmd statusbar expand-notifications')
   await until(`${button} in the panel`, async () => {
-    if (seesText(new RegExp(`(text|content-desc)="${button.source.replace(/^\^|\$$/g, '')}"`))) return true
+    if (seesText(new RegExp(`(text|content-desc)="${button.source.replace(/^\^|\$$/g, '')}"`), true)) return true
     // A quiet notification may be folded
-    await tapText(/^Expand$/, 0).catch(() => shell('cmd statusbar expand-notifications'))
+    await tapText(/^Expand$/, 0, true).catch(() => shell('cmd statusbar expand-notifications'))
     return false
   }, 40)
   photo(picture)
-  await tapText(button)
+  await tapText(button, 20, true)
   await wait(500)
   shell('cmd statusbar collapse')
 }
