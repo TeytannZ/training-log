@@ -6,6 +6,7 @@ import { setMissing, setPreferences, type Preferences } from '../../data/store'
 import { dayOf, daysBetween } from '../../domain/days'
 import { EXERCISES } from '../../content/exercises'
 import { t } from '../../i18n'
+import { useWay } from '../../platform/install'
 import { useWords } from '../../ui/catalogue'
 import { Icon } from '../../ui/icons'
 import { Bar, Sheet, Switch } from '../../ui/parts'
@@ -19,6 +20,7 @@ export const Account = () => {
   const saved = useSaved()
   const { asking } = useSync()
   const [open, setOpen] = useState<'look' | 'week' | null>(null)
+  const way = useWay()
   const close = (): void => setOpen(null)
   const set = (x: Preferences): void => { keep(setPreferences(x, Date.now())); close() }
   const row = (name: string, line: string, tap: () => void) => <button type="button" className="row" onClick={tap}><span><b>{name}</b><small>{line}</small></span><Icon name="next" /></button>
@@ -35,6 +37,7 @@ export const Account = () => {
           {row(a.look, a.looks[look ?? 'auto'], () => setOpen('look'))}
           {row(t.backup.title, t.backup.last(backedUp === null ? null : daysBetween(dayOf(backedUp), today)), () => go({ at: 'backup' }))}
           {row(a.again, a.againLine, () => go({ at: 'setup', id: '1' }))}
+          {way === 'done' ? null : row(t.install.title, t.install.line, () => go({ at: 'install' }))}
           {row(a.film, '', () => go({ at: 'setup' }))}
         </div>
         {me === null ? <p className="soft center push" style={{ paddingTop: 16 }}>{a.saved}</p> : null}

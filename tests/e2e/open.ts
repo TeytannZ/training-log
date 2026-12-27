@@ -31,7 +31,7 @@ export const open = async (page: Page, { fresh, template, past = [], at = NOW, p
   page.on('pageerror', (e) => problems.push(e.message))
   page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()) })
   await page.clock.install({ time: at })
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.locator('.intro')).toBeVisible()
   if (fresh) return problems
   const person = { experience: template ? 2 as const : 0 as const, slow: false, place, missing: [], learned: [] }
@@ -47,7 +47,7 @@ export const open = async (page: Page, { fresh, template, past = [], at = NOW, p
     await new Promise((ok) => { t.addEventListener('complete', ok) })
     db.close()
   }, { plan, workouts, person })
-  await page.goto('/#/today')
+  await page.goto('./#/today')
   await page.reload()
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   return problems

@@ -7,6 +7,7 @@ import { home, pastOf } from '../../domain/home'
 import { counts, resume } from '../../domain/session'
 import { t } from '../../i18n'
 import { keepStorage } from '../../platform/file'
+import { shouldAsk } from '../../platform/install'
 import { useAll, useWords } from '../../ui/catalogue'
 import { Icon } from '../../ui/icons'
 import { Pips } from '../../ui/parts'
@@ -56,7 +57,7 @@ export const Finish = ({ id }: { id: string }) => {
         <div className="after push"><div><Pips done={now.done} all={now.goal} /><b>{t.finish.week(now.done, now.goal)}</b></div><p>{t.finish.next(nameOf(next.key), next.inDays)}</p></div>
         {beginner ? <p className="soft center small">{t.finish.sore}</p> : null}
       </main>
-      <div className="foot"><button type="button" className="go" onClick={() => go({ at: 'today' }, true)}>{t.done}</button></div>
+      <div className="foot"><button type="button" className="go" onClick={() => go({ at: shouldAsk('workout') ? 'install' : 'today' }, true)}>{t.done}</button></div>
       {fix !== null ? <FixSheet w={w} item={fix} onClose={() => setFix(null)} /> : null}
     </>
   )

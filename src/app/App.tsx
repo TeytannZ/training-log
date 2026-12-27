@@ -7,7 +7,8 @@ import { t } from '../i18n'
 import { AllExercises } from '../ui/catalogue'
 import { Icon } from '../ui/icons'
 import { Data, useLoaded } from './live'
-import { go, TABS, useRoute, type Route, type Tab } from './route'
+import { News } from './News'
+import { back, go, TABS, useRoute, type Route, type Tab } from './route'
 
 const Setup = lazy(() => import('../features/setup/Setup').then((m) => ({ default: m.Setup })))
 const Warmup = lazy(() => import('../features/workout/Warmup').then((m) => ({ default: m.Warmup })))
@@ -39,6 +40,7 @@ const Restore = lazy(() => import('../features/account/Restore').then((m) => ({ 
 const Gate = lazy(() => import('../features/people/Gate').then((m) => ({ default: m.Gate })))
 const Me = lazy(() => import('../features/people/Me').then((m) => ({ default: m.Me })))
 const People = lazy(() => import('../features/people/People').then((m) => ({ default: m.People })))
+const Install = lazy(() => import('../features/install/Install').then((m) => ({ default: m.Install })))
 const Kept = lazy(() => import('../features/people/Kept').then((m) => ({ default: m.Kept })))
 
 const Tabs = ({ now }: { now: Tab }) => (
@@ -79,6 +81,7 @@ const Screen = ({ route: { at, id } }: { route: Route }) => {
     case 'me': return <Me data />
     case 'people': return <People />
     case 'kept': return <Kept />
+    case 'install': return <Install onEnd={() => back({ at: 'today' })} />
   }
 }
 /** The colours the person chose. Without a choice the phone decides */
@@ -101,5 +104,6 @@ export const App = () => {
   if (failed) return <Trouble text={t.error.noSpace} />
   if (data === undefined) return null
   const inside = data ? <Data value={data}><AllExercises value={data.all}><Screen route={route} /></AllExercises></Data> : <NewPhone route={route} />
-  return <div className="app"><Suspense>{SERVER ? <Gate route={route} data={data !== null}>{inside}</Gate> : inside}</Suspense></div>
+  const training = data?.workouts.some((w) => w.ended === null && !w.deleted) ?? false
+  return <div className="app"><Suspense>{SERVER ? <Gate route={route} data={data !== null}>{inside}</Gate> : inside}</Suspense><News training={training} main={(TABS as readonly string[]).includes(route.at)} /></div>
 }

@@ -9,7 +9,7 @@ import { accountNow } from '../../data/sync'
 import { dayOf } from '../../domain/days'
 import { t } from '../../i18n'
 import { saveFile } from '../../platform/file'
-import { Intro } from '../setup/Intro'
+import { Welcome } from '../setup/Welcome'
 import { Me } from './Me'
 import { SignIn } from './SignIn'
 
@@ -57,7 +57,7 @@ export const Gate = ({ route, data, children }: { route: Route; data: boolean; c
   const account = useLive(accountNow)
   const [film, setFilm] = useState(!filmSeen)
   if (account === undefined) return null
-  if (account === null) return film && !filmSeen && !data && route.at === 'today' ? <Intro onEnd={() => { skipFilm(); setFilm(false) }} /> : <SignIn />
+  if (account === null) return film && !filmSeen && !data && route.at === 'today' ? <Welcome onEnd={() => { skipFilm(); setFilm(false) }} /> : <SignIn />
   const inside = account.status === 'approved' || account.status === 'owner'
   if (!inside && route.at === 'me') return <Me data={data} />
   if (account.status === 'waiting') return <Waiting account={account} />

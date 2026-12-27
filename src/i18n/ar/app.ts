@@ -10,6 +10,7 @@ import { LEARN } from './learn'
 import { ACCOUNT, LIBRARY, PLAN, SHARE } from './plan'
 import { BACKUP, PROGRESS, RECORD } from './progress'
 import { PEOPLE } from './people'
+import { INSTALL } from './install'
 
 export interface TodayFacts { mode: Mode; name: string; last: string | null; gap: number; next: string; inDays: number; minutes: number; careful: boolean }
 
@@ -74,6 +75,8 @@ export const ar = {
   less: 'أقل', more: 'أكثر', kg: 'كيلو', kgEach: 'كيلو لكل يد', options: 'خيارات',
   front: 'من الأمام', behind: 'من الخلف',
   works: 'تعمل أكثر', helps: 'تساعد', steadies: 'تثبّت جسمك',
+  install: INSTALL,
+  update: { title: 'التحديث جاهز', line: 'نزل كله على جهازك، ولن تحتاج إلى إنترنت. تمارينك وأوزانك تبقى كما هي.', use: 'شغّل النسخة الجديدة', later: 'لاحقاً' },
   error: { title: 'حدثت مشكلة', text: 'تمارينك محفوظة على هاتفك. أعد فتح التطبيق.', again: 'أعد الفتح', noSpace: 'لم نستطع الحفظ على هاتفك. قد تكون الذاكرة ممتلئة، أو أنك في وضع التصفح الخفي.' },
   schedules: SCHEDULES,
   plan: PLAN, account: ACCOUNT, library: LIBRARY, share: SHARE, progress: PROGRESS, record: RECORD, backup: BACKUP, people: PEOPLE,

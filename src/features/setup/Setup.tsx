@@ -13,6 +13,7 @@ import { Sheet } from '../../ui/parts'
 import { Moving } from '../../ui/pictures'
 import { given } from './given'
 import { Intro } from './Intro'
+import { Welcome } from './Welcome'
 import { Suggestion } from './Suggestion'
 
 const PLACES = ['gym', 'dumbbells', 'none'] as const
@@ -39,7 +40,7 @@ export const Setup = ({ step }: { step: number }) => {
   // A reload forgets the answers, so it begins with the first question again
   const lost = step > 1 && answers.experience === undefined
   useEffect(() => { if (lost) go({ at: 'setup', id: '1' }, true) }, [lost])
-  if (step < 1) return <Intro onEnd={() => (known ? goBack({ at: 'account' }) : go({ at: 'setup', id: '1' }, true))} />
+  if (step < 1) return known ? <Intro onEnd={() => goBack({ at: 'account' })} /> : <Welcome onEnd={() => go({ at: 'setup', id: '1' }, true)} />
   if (lost) return null
   if (step > all.length + 1) return <Suggestion answers={full} back={back} />
   if (step === all.length + 1) {

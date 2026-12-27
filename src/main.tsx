@@ -7,10 +7,13 @@ import './ui/styles/progress.css'
 import './ui/styles/lesson.css'
 import './ui/styles/learn.css'
 import './ui/styles/people.css'
+import './ui/styles/install.css'
 import { Component, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App, Trouble } from './app/App'
 import { t } from './i18n'
+import './platform/install'
+import { lookForUpdates } from './platform/update'
 
 /** A mistake in one screen must never leave a white page */
 class Safe extends Component<{ children: ReactNode }, { broken: boolean }> {
@@ -19,3 +22,4 @@ class Safe extends Component<{ children: ReactNode }, { broken: boolean }> {
   override render(): ReactNode { return this.state.broken ? <Trouble text={t.error.text} /> : this.props.children }
 }
 createRoot(document.getElementById('root')!).render(<StrictMode><Safe><App /></Safe></StrictMode>)
+lookForUpdates()
