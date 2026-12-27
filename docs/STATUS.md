@@ -48,7 +48,6 @@ The same block with another last word: `try` opens the app on the PC with the re
 curl -fsSL https://codeload.github.com/TeytannZ/training-log/tar.gz/refs/heads/claude/upbeat-mendel-y6hnou | tar xz -C "$HOME/Testing/training-log/code" --strip-components=1 && bash "$HOME/Testing/training-log/code/firebase/pc.sh" clean && cd "$HOME/Testing/training-log" && rm -rf "$HOME/Testing/training-log/code" "$HOME/Testing/training-log/npm-cache" "$HOME/Testing/training-log/google-tool" "$HOME/Testing/training-log/node" && cd "$HOME" && rmdir "$HOME/Testing/training-log" && echo "RESULT: access removed. Left in Testing:" && ls -A "$HOME/Testing"
 ```
 
-
 If the rules in `firebase/firestore.rules` change, `setup` sends the new ones and reads them back. **Changing them reaches real users at once, so ask first.**
 
 ## Access the owner wants gone when it isn't needed
@@ -146,13 +145,14 @@ These wait for a later step on purpose:
 
 - The old live app has open problems. They will not be fixed there, because it will be replaced.
 - The old website left an offline helper (`sw.js`) in people's browsers. Ours stands at the same address and replaces it. This is tested with a made-up web host and the old helper's behaviour. Look at it once more on the live address in step 9.
+- On 27 December 2026 one journey on GitHub ("a workout of last week is corrected") once didn't show the exercise it had just added. It never happened again in 38 repeats and later runs, and the reason is unknown. If it returns, the job now prints what was on the screen.
 - Sources marked "summary" or "abstract" in the docs were not read in full, because many sites block reading from here. Learn uses no fact that stands only on a "summary".
 - No study was found for the pike push-up, the two-dumbbell Romanian deadlift, or the best plank time. `TRAINING.md`, section 11 says so.
 
 ## What nobody tested
 
 - The 3D on a real phone: speed, heat and battery. Only a computer browser without a graphics card was used.
-- The Android app on any real phone, Xiaomi's above all: they may stop alarms of apps in the background. Google's sign-in inside it, because Google must know the signing key first. An update there: Android may ask for one tap.
+- The Android app on any real phone, Xiaomi's above all: they may stop alarms of apps in the background. Google's sign-in inside it, because Google must know the signing key first. An update there: the made-up phone needed no question, but only after being told that our app may install apps. A real phone asks that once.
 - Installing the website on a real Android phone and iPhone, and from inside WhatsApp or Instagram.
 - The release itself on GitHub. Building, signing and checking the signature run on every push with a key that is thrown away.
 - The new app and the sketch on any real phone, or by anyone new to the gym.
