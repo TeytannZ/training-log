@@ -174,7 +174,7 @@ npm run e2e
 npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test:setup
 ```
 
-- `check`: style, 590 rule tests, build. `e2e`: 112 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
+- `check`: style, 590 rule tests, build. `e2e`: 116 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
 - `e2e:server`: 20 tests of the security rules, then 11 journeys with made-up people, one of them in English, and several phones, against Google's test server on this computer. It needs Java 25. `test:setup`: the setup tool. The pictures stand still in these journeys, because GitHub's machine has no graphics card and moving ones slowed signing in from 1 to 15 seconds there.
 - `e2e` uses a build without a server, and `e2e:server` one with the test server. No test ever reaches the real one.
 - The Android app (`android/test/run.mjs`) runs only on GitHub: this place has no made-up phone and can't reach Google's building blocks. To see its pictures: the run's page, "android-screens", kept 5 days.

@@ -22,7 +22,7 @@ const HowSheet = ({ id, onClose }: { id: string; onClose: () => void }) => {
     <Sheet title={w.how} onClose={onClose} foot={<button type="button" className="go quiet" onClick={onClose}>{t.close}</button>}>
       <p className="sure"><Pips done={q.sure} all={3} /><b>{w.sure[q.sure]}</b></p>
       {w.questions[id]!.how.map((x) => <p key={x}>{x}</p>)}
-      {q.sources.length > 0 ? <p className="sources"><b>{w.sources}</b>{q.sources.map(([name, url]) => <a key={url} href={url} target="_blank" rel="noreferrer"><bdi>{name}</bdi></a>)}</p> : null}
+      {q.sources.length > 0 ? <p className="sources"><b>{w.sources}</b>{q.sources.map(([name, url]) => <a key={url} href={url} target="_blank" rel="noreferrer"><bdi lang="en">{name}</bdi></a>)}</p> : null}
     </Sheet>
   )
 }

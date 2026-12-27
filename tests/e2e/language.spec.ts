@@ -1,5 +1,6 @@
 // English, pounds and the digits ٠١٢٣, in the whole app. Every screen is opened and every visible word is read.
 import { expect, test, type Page } from '@playwright/test'
+import { ROUNDS } from '../../src/content/learn.ts'
 import { open, tap, type Past } from './open.ts'
 import { everyExerciseFits, FOUR } from './fits.ts'
 import { lastCall, onPhone } from './phone.ts'
@@ -81,6 +82,22 @@ test('a whole workout in English with pounds', async ({ page }) => {
   await expect(page.getByText(/1 set, 8 reps, 152.5 lb|1 set, \d+ reps, 152.5 lb/)).toBeVisible()
   await see('finish')
   expect(problems).toEqual([])
+})
+const LANGUAGES = [['en', ARABIC, { language: 'en' }], ['ar', /[0-9]/, { digits: '١٢٣' }]] as const
+for (const [lang, bad, choices] of LANGUAGES) for (const half of [0, 1]) test(`every answer in Learn, with its picture and its sources (${lang}, half ${half + 1})`, async ({ page }) => {
+  await open(page, { choices })
+  for (const id of ROUNDS.flat().filter((_, i) => i % 2 === half)) {
+    await page.goto(`./#/question/${id}`)
+    await page.getByRole('radio').first().click()
+    await page.locator('.foot .go').click()
+    await expect(page.locator('main.answer')).toBeVisible()
+    await page.clock.runFor(900)
+    await look(page, `answer-${id}`, lang, bad)
+    await page.locator('.foot .text').click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await look(page, `sources-${id}`, lang, bad)
+    await page.keyboard.press('Escape')
+  }
 })
 for (const { warm, part, ids } of FOUR) test(`every exercise fits in English with pounds too (${warm ? 'warm-up' : 'set'}, part ${part + 1} of 4)`, async ({ page }) => {
   await open(page, { choices: { language: 'en', unit: 'lb' } })
