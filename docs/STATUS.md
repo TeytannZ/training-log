@@ -47,6 +47,26 @@ The same block with another last word: `try` opens the app on the PC with the re
 
 If the rules in `firebase/firestore.rules` change, `setup` sends the new ones and reads them back. **Changing them reaches real users at once, so ask first.**
 
+## Access the owner wants gone when it isn't needed
+
+The owner asked to be told, because they will forget. **At the end of every step, go through this list and say plainly what can go now, with one ready block or exact clicks.** Take a line out only after the owner confirms it is gone.
+
+| What | Can go when | How |
+|---|---|---|
+| Google's setup tool ("Firebase CLI") signed in on the PC | The owner is marked and signing in works | The block with `clean`, then check https://myaccount.google.com/connections |
+| The folder `~/Testing/training-log` (it holds that sign-in) | After `clean`, when no more trying is needed | Delete that folder |
+| `localhost` as an allowed address | Before release | Firebase, Authentication, Settings, Authorized domains |
+
+## The owner will move to a new Google account
+
+They plan to make a new one for such things. **Best before step 7**, so that Google's Android account is opened with the new one from the start. Nothing here was tried yet, so read Google's page again first (https://firebase.google.com/docs/projects/iam/overview):
+
+1. **Keep the old account until the last step.** A Firebase project needs an owner who can sign in, or nobody can manage it.
+2. In Firebase: Project settings, Users and permissions, add the new account as Owner. Accept the invitation from the new account.
+3. In the app with the old account: save a backup. Sign out, sign in with the new account, become the owner with the block (`clean` first, so the tool signs in with the new account), then add the backup.
+4. Change the support email of Google sign-in to the new one. Check that both the app and Firebase work with the new account.
+5. Only then remove the old account from the project and from the list of people. Everybody else's workouts stay as they are.
+
 These wait for a later step on purpose:
 
 - In the settings: kg or pounds, kind of digits (step 8).
