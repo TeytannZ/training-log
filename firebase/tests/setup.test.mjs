@@ -2,7 +2,7 @@
 // It can't prove that the real Google answers the same: only the owner's first run shows that.
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -10,7 +10,7 @@ import { after, before, beforeEach, test } from 'node:test'
 
 const RULES = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
 let world, server, url, home, calls
-const fresh = () => ({ projects: [{ projectId: 'my-old-app', displayName: 'Training Log', state: 'ACTIVE' }], apps: {}, sites: {}, databases: {}, enabled: new Set(['identitytoolkit.googleapis.com', 'firebaserules.googleapis.com']), domains: {}, google: {}, rulesets: [], releases: {}, members: {}, tos: true, notYet: {} })
+const fresh = () => ({ projects: [{ projectId: 'my-old-app', displayName: 'Training Log', state: 'ACTIVE' }], apps: {}, sites: {}, databases: {}, enabled: new Set(['identitytoolkit.googleapis.com', 'firebaserules.googleapis.com']), domains: {}, google: {}, rulesets: [], releases: {}, members: {}, tos: true, notYet: {}, revoked: [], revokes: true })
 let last = {}
 const DONE = (response) => { last = response; return { name: 'operations/1', done: true, response } }
 const answer = (method, path, q, body) => {
@@ -18,6 +18,7 @@ const answer = (method, path, q, body) => {
   // A project that is a few seconds old: Google doesn't know its owner everywhere yet
   for (const [part, left] of Object.entries(world.notYet)) if (left > 0 && path.includes(part)) { world.notYet[part]--; return { status: 403, error: { code: 403, status: 'PERMISSION_DENIED', message: 'Caller does not have required permission to use project x. Propagation of the new permission may take a few minutes.' } } }
   const is = (verb, re) => method === verb && (m = path.match(re)) !== null
+  if (path === '/o/oauth2/revoke') { world.revoked.push(q.get('token')); return world.revokes ? {} : { status: 400, error: { message: 'no' } } }
   if (path === '/oauth2/v3/token') return { access_token: 'made-up', expires_in: 3600, scope: '' }
   if (is('GET', /\/operations\/1$/)) return DONE(last)
   if (is('GET', /^\/v1beta1\/projects$/)) return { results: world.projects }
@@ -135,4 +136,27 @@ test('the first time, the address of the sign-in page is also printed, in case n
       for (const x of [p.stdout, p.stderr]) x.on('data', (d) => { out += d; if (out.includes(`${url}/o/oauth2/`)) { clearTimeout(late); ok() } })
     })
   } finally { p.kill(); rmSync(empty, { recursive: true }) }
+})
+/** Its own folder, as on the owner's PC: ~/Testing/training-log/code */
+const clean = async (revokes) => {
+  world.revokes = revokes
+  const pc = mkdtempSync(join(tmpdir(), 'setup-pc-')), root = join(pc, 'Testing', 'training-log')
+  mkdirSync(join(root, 'google-tool', 'configstore'), { recursive: true }); mkdirSync(join(root, 'code'))
+  const kept = join(root, 'google-tool', 'configstore', 'firebase-tools.json')
+  cpSync(join(home, 'configstore', 'firebase-tools.json'), kept)
+  symlinkSync(new URL('..', import.meta.url).pathname, join(root, 'code', 'firebase'))
+  const p = spawn('bash', [join(root, 'code', 'firebase', 'pc.sh'), 'clean'], { env: { PATH: process.env.PATH, HOME: pc, FIREBASE_AUTH_URL: url } })
+  let out = ''; for (const x of [p.stdout, p.stderr]) x.on('data', (d) => { out += d })
+  const code = await new Promise((ok) => p.on('close', ok))
+  const signedIn = readFileSync(kept, 'utf8').includes('refresh_token')
+  rmSync(pc, { recursive: true })
+  return { code, out, signedIn }
+}
+test('clean: Google is told to forget this computer, and the sign-in is gone from it', async () => {
+  const x = await clean(true)
+  assert.equal(x.code, 0, x.out); assert.deepEqual(world.revoked, ['made-up']); assert.equal(x.signedIn, false); assert.match(x.out, /signed out/)
+})
+test('clean: if Google did not answer, it says where to remove the access by hand', async () => {
+  const x = await clean(false)
+  assert.equal(x.code, 1, x.out); assert.match(x.out, /NOT DONE/); assert.match(x.out, /myaccount\.google\.com\/connections/); assert.doesNotMatch(x.out, /There was no sign-in|made-up/)
 })

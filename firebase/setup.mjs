@@ -130,7 +130,8 @@ const owner = async () => {
 }
 const leave = async () => {
   const account = auth.getGlobalDefaultAccount()
-  if (account) await auth.logout(account.tokens.refresh_token)
+  // The tool's own message would show the secret sign-in, so it is never passed on
+  try { if (account) await auth.logout(account.tokens.refresh_token) } catch { throw new Stop('This computer forgot the sign-in, but Google did not confirm it.\n  Open https://myaccount.google.com/connections, choose "Firebase CLI" and remove its access.') }
   console.log('\nRESULT\nThis computer is signed out of the tool.')
 }
 const what = { undefined: make, owner, leave }[process.argv[2]]

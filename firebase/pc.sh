@@ -26,7 +26,7 @@ tool() { cd "$CODE/firebase"; [ -f node_modules/.package-lock.json ] || { echo "
 case "${1:-}" in
   setup) tool ;;
   owner) tool owner ;;
-  clean) [ -d "$TOOL_HOME" ] && tool leave || echo "  There was no sign-in" ;;
+  clean) if [ -d "$TOOL_HOME" ]; then tool leave; else echo "RESULT: there was no sign-in on this computer"; fi ;;
   try)
     cd "$CODE"; echo "  Getting the app ready. This takes a minute"; npm ci --silent; npm run --silent build >/dev/null
     node node_modules/vite/bin/vite.js preview --port 4173 --strictPort >/dev/null 2>&1 & app=$!
