@@ -145,7 +145,7 @@ These wait for a later step on purpose:
 
 - The old live app has open problems. They will not be fixed there, because it will be replaced.
 - The old website left an offline helper (`sw.js`) in people's browsers. Ours stands at the same address and replaces it. This is tested with a made-up web host and the old helper's behaviour. Look at it once more on the live address in step 9.
-- On 27 December 2026 one journey on GitHub ("a workout of last week is corrected") once didn't show the exercise it had just added. It never happened again in 38 repeats and later runs, and the reason is unknown. If it returns, the job now prints what was on the screen.
+- Until 27 December 2026 a tap could be followed by an empty or frozen page for 5 to 6 seconds on some of GitHub's machines (8 of 120 tries), after a list had drawn all 34 small pictures at once. Without 3D it never happened, and since each frame draws one picture near the screen, it didn't happen in 240 tries (`src/stage/turns.ts`). Why the browser stood still isn't known, and nobody saw it on a real phone. Look at long lists on a weak phone in step 9.
 - Sources marked "summary" or "abstract" in the docs were not read in full, because many sites block reading from here. Learn uses no fact that stands only on a "summary".
 - No study was found for the pike push-up, the two-dumbbell Romanian deadlift, or the best plank time. `TRAINING.md`, section 11 says so.
 
@@ -173,7 +173,7 @@ npm run e2e
 npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test:setup
 ```
 
-- `check`: style, 563 rule tests, build. `e2e`: 91 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
+- `check`: style, 563 rule tests, build. `e2e`: 93 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
 - `e2e:server`: 20 tests of the security rules, then 10 journeys with made-up people and several phones, against Google's test server on this computer. It needs Java 25. `test:setup`: the setup tool. The pictures stand still in these journeys, because GitHub's machine has no graphics card and moving ones slowed signing in from 1 to 15 seconds there.
 - `e2e` uses a build without a server, and `e2e:server` one with the test server. No test ever reaches the real one.
 - The Android app (`android/test/run.mjs`) runs only on GitHub: this place has no made-up phone and can't reach Google's building blocks. To see its pictures: the run's page, "android-screens", kept 5 days.

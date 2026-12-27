@@ -141,7 +141,7 @@ How the guide works:
 9. **The model does exactly what the sentence says, and only that.** Each sentence has its own movement, camera and mark: a ring on the place, a line for a width, or a label. "خذ نفساً" and "أخرج النفس" follow the movement. `test-lessons.cjs` measures the model against every sentence, so text and picture can't drift apart.
 10. One sentence per step, and its movement plays twice, about 5 to 9 seconds. Between rounds it fades. It never plays backwards. It can be paused, moved by hand and replayed.
 11. If the phone asks for less motion: a still picture, and taps to move on. If 3D doesn't work: the written steps.
-12. Nothing plays while the page is hidden, and only one picture moves at a time, to save battery.
+12. Nothing plays while the page is hidden, and only one picture moves at a time, to save battery. The small pictures of a long list are drawn when they come near the screen, one per frame.
 
 Moving pictures teach movements better than still ones: a medium to small effect overall, a large one for physical movements [18][19] summary.
 
