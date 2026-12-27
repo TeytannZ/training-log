@@ -14,7 +14,7 @@ import { Me } from './Me'
 import { SignIn } from './SignIn'
 
 const p = t.people
-export const saveCopy = async (): Promise<void> => { const now = Date.now(); saveFile(`training-log-${dayOf(now)}.txt`, await makeBackup(now), 'text/plain') }
+export const saveCopy = async (): Promise<void> => { const now = Date.now(); await saveFile(`training-log-${dayOf(now)}.txt`, await makeBackup(now), 'text/plain').catch(() => {}) }
 const Message = ({ title, children, foot }: { title: string; children: ReactNode; foot: ReactNode }) => (
   <><main><div className="message"><h1>{title}</h1>{children}</div></main><div className="foot">{foot}</div></>
 )

@@ -1,6 +1,9 @@
-// New versions of the website. offline/sw.js downloads them. This only knows when one is whole, and starts it when asked.
-/** news: what is new, in each language */
-export interface Update { news: Record<string, string>; byItself: boolean; use: () => void }
+// New versions. This only knows when one is whole, and starts it when asked. The website's are downloaded by offline/sw.js, the Android app's by Updates.java.
+import { phone, type Phone, type UpdateState } from './phone'
+
+/** news: what is new, in each language. byItself: used at the next opening without a question.
+ * bytes: only when it is not downloaded yet, because the person hasn't been on Wi-Fi for days */
+export interface Update { news: Record<string, string>; byItself: boolean; bytes?: number; use: () => void }
 let ready: Update | null = null
 const watchers = new Set<() => void>()
 export const watchUpdate = (tell: () => void): (() => void) => { watchers.add(tell); return () => { watchers.delete(tell) } }
@@ -15,7 +18,21 @@ const newsOf = (worker: ServiceWorker): Promise<Record<string, string>> => new P
   setTimeout(() => ok({}), 2000)
   worker.postMessage('news', [port2])
 })
+const followPhone = (p: Phone): void => {
+  const hear = ({ state, bytes = 0, news = {} }: UpdateState): void => {
+    if (state === 'none') say(null)
+    else if (state === 'ready') say({ news, byItself: false, use: () => { p.installUpdate().catch(() => {}) } })
+    else say({ news, byItself: false, bytes, use: () => { say(null); look(true) } })
+  }
+  let last = 0
+  const look = (anyNetwork: boolean): void => { last = Date.now(); p.lookForUpdate({ anyNetwork }).then(hear).catch(() => {}) }
+  p.addListener('update', hear).catch(() => {})
+  look(false)
+  addEventListener('online', () => look(false))
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last >= HOUR) look(false) })
+}
 export const lookForUpdates = (): void => {
+  if (phone) { followPhone(phone); return }
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
   const helpers = navigator.serviceWorker
   // The new version took over, perhaps from another tab. This page's own files are gone, so it starts again

@@ -16,9 +16,11 @@
     "e2e": "vite build --mode alone --outDir dist-alone && playwright test",
     "check": "npm run lint && npm run test && npm run build",
     "build:server": "vite build --mode emulator --outDir dist-server",
+    "android:page": "vite build --outDir android/app/src/main/assets/public --emptyOutDir",
     "e2e:server": "npm run build:server && npm --prefix firebase run test:all"
   },
   "dependencies": {
+    "@capacitor/core": "9.2.1",
     "@fontsource-variable/readex-pro": "5.3.1",
     "dexie": "4.4.7",
     "firebase": "13.5.1",
@@ -27,6 +29,7 @@
     "uqr": "0.1.3"
   },
   "devDependencies": {
+    "@capacitor/android": "9.2.1",
     "@playwright/test": "1.63.0",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",

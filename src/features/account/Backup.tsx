@@ -7,19 +7,20 @@ import { dayOf, daysBetween } from '../../domain/days'
 import { table } from '../../domain/table'
 import { t } from '../../i18n'
 import { canSendFile, saveFile, sendFile } from '../../platform/file'
+import { phone } from '../../platform/phone'
 import { useAll, useWords } from '../../ui/catalogue'
 import { Icon } from '../../ui/icons'
 import { Bar } from '../../ui/parts'
 
 const b = t.backup
 const nameOfFile = (end: string): string => `training-log-${dayOf(Date.now())}.${end}`
-const save = async (): Promise<string> => {
-  const now = Date.now()
-  saveFile(nameOfFile('txt'), await makeBackup(now), 'text/plain')
-  await markBackedUp(now)
-  return b.saved
-}
 /** null: the person changed their mind */
+const save = async (): Promise<string | null> => {
+  const now = Date.now()
+  try { if (!(await saveFile(nameOfFile('txt'), await makeBackup(now), 'text/plain'))) return null } catch { return b.notSaved }
+  await markBackedUp(now)
+  return phone ? b.savedThere : b.saved
+}
 const send = async (): Promise<string | null> => {
   const now = Date.now()
   const text = await makeBackup(now)
@@ -27,7 +28,7 @@ const send = async (): Promise<string | null> => {
   await markBackedUp(now)
   return b.sent
 }
-const saveTable = (text: string): void => saveFile(nameOfFile('csv'), text, 'text/csv')
+const saveTable = (text: string): void => { saveFile(nameOfFile('csv'), text, 'text/csv').catch(() => {}) }
 export const Backup = () => {
   const { backedUp, workouts } = useData()
   const all = useAll()

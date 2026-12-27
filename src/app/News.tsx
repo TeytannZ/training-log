@@ -24,9 +24,12 @@ export const News = ({ training, main }: { training: boolean; main: boolean }) =
   }, [update, main, training, trouble])
   if (!open || !update) return null
   const close = (): void => { later = Date.now(); setOpen(false) }
+  const { bytes, byItself, news } = update
+  const u = t.update
+  const say = bytes !== undefined ? { title: u.big, line: u.bigLine((bytes / 1e6).toFixed(1)), use: u.bigUse } : byItself ? u : { title: u.title, line: u.phoneLine, use: u.phoneUse }
   return (
-    <Sheet title={t.update.title} onClose={close} foot={<><button type="button" className="text" onClick={close}>{t.update.later}</button><button type="button" className="go" onClick={update.use}>{t.update.use}</button></>}>
-      {update.news.ar ? <p>{update.news.ar}</p> : null}<p className="soft">{t.update.line}</p>
+    <Sheet title={say.title} onClose={close} foot={<><button type="button" className="text" onClick={close}>{u.later}</button><button type="button" className="go" onClick={() => { if (bytes !== undefined) setOpen(false); update.use() }}>{say.use}</button></>}>
+      {news.ar ? <p>{news.ar}</p> : null}<p className="soft">{say.line}</p>
     </Sheet>
   )
 }

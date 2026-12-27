@@ -76,7 +76,13 @@ export const ar = {
   front: 'من الأمام', behind: 'من الخلف',
   works: 'تعمل أكثر', helps: 'تساعد', steadies: 'تثبّت جسمك',
   install: INSTALL,
-  update: { title: 'التحديث جاهز', line: 'نزل كله على جهازك، ولن تحتاج إلى إنترنت. تمارينك وأوزانك تبقى كما هي.', use: 'شغّل النسخة الجديدة', later: 'لاحقاً' },
+  reminder: {
+    title: 'ذكّرني بيوم التمرين', line: 'مرة واحدة، في اليوم الذي يحين فيه تمرينك', when: 'متى؟', today: 'اليوم تمرينك',
+    refused: 'الإشعارات مغلقة', refusedLine: 'لا نقدر أن نذكّرك قبل أن تسمح بالإشعارات من إعدادات الهاتف.', settings: 'افتح إعدادات الهاتف',
+  },
+  update: { title: 'التحديث جاهز', line: 'نزل كله على جهازك، ولن تحتاج إلى إنترنت. تمارينك وأوزانك تبقى كما هي.', use: 'شغّل النسخة الجديدة', later: 'لاحقاً',
+    phoneLine: 'نزل كله على هاتفك. يُغلق التطبيق لحظة ليتحدّث، ثم افتحه من جديد. تمارينك وأوزانك تبقى كما هي.', phoneUse: 'حدّث الآن',
+    big: 'يوجد تحديث', bigLine: (mb: string) => `لم ننزّله بعد لأنك لست على واي فاي. حجمه ${mb} ميغابايت.`, bigUse: 'نزّله الآن' },
   error: { title: 'حدثت مشكلة', text: 'تمارينك محفوظة على هاتفك. أعد فتح التطبيق.', again: 'أعد الفتح', noSpace: 'لم نستطع الحفظ على هاتفك. قد تكون الذاكرة ممتلئة، أو أنك في وضع التصفح الخفي.' },
   schedules: SCHEDULES,
   plan: PLAN, account: ACCOUNT, library: LIBRARY, share: SHARE, progress: PROGRESS, record: RECORD, backup: BACKUP, people: PEOPLE,
@@ -156,6 +162,7 @@ export const ar = {
     feels: { heavy: 'ثقيل', right: 'مناسب', light: 'خفيف', veryLight: 'خفيف جداً' },
     stay: 'نبقى على هذا الوزن', nextWeight: (w: string) => `المجموعة القادمة: ${w}`,
     next: (x: string) => `التالي: ${x}`, start: (set: number) => `ابدأ المجموعة ${set}`,
+    skip: 'ابدأ الآن', nextSet: (x: string, set: number, sets: number) => `التالي: ${x}، المجموعة ${set} من ${sets}`, onlyOpen: 'نرنّ لك حين تنتهي الراحة، ما دام التطبيق مفتوحاً أمامك.',
   },
   finish: {
     title: 'أنهيت تمرين اليوم', nothing: 'لم تنهِ أي مجموعة اليوم', nothingLine: 'لا نحسب هذا تمريناً. جدولك يبقى كما هو.', fix: 'لعبت غير هذا؟ اضغط على التمرين وصحّحه.',

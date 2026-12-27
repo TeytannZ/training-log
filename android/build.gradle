@@ -1,0 +1,10 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:9.4.1' }
+}
+allprojects { repositories { google(); mavenCentral() } }
+// Also read by Capacitor's own project
+ext {
+    minSdkVersion = 26
+    compileSdkVersion = 37
+}

@@ -1,0 +1,66 @@
+apply plugin: 'com.android.application'
+
+// The version comes from package.json, so the website and the Android app always carry the same one.
+// 2.3.1 becomes 20301. Android installs only a higher number over an older one.
+def version = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def parts = version.tokenize('-')[0].tokenize('.').collect { it as int }
+def code = parts[0] * 10000 + parts[1] * 100 + parts[2]
+// Only for tests: a second, newer build, and another place to look for updates
+def env = System.getenv()
+def later = (env.TEST_LATER ?: '0') as int
+
+android {
+    namespace = 'io.github.teytannz.traininglog'
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId = 'io.github.teytannz.traininglog'
+        minSdk = rootProject.ext.minSdkVersion
+        targetSdk = 37
+        versionCode = code + later
+        versionName = version
+        // Where the newest version stands. Only the test build may look elsewhere
+        buildConfigField 'String', 'UPDATES', '"https://github.com/TeytannZ/training-log/releases/latest/download/"'
+    }
+    buildFeatures { buildConfig = true; resValues = true }
+    // The key and its password are GitHub secrets. Without them only the test build can be made
+    signingConfigs {
+        if (env.KEY_FILE) {
+            release {
+                storeFile = file(env.KEY_FILE)
+                storePassword = env.KEY_PASSWORD
+                keyAlias = 'training-log'
+                keyPassword = env.KEY_PASSWORD
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig = signingConfigs.findByName('release')
+            resValue 'string', 'app_name', 'Training Log'
+        }
+        // A second app next to the real one, with its own data
+        debug {
+            applicationIdSuffix = '.test'
+            versionNameSuffix = '-test'
+            buildConfigField 'String', 'UPDATES', "\"${env.TEST_UPDATES ?: ''}\""
+            resValue 'string', 'app_name', 'Training Log Test'
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+}
+dependencies {
+    implementation project(':capacitor-android')
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.core:core:1.19.1'
+    implementation 'androidx.core:core-splashscreen:1.2.0'
+    // Google's own way to sign in on Android
+    implementation 'androidx.credentials:credentials:1.6.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+}

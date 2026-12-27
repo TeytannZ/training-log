@@ -18,3 +18,5 @@ firebase/node_modules
 firebase/*.log
 dist-server
 dist-alone
+/*.apk
+emulator.log

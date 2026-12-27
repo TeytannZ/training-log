@@ -8,6 +8,7 @@ import { AllExercises } from '../ui/catalogue'
 import { Icon } from '../ui/icons'
 import { Data, useLoaded } from './live'
 import { News } from './News'
+import { PhoneAlarm } from './PhoneAlarm'
 import { back, go, TABS, useRoute, type Route, type Tab } from './route'
 
 const Setup = lazy(() => import('../features/setup/Setup').then((m) => ({ default: m.Setup })))
@@ -103,7 +104,7 @@ export const App = () => {
   useEffect(start, [])
   if (failed) return <Trouble text={t.error.noSpace} />
   if (data === undefined) return null
-  const inside = data ? <Data value={data}><AllExercises value={data.all}><Screen route={route} /></AllExercises></Data> : <NewPhone route={route} />
+  const inside = data ? <Data value={data}><AllExercises value={data.all}><Screen route={route} /><PhoneAlarm /></AllExercises></Data> : <NewPhone route={route} />
   const training = data?.workouts.some((w) => w.ended === null && !w.deleted) ?? false
   return <div className="app"><Suspense>{SERVER ? <Gate route={route} data={data !== null}>{inside}</Gate> : inside}</Suspense><News training={training} main={(TABS as readonly string[]).includes(route.at)} /></div>
 }

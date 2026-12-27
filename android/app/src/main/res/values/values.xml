@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="stage">#123F3A</color>
+    <color name="colorPrimary">#123F3A</color>
+    <color name="colorPrimaryDark">#123F3A</color>
+    <color name="colorAccent">#FFAE5C</color>
+    <!-- Names in the phone's notification settings -->
+    <string name="channel_rest">عدّ الراحة</string>
+    <string name="channel_over">انتهاء الراحة</string>
+    <string name="channel_reminder">يوم التمرين</string>
+    <string name="channel_update">تحديث التطبيق</string>
+    <string name="updated">تحدّث التطبيق</string>
+    <string name="updated_line">اضغط هنا لتفتحه.</string>
+    <string name="no_webview_text">يحتاج التطبيق إلى Android System WebView. حدّثه من متجر Google.</string>
+
+    <style name="Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/stage</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/icon_front</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/stage</item>
+    </style>
+</resources>

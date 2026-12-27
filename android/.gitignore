@@ -1,0 +1,6 @@
+.gradle
+build
+local.properties
+*.apk
+# The built page is copied here
+app/src/main/assets/public

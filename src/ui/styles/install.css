@@ -1,4 +1,4 @@
-/* Putting the app on the home screen */
+/* Putting the app on the home screen, and the reminder of the Android app */
 .home-screen { display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, var(--stage-lit), var(--stage)); color: var(--on-stage); min-height: 180px; }
 .home-screen span { display: grid; justify-items: center; gap: 10px; }
 .home-screen img { width: 104px; height: 104px; border-radius: 26px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
@@ -7,3 +7,5 @@
 .steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 8px 0; }
 .steps li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pan); font-weight: 700; }
 a.go { display: grid; place-items: center; text-decoration: none; }
+.row.time { display: flex; align-items: center; justify-content: space-between; }
+.row.time input { font: inherit; color: inherit; background: var(--pan); border: 0; border-radius: 12px; padding: 6px 14px; min-height: 48px; }

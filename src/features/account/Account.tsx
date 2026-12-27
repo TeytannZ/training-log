@@ -7,9 +7,11 @@ import { dayOf, daysBetween } from '../../domain/days'
 import { EXERCISES } from '../../content/exercises'
 import { t } from '../../i18n'
 import { useWay } from '../../platform/install'
+import { phone } from '../../platform/phone'
 import { useWords } from '../../ui/catalogue'
 import { Icon } from '../../ui/icons'
 import { Bar, Sheet, Switch } from '../../ui/parts'
+import { Reminder } from './Reminder'
 
 const a = t.account
 const LOOKS = ['auto', 'light', 'dark'] as const
@@ -33,6 +35,7 @@ export const Account = () => {
           {me ? row(me.name || t.people.me.title, t.people.me.saved[saved], () => go({ at: 'me' })) : null}
           {person.place === 'gym' ? row(a.gym, person.missing.length > 0 ? a.gymMissing(person.missing.length) : a.gymLine, () => go({ at: 'gym' })) : null}
           <Switch on={offerLesson} title={a.lesson} line={a.lessonLine} onChange={(on) => set({ offerLesson: on })} />
+          {phone ? <Reminder phone={phone} /> : null}
           {row(a.firstDay, t.num.WEEKDAYS[firstWeekday]!, () => setOpen('week'))}
           {row(a.look, a.looks[look ?? 'auto'], () => setOpen('look'))}
           {row(t.backup.title, t.backup.last(backedUp === null ? null : daysBetween(dayOf(backedUp), today)), () => go({ at: 'backup' }))}

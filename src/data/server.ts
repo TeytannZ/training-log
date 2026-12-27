@@ -9,6 +9,7 @@ import {
   startAfter, Timestamp, updateDoc, where, writeBatch, type QueryDocumentSnapshot,
 } from 'firebase/firestore/lite'
 import { EMULATOR, SERVER } from '../config'
+import { phone } from '../platform/phone'
 import type { Person, Stamp, Status } from './db'
 import { VERSION, type Outgoing, type Remote, type Server } from './sync'
 
@@ -20,7 +21,7 @@ let auth: Auth
  * So the helper is fetched before the tap, but only for people who still have to sign in */
 export const connect = (signingIn: boolean): void => {
   if (auth) return
-  auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence], ...(signingIn && !madeUp() ? { popupRedirectResolver: browserPopupRedirectResolver } : {}) })
+  auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence], ...(signingIn && !madeUp() && !phone ? { popupRedirectResolver: browserPopupRedirectResolver } : {}) })
   if (EMULATOR) connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
 }
 const store = getFirestore(app)
@@ -37,6 +38,8 @@ export const signIn = async (): Promise<User> => {
     const { id, name } = JSON.parse(person) as { id: string; name: string }
     return (await signInWithCredential(auth, GoogleAuthProvider.credential(JSON.stringify({ sub: id, email: `${id}@example.com`, email_verified: true, name })))).user
   }
+  // Google refuses its window inside an app, so Android's own one opens
+  if (phone) return (await signInWithCredential(auth, GoogleAuthProvider.credential((await phone.signIn({ client: SERVER!.client! })).token))).user
   const provider = new GoogleAuthProvider()
   provider.setCustomParameters({ prompt: 'select_account' })
   return (await signInWithPopup(auth, provider, browserPopupRedirectResolver)).user

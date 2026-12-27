@@ -1,6 +1,7 @@
 // Putting the website on the home screen. The browser offers its question early, so it is caught as soon as the app opens.
 import { useSyncExternalStore } from 'react'
 import { askNow, wayOf, type Way } from '../domain/install'
+import { phone } from './phone'
 
 interface Offer extends Event { prompt: () => Promise<{ outcome: 'accepted' | 'dismissed' }> }
 const KEY = 'training-log-install'
@@ -14,7 +15,7 @@ const changed = (): void => { for (const w of watchers) w() }
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offer = e as Offer; changed() })
 addEventListener('appinstalled', () => { offer = null; setTimes(9); changed() })
 
-const asApp = (): boolean => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true
+const asApp = (): boolean => phone !== null || matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true
 const now = (): Way => wayOf({ agent: navigator.userAgent, touch: navigator.maxTouchPoints, installed: asApp() || times() >= 9, canAsk: offer !== null })
 const watch = (tell: () => void): (() => void) => { watchers.add(tell); return () => { watchers.delete(tell) } }
 export const useWay = (): Way => useSyncExternalStore(watch, now)

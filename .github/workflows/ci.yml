@@ -50,3 +50,49 @@ jobs:
         if: failure()
         run: for f in test-results/*/error-context.md; do echo "== $f"; sed -n '/^# Error details/,/^# Test source/p' "$f"; done
       - run: npm --prefix firebase run test:setup
+  # The Android app: built, then used on a made-up phone from its first opening to its own update
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      # Also checks that the small starter file in android/gradle is really Gradle's own
+      - uses: gradle/actions/setup-gradle@v4
+        with: { validate-wrappers: true }
+      - run: npm ci
+      - run: npm run android:page -- --mode alone
+      - name: Build two test versions, the second one newer
+        working-directory: android
+        env: { TEST_UPDATES: 'http://10.0.2.2:8099/' }
+        run: |
+          ./gradlew --console=plain -q assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../first.apk
+          TEST_LATER=1 ./gradlew --console=plain -q assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../second.apk
+      - name: Build the real one, with a key that is thrown away
+        working-directory: android
+        run: |
+          export KEY_PASSWORD=thrown-away KEY_FILE="$RUNNER_TEMP/made-up.jks"
+          keytool -genkeypair -keystore "$KEY_FILE" -storepass "$KEY_PASSWORD" -alias training-log -keyalg RSA -keysize 2048 -validity 1 -dname CN=made-up
+          ./gradlew --console=plain -q assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../real.apk
+          ls -l ../*.apk
+      - run: android/test/emulator.sh 36
+      - run: npx playwright install android
+      - run: PATH="$ANDROID_HOME/platform-tools:$PATH" node android/test/run.mjs
+      - name: The real build opens too
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb install real.apk && adb logcat -c
+          adb shell monkey -p io.github.teytannz.traininglog -c android.intent.category.LAUNCHER 1 >/dev/null
+          sleep 20
+          adb exec-out screencap -p > test-results/8-real.png
+          adb shell pidof io.github.teytannz.traininglog
+          ! adb logcat -d | grep -A12 "FATAL EXCEPTION"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-screens, path: test-results, retention-days: 5 }
