@@ -32,6 +32,23 @@ test('the buttons of the notification work while the app is open, and after it s
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
   await expect(page.getByRole('button', { name: 'أنهيت المجموعة 2' })).toBeVisible()
 })
+test('Android closed the app during a rest: it opens on the workout again, and back leads to today', async ({ page }) => {
+  await onPhone(page)
+  await open(page)
+  await toWorkout(page)
+  await tap(page, 'أنهيت المجموعة 1')
+  await expect.poll(() => lastCall(page, 'setRest')).not.toBeNull()
+  const { key, ends } = (await lastCall(page, 'setRest')) as Rest
+  await onPhone(page, { restNow: { key, ends, skipped: true } })
+  await page.goto('about:blank')
+  await page.goto('./')
+  await expect(page.getByRole('button', { name: 'أنهيت المجموعة 2' })).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('button', { name: 'أكمل التمرين' })).toBeVisible()
+  // Later the person looks at something else, and stays there
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await expect(page.getByRole('button', { name: 'أكمل التمرين' })).toBeVisible()
+})
 test('permission is asked at the first rest, not before', async ({ page }) => {
   await onPhone(page, { notifications: { allowed: 'ask' } })
   await open(page)

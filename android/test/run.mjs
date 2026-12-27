@@ -43,7 +43,12 @@ let page
 const [device] = await _android.devices()
 const openApp = async () => {
   shell(`monkey -p ${APP} -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1`)
-  page = await (await device.webView({ pkg: APP }, { timeout: 60_000 })).page()
+  // Not the window of a process that is gone
+  page = await until('the page', async () => {
+    const pid = Number(shell(`pidof ${APP}`))
+    const view = device.webViews().find((v) => v.pkg() === APP && v.pid() === pid)
+    return view && view.page()
+  }, 60)
   page.setDefaultTimeout(20_000)
 }
 const tap = (/** @type {string | RegExp} */ name) => page.getByRole('button', { name }).last().click()
@@ -149,7 +154,7 @@ await step('a backup is saved where the person says', async () => {
   await tap('احفظ نسخة')
   await tapText(/^SAVE$/i, 40)
   await page.getByText('حفظناها في المكان الذي اخترته.').waitFor()
-  const file = shell('find /sdcard -name "training-log-*.txt" | head -1').trim()
+  const file = shell('find /sdcard/ -name "training-log-*.txt" | head -1').trim()
   assert.match(shell(`cat "${file}"`), /workouts/)
 })
 await step('an update: cut in the middle, goes on, and replaces the app with everything still there', async () => {

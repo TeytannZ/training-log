@@ -9,20 +9,28 @@ import { t } from '../i18n'
 import { phone, type Phone } from '../platform/phone'
 import { useClock } from '../platform/reminder'
 import { useAll, useWords } from '../ui/catalogue'
+import { go } from './route'
 import { keep, useData, useNow, useWorkoutName } from './live'
 
+/** Opened from its icon or a notification, not a page that was reloaded */
+let fresh = location.hash === ''
 const Alarm = ({ p, w }: { p: Phone; w: Workout | null }) => {
   const words = useWords()
   const key = w?.rest ? restKey(w) : null
   const ends = w?.rest?.ends ?? 0
   const id = w?.id
+  const now = useRef(key)
+  useEffect(() => { now.current = key })
   // First hear what was pressed in the notification while the app slept, and only then set the alarm again
   const ready = useRef<Promise<void>>(undefined)
   useEffect(() => {
     if (!id) return
     const hear = async (): Promise<void> => {
-      const now = await p.restNow()
-      if (now.key) await change(id, (x) => heard(x, now as AlarmNow, Date.now()))
+      const alarm = await p.restNow()
+      // Android closes apps that wait in the background. In the middle of a rest, the person wants the workout and not the first screen
+      if (fresh && alarm.key && alarm.key === now.current) go({ at: 'workout' })
+      fresh = false
+      if (alarm.key) await change(id, (x) => heard(x, alarm as AlarmNow, Date.now()))
     }
     const back = (): void => { if (!document.hidden) keep(hear()) }
     ready.current = hear().catch(() => {})

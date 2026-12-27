@@ -43,7 +43,7 @@ export const Backup = () => {
     <>
       <Bar title={b.title} onBack={() => back({ at: 'account' })} />
       <main>
-        <p>{account ? b.whySynced : b.why}</p>
+        <p>{account ? b.whySynced : phone ? b.whyPhone : b.why}</p>
         <p className="soft gap" style={{ marginTop: 8 }}>{b.last(backedUp === null ? null : daysBetween(dayOf(backedUp), today))}</p>
         {note ? <p className="said" role="status"><Icon name="check" /><span>{note}</span></p> : null}
         <div className="rows">

@@ -248,7 +248,7 @@ users/{user}/records/{kind}_{id}  v (shape), changed (on the phone), at (the ser
 
 ### Rest alert on Android
 
-The app sets an Android alarm for the exact end time, and shows a notification counting down with Skip and 30 seconds more, the same 30 as in the app. It rings and vibrates when the phone is locked or another app is open. With our app on the screen, the page rings by itself. A tap on Skip or 30 seconds more counts even if Android closed the app meanwhile. On the website, the alert works only while the page is open, and the app says so.
+The app sets an Android alarm for the exact end time, and shows a notification counting down with Skip and 30 seconds more, the same 30 as in the app. It rings and vibrates when the phone is locked or another app is open. With our app on the screen, the page rings by itself. A tap on Skip or 30 seconds more counts even if Android closed the app meanwhile. The app then opens on the workout, not on the first screen. On the website, the alert works only while the page is open, and the app says so.
 
 ### Installing the website
 
