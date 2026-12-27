@@ -42,7 +42,7 @@ For the owner, on the PC. It opens Google's own page once. Nothing is installed,
 mkdir -p ~/Testing/training-log/code && cd ~/Testing/training-log && curl -fsSL https://codeload.github.com/TeytannZ/training-log/tar.gz/refs/heads/claude/upbeat-mendel-y6hnou | tar xz -C code --strip-components=1 && bash code/firebase/pc.sh setup
 ```
 
-The same block with another last word: `try` opens the app on the PC with the real server and then makes the signed-in person the owner, `owner` does only that last part, `clean` signs the PC out of Google's tool. To remove everything:
+The same block with another last word: `try` opens the app on the PC with the real server and then makes the signed-in person the owner, `owner` does only that last part, `key` makes the signing key of the Android app (see "How to release"), `close` takes `localhost` off the allowed addresses, `clean` signs the PC out of Google's tool. To remove everything:
 
 ```bash
 curl -fsSL https://codeload.github.com/TeytannZ/training-log/tar.gz/refs/heads/claude/upbeat-mendel-y6hnou | tar xz -C "$HOME/Testing/training-log/code" --strip-components=1 && bash "$HOME/Testing/training-log/code/firebase/pc.sh" clean && cd "$HOME/Testing/training-log" && rm -rf "$HOME/Testing/training-log/code" "$HOME/Testing/training-log/npm-cache" "$HOME/Testing/training-log/google-tool" "$HOME/Testing/training-log/node" && cd "$HOME" && rmdir "$HOME/Testing/training-log" && echo "RESULT: access removed. Left in Testing:" && ls -A "$HOME/Testing"
@@ -57,7 +57,7 @@ The owner asked to be told, because they will forget. **At the end of every step
 
 | What | Can go when | How |
 |---|---|---|
-| `localhost` as an allowed address | Before release | Firebase, Authentication, Settings, Authorized domains |
+| `localhost` as an allowed address | Before release | The setup block with the word `close`, or Firebase, Authentication, Settings, Authorized domains |
 
 ## The owner will move to a new Google account
 
@@ -173,7 +173,7 @@ npm run e2e
 npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test:setup
 ```
 
-- `check`: style, 537 rule tests, build. `e2e`: 69 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
+- `check`: style, 563 rule tests, build. `e2e`: 91 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
 - `e2e:server`: 20 tests of the security rules, then 10 journeys with made-up people and several phones, against Google's test server on this computer. It needs Java 25. `test:setup`: the setup tool. The pictures stand still in these journeys, because GitHub's machine has no graphics card and moving ones slowed signing in from 1 to 15 seconds there.
 - `e2e` uses a build without a server, and `e2e:server` one with the test server. No test ever reaches the real one.
 - The Android app (`android/test/run.mjs`) runs only on GitHub: this place has no made-up phone and can't reach Google's building blocks. To see its pictures: the run's page, "android-screens", kept 5 days.
@@ -241,7 +241,7 @@ The old app keeps its data in the browser's storage for the website, and in its 
 
 | When | What |
 |---|---|
-| January 2027 | Google's developer checks for Android apps begin. Read the current rules before building the Android file (links 9 and 10 in `SPEC.md`) |
+| January 2027 | Google's developer checks for Android apps begin. Read the current rules before the first Android release (links 9 and 10 in `SPEC.md`) |
 | Before release | Remove `localhost` from the allowed addresses in Firebase (Authentication, Settings, Authorized domains) |
 | Before release | Try again to read in full the sources marked "summary" or "abstract" |
 | When the new app is live and the owner agrees | Delete the old Firebase project and old branches |

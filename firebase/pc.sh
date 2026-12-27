@@ -4,6 +4,7 @@
 #   try     opens the app on this PC only, at http://localhost:4173, with the real server, and makes you the owner after you signed in
 #   owner   only the last part of that
 #   key     makes the key that signs the Android app, in ~/Keys/training-log (once, never replaced), and lets that app sign in
+#   close   before the release: nobody can sign in at http://localhost any more
 #   clean   signs this PC out of Google's tool. The folder is then deleted by the block that called this
 set -euo pipefail
 ROOT="$HOME/Testing/training-log"
@@ -27,6 +28,7 @@ tool() { cd "$CODE/firebase"; [ -f node_modules/.package-lock.json ] || { echo "
 case "${1:-}" in
   setup) tool ;;
   owner) tool owner ;;
+  close) tool close ;;
   key)
     KEYS="$HOME/Keys/training-log"
     [ -e "$KEYS/training-log.p12" ] || "$CODE/android/key.sh" "$KEYS" >/dev/null
@@ -48,5 +50,5 @@ case "${1:-}" in
     echo; echo "3. The app opens by itself in half a minute, or tap the big button. Try it."
     read -rp "4. When you are finished, press Enter here to close it: "
     echo "RESULT: closed. Tell Claude what you saw" ;;
-  *) echo "Use: setup, try, owner, key or clean"; exit 1 ;;
+  *) echo "Use: setup, try, owner, key, close or clean"; exit 1 ;;
 esac

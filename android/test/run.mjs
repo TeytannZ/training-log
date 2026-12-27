@@ -132,8 +132,8 @@ await step('the back button closes what lies on top, then goes back, and never l
 })
 await step('the reminder is set, and survives a restart of the phone', async () => {
   await page.getByRole('switch', { name: /ذكّرني/ }).click()
-  const at = await until('the reminder', () => Number(store('reminder').match(/name="at" value="(\d+)"/)?.[1]))
-  assert.ok(Number(at) > phoneTime() || store('reminder').includes('name="at" value="0"'))
+  await page.getByLabel('متى؟').waitFor()
+  assert.doesNotMatch(store('reminder'), /name="at" value="[1-9]/)
   // A workout is open now, so nothing is due. After it ends, the next one is
   await page.goto('https://localhost/#/workout')
   await tap('خيارات')
