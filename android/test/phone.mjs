@@ -22,9 +22,9 @@ export const photo = (/** @type {string} */ name) => {
 }
 /** Empty when Android could not look. Its tool first waits for one second without any change on the screen, 10 seconds at most */
 const screen = () => shell('rm -f /sdcard/screen.xml; uiautomator dump /sdcard/screen.xml >/dev/null 2>&1; cat /sdcard/screen.xml 2>/dev/null || true')
-/** Where each word stood when it was last seen @type {Map<string, string>} */
+/** Where each word of the panel stood when it was last seen. Our page has the same words elsewhere, so only the panel counts @type {Map<string, string>} */
 const places = new Map()
-const tapOn = (/** @type {string} */ seen, /** @type {RegExp} */ text) => {
+const tapOn = (/** @type {string} */ seen, /** @type {RegExp} */ text, inPanel = false) => {
   let tapped = false
   for (const [node] of seen.matchAll(/<node [^>]*>/g)) {
     const words = [...node.matchAll(/ (?:text|content-desc)="([^"]*)"/g)].map((x) => x[1])
@@ -32,7 +32,7 @@ const tapOn = (/** @type {string} */ seen, /** @type {RegExp} */ text) => {
     if (!at) continue
     const [, a, b, c, d] = at.map(Number)
     const place = `${Math.round((a + c) / 2)} ${Math.round((b + d) / 2)}`
-    for (const w of words) if (w) places.set(w, place)
+    for (const w of words) if (w && inPanel) places.set(w, place)
     if (tapped || !words.some((w) => text.test(w))) continue
     shell(`input tap ${place}`)
     tapped = true
@@ -57,7 +57,7 @@ export const pressNotice = async (/** @type {RegExp} */ button, /** @type {strin
     const seen = screen()
     looks += 1
     if (seen) photo(picture)
-    if (tapOn(seen, button)) return true
+    if (tapOn(seen, button, true)) return true
     const before = [...places].find(([w]) => button.test(w))?.[1]
     if (looks >= 3 && before) { photo(picture); shell(`input tap ${before}`); return true }
     // A quiet notification may be folded
