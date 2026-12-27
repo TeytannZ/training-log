@@ -118,7 +118,7 @@ await step('"skip" while the app is closed for good', async () => {
   shell(`kill -9 $(pidof ${APP})`)
   await until('closed', () => shell(`pidof ${APP} || true`).trim() === '')
   assert.ok(notices(APP).some((x) => x.includes('channel=rest')), 'the countdown stays without the app')
-  await pressNotice(/^تخطَّ.*$/, '5-skip')
+  await pressNotice(/^ابدأ الآن$/, '5-skip')
   await until('no countdown', () => notices(APP).length === 0)
   await openApp()
   await page.getByRole('button', { name: 'أنهيت المجموعة 3' }).waitFor()
