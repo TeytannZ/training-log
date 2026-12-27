@@ -58,6 +58,11 @@ const store = (/** @type {string} */ name) => shell(`cat /data/data/${APP}/share
 const ends = () => Number(store('rest').match(/name="ends" value="(\d+)"/)?.[1])
 const phoneTime = () => Number(shell('date +%s%3N'))
 
+/** Four minutes more, so the rest outlasts the tries to press its buttons */
+const longRest = async () => {
+  for (let i = 0; i < 8; i += 1) { const before = ends(); await tap('30 ثانية أخرى'); await until('a longer rest', () => ends() > before) }
+}
+
 await step('installs and opens', async () => {
   adb('install', '-r', first)
   await openApp()
@@ -78,6 +83,7 @@ await step('at the first rest Android asks for permission, and the countdown app
   assert.match(shell('dumpsys alarm'), new RegExp(`${APP.replaceAll('.', '\\.')}.*`), 'an alarm is set')
 })
 await step('the buttons of the notification reach the page', async () => {
+  await longRest()
   const before = ends()
   await pressNotice(/^30 ثانية أخرى$/, '3-countdown')
   await until('30 seconds more', () => ends() === before + 30_000)
@@ -119,6 +125,7 @@ await step('"skip" while the app is closed for good', async () => {
   await tap('ابدأ المجموعة 2')
   await tap('أنهيت المجموعة 2')
   await until('the countdown', () => notices(APP).some((x) => x.includes('channel=rest')))
+  await longRest()
   shell('input keyevent KEYCODE_HOME')
   await wait(1500)
   // As Android does when it needs the memory

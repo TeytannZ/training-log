@@ -20,17 +20,10 @@ export const photo = (/** @type {string} */ name) => {
   mkdirSync('test-results', { recursive: true })
   writeFileSync(`test-results/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64e6 }))
 }
-const OLD = 'rm -f /sdcard/screen.xml; '
-const LOOK = 'uiautomator dump /sdcard/screen.xml >/dev/null 2>&1'
-const FOUND = '; cat /sdcard/screen.xml 2>/dev/null || true'
-/** What stands on the screen. Android's tool first waits for one second without any change, and our countdown changes every second.
-    still: the notification bar stands still for that second, and goes on before the tool reads it */
-const screen = (still = false) => shell(still
-  ? `${OLD}P=$(pidof com.android.systemui); kill -STOP $P; ${LOOK} & sleep 3; kill -CONT $P; wait${FOUND}`
-  : `${OLD}${LOOK}${FOUND}`)
-/** Taps something that isn't part of our page: Android's own questions, the buttons of a notification */
-export const tapText = (/** @type {RegExp} */ text, seconds = 20, still = false) => until(`${text} to tap`, () => {
-  for (const [node] of screen(still).matchAll(/<node [^>]*>/g)) {
+/** Empty when Android could not look. Its tool first waits for one second without any change on the screen, 10 seconds at most */
+const screen = () => shell('rm -f /sdcard/screen.xml; uiautomator dump /sdcard/screen.xml >/dev/null 2>&1; cat /sdcard/screen.xml 2>/dev/null || true')
+const tapOn = (/** @type {string} */ seen, /** @type {RegExp} */ text) => {
+  for (const [node] of seen.matchAll(/<node [^>]*>/g)) {
     const words = [...node.matchAll(/ (?:text|content-desc)="([^"]*)"/g)].map((x) => x[1])
     const at = node.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/)
     if (!at || !words.some((w) => text.test(w))) continue
@@ -39,38 +32,30 @@ export const tapText = (/** @type {RegExp} */ text, seconds = 20, still = false)
     return true
   }
   return false
-}, seconds)
-export const seesText = (/** @type {RegExp} */ text, still = false) => text.test(screen(still))
+}
+/** Taps something that isn't part of our page: Android's own questions, the buttons of a notification */
+export const tapText = (/** @type {RegExp} */ text, seconds = 20) => until(`${text} to tap`, () => tapOn(screen(), text), seconds)
+export const seesText = (/** @type {RegExp} */ text) => text.test(screen())
 /** Our notifications, as Android lists them */
 export const notices = (/** @type {string} */ app) => shell('dumpsys notification --noredact').split('NotificationRecord(').slice(1).filter((x) => x.includes(`pkg=${app} `) && x.includes('key='))
-/** Presses a button of a notification, as a person does: from the home screen, in the panel that comes from the top */
+/** Presses a button of a notification, as a person does: from the home screen, in the panel that comes from the top.
+    The countdown changes every second, so only about every second look works. Each one that works is used at once.
+    The rest must last longer than the tries */
 export const pressNotice = async (/** @type {RegExp} */ button, /** @type {string} */ picture) => {
   shell('input keyevent KEYCODE_HOME')
   await wait(1000)
-  shell('cmd statusbar expand-notifications')
-  // TEMPORARY: which way of looking works?
-  for (const [name, line] of [
-    ['plain', 'uiautomator dump /sdcard/try.xml 2>&1'],
-    ['still 3', 'P=$(pidof com.android.systemui); echo pid $P; kill -STOP $P; uiautomator dump /sdcard/try.xml 2>&1 & sleep 3; kill -CONT $P; wait'],
-    ['still 5', 'P=$(pidof com.android.systemui); kill -STOP $P; uiautomator dump /sdcard/try.xml 2>&1 & sleep 5; kill -CONT $P; wait'],
-    ['plain again', 'uiautomator dump /sdcard/try.xml 2>&1'],
-    ['events', 'timeout 4 uiautomator events 2>&1 | grep -oE "EventType: [A-Z_]+|PackageName: [a-z.]+" | sort | uniq -c | head -20'],
-  ]) {
-    const from = Date.now()
-    let said = ''
-    try { said = shell(`rm -f /sdcard/try.xml; ${line}`) } catch (e) { said = String(e).slice(0, 300) }
-    const words = [...shell('cat /sdcard/try.xml 2>/dev/null || true').matchAll(/ (?:text|content-desc)="([^"]+)"/g)].map((x) => x[1])
-    console.log(`TRY ${name}: ${Date.now() - from} ms, said ${JSON.stringify(said.trim())}, sees ${JSON.stringify(words.slice(0, 60))}`)
-  }
-  console.log('TRY focus', shell('dumpsys window | grep -E "mCurrentFocus|mFocusedApp" || true').trim())
-  await until(`${button} in the panel`, async () => {
-    if (seesText(new RegExp(`(text|content-desc)="${button.source.replace(/^\^|\$$/g, '')}"`), true)) return true
+  let looks = 0
+  await until(`${button} in the panel`, () => {
+    shell('cmd statusbar expand-notifications')
+    const seen = screen()
+    looks += 1
+    if (seen) photo(picture)
+    if (tapOn(seen, button)) return true
     // A quiet notification may be folded
-    await tapText(/^Expand$/, 0, true).catch(() => shell('cmd statusbar expand-notifications'))
+    tapOn(seen, /^Expand$/)
     return false
-  }, 40)
-  photo(picture)
-  await tapText(button, 20, true)
+  }, 200)
+  console.log(`     pressed after ${looks} looks`)
   await wait(500)
   shell('cmd statusbar collapse')
 }
