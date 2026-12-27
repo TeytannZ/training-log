@@ -1,6 +1,8 @@
 // Sets up the server of the app in the owner's own Google account, with Google's official tool (firebase-tools).
 //   node setup.mjs           makes everything. Whatever exists already is left as it is, so it can be run again at any time
 //   node setup.mjs owner     makes the person who signed in here the owner of the app (after they signed in to the app once)
+//   node setup.mjs android SHA1 SHA256   lets the Android app and its test copy sign in. The two fingerprints name the signing key and are public
+//   node setup.mjs close     before the release: people can't sign in at http://localhost any more
 //   node setup.mjs leave     signs this computer out of the tool
 // It never links a payment card, so the project stays on the free plan. What it prints is public, never a password or key to keep.
 import { spawnSync } from 'node:child_process'
@@ -128,14 +130,36 @@ const owner = async () => {
   await store.patch(`/${mine.name}`, { fields: { status: { stringValue: 'owner' } } }, { queryParams: { 'updateMask.fieldPaths': 'status' } })
   console.log('\nRESULT\nYou are the owner now. Close the app and open it again.')
 }
+const PHONES = [['io.github.teytannz.traininglog', NAME], ['io.github.teytannz.traininglog.test', `${NAME} Test`]]
+const theirs = async () => { const id = await ours(); if (!id) throw new Stop('There is no project yet. Run the first block.'); return id }
+const android = async () => {
+  const prints = process.argv.slice(3, 5).map((x) => x.replaceAll(':', '').toUpperCase())
+  if (!/^[0-9A-F]{40}$/.test(prints[0]) || !/^[0-9A-F]{64}$/.test(prints[1])) throw new Stop('The fingerprints of the signing key are missing or not whole.')
+  await who()
+  const id = await theirs()
+  const there = await apps.listFirebaseApps(id, apps.AppPlatform.ANDROID)
+  for (const [packageName, displayName] of PHONES) {
+    const { appId } = there.find((x) => x.packageName === packageName) ?? (await apps.createAndroidApp(id, { packageName, displayName }))
+    const known = (await patient(() => apps.listAppAndroidSha(id, appId))).map((x) => x.shaHash.toUpperCase())
+    for (const [i, certType] of ['SHA_1', 'SHA_256'].entries()) if (!known.includes(prints[i])) await patient(() => apps.createAppAndroidSha(id, appId, { shaHash: prints[i], certType }))
+    say(`${displayName}: known`)
+  }
+  console.log('\nRESULT\nThe Android app may sign in now.')
+}
+const close = async () => {
+  await who()
+  const left = await hosting.removeAuthDomain(await theirs(), 'localhost')
+  if (left?.includes('localhost')) throw new Stop('localhost is still allowed.')
+  console.log('\nRESULT\nOnly the website may be used to sign in now.')
+}
 const leave = async () => {
   const account = auth.getGlobalDefaultAccount()
   // The tool's own message would show the secret sign-in, so it is never passed on
   try { if (account) await auth.logout(account.tokens.refresh_token) } catch { throw new Stop('This computer forgot the sign-in, but Google did not confirm it.\n  Open https://myaccount.google.com/connections, choose "Firebase CLI" and remove its access.') }
   console.log('\nRESULT\nThis computer is signed out of the tool.')
 }
-const what = { undefined: make, owner, leave }[process.argv[2]]
-try { if (!what) throw new Stop('Use: node setup.mjs, node setup.mjs owner or node setup.mjs leave'); await what(); process.exit(0) } catch (e) {
+const what = { undefined: make, owner, android, close, leave }[process.argv[2]]
+try { if (!what) throw new Stop('Use: node setup.mjs, or with owner, android, close or leave'); await what(); process.exit(0) } catch (e) {
   console.log(`\nRESULT\nNOT DONE: ${e.message}`)
   // The reason Google gave. It holds no key
   const why = e.original?.message ?? e.context?.body?.error?.message

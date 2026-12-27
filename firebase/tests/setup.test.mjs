@@ -10,7 +10,7 @@ import { after, before, beforeEach, test } from 'node:test'
 
 const RULES = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
 let world, server, url, home, calls
-const fresh = () => ({ projects: [{ projectId: 'my-old-app', displayName: 'Training Log', state: 'ACTIVE' }], apps: {}, sites: {}, databases: {}, enabled: new Set(['identitytoolkit.googleapis.com', 'firebaserules.googleapis.com']), domains: {}, google: {}, rulesets: [], releases: {}, members: {}, tos: true, notYet: {}, revoked: [], revokes: true })
+const fresh = () => ({ projects: [{ projectId: 'my-old-app', displayName: 'Training Log', state: 'ACTIVE' }], apps: {}, sites: {}, databases: {}, enabled: new Set(['identitytoolkit.googleapis.com', 'firebaserules.googleapis.com']), domains: {}, google: {}, rulesets: [], releases: {}, members: {}, phones: [], keys: {}, tos: true, notYet: {}, revoked: [], revokes: true })
 let last = {}
 const DONE = (response) => { last = response; return { name: 'operations/1', done: true, response } }
 const answer = (method, path, q, body) => {
@@ -26,6 +26,10 @@ const answer = (method, path, q, body) => {
   if (is('POST', /projects\/([^/]+):addFirebase$/)) return world.tos ? DONE({ projectId: m[1] }) : { status: 403, error: { message: 'no', details: [{ detail: 'Firebase Tos Not Accepted' }] } }
   if (is('GET', /projects\/([^/]+)\/webApps$/)) return { apps: world.apps[m[1]] ?? [] }
   if (is('POST', /projects\/([^/]+)\/webApps$/)) { world.apps[m[1]] = [{ appId: '1:2:web:3', displayName: body.displayName, platform: 'WEB' }]; return DONE(world.apps[m[1]][0]) }
+  if (is('GET', /projects\/([^/]+)\/androidApps$/)) return { apps: world.phones }
+  if (is('POST', /projects\/([^/]+)\/androidApps$/)) { world.phones.push({ appId: `1:2:android:${world.phones.length}`, packageName: body.packageName, displayName: body.displayName, platform: 'ANDROID' }); return DONE(world.phones.at(-1)) }
+  if (is('GET', /androidApps\/([^/]+)\/sha$/)) return { certificates: world.keys[m[1]] ?? [] }
+  if (is('POST', /androidApps\/([^/]+)\/sha$/)) { (world.keys[m[1]] ??= []).push(body); return body }
   if (is('GET', /webApps\/.*\/config$/)) return { apiKey: 'public-key', authDomain: `${world.projects.at(-1).projectId}.firebaseapp.com`, projectId: world.projects.at(-1).projectId, appId: '1:2:web:3' }
   if (is('GET', /projects\/([^/]+)\/services\/(.+)$/)) return { state: world.enabled.has(m[2]) ? 'ENABLED' : 'DISABLED' }
   if (is('POST', /projects\/([^/]+)\/services\/(.+):enable$/)) { world.enabled.add(m[2]); return {} }
@@ -125,6 +129,25 @@ test('owner: only the person who signed in here, and only after they signed in t
   const now = await run('owner')
   assert.equal(now.code, 0, now.out)
   assert.deepEqual([world.members.x.status, world.members.y.status], ['waiting', 'owner'])
+})
+const SHA1 = 'AB'.repeat(20), SHA256 = 'CD'.repeat(32)
+test('android: the app and its test copy are known by the signing key, once', async () => {
+  world.projects.push({ projectId: 'training-log-app-abcdef', state: 'ACTIVE' })
+  const wrong = await run('android', 'AB:CD', SHA256)
+  assert.equal(wrong.code, 1); assert.match(wrong.out, /fingerprint/)
+  for (let i = 0; i < 2; i++) {
+    const { code, out } = await run('android', SHA1.match(/../g).join(':'), SHA256)
+    assert.equal(code, 0, out)
+  }
+  assert.deepEqual(world.phones.map((p) => p.packageName), ['io.github.teytannz.traininglog', 'io.github.teytannz.traininglog.test'])
+  assert.deepEqual(Object.values(world.keys).map((k) => k.map((x) => [x.certType, x.shaHash])), [0, 1].map(() => [['SHA_1', SHA1], ['SHA_256', SHA256]]))
+})
+test('close: this computer is no longer an address where people may sign in', async () => {
+  world.projects.push({ projectId: 'training-log-app-abcdef', state: 'ACTIVE' })
+  world.domains['training-log-app-abcdef'] = ['training-log-app-abcdef.firebaseapp.com', 'teytannz.github.io', 'localhost']
+  const { code, out } = await run('close')
+  assert.equal(code, 0, out)
+  assert.deepEqual(world.domains['training-log-app-abcdef'], ['training-log-app-abcdef.firebaseapp.com', 'teytannz.github.io'])
 })
 test('the first time, the address of the sign-in page is also printed, in case no browser opens', async () => {
   const empty = mkdtempSync(join(tmpdir(), 'setup-test-'))

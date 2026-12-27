@@ -21,6 +21,8 @@ const watch = (tell: () => void): (() => void) => { watchers.add(tell); return (
 export const useWay = (): Way => useSyncExternalStore(watch, now)
 export const shouldAsk = (when: 'first' | 'workout'): boolean => askNow(now(), times(), when)
 export const asked = (): void => setTimes(times() + 1)
+/** The website, open on an Android phone */
+export const androidWebsite = phone === null && navigator.userAgent.includes('Android')
 /** Shows the browser's own question. It can be shown once, and the browser gives a new one later */
 export const askToInstall = async (): Promise<void> => {
   const it = offer

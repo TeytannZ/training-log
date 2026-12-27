@@ -18,3 +18,6 @@ export const EMULATOR = import.meta.env.MODE === 'emulator'
 const TEST: ServerSettings = { apiKey: 'made-up', authDomain: 'demo-training-log.firebaseapp.com', projectId: 'demo-training-log', appId: 'made-up' }
 /** Built with "--mode alone": tests of everything else, which must never reach the real server */
 export const SERVER: ServerSettings | null = EMULATOR ? TEST : import.meta.env.MODE === 'alone' ? null : REAL
+/** The Android app's file. Offered to people only once a first version is really there: then write true here */
+const RELEASED = false
+export const ANDROID_FILE = RELEASED || SERVER !== REAL ? 'https://github.com/TeytannZ/training-log/releases/latest/download/training-log.apk' : null

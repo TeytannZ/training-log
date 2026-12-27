@@ -20,3 +20,5 @@ dist-server
 dist-alone
 /*.apk
 emulator.log
+sdk.log
+/out

@@ -51,9 +51,23 @@ test.describe('on an Android phone', () => {
     await tap(page, /ثبّته على جهازك/)
     await expect(title(page)).toBeVisible()
   })
+  test('the Android app is offered in the settings, with its steps and one download button', async ({ page }) => {
+    await open(page)
+    await page.goto('./#/account')
+    await tap(page, /تطبيق أندرويد/)
+    const sheet = page.getByRole('dialog', { name: 'تطبيق أندرويد' })
+    await expect(sheet.getByRole('listitem')).toHaveCount(3)
+    await expect(sheet.getByRole('link', { name: 'نزّل التطبيق' })).toHaveAttribute('href', 'https://github.com/TeytannZ/training-log/releases/latest/download/training-log.apk')
+  })
 })
 test.describe('on an iPhone', () => {
   test.use({ userAgent: IPHONE })
+  test('the Android app is not offered', async ({ page }) => {
+    await open(page)
+    await page.goto('./#/account')
+    await expect(page.getByText('الألوان')).toBeVisible()
+    await expect(page.getByText('تطبيق أندرويد')).toHaveCount(0)
+  })
   test('three steps, because Apple allows no button', async ({ page }) => {
     await open(page, { fresh: true })
     await skipFilm(page)

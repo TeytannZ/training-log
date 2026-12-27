@@ -1,0 +1,47 @@
+# Publishes the Android app: a tag like v1.2.0 starts it. THIS REACHES REAL USERS: installed apps find the new version by themselves.
+# All tests run first. Then GitHub waits until the owner approves the "release" environment, where the signing key is kept.
+name: Release Android
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+
+  android:
+    needs: tests
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: The tag says the version of package.json, and stands on what the website shows
+        run: |
+          [ "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")" ]
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { validate-wrappers: true, cache-disabled: true }
+      - run: npm ci
+      - run: npm run android:page
+      - name: Build and sign
+        env: { ANDROID_KEY: '${{ secrets.ANDROID_KEY }}' }
+        run: |
+          sed -n 2p <<<"$ANDROID_KEY" | base64 -d > "$RUNNER_TEMP/key.p12"
+          android/build.sh "$RUNNER_TEMP/key.p12" "$(sed -n 1p <<<"$ANDROID_KEY")" out
+          rm "$RUNNER_TEMP/key.p12"
+      - name: Signed with the one key that installed apps accept
+        run: android/signed.sh out/training-log.apk "$(cat android/key.sha256)"
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" out/training-log.apk out/update.json --verify-tag --latest --title "$GITHUB_REF_NAME" --notes "$(node -p "require('./news.json').ar || 'Training Log'")"
