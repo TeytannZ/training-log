@@ -7,11 +7,18 @@ const PAST: Past[] = [[42, 'full', 40], [39, 'full', 50], [20, 'full', 55], [2, 
 const tab = (page: Page) => page.locator('.tabs').getByRole('button', { name: 'تقدّمي' }).click()
 
 test('a workout of last week is corrected: its weight, a set too many, an exercise that was forgotten', async ({ page }) => {
-  // Real timers, only another date
-  if (process.env.CLOCK === 'real') page.clock.install = async (o) => page.addInitScript((shift) => {
+  page.clock.install = async (o) => page.addInitScript(({ shift, flat }) => {
     const D = Date
     globalThis.Date = class extends D { constructor(...a: []) { if (a.length) super(...a); else super(D.now() + shift) } static override now() { return D.now() + shift } } as DateConstructor
-  }, Number(new Date(o!.time!)) - Date.now())
+    const w = globalThis as any
+    w.gaps = []; w.tasks = []; w.gl = 0
+    let last = performance.now()
+    const f = (): void => { const n = performance.now(); if (n - last > 250) w.gaps.push([Math.round(last), Math.round(n - last)]); last = n; w.last = n; requestAnimationFrame(f) }
+    requestAnimationFrame(f)
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.duration > 200) w.tasks.push([Math.round(e.startTime), Math.round(e.duration)]) }).observe({ type: 'longtask', buffered: true })
+    if (flat) { const g = HTMLCanvasElement.prototype.getContext as any; HTMLCanvasElement.prototype.getContext = function (this: any, k: string, ...a: any[]) { return k.startsWith('webgl') ? null : g.call(this, k, ...a) } as any }
+  }, { shift: Number(new Date(o!.time!)) - Date.now(), flat: process.env.FLAT === '1' })
+  const mark = (s: string) => page.evaluate((x) => { const w = globalThis as any; return `${x}@${Math.round(performance.now())} lastFrame ${Math.round(performance.now() - w.last)}ms ago, gaps ${JSON.stringify(w.gaps)} tasks ${JSON.stringify(w.tasks)} text ${document.body.innerText.length}` }, s).then((x) => console.log('MARK', x), (e) => console.log('MARK', s, String(e).slice(0, 80)))
   try {
   const problems = await open(page, { past: PAST })
   await tab(page)
@@ -31,14 +38,18 @@ test('a workout of last week is corrected: its weight, a set too many, an exerci
   await expect(page.getByText('مجموعتان، 8 تكرارات، 52.5 كيلو')).toBeVisible()
   await tap(page, 'أضف تمريناً نسيته')
   await tap(page, /^كرنش/)
+  await mark('list')
   await tap(page, 'أضفه')
   await expect(page.getByText('أضفنا كرنش.')).toBeVisible()
+  await mark('added')
   await tap(page, 'رجوع')
   await expect(page.getByRole('heading', { name: 'زدت 10 كيلو في جهاز الصدر خلال 5 أسابيع.' })).toBeVisible()
   expect(problems).toEqual([])
+    await mark('good')
   } catch (e) {
-    const look = () => page.evaluate(() => { const c = (globalThis as any).__pwClock?.controller; return JSON.stringify({ hash: location.hash, state: history.state, length: history.length, now: Date.now(), perf: performance.now(), clock: c && { ticks: c._now.ticks, real: c._realTime, timer: c._currentRealTimeTimer && { callAt: c._currentRealTimeTimer.callAt, running: !!c._currentRealTimeTimer.promise }, timers: [...c._timers.values()].map((t: any) => [t.type, t.callAt, t.delay]) }, text: document.body.innerText.slice(0, 400), html: document.getElementById('root')?.innerHTML.slice(0, 200), files: performance.getEntriesByType('resource').slice(-6).map((r) => r.name.split('/').at(-1)) }) }).catch(String)
-    for (let i = 0; i < 3; i++) { console.log('EVIDENCE', i, await Promise.race([new Promise((r) => setTimeout(() => r('FROZEN'), 4000)), look()])); await new Promise((r) => setTimeout(r, 1500)) }
+    await mark('BAD')
+    await new Promise((r) => setTimeout(r, 1500))
+    await mark('BAD later')
     throw e
   }
 })
