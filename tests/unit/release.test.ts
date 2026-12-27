@@ -11,6 +11,7 @@ beforeAll(() => { home = mkdtempSync(join(tmpdir(), 'release-')) })
 afterAll(() => rmSync(home, { recursive: true }))
 const key = (folder: string) => spawnSync('bash', ['android/key.sh', folder], { encoding: 'utf8' })
 
+// Making a long key takes a different time each time, longer on a busy computer
 test('the signing key: made once, never replaced, and only its public fingerprints are printed', () => {
   const folder = join(home, 'keys')
   const one = key(folder)
@@ -32,7 +33,7 @@ test('the signing key: made once, never replaced, and only its public fingerprin
   expect(two.status).toBe(1)
   expect(two.stdout).toContain('RESULT: NOT DONE')
   expect(readFileSync(file).equals(before)).toBe(true)
-})
+}, 40_000)
 test('what an installed app reads about a new version', () => {
   const [from, to] = [join(home, 'built'), join(home, 'out')]
   mkdirSync(from)

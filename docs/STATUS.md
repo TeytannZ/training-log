@@ -145,7 +145,7 @@ These wait for a later step on purpose:
 
 - The old live app has open problems. They will not be fixed there, because it will be replaced.
 - The old website left an offline helper (`sw.js`) in people's browsers. Ours stands at the same address and replaces it. This is tested with a made-up web host and the old helper's behaviour. Look at it once more on the live address in step 9.
-- Until 27 December 2026 a tap could be followed by an empty or frozen page for 5 to 6 seconds on some of GitHub's machines (8 of 120 tries), after a list had drawn all 34 small pictures at once. Without 3D it never happened, and since each frame draws one picture near the screen, it didn't happen in 240 tries (`src/stage/turns.ts`). Why the browser stood still isn't known, and nobody saw it on a real phone. Look at long lists on a weak phone in step 9.
+- Until 27 December 2026 a tap could be followed by an empty or frozen page for 5 to 6 seconds on some of GitHub's machines (8 of 120 tries), after a list had drawn all 34 small pictures at once. Without 3D it never happened, and since each frame draws one picture near the screen, it didn't happen in 240 tries (`src/stage/turns.ts`). Short standstills, up to 1.7 seconds, still happen on those machines, which have no graphics card. Why the browser stood still isn't known, and nobody saw it on a real phone. Look at long lists on a weak phone in step 9.
 - Sources marked "summary" or "abstract" in the docs were not read in full, because many sites block reading from here. Learn uses no fact that stands only on a "summary".
 - No study was found for the pike push-up, the two-dumbbell Romanian deadlift, or the best plank time. `TRAINING.md`, section 11 says so.
 
