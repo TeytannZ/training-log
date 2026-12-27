@@ -1,12 +1,12 @@
 # Status: read this first
 
-Updated: 25 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
+Updated: 27 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
-- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 5 of 10 work on the branch. Step 6 is built and tested against Google's test server, but the real server is only half made: its project exists.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** paste the setup block again (below, "The server") and send back the RESULT.
+- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 5 of 10 work on the branch. Step 6 is built and tested against Google's test server, and the real server exists since 27 December 2026. Nobody has signed in to it yet.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** paste the block with `try` (below, "The server"), sign in, become the owner, and say what they saw.
 
 ## Continue from a new Claude account
 
@@ -30,9 +30,9 @@ Updated: 25 December 2026. This is the only status file. **After every finished 
 
 **Step 6, the real server.** Left to do, in this order:
 
-1. The owner ran the setup block once. The free project `training-log-app-ba6619` was made, then Google refused the next step (403), most likely because it needs some minutes to know the owner of a new project. The tool now waits for that. **The owner runs the same block again**, and it goes on with the same project. Put the four values it prints into `REAL` in `src/config.ts`. Until then the app works without signing in.
-2. Push, then the owner runs `try` and signs in at `http://localhost:4173`, then runs `owner`.
-3. Check together: sign in, approve a second Google account, the same workout on two devices, sign out.
+1. Done: the free project `training-log-app-ba6619`, no card, database in `eur3`, rules read back, Google sign-in on. Its public settings are in `src/config.ts`. Checked from outside: a stranger can read and write nothing, and the key is refused outside Firebase (tried with Google's AI service).
+2. The owner runs the block with `try`: signs in at `http://localhost:4173`, then presses Enter to become the owner.
+3. Check together: approve a second Google account, the same workout on two devices, sign out.
 4. **Remind the owner to remove the setup tool's access to their Google account** (they asked for this): the block with `clean`, then https://myaccount.google.com/connections must not show "Firebase CLI" any more. Then delete `~/Testing/training-log`.
 
 ## The server
@@ -43,7 +43,7 @@ For the owner, on the PC. It opens Google's own page once. Nothing is installed,
 mkdir -p ~/Testing/training-log/code && cd ~/Testing/training-log && curl -fsSL https://codeload.github.com/TeytannZ/training-log/tar.gz/refs/heads/claude/upbeat-mendel-y6hnou | tar xz -C code --strip-components=1 && bash code/firebase/pc.sh setup
 ```
 
-The same block with another last word: `try` opens the app on the PC with the real server, `owner` makes the signed-in person the owner, `clean` signs the PC out of Google's tool. To remove everything after that: delete the folder `~/Testing/training-log`.
+The same block with another last word: `try` opens the app on the PC with the real server and then makes the signed-in person the owner, `owner` does only that last part, `clean` signs the PC out of Google's tool. To remove everything after that: delete the folder `~/Testing/training-log`.
 
 If the rules in `firebase/firestore.rules` change, `setup` sends the new ones and reads them back. **Changing them reaches real users at once, so ask first.**
 
@@ -192,7 +192,7 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 |---|---|
 | Code, website hosting, builds | GitHub, `TeytannZ/training-log` |
 | Old app's Firebase project | Firebase website, in the owner's Google account. Its public settings are in the old app's `src/App.jsx`, on `main` (commit `f4b416b`) |
-| New Firebase project | Not created yet. The setup block makes it in the owner's Google account, with a name that begins with `training-log-app-`. Its public settings go in `src/config.ts`. There is no secret key |
+| New Firebase project | `training-log-app-ba6619`, in the owner's Google account. Its public settings are in `src/config.ts`. There is no secret key. GitHub or Google may send a warning about a "Google API key" in this repo: Firebase's own key is meant to be public (`SPEC.md`, link 32) |
 | Android signing key and its password | Not created yet. Will be in GitHub's repository secrets, plus one copy the owner keeps offline |
 | Google account for Android installs (limited distribution) | Not opened yet. Opened by the owner |
 

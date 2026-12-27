@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Runs on the owner's Linux PC. Everything it makes stays in ~/Testing/training-log. Nothing is installed in the system.
 #   setup   makes the free Firebase project (setup.mjs)
-#   try     opens the app on this PC only, at http://localhost:4173, with the real server
-#   owner   makes you the owner, after you signed in to the app once
+#   try     opens the app on this PC only, at http://localhost:4173, with the real server, and makes you the owner after you signed in
+#   owner   only the last part of that
 #   clean   signs this PC out of Google's tool. The folder is then deleted by the block that called this
 set -euo pipefail
 ROOT="$HOME/Testing/training-log"
@@ -29,7 +29,14 @@ case "${1:-}" in
   clean) [ -d "$TOOL_HOME" ] && tool leave || echo "  There was no sign-in" ;;
   try)
     cd "$CODE"; echo "  Getting the app ready. This takes a minute"; npm ci --silent; npm run --silent build >/dev/null
-    echo; echo "RESULT: open http://localhost:4173 in your browser. Press Ctrl+C here to stop."
-    npx vite preview --port 4173 --strictPort >/dev/null ;;
+    node node_modules/vite/bin/vite.js preview --port 4173 --strictPort >/dev/null 2>&1 & app=$!
+    trap 'kill "$app" 2>/dev/null || true' EXIT
+    sleep 2; kill -0 "$app" 2>/dev/null || { echo "RESULT: NOT DONE. Something else already uses http://localhost:4173"; exit 1; }
+    echo; echo "1. Open http://localhost:4173 in your browser and sign in with your own Google account."
+    echo "   When it says that your request arrived, come back here."
+    until read -rp "2. Press Enter here to become the owner: " && (tool owner); do echo; done
+    echo; echo "3. The app opens by itself in half a minute, or tap the big button. Try it."
+    read -rp "4. When you are finished, press Enter here to close it: "
+    echo "RESULT: closed. Tell Claude what you saw" ;;
   *) echo "Use: setup, try, owner or clean"; exit 1 ;;
 esac

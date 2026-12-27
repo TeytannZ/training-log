@@ -3,7 +3,12 @@
 export interface ServerSettings { apiKey: string; authDomain: string; projectId: string; appId: string }
 
 /** The four values that firebase/setup.mjs prints. null: there is no server yet, and the app works on this phone only, without signing in */
-const REAL: ServerSettings | null = null
+const REAL: ServerSettings | null = {
+  apiKey: 'AIzaSyC54vxApFgOOHEFjL3_Dft2W3lkg0NFYtw',
+  authDomain: 'training-log-app-ba6619.firebaseapp.com',
+  projectId: 'training-log-app-ba6619',
+  appId: '1:222549678506:web:24e3a3cb3e39d2b05373d3',
+}
 
 /** Built with "--mode emulator": Google's test server on this computer, with made-up people */
 export const EMULATOR = import.meta.env.MODE === 'emulator'
