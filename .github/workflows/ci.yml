@@ -97,6 +97,13 @@ jobs:
           adb exec-out screencap -p > test-results/8-real.png
           adb shell pidof io.github.teytannz.traininglog
           ! adb logcat -d | grep -A12 "FATAL EXCEPTION"
+      # The pictures again, small and as text, for whoever can only read the log
+      - name: Pictures
+        if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1
+          montage test-results/*.png -resize 320x -tile x1 -geometry +4+0 -quality 60 screens.jpg
+          echo PICTURES; base64 -w 4000 screens.jpg; echo END
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android-screens, path: test-results, retention-days: 5 }
