@@ -125,7 +125,7 @@ test('owner: only the person who signed in here, and only after they signed in t
   world.projects.push({ projectId: 'training-log-app-abcdef', state: 'ACTIVE' })
   world.members = { x: { email: 'someone@example.com', status: 'waiting' } }
   const early = await run('owner')
-  assert.equal(early.code, 1); assert.match(early.out, /Sign in to the app first/)
+  assert.equal(early.code, 2); assert.match(early.out, /Sign in to the app first/)
   world.members.y = { email: 'Owner@example.com', status: 'waiting' }
   const now = await run('owner')
   assert.equal(now.code, 0, now.out)
@@ -142,7 +142,8 @@ test('move: the new account is the only owner, the earlier one stays an ordinary
   world.projects.push({ projectId: 'training-log-app-abcdef', state: 'ACTIVE' })
   world.members = { old: { email: 'old@example.com', status: 'owner' }, a: { email: 'a@example.com', status: 'approved' }, w: { email: 'w@example.com', status: 'waiting' }, r: { email: 'r@example.com', status: 'removed' } }
   const early = await run('move')
-  assert.equal(early.code, 1); assert.match(early.out, /Sign in to the app first/); assert.equal(world.members.old.status, 'owner')
+  // Its own number: the account is right, so pc.sh must not sign it out of the tool
+  assert.equal(early.code, 2, early.out); assert.match(early.out, /Sign in to the app first.*owner@example\.com/s); assert.equal(world.members.old.status, 'owner')
   world.members.mine = { email: 'Owner@example.com', status: 'waiting' }
   for (const again of [false, true]) {
     const { code, out } = await run('move')

@@ -6,7 +6,7 @@ Updated: 28 December 2026. This is the only status file. **After every finished 
 
 - **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Everything is built. Only step 9 is left: publishing, with the owner.** The live website is still the old app, and nothing from it is reused.
-- **Now:** moving to the owner's new Google account. It is Owner of the server's project `training-log-app-ba6619` since 28 December 2026 (the owner says so, the block checks it). **The project stays. Never delete it and never make another one.** Next is "Step 9, in order", number 1.
+- **Now:** moving to the owner's new Google account. It is Owner of the server's project `training-log-app-ba6619` since 28 December 2026 (the block confirmed it). **The project stays. Never delete it and never make another one.** Next is "Step 9, in order", number 1.
 
 ## Continue from a new Claude account
 
@@ -70,7 +70,7 @@ Do one thing at a time with the owner, and ask before the steps marked **YES**.
 
 **Don't delete the old Google account yet.** The old app, which is still the live website, has its own Firebase project (`training-log-eb31b`) there. It must live until step 3 is done, or be handed over too. GitHub, Claude and other projects may also use the old address: the owner changes it there first.
 
-1. **Move to the new account.** The new account is Owner at Google. `src/config.ts` doesn't change, because the project is the same. Left: the block of "The server" with the word `move`, then the four lines about the old account and the tool in "Access the owner wants gone", in that order. The block was tested only against a pretend Google. The contact address can't be seen from outside, so whether it is still the old one isn't known until the owner looks.
+1. **Move to the new account.** The new account is Owner at Google. `src/config.ts` doesn't change, because the project is the same. Left: the block of "The server" with the word `move`, then the four lines about the old account and the tool in "Access the owner wants gone", in that order. Tried for real on 28 December 2026: Google confirms the new account as Owner, but the owner had not signed in to the app itself yet, so nobody was moved. The rest was tested only against a pretend Google. The contact address can't be seen from outside, so whether it is still the old one isn't known until the owner looks.
 2. **Try what was never done on the real server:** approve a second Google account, change the same workout on two devices, sign out. The old account can be the second person before its access is stopped.
 3. **YES, publish the website.** First tell the owner: the old app disappears for everybody, and its workouts don't move. Whoever wants them must save them with the old app's own export before. Then merge the branch into `main`. The version is 2.0.0 already, and `news.json` stays empty, because there is no earlier new app to compare with. `main` is already merged into the branch, so nothing can clash.
 4. **Look at the live address:** the old offline helper is gone, signing in works, installing works on the owner's phone (ask first), long lists on a weak phone.

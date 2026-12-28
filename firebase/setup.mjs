@@ -32,6 +32,8 @@ const SITES = ['teytannz.github.io', 'localhost']
 const store = new Client({ urlPrefix: api.firestoreOrigin(), apiVersion: 'v1', auth: true })
 const say = (x) => console.log(`  ${x}`)
 class Stop extends Error {}
+/** The Google account is the right one, only the app hasn't seen it yet */
+class NotInApp extends Stop {}
 
 /** Google needs some minutes until every part of it knows who owns a new project, and until a new service is switched on. Until then it refuses (403) */
 const PAUSE = Number(process.env.SETUP_PAUSE ?? 15_000), PATIENCE = Number(process.env.SETUP_PATIENCE ?? 600_000)
@@ -132,7 +134,7 @@ const setStatus = (d, status) => store.patch(`/${d.name}`, { fields: { status: {
 const people = async (id, email) => {
   const { documents = [] } = (await store.get(`/projects/${id}/databases/(default)/documents/members`, { queryParams: { pageSize: '300' } })).body
   const mine = documents.find((d) => d.fields.email?.stringValue?.toLowerCase() === email.toLowerCase())
-  if (!mine) throw new Stop('Sign in to the app first, with the same Google account. Then paste this again.')
+  if (!mine) throw new NotInApp(`Sign in to the app first. It has not seen ${email} yet.\n  Open ${process.env.APP_AT ?? 'the app'} in your browser, sign in there with ${email}, and wait until it says "وصل طلبك" (your request arrived).`)
   return { mine, others: documents.filter((d) => d !== mine) }
 }
 const owner = async () => {
@@ -185,5 +187,5 @@ try { if (!what) throw new Stop('Use: node setup.mjs, or with owner, move, andro
   // The reason Google gave. It holds no key
   const why = e.original?.message ?? e.context?.body?.error?.message
   if (why && why !== e.message) console.log(`why: ${why}`)
-  process.exit(1)
+  process.exit(e instanceof NotInApp ? 2 : 1)
 }

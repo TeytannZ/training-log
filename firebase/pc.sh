@@ -47,12 +47,18 @@ case "${1:-}" in
     node node_modules/vite/bin/vite.js preview --port "$port" --strictPort >/dev/null 2>&1 & app=$!
     trap 'kill "$app" 2>/dev/null || true' EXIT
     sleep 2; kill -0 "$app" 2>/dev/null || { echo "RESULT: NOT DONE. Something else already uses http://localhost:$port"; exit 1; }
+    export APP_AT="http://localhost:$port"
     echo; echo "1. Open http://localhost:$port in your browser and sign in with your $whose Google account."
-    echo "   When it says that your request arrived, come back here."
+    echo "   When it says \"وصل طلبك\" (your request arrived), come back here. Not earlier."
+    # Opens it for them where that works
+    ! command -v xdg-open >/dev/null || xdg-open "$APP_AT" >/dev/null 2>&1 || true
     [ "$word" = owner ] || echo "   Google opens once more after that. Choose the $whose account there too, and allow it."
-    until read -rp "2. Press Enter here to become the owner: " && (tool "$word"); do
-      # Signed out again, so that another account can be chosen
-      [ "$word" = owner ] || (tool leave) >/dev/null || true
+    while :; do
+      read -rp "2. Press Enter here to become the owner: "
+      code=0; (tool "$word") || code=$?
+      [ "$code" != 0 ] || break
+      # Signed out again, so that another account can be chosen. 2: the account was right, only the app hasn't seen it yet
+      [ "$word" = owner ] || [ "$code" = 2 ] || (tool leave) >/dev/null || true
       echo
     done
     echo; echo "3. The app opens by itself in half a minute, or tap the big button. Try it."
