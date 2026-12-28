@@ -326,7 +326,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 ## 13. What you will need to do
 
 1. Approve this spec.
-2. Done once. Again with the new Google account: paste one block on your PC, sign in on Google's page, and send me the RESULT. It makes the free Firebase project, the rules and Google sign-in. What it prints is not secret [32].
+2. Done, and the project stays with the new Google account: paste one block on your PC, sign in on Google's page, and send me the RESULT. It makes the free Firebase project, the rules and Google sign-in. What it prints is not secret [32].
 3. Sign in to the app once, then paste a second block that makes you the owner.
 4. Save the signing key in GitHub's secrets and keep a copy.
 5. Open Google's free limited distribution account.

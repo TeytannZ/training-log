@@ -6,7 +6,7 @@ Updated: 28 December 2026. This is the only status file. **After every finished 
 
 - **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Everything is built. Only step 9 is left: publishing, with the owner.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** a new Google account. When they say "I changed the email", go to "Step 9, in order". Nothing else is left to do before that.
+- **Now:** moving to the owner's new Google account. It is Owner of the server's project `training-log-app-ba6619` since 28 December 2026 (the owner says so, the block checks it). **The project stays. Never delete it and never make another one.** Next is "Step 9, in order", number 1.
 
 ## Continue from a new Claude account
 
@@ -44,7 +44,7 @@ For the owner, on the PC. It opens Google's own page once. Nothing is installed,
 mkdir -p ~/Testing/training-log/code && cd ~/Testing/training-log && curl -fsSL https://codeload.github.com/TeytannZ/training-log/tar.gz/refs/heads/claude/upbeat-mendel-y6hnou | tar xz -C code --strip-components=1 && bash code/firebase/pc.sh setup
 ```
 
-The same block with another last word: `try` opens the app on the PC with the real server and then makes the signed-in person the owner, `owner` does only that last part, `key` makes the signing key of the Android app (see "How to release"), `close` takes `localhost` off the allowed addresses, `clean` signs the PC out of Google's tool. To remove everything:
+The same block with another last word: `try` opens the app on the PC with the real server and then makes the signed-in person the owner, `owner` does only that last part, `move` is `try` for a new Google account (it becomes the only owner in the app, and the earlier one an ordinary member who keeps their workouts), `key` makes the signing key of the Android app (see "How to release"), `close` takes `localhost` off the allowed addresses, `clean` signs the PC out of Google's tool. To remove everything:
 
 ```bash
 curl -fsSL https://codeload.github.com/TeytannZ/training-log/tar.gz/refs/heads/claude/upbeat-mendel-y6hnou | tar xz -C "$HOME/Testing/training-log/code" --strip-components=1 && bash "$HOME/Testing/training-log/code/firebase/pc.sh" clean && cd "$HOME/Testing/training-log" && rm -rf "$HOME/Testing/training-log/code" "$HOME/Testing/training-log/npm-cache" "$HOME/Testing/training-log/google-tool" "$HOME/Testing/training-log/node" && cd "$HOME" && rmdir "$HOME/Testing/training-log" && echo "RESULT: access removed. Left in Testing:" && ls -A "$HOME/Testing"
@@ -58,22 +58,26 @@ The owner asked to be told, because they will forget. **At the end of every step
 
 | What | Can go when | How |
 |---|---|---|
+| The old Google account as Owner of the server's project | After the block with `move` worked | Signed in with the new account: Firebase, `training-log-app-ba6619`, Settings, Users and permissions, remove the old address |
+| The old address as the contact of Google's sign-in | The same time | Signed in with the new account: https://console.cloud.google.com/auth/branding?project=training-log-app-ba6619 , "User support email" and "Developer contact information", save |
+| The old account as an ordinary member in the app, with its few test workouts | When the owner has saved what they want of them | In the app, settings, the list of people, its name, stop access |
+| Google's setup tool on the PC, signed in to the new account | After the block with `move`, unless `close` comes right after | The second block under "The server". It signs out and deletes the folder |
 | `localhost` as an allowed address | Before release | The setup block with the word `close`, or Firebase, Authentication, Settings, Authorized domains |
 
 ## Step 9, in order
 
-Nothing here was started. Do one thing at a time with the owner, and ask before the steps marked **YES**.
+Do one thing at a time with the owner, and ask before the steps marked **YES**.
 
-**Before anything: the new Google account.** The owner makes it themselves, with two-step sign-in. They asked to be reminded what to do in this project afterwards, and that is this list. **Remind them not to delete the old account yet:** GitHub, Claude and other projects of theirs may still sign in with it or send mail to it. They change the address there first.
+**Don't delete the old Google account yet.** The old app, which is still the live website, has its own Firebase project (`training-log-eb31b`) there. It must live until step 3 is done, or be handed over too. GitHub, Claude and other projects may also use the old address: the owner changes it there first.
 
-1. **A new server in the new account.** Nobody uses the present one yet, so making another is simpler and safer than moving it. The owner pastes the block of "The server" with the word `setup`, chooses the new account in Google's window, and sends the RESULT. We put its four values into `src/config.ts`. The fifth, `client`, is the `client_id` in the answer of `accounts:createAuthUri` (`providerId` google.com), asked with the new public key and the Referer `https://teytannz.github.io/`. Correct the project's name in this file, check from outside that a stranger can read nothing, push to the branch.
-2. **Try it.** The same block with `try`. The owner signs in with the new account and becomes the owner of the app. Then, still never done on a real server: approve a second Google account, change the same workout on two devices, sign out. Workouts from the old server come over with a backup, if they want them.
+1. **Move to the new account.** The new account is Owner at Google. `src/config.ts` doesn't change, because the project is the same. Left: the block of "The server" with the word `move`, then the four lines about the old account and the tool in "Access the owner wants gone", in that order. The block was tested only against a pretend Google. The contact address can't be seen from outside, so whether it is still the old one isn't known until the owner looks.
+2. **Try what was never done on the real server:** approve a second Google account, change the same workout on two devices, sign out. The old account can be the second person before its access is stopped.
 3. **YES, publish the website.** First tell the owner: the old app disappears for everybody, and its workouts don't move. Whoever wants them must save them with the old app's own export before. Then merge the branch into `main`. The version is 2.0.0 already, and `news.json` stays empty, because there is no earlier new app to compare with. `main` is already merged into the branch, so nothing can clash.
 4. **Look at the live address:** the old offline helper is gone, signing in works, installing works on the owner's phone (ask first), long lists on a weak phone.
-5. **Close and clean.** The block with `close` (no more `localhost`), then `clean`, then the block that removes the folder. The old Firebase project `training-log-app-ba6619`: Firebase, Project settings, Delete project, in the old account. The old app's own Firebase project is in that account too, and stops with it: that is fine once the new website is live and people have saved what they want. Only now may the old account go, as far as this project is concerned.
+5. **Close and clean.** The block with `close` (no more `localhost`), then `clean`, then the block that removes the folder. The old app's project `training-log-eb31b` can go once the new website is live and people have saved what they want. Only then may the old account go, as far as this project is concerned.
 6. **Android, if the owner still wants it.** It can wait, the website has everything but the alarm on a locked phone. See "How to release and update".
 
-**If the server must move later, with real people in it:** add the new account as Owner in Firebase, Project settings, Users and permissions. Google sends an invitation by e-mail that has to be accepted. Only another owner can do that, so the old account must live until the new one works. Then change the support address of Google sign-in, and in the app: a backup, sign in with the new account, become the owner with the block, add the backup. Never tried. How long the invitation is valid wasn't found ([Google's page](https://firebase.google.com/docs/projects/iam/overview)).
+**If the account ever changes again:** add the new one as Owner in Firebase (Settings, Users and permissions), accept the invitation that comes by e-mail, then number 1 above. Pages: [members and Owners](https://firebase.google.com/docs/projects/iam/overview), [the contact address](https://support.google.com/cloud/answer/15549049).
 
 **GitHub's free minutes:** this repo is public, so its tests and publishing cost nothing (GitHub counted 0 minutes for a run of 8 machines). If it ever becomes private, every run counts against 2,000 free minutes a month, and the six machines for the journeys must become one.
 
@@ -139,7 +143,7 @@ Nothing here was started. Do one thing at a time with the owner, and ask before 
 | Language, unit and digits belong to the phone, and choosing one opens the app again | Two phones of one person may differ, for example one in a gym with pounds. Opening again keeps the code simple |
 | The app always starts in Arabic, also on an English phone | Arabic first is the owner's rule. One tap changes it |
 | Weights are saved in grams, whatever is shown | Changing the unit never changes a workout |
-| A new server for the new Google account, instead of moving the old one | Nobody uses it yet. Making one was done before and works. Moving was never tried and needs an invitation |
+| The server's project stays, with the new Google account as Owner | The owner's decision. Nothing in the app has to change, and no workout moves |
 | The website first, Android after it | Every phone gets the app at once. The Android file needs a key, a Google account for installs and a test on a real phone |
 | Final design choices are Claude's, after research | The owner's wish |
 
@@ -214,7 +218,7 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 - **Website:** raise the number in `package.json`, write `news.json`, merge into `main`. People get it by themselves the next time they open the app.
 - **Android:** the same number, then a tag like `v1.0.1` on `main` (`.github/workflows/release.yml`). All tests run, then GitHub waits for the owner's click, then every installed app finds the update. The file and its facts stand under Releases on GitHub.
 - There are no releases yet. **Before the first one, with the owner, in step 9:**
-  1. The website is out, with the server of the new Google account (step 9).
+  1. The website is out, and the new Google account is the only owner (step 9).
   2. The block of "The server" with the word `key`. It makes the signing key in `~/Keys/training-log` and lets the Android app sign in. The long number after RESULT is public: write its second part into `android/key.sha256`.
   3. On GitHub: Settings, Environments, a new one named `release`, Required reviewers: the owner. In it a secret named `ANDROID_KEY` with the whole text of `for-github.txt`. The owner pastes it there, never into a chat.
   4. A copy of `~/Keys/training-log` on a USB stick.
@@ -233,8 +237,8 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 | What | Where |
 |---|---|
 | Code, website hosting, builds | GitHub, `TeytannZ/training-log` |
-| Old app's Firebase project | Firebase website, in the owner's Google account. Its public settings are in the old app's `src/App.jsx`, on `main` (commit `f4b416b`) |
-| New Firebase project | `training-log-app-ba6619`, in the owner's Google account. Its public settings are in `src/config.ts`. There is no secret key. GitHub or Google may send a warning about a "Google API key" in this repo: Firebase's own key is meant to be public (`SPEC.md`, link 32) |
+| Old app's Firebase project | `training-log-eb31b`, in the owner's old Google account. Its public settings are in the old app's `src/App.jsx`, on `main` (commit `f4b416b`) |
+| New Firebase project | `training-log-app-ba6619`. The new Google account is Owner. The old one still is too, until it is removed. Its public settings are in `src/config.ts`. There is no secret key. GitHub or Google may send a warning about a "Google API key" in this repo: Firebase's own key is meant to be public (`SPEC.md`, link 32) |
 | Android signing key and its password | Not created yet. Will be in `~/Keys/training-log` on the owner's PC, on a USB stick, and in GitHub as `ANDROID_KEY` in the environment `release` |
 | Google account for Android installs (limited distribution) | Not opened yet. Opened by the owner |
 

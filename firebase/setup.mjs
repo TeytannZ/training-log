@@ -1,6 +1,7 @@
 // Sets up the server of the app in the owner's own Google account, with Google's official tool (firebase-tools).
 //   node setup.mjs           makes everything. Whatever exists already is left as it is, so it can be run again at any time
 //   node setup.mjs owner     makes the person who signed in here the owner of the app (after they signed in to the app once)
+//   node setup.mjs move      the same for a new Google account. Whoever was the owner before becomes an ordinary member and keeps their workouts
 //   node setup.mjs android SHA1 SHA256   lets the Android app and its test copy sign in. The two fingerprints name the signing key and are public
 //   node setup.mjs close     before the release: people can't sign in at http://localhost any more
 //   node setup.mjs leave     signs this computer out of the tool
@@ -19,7 +20,7 @@ if (TOOL_HOME) process.env.XDG_CONFIG_HOME = TOOL_HOME
 const tool = (x) => need(`firebase-tools/lib/${x}`)
 const auth = tool('auth'), projects = tool('management/projects'), apps = tool('management/apps'), hosting = tool('hosting/api')
 const { requireAuth } = tool('requireAuth'), { ensure } = tool('ensureApiEnabled'), { provisionFirebaseApp } = tool('management/provisioning/provision')
-const { Client } = tool('apiv2'), api = tool('api'), rules = tool('gcp/rules'), billing = tool('gcp/cloudbilling')
+const { getIamPolicy } = tool('gcp/resourceManager'), { Client } = tool('apiv2'), api = tool('api'), rules = tool('gcp/rules'), billing = tool('gcp/cloudbilling')
 if (TOOL_HOME) { if (XDG_CONFIG_HOME === undefined) delete process.env.XDG_CONFIG_HOME; else process.env.XDG_CONFIG_HOME = XDG_CONFIG_HOME }
 const HERE = dirname(fileURLToPath(import.meta.url))
 const PREFIX = 'training-log-app-'
@@ -126,14 +127,32 @@ const theirs = async (email) => {
   if (!id) throw new Stop(`This Google account (${email}) has no project of the app. Is it the right one? "clean" signs it out, so another can be chosen.`)
   return id
 }
-const owner = async () => {
-  const email = await who()
-  const id = await theirs(email)
+const setStatus = (d, status) => store.patch(`/${d.name}`, { fields: { status: { stringValue: status } } }, { queryParams: { 'updateMask.fieldPaths': 'status' } })
+/** Everybody in the app, and the person who signed in here */
+const people = async (id, email) => {
   const { documents = [] } = (await store.get(`/projects/${id}/databases/(default)/documents/members`, { queryParams: { pageSize: '300' } })).body
   const mine = documents.find((d) => d.fields.email?.stringValue?.toLowerCase() === email.toLowerCase())
   if (!mine) throw new Stop('Sign in to the app first, with the same Google account. Then paste this again.')
-  await store.patch(`/${mine.name}`, { fields: { status: { stringValue: 'owner' } } }, { queryParams: { 'updateMask.fieldPaths': 'status' } })
+  return { mine, others: documents.filter((d) => d !== mine) }
+}
+const owner = async () => {
+  const email = await who()
+  await setStatus((await people(await theirs(email), email)).mine, 'owner')
   console.log('\nRESULT\nYou are the owner now. Close the app and open it again.')
+}
+const move = async () => {
+  const email = await who()
+  const id = await theirs(email)
+  const owners = ((await getIamPolicy(id)).bindings ?? []).filter((b) => b.role === 'roles/owner').flatMap((b) => b.members)
+  const others = owners.filter((x) => x.toLowerCase() !== `user:${email.toLowerCase()}`)
+  if (others.length === owners.length) throw new Stop(`This Google account (${email}) is not an Owner of ${id} at Google. Nothing was changed.`)
+  const all = await people(id, email)
+  const before = all.others.filter((d) => d.fields.status?.stringValue === 'owner')
+  if (before.length === 0 && all.mine.fields.status?.stringValue === 'owner') throw new Stop(`Nothing changed: the only owner in the app is ${email} already. If this is the new address, all is well. If it is the old one, choose the new one next time.`)
+  // The new one first, so there is never a moment without an owner
+  await setStatus(all.mine, 'owner')
+  for (const d of before) await setStatus(d, 'approved')
+  console.log(`\nRESULT\nThe only owner in the app is now ${email}. Earlier owners who are ordinary members now: ${before.length}\nOther Owners of the project at Google: ${others.length}`)
 }
 const PHONES = [['io.github.teytannz.traininglog', NAME], ['io.github.teytannz.traininglog.test', `${NAME} Test`]]
 const android = async () => {
@@ -160,8 +179,8 @@ const leave = async () => {
   try { if (account) await auth.logout(account.tokens.refresh_token) } catch { throw new Stop('This computer forgot the sign-in, but Google did not confirm it.\n  Open https://myaccount.google.com/connections, choose "Firebase CLI" and remove its access.') }
   console.log('\nRESULT\nThis computer is signed out of the tool.')
 }
-const what = { undefined: make, owner, android, close, leave }[process.argv[2]]
-try { if (!what) throw new Stop('Use: node setup.mjs, or with owner, android, close or leave'); await what(); process.exit(0) } catch (e) {
+const what = { undefined: make, owner, move, android, close, leave }[process.argv[2]]
+try { if (!what) throw new Stop('Use: node setup.mjs, or with owner, move, android, close or leave'); await what(); process.exit(0) } catch (e) {
   console.log(`\nRESULT\nNOT DONE: ${e.message}`)
   // The reason Google gave. It holds no key
   const why = e.original?.message ?? e.context?.body?.error?.message

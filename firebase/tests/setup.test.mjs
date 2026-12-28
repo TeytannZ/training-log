@@ -10,7 +10,7 @@ import { after, before, beforeEach, test } from 'node:test'
 
 const RULES = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
 let world, server, url, home, calls
-const fresh = () => ({ projects: [{ projectId: 'my-old-app', displayName: 'Training Log', state: 'ACTIVE' }], apps: {}, sites: {}, databases: {}, enabled: new Set(['identitytoolkit.googleapis.com', 'firebaserules.googleapis.com']), domains: {}, google: {}, rulesets: [], releases: {}, members: {}, phones: [], keys: {}, tos: true, notYet: {}, revoked: [], revokes: true })
+const fresh = () => ({ projects: [{ projectId: 'my-old-app', displayName: 'Training Log', state: 'ACTIVE' }], apps: {}, sites: {}, databases: {}, enabled: new Set(['identitytoolkit.googleapis.com', 'firebaserules.googleapis.com']), domains: {}, google: {}, rulesets: [], releases: {}, members: {}, phones: [], keys: {}, tos: true, notYet: {}, revoked: [], revokes: true, iam: ['user:owner@example.com', 'user:old@example.com'] })
 let last = {}
 const DONE = (response) => { last = response; return { name: 'operations/1', done: true, response } }
 const answer = (method, path, q, body) => {
@@ -48,6 +48,7 @@ const answer = (method, path, q, body) => {
   if (is('GET', /projects\/([^/]+)\/releases$/)) return { releases: Object.entries(world.releases).map(([name, rulesetName]) => ({ name, rulesetName })) }
   if (is('POST', /projects\/([^/]+)\/releases$/) || is('PATCH', /projects\/([^/]+)\/releases\/.+$/)) { const r = body.release ?? body; world.releases[r.name] = r.rulesetName; return r }
   if (is('GET', /billingInfo$/)) return { billingEnabled: false }
+  if (is('POST', /:getIamPolicy$/)) return { bindings: [{ role: 'roles/owner', members: world.iam }, { role: 'roles/viewer', members: ['user:viewer@example.com'] }] }
   if (is('POST', /:testIamPermissions$/)) return { permissions: body.permissions }
   if (is('GET', /^\/v1(beta1)?\/projects\/([^/]+)$/)) return { projectId: m[2], projectNumber: '1', state: 'ACTIVE', resources: {} }
   return { status: 404, error: { message: `pretend Google doesn't know ${method} ${path}` } }
@@ -136,6 +137,29 @@ test('a Google account without our project is told so, and nothing is made', asy
     assert.equal(code, 1); assert.match(out, /This Google account .* has no project of the app/); assert.match(out, /owner@example\.com/)
   }
   assert.equal(mine().length, 0)
+})
+test('move: the new account is the only owner, the earlier one stays an ordinary member, and nobody else changes', async () => {
+  world.projects.push({ projectId: 'training-log-app-abcdef', state: 'ACTIVE' })
+  world.members = { old: { email: 'old@example.com', status: 'owner' }, a: { email: 'a@example.com', status: 'approved' }, w: { email: 'w@example.com', status: 'waiting' }, r: { email: 'r@example.com', status: 'removed' } }
+  const early = await run('move')
+  assert.equal(early.code, 1); assert.match(early.out, /Sign in to the app first/); assert.equal(world.members.old.status, 'owner')
+  world.members.mine = { email: 'Owner@example.com', status: 'waiting' }
+  for (const again of [false, true]) {
+    const { code, out } = await run('move')
+    assert.equal(code, again ? 1 : 0, out)
+    assert.deepEqual(Object.fromEntries(Object.entries(world.members).map(([k, x]) => [k, x.status])), { old: 'approved', a: 'approved', w: 'waiting', r: 'removed', mine: 'owner' })
+    // The second time it may also be the old account, chosen by mistake. Only the owner can tell
+    if (again) assert.match(out, /Nothing changed.*owner@example\.com/)
+    else { assert.match(out, /only owner in the app is now owner@example\.com/); assert.match(out, /Other Owners of the project at Google: 1/) }
+  }
+})
+test('move: an account that is no Owner at Google changes nothing', async () => {
+  world.projects.push({ projectId: 'training-log-app-abcdef', state: 'ACTIVE' })
+  world.iam = ['user:old@example.com']
+  world.members = { old: { email: 'old@example.com', status: 'owner' }, mine: { email: 'owner@example.com', status: 'waiting' } }
+  const { code, out } = await run('move')
+  assert.equal(code, 1); assert.match(out, /NOT DONE.*not an Owner/)
+  assert.deepEqual([world.members.old.status, world.members.mine.status], ['owner', 'waiting'])
 })
 const SHA1 = 'AB'.repeat(20), SHA256 = 'CD'.repeat(32)
 test('android: the app and its test copy are known by the signing key, once', async () => {

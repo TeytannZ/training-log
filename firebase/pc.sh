@@ -3,6 +3,7 @@
 #   setup   makes the free Firebase project (setup.mjs)
 #   try     opens the app on this PC only, at http://localhost:4173, with the real server, and makes you the owner after you signed in
 #   owner   only the last part of that
+#   move    like try, for a new Google account: it becomes the only owner in the app
 #   key     makes the key that signs the Android app, in ~/Keys/training-log (once, never replaced), and lets that app sign in
 #   close   before the release: nobody can sign in at http://localhost any more
 #   clean   signs this PC out of Google's tool. The folder is then deleted by the block that called this
@@ -39,16 +40,23 @@ case "${1:-}" in
     echo "  The key is in $KEYS. Keep that folder, and never send it to anyone"
     echo "RESULT, public: $prints" ;;
   clean) if [ -d "$TOOL_HOME" ]; then tool leave; else echo "RESULT: there was no sign-in on this computer"; fi ;;
-  try)
+  try|move)
+    # Another address in the browser than try had, so the old account isn't still signed in there
+    if [ "$1" = move ]; then port=4174 word=move whose=NEW; else port=4173 word=owner whose=own; fi
     cd "$CODE"; echo "  Getting the app ready. This takes a minute"; npm ci --silent; npm run --silent build >/dev/null
-    node node_modules/vite/bin/vite.js preview --port 4173 --strictPort >/dev/null 2>&1 & app=$!
+    node node_modules/vite/bin/vite.js preview --port "$port" --strictPort >/dev/null 2>&1 & app=$!
     trap 'kill "$app" 2>/dev/null || true' EXIT
-    sleep 2; kill -0 "$app" 2>/dev/null || { echo "RESULT: NOT DONE. Something else already uses http://localhost:4173"; exit 1; }
-    echo; echo "1. Open http://localhost:4173 in your browser and sign in with your own Google account."
+    sleep 2; kill -0 "$app" 2>/dev/null || { echo "RESULT: NOT DONE. Something else already uses http://localhost:$port"; exit 1; }
+    echo; echo "1. Open http://localhost:$port in your browser and sign in with your $whose Google account."
     echo "   When it says that your request arrived, come back here."
-    until read -rp "2. Press Enter here to become the owner: " && (tool owner); do echo; done
+    [ "$word" = owner ] || echo "   Google opens once more after that. Choose the $whose account there too, and allow it."
+    until read -rp "2. Press Enter here to become the owner: " && (tool "$word"); do
+      # Signed out again, so that another account can be chosen
+      [ "$word" = owner ] || (tool leave) >/dev/null || true
+      echo
+    done
     echo; echo "3. The app opens by itself in half a minute, or tap the big button. Try it."
     read -rp "4. When you are finished, press Enter here to close it: "
     echo "RESULT: closed. Tell Claude what you saw" ;;
-  *) echo "Use: setup, try, owner, key, close or clean"; exit 1 ;;
+  *) echo "Use: setup, try, move, owner, key, close or clean"; exit 1 ;;
 esac
