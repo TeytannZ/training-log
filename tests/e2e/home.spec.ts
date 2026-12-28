@@ -51,3 +51,17 @@ test('a plank is counted by the phone, and the seconds that were held are kept',
   await expect(page.locator('.after-set strong')).toHaveText('25')
   expect(problems).toEqual([])
 })
+test.describe('a page that cannot start says why instead of staying empty', () => {
+  const words = { old: 'لم يعمل التطبيق في هذا المتصفح', cut: 'لم يكتمل تحميل التطبيق' }
+  test('an old browser', async ({ page }) => {
+    await page.route(/assets\/index-.*\.js$/, (r) => r.fulfill({ contentType: 'text/javascript', body: 'const a = @;' }))
+    await page.goto('./')
+    await expect(page.getByText(words.old)).toBeVisible()
+    await expect(page.getByText('could not start in this browser')).toBeVisible()
+  })
+  test('the internet stopped halfway', async ({ page }) => {
+    await page.route(/assets\/index-.*\.js$/, (r) => r.abort())
+    await page.goto('./')
+    await expect(page.getByText(words.cut)).toBeVisible()
+  })
+})

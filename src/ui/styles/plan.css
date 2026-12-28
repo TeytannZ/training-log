@@ -15,7 +15,8 @@
 .much ul { color: var(--soft); }
 .go:disabled { background: var(--pan); color: var(--soft); cursor: default; }
 .row:disabled { color: var(--soft); cursor: default; }
-.thumb > .ic { width: 34px; height: 34px; margin: 12px; color: var(--on-stage-soft); }
+.thumb:has(> .ic) { display: grid; place-items: center; }
+.thumb > .ic { width: 60%; height: 60%; color: var(--on-stage-soft); }
 
 .filters { flex: none; padding: 4px var(--side) 8px; }
 .search { display: flex; align-items: center; gap: 10px; background: var(--pan); border-radius: 99px; padding: 0 16px; border: 2px solid transparent; }

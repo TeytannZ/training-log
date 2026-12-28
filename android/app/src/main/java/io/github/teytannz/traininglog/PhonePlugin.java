@@ -161,7 +161,7 @@ public class PhonePlugin extends Plugin {
         }
         File waiting = new File(getContext().getCacheDir(), "shared/waiting");
         try (InputStream in = new FileInputStream(waiting); OutputStream out = getContext().getContentResolver().openOutputStream(place, "wt")) {
-            in.transferTo(out);
+            Files.copy(in, out);
             call.resolve(new JSObject().put("saved", true));
         } catch (Exception e) {
             call.reject("Not saved");

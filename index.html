@@ -13,6 +13,17 @@
   <body>
     <div id="root"></div>
     <noscript>يحتاج التطبيق إلى جافا سكربت ليعمل. <span lang="en" dir="ltr">The app needs JavaScript to work.</span></noscript>
+    <!-- An old browser can't even start the app, and would show an empty page. Only old words of the language here -->
+    <script>
+      window.addEventListener('error', function (e) {
+        var root = document.getElementById('root')
+        if (root.firstChild) return
+        var here = e.target === window
+        root.innerHTML = '<div style="font:18px/1.7 sans-serif;padding:15vh 24px;max-width:30em;margin:auto;text-align:center"><p>' +
+          (here ? 'لم يعمل التطبيق في هذا المتصفح. حدّث المتصفح، أو افتح الموقع في متصفح أحدث.' : 'لم يكتمل تحميل التطبيق. تأكد من الإنترنت، ثم افتح الصفحة مرة أخرى.') + '</p><p lang="en" dir="ltr">' +
+          (here ? 'The app could not start in this browser. Update it, or open the site in a newer one.' : 'The app did not load completely. Check your internet, then open the page again.') + '</p></div>'
+      }, true)
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

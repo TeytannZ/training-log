@@ -55,6 +55,8 @@ const compare = async (account: Account): Promise<void> => {
 }
 
 let failed = 0
+/** How often in a row something was left that the server didn't take. Usually it was only written meanwhile */
+let left = 0
 let last = 0
 let timer: ReturnType<typeof setTimeout> | undefined
 const later = (seconds: number): void => { clearTimeout(timer); timer = setTimeout(() => void run(), seconds * 1000) }
@@ -69,8 +71,9 @@ export const run = async (): Promise<void> => {
     await within(alone(() => compare(account)), 60)
     failed = 0
     set({ busy: false, trouble: null })
-    // Something new was written meanwhile
-    if (isIn((await accountNow())?.status ?? 'waiting') && (await unsent()).length > 0) later(5)
+    // Each try costs a part of the free amount of the day, so one that never works must become rare
+    if (isIn((await accountNow())?.status ?? 'waiting') && (await unsent()).length > 0) later(pause(++left))
+    else left = 0
   } catch (e) {
     failed++
     const trouble = troubleOf(e)
@@ -85,9 +88,9 @@ export const start = (): (() => void) => {
   if (!SERVER) return () => {}
   later(1)
   // A few seconds later, so quick corrections go out together
-  const watching = liveQuery(async () => ((await accountNow()) ? (await unsent()).length : 0)).subscribe({ next: (n) => { if (n > 0 && !state.busy && failed === 0) later(4) }, error: () => {} })
+  const watching = liveQuery(async () => ((await accountNow()) ? (await unsent()).length : 0)).subscribe({ next: (n) => { if (n > 0 && !state.busy && failed === 0 && left < 2) later(4) }, error: () => {} })
   const seen = (): void => { if (!document.hidden && Date.now() - last > 60_000) void run() }
-  const online = (): void => { failed = 0; void run() }
+  const online = (): void => { failed = 0; left = 0; void run() }
   document.addEventListener('visibilitychange', seen)
   addEventListener('online', online)
   return () => { clearTimeout(timer); watching.unsubscribe(); document.removeEventListener('visibilitychange', seen); removeEventListener('online', online) }

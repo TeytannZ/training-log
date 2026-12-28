@@ -48,7 +48,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.engine }}
-      - run: npm run e2e -- --workers 1 --shard ${{ matrix.part }}/3
+      - run: xvfb-run -a npm run e2e -- --workers 1 --shard ${{ matrix.part }}/3
         env: { ENGINE: '${{ matrix.engine }}' }
   # Security rules, signing in, approval and sync, against Google's test server. No real account and no key is used
   server:
@@ -77,6 +77,10 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      # Android 16 and 14. Older made-up phones come with a browser part that is too old, which real phones renew by themselves
+      matrix: { level: [36, 34] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -88,6 +92,8 @@ jobs:
         with: { validate-wrappers: true }
       - run: npm ci
       - run: npm run android:page -- --mode alone
+      - name: Nothing that older phones don't have
+        run: cd android && ./gradlew --console=plain -q :app:lintDebug
       - name: Build two test versions, the second one newer
         working-directory: android
         env: { TEST_UPDATES: 'http://10.0.2.2:8099/' }
@@ -103,7 +109,7 @@ jobs:
           android/signed.sh out/training-log.apk "$PRINT"
           ! android/signed.sh out/training-log.apk "$(printf '0%.0s' {1..64})"
           cp out/training-log.apk real.apk && ls -l ./*.apk
-      - run: android/test/emulator.sh 36
+      - run: android/test/emulator.sh ${{ matrix.level }}
       - run: npx playwright install android
       - run: PATH="$ANDROID_HOME/platform-tools:$PATH" node android/test/run.mjs
       - name: The real build opens too
@@ -124,4 +130,4 @@ jobs:
           echo PICTURES; base64 -w 4000 screens.jpg; echo END
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: android-screens, path: test-results, retention-days: 5 }
+        with: { name: 'android-screens-${{ matrix.level }}', path: test-results, retention-days: 5 }

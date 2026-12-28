@@ -21,6 +21,8 @@ android {
         // Where the newest version stands. Only the test build may look elsewhere
         buildConfigField 'String', 'UPDATES', '"https://github.com/TeytannZ/training-log/releases/latest/download/"'
     }
+    // Stops when something is used that an older phone doesn't have
+    lint { checkOnly 'NewApi', 'InlinedApi', 'MissingPermission', 'UnprotectedSMSBroadcastReceiver'; fatal 'NewApi', 'MissingPermission'; checkDependencies = false; textReport = true }
     buildFeatures { buildConfig = true; resValues = true }
     // The key and its password are GitHub secrets. Without them only the test build can be made
     signingConfigs {

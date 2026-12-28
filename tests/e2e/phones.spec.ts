@@ -10,6 +10,13 @@ test('without 3D everything still works', async ({ page }) => {
   })
   const problems = await open(page)
   await expect(page.locator('.today-stage .cover svg')).toBeVisible()
+  // The sign that stands in for a small picture fits in it, whatever its size
+  for (const at of ['today', 'plan', 'learn']) {
+    await page.goto(`./#/${at}`)
+    await expect(page.locator('.thumb > .ic').first()).toBeVisible()
+    expect(await page.locator('.thumb').evaluateAll((all) => all.filter((x) => x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1).length), at).toBe(0)
+  }
+  await page.goto('./#/today')
   await toWorkout(page)
   await tap(page, 'أنهيت المجموعة 1')
   await expect(page.getByRole('timer')).toBeVisible()

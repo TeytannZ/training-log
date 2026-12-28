@@ -37,6 +37,8 @@ createServer((ask, answer) => {
   if (ask.url === '/update.json') { answer.end(JSON.stringify({ code: offered, sha256: createHash('sha256').update(body).digest('hex'), bytes: body.length, news: { ar: 'خبر جديد.' } })); return }
   const from = Number(ask.headers.range?.match(/\d+/)?.[0] ?? 0)
   ranges.push(from)
+  // As GitHub does when there is nothing more to give
+  if (from >= body.length) { answer.writeHead(416).end(); return }
   answer.writeHead(from ? 206 : 200, { 'content-length': body.length - from })
   if (ranges.length === 1) { answer.write(body.subarray(0, 1_000_000)); setTimeout(() => ask.socket.destroy(), 1500) } else answer.end(body.subarray(from))
 }).listen(8099)
@@ -182,6 +184,12 @@ await step('an update: cut in the middle, goes on, and replaces the app with eve
   assert.ok(ranges[1] > 0, `it went on from ${ranges[1]}`)
   await page.getByText('خبر جديد.').waitFor()
   photo('6-update')
+  // As if the app had been closed after the last byte, before the file was checked
+  const folder = `/data/data/${APP}/files/update`
+  shell(`mv ${folder}/${offered}.apk ${folder}/${offered}.part`)
+  await online()
+  await until('the whole file is found', () => shell(`ls ${folder}`).includes(`${offered}.apk`))
+  assert.equal(ranges.length, 2, 'nothing was downloaded again')
   await tap('حدّث الآن')
   await until('the new version', () => codeOf() === old + 1, 60)
   assert.ok(!seesText(/Do you want to update/), 'Android asked nothing')

@@ -36,7 +36,7 @@ export const LIBRARY = {
   },
 }
 export const SHARE = {
-  title: 'Share your schedule', line: 'Open the camera of the other phone and point it at this code.', without: 'Only your schedule is sent, without your weights or past workouts.', code: 'Code of your schedule', send: 'Send the link', copied: 'Link copied. Paste it in any chat.',
+  title: 'Share your schedule', line: 'Open the camera of the other phone and point it at this code.', long: 'Your schedule is too long for a code. Send the link instead.', without: 'Only your schedule is sent, without your weights or past workouts.', code: 'Code of your schedule', send: 'Send the link', copied: 'Link copied. Paste it in any chat.',
   message: 'This is my workout schedule:', empty: 'Add exercises to your schedule first.',
   got: 'You got a schedule', gotLine: 'This copy is yours. Change anything you like.', take: 'Use this schedule', no: 'No, thanks', replaces: 'It replaces your schedule. Your weights are safe.',
   careful: 'Some exercises in it need a coach or a helper. They have a red warning.', broken: 'The link is not complete', brokenLine: 'Ask the sender to send it again.', home: 'Open the app',

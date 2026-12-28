@@ -34,7 +34,7 @@ export const WorkoutEditor = ({ id }: { id: string }) => {
       <main>
         <div className="exercise-name"><h1>{name}</h1><button type="button" className="link" onClick={() => setNaming(true)}>{e.rename}</button></div>
         <p className="soft">{w.items.length > 0 ? e.about(w.items.length, minutes(w.items, all)) : e.emptyWorkout}</p>
-        {gone ? <Said onUndo={() => { save(() => gone.before); setGone(null) }}>{gone.text}</Said> : null}
+        {gone ? <Said onUndo={() => { save((_, now) => ({ ...gone.before, changed: now })); setGone(null) }}>{gone.text}</Said> : null}
         <div className="rows">
           {w.items.map((i) => (
             <button key={i.exercise} type="button" className="row" aria-label={e.moreRow(words(i.exercise).name)} onClick={() => setOpen(i.exercise)}>

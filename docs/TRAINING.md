@@ -7,14 +7,14 @@ The app must never give a limit without its reason. This file holds the reasons,
 - **Some:** one study, or studies that disagree.
 - **Common advice:** what coaches usually teach, without good proof. The app never calls this "science".
 
-"Read" means I read the study's abstract and the parts I needed. "Abstract" means I saw the abstract's own sentences and numbers through a search tool, because the page could not be opened from here. "Summary" means I only saw a search summary, so it must be read again before its text goes into the app.
+"Read" means I read the study's abstract and the parts I needed. "Abstract" means I read the study's own abstract. On 28 December 2026 all abstracts that PubMed gives out were read again there, and nothing in the app had to change. "Summary" means I only saw a search summary, so it must be read again before its text goes into the app.
 
 ## 1. How many days a week
 
 | What we know | How sure | Source |
 |---|---|---|
 | With the same number of sets per week, 2 and 4 days gave similar muscle and strength (21 people, 9 weeks). | Some | [1] read |
-| 3 and 6 days also gave similar results with the same weekly work (28 trained men, 6 weeks). | Some | [2] summary |
+| 3 and 6 days also gave similar results with the same weekly work (28 trained men, 6 weeks). | Some | [2] abstract |
 | Reviews agree: weekly work matters more than the number of days. | Strong | [3] read, [4] summary |
 | Even one session a week makes beginners stronger. | Some | [5][6] read |
 | Records of 14,690 people who trained once a week: roughly 30 to 50% stronger in the first year, then almost flat. The numbers come from one gym company, and some authors have ties to it. | Some | [24] summary |
@@ -107,7 +107,7 @@ All of it plays as a short 3D show, one movement and one sentence at a time, whe
 
 - **Knees past the toes in a squat** are fine. The knees should follow the direction of the toes. [18] summary
 - **A slightly rounded back in lifting** is not proven to cause back pain, but that evidence is weak. The app teaches a straight, firm back as a careful habit and does not scare people. [19] summary
-- **Machines or free weights:** similar muscle growth. People get best at the kind they practise. [20] summary
+- **Machines or free weights:** similar muscle growth. People get best at the kind they practise. [20] abstract
 
 ## 5. Safety levels
 
@@ -185,7 +185,7 @@ Most mistakes in the app come from coaches' websites (Renaissance Periodization,
 | What we know | How sure | Source |
 |---|---|---|
 | Letting people choose the order of their sessions gave similar strength to a fixed order over 9 weeks. | Some | [38] summary |
-| Strength holds for about 3 weeks without training, then slowly drops. Older work says up to 4. | Some | [39][40] summary |
+| Strength holds for about 3 weeks without training, then slowly drops. Older work says up to 4. | Some | [39][40] abstract |
 | Missing one day hardly affects building a habit. | Some | [41] summary |
 | Seeing a broken streak makes people less likely to go on. | Some, not studied in gyms | [42] summary |
 | People guess about one rep wrong when asked how many they had left, and it differs a lot between people. Experience didn't clearly help. | Strong | [43] summary |
@@ -263,12 +263,12 @@ Weights are saved in grams, so changing the unit changes no workout. In pounds t
 
 | What we know | How sure | Source |
 |---|---|---|
-| Doing the same work in two sessions a day gave no more muscle than one. Leg strength rose more. | One small study of trained men | [63] summary |
-| Training on days in a row gave similar results to days spread out. | Some | [64][65] summary |
+| Doing the same work in two sessions a day gave no more muscle than one. Leg strength rose more. | One small study of trained men | [63] abstract |
+| Training on days in a row gave similar results to days spread out. | Some | [64][65] abstract |
 | After sets to failure, the body needs 24 to 48 hours longer. | Some | [10] |
 | Beginners who did far too much at once have been harmed. | Case reports only | [66] summary |
 | Diaries filled in later look complete but often aren't what happened. The size of this is disputed. | One known study, not in gyms | [67] summary |
-| Reminders raise use a little on the same day, and people get used to them. | Some, not in gyms | [68][69] summary |
+| Reminders raise use a little on the same day, and people get used to them. | Some, not in gyms | [68] abstract, [69] summary |
 
 We found no study of a full second workout on the same day for beginners, and none on how well people remember gym weights after some days.
 
@@ -345,44 +345,44 @@ What the app does. The limits are **(my call)**:
 43. [Guessing the reps left, 2022 review](https://link.springer.com/article/10.1186/s40798-022-00526-8)
 44. [Reps left and accuracy, PeerJ](https://peerj.com/articles/4105/)
 45. [Bench press muscles, 2017 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5295722/) (read in part)
-46. [Which muscles grew from bench press, MRI, 24 men, 10 weeks, 2024](https://pubmed.ncbi.nlm.nih.gov/39593465/) (summary)
+46. [Which muscles grew from bench press, MRI, 24 men, 10 weeks, 2024](https://pubmed.ncbi.nlm.nih.gov/39593465/) (abstract)
 47. [Flat or incline, 2023 review](https://www.mdpi.com/2076-3417/13/8/5203/htm) (summary)
-48. [Push-up muscles, review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121296) (summary)
-49. [Push-ups and the belly muscles](https://pubmed.ncbi.nlm.nih.gov/25419894/) (summary)
+48. [Push-up muscles, review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121296) (abstract)
+49. [Push-ups and the belly muscles](https://pubmed.ncbi.nlm.nih.gov/25419894/) (abstract)
 50. [Overhead press muscles, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9354811) (read in part)
 51. [Rowing muscles, 2004](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC449729) (read in part)
-52. [Shoulder muscles in rows and presses](https://pubmed.ncbi.nlm.nih.gov/24947920/) (summary)
-53. [Bent-over row and the back, 2009](https://pubmed.ncbi.nlm.nih.gov/19197209/) (summary, with a barbell)
+52. [Shoulder muscles in rows and presses](https://pubmed.ncbi.nlm.nih.gov/24947920/) (abstract)
+53. [Bent-over row and the back, 2009](https://pubmed.ncbi.nlm.nih.gov/19197209/) (abstract, with a barbell)
 54. [Leg press muscles, review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7369968/) (read in part)
 55. [Glute growth, review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12018462/) (read in part)
 56. [What squats grow, 10 weeks, 2019](https://link.springer.com/article/10.1007/s00421-019-04181-y) (summary)
 57. [Squat or hip thrust, 2023](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1279170/full) (summary)
-58. [Goblet squat](https://pubmed.ncbi.nlm.nih.gov/34341315/) (summary)
+58. [Goblet squat](https://pubmed.ncbi.nlm.nih.gov/34341315/) (abstract)
 59. [Deadlift muscles, review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7046193/) (read in part)
-60. [Triceps with arms overhead](https://pubmed.ncbi.nlm.nih.gov/35819335/) (summary)
-61. [Seated or lying leg curl](https://pubmed.ncbi.nlm.nih.gov/33009197/) (summary)
-62. [Calf muscle at the knee](https://pmc.ncbi.nlm.nih.gov/articles/PMC4471746) (summary)
-63. [One or two sessions a day, 8 weeks, 23 trained men](https://pubmed.ncbi.nlm.nih.gov/33634677/) (summary)
-64. [Days in a row or spread out, 12 weeks, 30 men](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6015912/) (summary)
-65. [Days in a row or spread out, 2016](https://pubmed.ncbi.nlm.nih.gov/27682004/) (summary)
+60. [Triceps with arms overhead](https://pubmed.ncbi.nlm.nih.gov/35819335/) (abstract)
+61. [Seated or lying leg curl](https://pubmed.ncbi.nlm.nih.gov/33009197/) (abstract)
+62. [Calf muscle at the knee](https://pmc.ncbi.nlm.nih.gov/articles/PMC4471746) (abstract)
+63. [One or two sessions a day, 8 weeks, 23 trained men](https://pubmed.ncbi.nlm.nih.gov/33634677/) (abstract)
+64. [Days in a row or spread out, 12 weeks, 30 men](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6015912/) (abstract)
+65. [Days in a row or spread out, 2016](https://pubmed.ncbi.nlm.nih.gov/27682004/) (abstract)
 66. [Muscle breakdown after too much too soon, case reports](https://www.racgp.org.au/afp/2016/december/resistance-exercise-induced-rhabdomyolysis-need-fo) (summary)
 67. [Paper diaries filled in later, 2002](https://pmc.ncbi.nlm.nih.gov/articles/PMC111114) (summary)
-68. [App reminders, 1,255 people, 89 days](https://pmc.ncbi.nlm.nih.gov/articles/PMC6293241) (summary)
+68. [App reminders, 1,255 people, 89 days](https://pmc.ncbi.nlm.nih.gov/articles/PMC6293241) (abstract)
 69. [Getting used to reminders](https://arxiv.org/pdf/2107.03544) (summary)
 70. [Logging a past workout in Hevy](https://help.hevyapp.com/hc/en-us/articles/35687878672663) (summary)
-71. [Shoulder blade muscles in pressing and rowing](https://pubmed.ncbi.nlm.nih.gov/21978788/) (summary)
-72. [Push-up and belly muscles](https://pubmed.ncbi.nlm.nih.gov/16540847/) and [a second study](https://pubmed.ncbi.nlm.nih.gov/26488636/) (summary)
-73. [Trunk muscles in the squat](https://pubmed.ncbi.nlm.nih.gov/24662228/) and [a second study](https://pubmed.ncbi.nlm.nih.gov/25226330/) (summary)
+71. [Shoulder blade muscles in pressing and rowing](https://pubmed.ncbi.nlm.nih.gov/21978788/) (abstract)
+72. [Push-up and belly muscles](https://pubmed.ncbi.nlm.nih.gov/16540847/) and [a second study](https://pubmed.ncbi.nlm.nih.gov/26488636/) (abstract)
+73. [Trunk muscles in the squat](https://pubmed.ncbi.nlm.nih.gov/24662228/) and [a second study](https://pubmed.ncbi.nlm.nih.gov/25226330/) (abstract)
 74. [Leg and trunk muscles in the squat](https://pmc.ncbi.nlm.nih.gov/articles/PMC7241624) (summary)
 75. [Deadlift, muscle roles, ExRx](https://exrx.net/Kinesiology/Deadlift) (summary, a reference site, not a study)
 76. [Seated row, muscle roles, ExRx](https://exrx.net/WeightExercises/BackGeneral/CBWideGripStrBackSeatedRow) (summary, a reference site, not a study)
-77. [Shoulder press sitting or standing](https://pubmed.ncbi.nlm.nih.gov/21877146/) (summary)
-78. [Back of the thigh in leg press and leg curl](https://pubmed.ncbi.nlm.nih.gov/38006325/) (summary)
+77. [Shoulder press sitting or standing](https://pubmed.ncbi.nlm.nih.gov/21877146/) (abstract)
+78. [Back of the thigh in leg press and leg curl](https://pubmed.ncbi.nlm.nih.gov/38006325/) (abstract)
 79. [Pulldown grip, 2010](https://pubmed.ncbi.nlm.nih.gov/20543740/) (abstract)
 80. [Pulldown in front or behind the neck, 2009](https://pubmed.ncbi.nlm.nih.gov/19855327/) (abstract)
 81. [Seven kinds of pulldown, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12452428/) (abstract)
 82. [Curl grips, 2023](https://pubmed.ncbi.nlm.nih.gov/36976950/) and [an earlier study, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6047503/) (abstract)
-83. [Pulldown or curl for the arm, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4592763/) found them similar. Mannarino and others 2021 found the curl better (summary)
+83. [Pulldown or curl for the arm, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4592763/) found them similar. Mannarino and others 2021 found the curl better (abstract)
 84. [Kinds of lateral raise, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7503819/) (abstract)
 85. [Leg extension and the angle of the hip](https://pubmed.ncbi.nlm.nih.gov/39699974/) and [squat or leg extension, 24 people, 2026](https://link.springer.com/article/10.1007/s00421-026-06391-7) (abstract)
 86. [Kinds of Romanian deadlift, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8835508/) (abstract)

@@ -11,10 +11,14 @@ import { linkTo, send } from '../../platform/share'
 import { useAll } from '../../ui/catalogue'
 import { Bar } from '../../ui/parts'
 
+/** null: more than a code can hold, for example many own exercises with long names. The link still works */
+const squares = (text: string): { data: boolean[][]; size: number } | null => { try { return encode(text, { ecc: 'L', border: 3 }) } catch { return null } }
 const Code = ({ text }: { text: string }) => {
-  const { data, size } = encode(text, { ecc: 'L', border: 3 })
+  const code = squares(text)
+  if (!code) return <p className="center gap">{t.share.long}</p>
+  const { data, size } = code
   const d = data.flatMap((row, y) => row.flatMap((on, x) => (on ? [`M${x} ${y}h1v1h-1z`] : []))).join('')
-  return <svg className="qr" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={t.share.code} shapeRendering="crispEdges"><path fill="#fff" d={`M0 0h${size}v${size}H0z`} /><path fill="#000" d={d} /></svg>
+  return <><p className="center">{t.share.line}</p><svg className="qr" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={t.share.code} shapeRendering="crispEdges"><path fill="#fff" d={`M0 0h${size}v${size}H0z`} /><path fill="#000" d={d} /></svg></>
 }
 export const Share = () => {
   const { plan } = useData()
@@ -27,7 +31,7 @@ export const Share = () => {
     <>
       <Bar title={t.share.title} onBack={() => back({ at: 'plan' })} />
       <main>
-        {empty ? <div className="message"><p>{t.share.empty}</p></div> : <><p className="center">{t.share.line}</p><Code text={link} /><p className="soft center">{t.share.without}</p><p className="good center said-line" role="status" style={{ wordBreak: 'break-word' }}>{said}</p></>}
+        {empty ? <div className="message"><p>{t.share.empty}</p></div> : <><Code text={link} /><p className="soft center">{t.share.without}</p><p className="good center said-line" role="status" style={{ wordBreak: 'break-word' }}>{said}</p></>}
       </main>
       {empty ? null : <div className="foot"><button type="button" className="go" onClick={tap}>{t.share.send}</button></div>}
     </>

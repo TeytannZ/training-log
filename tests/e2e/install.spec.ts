@@ -11,7 +11,8 @@ const offer = (page: Page): Promise<void> => page.evaluate(() => {
 const title = (page: Page) => page.getByRole('heading', { name: 'ثبّته على جهازك' })
 const skipFilm = (page: Page): Promise<void> => page.getByRole('button', { name: /تخطَّ|هيا نبدأ/ }).click()
 
-test('Chrome finds nothing that stops installing', async ({ page }) => {
+test('Chrome finds nothing that stops installing', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chrome can be asked')
   await page.goto('./')
   const { installabilityErrors } = await (await page.context().newCDPSession(page)).send('Page.getInstallabilityErrors')
   expect(installabilityErrors.map((x) => x.errorId).filter((x) => x !== 'in-incognito')).toEqual([])

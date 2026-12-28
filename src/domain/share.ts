@@ -7,7 +7,9 @@ import { TEMPLATES, type Catalogue } from './plans'
 import type { Exercise, Muscle, Plan, PlanWorkout, TemplateId, Time } from './types'
 
 const VERSION = '1'
-const MOST_ITEMS = 20
+const MOST_ITEMS = 60
+/** One letter or digit counts them */
+const MOST_OWN = 35
 const LETTERS = 'abcdefg'
 const write = (text: string): string => encodeURIComponent(text).replace(/[.~!'()*]/g, (c) => `%${c.codePointAt(0)!.toString(16).toUpperCase()}`)
 const code = (n: number): string => n.toString(36).padStart(2, '0')
@@ -65,7 +67,7 @@ export const unpack = (text: string, codes: readonly string[], all: Catalogue, n
     must(version === VERSION && (template === 'own' || Object.hasOwn(TEMPLATES, template)) && /^[a-g_]{7}$/.test(days))
     const own = parts.filter((p) => p.startsWith('-')).map((p, i) => ownOf(p, newId(i + 1), codes, all))
     const workouts = parts.filter((p) => !p.startsWith('-')).map((p) => workoutOf(p, codes, all, own))
-    must(own.length <= MOST_ITEMS && workouts.length <= MOST_WORKOUTS && new Set(workouts.map((w) => w.key)).size === workouts.length)
+    must(own.length <= MOST_OWN && workouts.length <= MOST_WORKOUTS && new Set(workouts.map((w) => w.key)).size === workouts.length)
     const week = [...days].map((d) => (d === '_' ? null : must(workouts[LETTERS.indexOf(d)]).key))
     must(week.some((k) => k !== null))
     const same = template !== 'own' && TEMPLATES[template as TemplateId].every((k, i) => k === week[i])

@@ -115,8 +115,9 @@ const lies = (page: Page, beta: number): Promise<void> => page.evaluate((x) => {
   clearInterval(w.sensor)
   w.sensor = setInterval(() => dispatchEvent(new DeviceOrientationEvent('deviceorientation', { beta: x, gamma: 0, alpha: 0 })), 50)
 }, beta)
-test('the phone measures the bench, and a note keeps its level', async ({ page, context }) => {
-  await context.grantPermissions(['accelerometer', 'gyroscope'])
+test('the phone measures the bench, and a note keeps its level', async ({ page, context, browserName }) => {
+  // The other browsers have no such permission
+  if (browserName === 'chromium') await context.grantPermissions(['accelerometer', 'gyroscope'])
   await open(page)
   await page.goto('/#/lesson/inclineBench')
   await tap(page, 'قِس الزاوية بهاتفك')
@@ -146,4 +147,18 @@ test('in the menu: a note for the seat, and a set that was only a warm-up', asyn
   await tap(page, 'خيارات')
   await tap(page, /آخر مجموعة كانت إحماء/)
   await expect(page.getByRole('button', { name: 'أنهيت المجموعة 1' })).toBeVisible()
+})
+test('an iPhone asks for the tilt only during the tap itself, and says no afterwards', async ({ page }) => {
+  await page.addInitScript(() => {
+    const asked: (string | undefined)[] = []
+    Object.assign(globalThis, { asked })
+    Object.assign(DeviceOrientationEvent, { requestPermission: () => { const during = globalThis.event?.type; asked.push(during); return during === 'click' ? Promise.resolve('granted') : Promise.reject(new Error('NotAllowedError')) } })
+  })
+  await open(page)
+  await page.goto('/#/lesson/inclineBench')
+  await tap(page, 'قِس الزاوية بهاتفك')
+  await expect(page.getByRole('dialog')).toContainText('ضع هاتفك على المسند')
+  expect(await page.evaluate(() => (globalThis as unknown as { asked: string[] }).asked)).toEqual(['click'])
+  await lies(page, 31)
+  await expect(page.getByRole('dialog')).toContainText('31°')
 })

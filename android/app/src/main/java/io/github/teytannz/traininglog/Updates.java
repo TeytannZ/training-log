@@ -9,6 +9,7 @@ import android.content.pm.PackageInstaller;
 import android.net.ConnectivityManager;
 import android.os.Build;
 import com.getcapacitor.JSObject;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -54,7 +55,9 @@ public class Updates extends BroadcastReceiver {
         JSONObject facts;
         try {
             if (BuildConfig.UPDATES.isEmpty()) return state("none");
-            facts = new JSONObject(new String(open(FACTS, 0).getInputStream().readAllBytes(), StandardCharsets.UTF_8));
+            ByteArrayOutputStream text = new ByteArrayOutputStream();
+            try (InputStream in = open(FACTS, 0).getInputStream()) { Files.copy(in, text); }
+            facts = new JSONObject(new String(text.toByteArray(), StandardCharsets.UTF_8));
             s.edit().putString("facts", facts.toString()).apply();
         } catch (Exception noInternet) {
             // What was downloaded earlier can still be used
@@ -70,7 +73,7 @@ public class Updates extends BroadcastReceiver {
             return long_ ? state("ask").put("bytes", facts.optLong("bytes")) : state("none");
         }
         try {
-            download(c, code, facts.getString("sha256"));
+            download(c, code, facts.getLong("bytes"), facts.getString("sha256"));
             return ready(facts);
         } catch (Exception cut) {
             return state("none");
@@ -86,12 +89,15 @@ public class Updates extends BroadcastReceiver {
         return h;
     }
 
-    private static void download(Context c, long code, String sha256) throws Exception {
+    private static void download(Context c, long code, long bytes, String sha256) throws Exception {
         File part = new File(folder(c), code + ".part");
-        HttpURLConnection h = open(FILE, part.length());
-        boolean goesOn = h.getResponseCode() == HttpURLConnection.HTTP_PARTIAL;
-        try (InputStream in = h.getInputStream(); OutputStream out = new FileOutputStream(part, goesOn)) {
-            in.transferTo(out);
+        // The app may have been closed between the last byte and the check. Asking for more would then fail for ever
+        if (part.length() < bytes) {
+            HttpURLConnection h = open(FILE, part.length());
+            boolean goesOn = h.getResponseCode() == HttpURLConnection.HTTP_PARTIAL;
+            try (InputStream in = h.getInputStream(); OutputStream out = new FileOutputStream(part, goesOn)) {
+                Files.copy(in, out);
+            }
         }
         if (!sha256.equalsIgnoreCase(sum(part))) {
             part.delete();
@@ -129,7 +135,7 @@ public class Updates extends BroadcastReceiver {
         int id = installer.createSession(p);
         try (PackageInstaller.Session session = installer.openSession(id)) {
             try (InputStream in = new FileInputStream(file); OutputStream out = session.openWrite("app", 0, file.length())) {
-                in.transferTo(out);
+                Files.copy(in, out);
                 session.fsync(out);
             }
             // Android writes its answer into this, so it can't be immutable

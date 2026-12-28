@@ -64,7 +64,7 @@ const settings = async (change: (s: Settings) => Partial<Settings>, now: Time): 
   const me = (await db.settings.get('me'))!
   await db.settings.put({ ...me, ...change(me), changed: now })
 }
-export const choose = (choice: Omit<Choice, 'day'>, now: Time): Promise<void> => settings(() => ({ choice: { day: dayOf(now), ...choice } }), now)
+export const choose = (choice: Omit<Choice, 'day'>, now: Time): Promise<void> => settings(() => ({ choice: { ...choice, day: dayOf(now) } }), now)
 
 /** Starts today's workout, or gives the one that is already there */
 export const begin = (now: Time): Promise<string> => db.transaction('rw', TABLES, async () => {

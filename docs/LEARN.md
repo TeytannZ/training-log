@@ -2,7 +2,7 @@
 
 Read this before writing or changing any lesson. The goal: **people leave calmer and knowing more, not with a new rule to obey.**
 
-"Read" means the study's page and the needed parts were read. "Abstract" means the abstract's own sentences and numbers were seen, quoted by a search tool, because the page itself could not be opened from here. "Summary" means only a retelling was seen: **the app uses no fact marked "summary".** The words are in `src/i18n/ar/learn.ts`, the right answers and sources in `src/content/learn.ts`.
+"Read" means the study's page and the needed parts were read. "Abstract" means the study's own abstract was read. On 28 December 2026 sources 9, 10, 16, 21, 22, 23, 38, 43, 45 and 47 were read again on PubMed itself, and every number in the app was right. The others were quoted by a search tool, because their pages can't be opened from here. "Summary" means only a retelling was seen: **the app uses no fact marked "summary".** The words are in `src/i18n/ar/learn.ts`, the right answers and sources in `src/content/learn.ts`.
 
 ## 1. How we teach
 
