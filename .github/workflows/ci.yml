@@ -36,6 +36,20 @@ jobs:
       - name: What was on the screen when a journey failed
         if: failure()
         run: cat test-results/*/error-context.md
+  # The same journeys in Safari's engine and in Firefox. Real iPhones can still differ
+  engines:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { engine: [webkit, firefox], part: [1, 2, 3] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm run e2e -- --workers 1 --shard ${{ matrix.part }}/3
+        env: { ENGINE: '${{ matrix.engine }}' }
   # Security rules, signing in, approval and sync, against Google's test server. No real account and no key is used
   server:
     runs-on: ubuntu-latest
