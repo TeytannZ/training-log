@@ -24,6 +24,9 @@ export const photo = (/** @type {string} */ name) => {
 const screen = () => shell('rm -f /sdcard/screen.xml; uiautomator dump /sdcard/screen.xml >/dev/null 2>&1; cat /sdcard/screen.xml 2>/dev/null || true')
 /** Where each word of the panel stood when it was last seen. Our page has the same words elsewhere, so only the panel counts @type {Map<string, string>} */
 const places = new Map()
+/** Once, on Android 14, no look worked in 200 seconds, though the panel stood there with both buttons. So these are their places,
+    measured on the pictures of 28 December 2026. The made-up phone is always the same, and both Androids put them there */
+const MEASURED = [['30 ثانية أخرى', '450 1045'], ['ابدأ الآن', '230 1045']]
 const tapOn = (/** @type {string} */ seen, /** @type {RegExp} */ text, inPanel = false) => {
   let tapped = false
   for (const [node] of seen.matchAll(/<node [^>]*>/g)) {
@@ -46,7 +49,8 @@ export const seesText = (/** @type {RegExp} */ text) => text.test(screen())
 export const notices = (/** @type {string} */ app) => shell('dumpsys notification --noredact').split('NotificationRecord(').slice(1).filter((x) => x.includes(`pkg=${app} `) && x.includes('key='))
 /** Presses a button of a notification, as a person does: from the home screen, in the panel that comes from the top.
     The countdown changes every second, so only about every second look works. Each one that works is used at once.
-    After three looks that failed it taps where the button stood before, and the caller checks what the tap did.
+    After three looks that failed it taps where the button stood before, or after five where it was measured.
+    A wrong place can't pass, because the caller checks what the tap did.
     The rest must last longer than the tries */
 export const pressNotice = async (/** @type {RegExp} */ button, /** @type {string} */ picture) => {
   shell('input keyevent KEYCODE_HOME')
@@ -58,7 +62,7 @@ export const pressNotice = async (/** @type {RegExp} */ button, /** @type {strin
     looks += 1
     if (seen) photo(picture)
     if (tapOn(seen, button, true)) return true
-    const before = [...places].find(([w]) => button.test(w))?.[1]
+    const before = [...places, ...(looks >= 5 ? MEASURED : [])].find(([w]) => button.test(w))?.[1]
     if (looks >= 3 && before) { photo(picture); shell(`input tap ${before}`); return true }
     // A quiet notification may be folded
     tapOn(seen, /^Expand$/)
