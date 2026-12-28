@@ -35,6 +35,9 @@ test('a workout of last week is corrected: its weight, a set too many, an exerci
   await tap(page, /^ليج برس/)
   await tap(page, 'أنقص الوزن')
   await expect(page.getByRole('dialog').getByText('50', { exact: true })).toBeVisible()
+  // Two taps before the screen could be drawn again
+  await page.getByRole('button', { name: 'زد الوزن', exact: true }).last().evaluate((b: HTMLElement) => { b.click(); b.click() })
+  await expect(page.getByRole('dialog').getByText('70', { exact: true })).toBeVisible()
   await tap(page, /^اكتب الوزن/)
   await page.getByRole('textbox', { name: 'اكتب الوزن' }).fill('52.5')
   await tap(page, 'حفظ')

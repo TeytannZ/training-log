@@ -28,8 +28,8 @@ test('exercises can be added once, removed, moved and given 1 to 8 sets', () => 
   expect(first(edit.removeExercise(plan, 'upper', 'benchPress', 9))).not.toContain('benchPress')
   expect(first(edit.moveExercise(plan, 'upper', 'benchPress', 1, 9)).slice(0, 2)).toEqual([first(plan)[1], 'benchPress'])
   expect(edit.moveExercise(plan, 'upper', 'benchPress', -1, 9)).toBe(plan)
-  expect(edit.setSets(plan, 'upper', 'benchPress', 12, 9).workouts[0]!.items[0]!.sets).toBe(8)
-  expect(edit.setSets(plan, 'upper', 'benchPress', 0, 9).workouts[0]!.items[0]!.sets).toBe(1)
+  expect(edit.moreSets(plan, 'upper', 'benchPress', 12, 9).workouts[0]!.items[0]!.sets).toBe(8)
+  expect(edit.moreSets(plan, 'upper', 'benchPress', -12, 9).workouts[0]!.items[0]!.sets).toBe(1)
 })
 test('a new workout gets the next free letter and the first free day', () => {
   const p = edit.addWorkout(edit.blank('x', 5), 6)

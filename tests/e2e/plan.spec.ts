@@ -70,6 +70,16 @@ test('someone with a schedule of their own builds it and trains with it', async 
   await ask(page, 'يوم القوة')
   expect(problems).toEqual([])
 })
+test('two quick taps on plus count twice', async ({ page }) => {
+  await open(page, { template: 'upperLower' })
+  await page.goto('/#/edit/upper')
+  await page.locator('main .row').first().click()
+  const number = page.getByRole('dialog').getByRole('status')
+  const before = Number(await number.locator('strong').textContent())
+  // Both before the screen could be drawn again, as on a slow phone
+  await page.getByRole('button', { name: 'أكثر', exact: true }).last().evaluate((b: HTMLElement) => { b.click(); b.click() })
+  await expect(number.locator('strong')).toHaveText(String(before + 2))
+})
 test('too many sets for one muscle: a word of advice with its reason', async ({ page }) => {
   await open(page, { template: 'upperLower' })
   await page.goto('/#/edit/upper')

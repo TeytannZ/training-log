@@ -71,7 +71,9 @@
 .ten .hot, .fifty .hot { background: var(--works); border-color: var(--works); }
 .ten .plain { background: var(--go); border-color: var(--go); }
 .fifty { width: min(100%, 250px); }
-.seven { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; width: 100%; }
+.seven { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; width: 100%; }
+/* Without its own width a drawing is 300 pixels wide in Safari */
+.seven .food { width: 100%; }
 .seven .gone { opacity: 0.75; stroke: var(--on-stage); stroke-dasharray: 3 3; }
 .seven .gone circle { fill: none; }
 .big-number { font-size: 2.625rem; line-height: 1.3; }

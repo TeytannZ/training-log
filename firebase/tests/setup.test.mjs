@@ -130,6 +130,13 @@ test('owner: only the person who signed in here, and only after they signed in t
   assert.equal(now.code, 0, now.out)
   assert.deepEqual([world.members.x.status, world.members.y.status], ['waiting', 'owner'])
 })
+test('a Google account without our project is told so, and nothing is made', async () => {
+  for (const what of ['owner', 'close']) {
+    const { code, out } = await run(what)
+    assert.equal(code, 1); assert.match(out, /This Google account .* has no project of the app/); assert.match(out, /owner@example\.com/)
+  }
+  assert.equal(mine().length, 0)
+})
 const SHA1 = 'AB'.repeat(20), SHA256 = 'CD'.repeat(32)
 test('android: the app and its test copy are known by the signing key, once', async () => {
   world.projects.push({ projectId: 'training-log-app-abcdef', state: 'ACTIVE' })

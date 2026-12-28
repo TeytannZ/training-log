@@ -25,7 +25,8 @@ export const FixSheet = ({ w, item, onClose }: { w: Workout; item: number; onClo
   const put = (set: number | null, g: number): void => act((x, now) => setWeights(x, item, set, g, now))
   const add = (set: number, n: number): void => act((x, now) => changeCount(x, item, set, n, now))
   const weigh = (set: number | null, value: number) => {
-    const to = (steps: number): void => put(set, plus(e, value, steps))
+    // From what is saved, not from what is on the screen: two quick taps have to count twice
+    const to = (steps: number): void => act((x, now) => setWeights(x, item, set, plus(e, x.items[item]!.log[set ?? 0]!.weight, steps), now))
     return <Stepper value={t.num.weight(value)} unit={words(exercise).eachHand ? t.kgEach : t.kg} less={t.workout.lessWeight} more={t.workout.moreWeight} onLess={() => to(-1)} onMore={() => to(1)} onType={() => setTyping({ set })} typeLabel={t.workout.typeWeight} />
   }
   if (typing) {

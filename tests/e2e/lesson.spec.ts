@@ -109,11 +109,11 @@ test('without 3D the sentences are enough', async ({ page }) => {
   await tap(page, 'التالي')
   await expect(say(page)).toHaveText('ألصق ظهرك كله بالمسند.')
 })
-/** Like a real sensor: it reports again and again, not once */
+/** Like a real sensor: it reports again and again, not once. Safari's engine on a computer can't make its own kind of event with numbers in it */
 const lies = (page: Page, beta: number): Promise<void> => page.evaluate((x) => {
   const w = window as unknown as { sensor?: ReturnType<typeof setInterval> }
   clearInterval(w.sensor)
-  w.sensor = setInterval(() => dispatchEvent(new DeviceOrientationEvent('deviceorientation', { beta: x, gamma: 0, alpha: 0 })), 50)
+  w.sensor = setInterval(() => dispatchEvent(Object.assign(new Event('deviceorientation'), { beta: x, gamma: 0 })), 50)
 }, beta)
 test('the phone measures the bench, and a note keeps its level', async ({ page, context, browserName }) => {
   // The other browsers have no such permission

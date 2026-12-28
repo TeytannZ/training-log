@@ -1,12 +1,12 @@
 # Status: read this first
 
-Updated: 27 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
+Updated: 28 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
-- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Steps 1 to 8 of 10 work on the branch. The real server exists since 27 December 2026. The owner signed in to it with a real Google account and is marked as owner.** The live website is still the old app, and nothing from it is reused.
-- **Waiting for the owner:** the new Google account (see "The owner will move"), then say "continue with step 9". Until it exists, step 10 (`MAINTENANCE.md`) can be written first: say "continue with step 10".
+- **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Everything is built. Only step 9 is left: publishing, with the owner.** The live website is still the old app, and nothing from it is reused.
+- **Waiting for the owner:** a new Google account. When they say "I changed the email", go to "Step 9, in order". Nothing else is left to do before that.
 
 ## Continue from a new Claude account
 
@@ -28,13 +28,13 @@ Updated: 27 December 2026. This is the only status file. **After every finished 
 
 - [x] Step 7: the website can be installed, opens without internet, and updates itself. An Android app with a rest alarm on a locked phone, a reminder, its own updates and Google's Android sign-in. GitHub builds it on every push and uses it on a made-up phone. The tools for signing and publishing it are ready. **Nothing is published**
 
+- [x] Step 10, done before step 9: `docs/MAINTENANCE.md`, the owner's guide. The whole app was read again before the release, and the faults found were corrected, each with a test. The studies were read again on PubMed
+
 - [x] Step 8: English for every screen, from left to right. Kilos or pounds, and 123 or ١٢٣. All three belong to the phone and are in the settings. An "English" button on the first screen and on the sign-in screen. Android's own few words follow the chosen language. A tool checks every screen for accessibility
 
 ## In progress
 
 Nothing half-finished. The real server: free project `training-log-app-ba6619`, no card, database in `eur3`, rules read back, Google sign-in on. Its public settings are in `src/config.ts`. Checked from outside: a stranger can read and write nothing, and the key is refused outside Firebase (tried with Google's AI service). The owner signed in with a real Google account, became the owner, and the app went on working. Everything on the PC was removed afterwards.
-
-**Still to check on the real server, in step 9 with the owner:** approving a second Google account, the same workout on two devices, signing out.
 
 ## The server
 
@@ -60,22 +60,22 @@ The owner asked to be told, because they will forget. **At the end of every step
 |---|---|---|
 | `localhost` as an allowed address | Before release | The setup block with the word `close`, or Firebase, Authentication, Settings, Authorized domains |
 
-## The owner will move to a new Google account
+## Step 9, in order
 
-They plan to make a new one for such things. They do this themselves with Claude chat, and asked to be **reminded what to do in this project once the new account exists**: the steps below. Nothing waits for it until step 9, where Google's Android account should be opened with the new one. Nothing here was tried yet, so read Google's page again first (https://firebase.google.com/docs/projects/iam/overview):
+Nothing here was started. Do one thing at a time with the owner, and ask before the steps marked **YES**.
 
-1. **Keep the old account until the last step.** A Firebase project needs an owner who can sign in, or nobody can manage it.
-2. In Firebase: Project settings, Users and permissions, add the new account as Owner. Accept the invitation from the new account.
-3. In the app with the old account: save a backup. Sign out, sign in with the new account, become the owner with the block (`clean` first, so the tool signs in with the new account), then add the backup.
-4. Change the support email of Google sign-in to the new one. Check that both the app and Firebase work with the new account.
-5. Only then remove the old account from the project and from the list of people. Everybody else's workouts stay as they are.
+**Before anything: the new Google account.** The owner makes it themselves, with two-step sign-in. They asked to be reminded what to do in this project afterwards, and that is this list. **Remind them not to delete the old account yet:** GitHub, Claude and other projects of theirs may still sign in with it or send mail to it. They change the address there first.
+
+1. **A new server in the new account.** Nobody uses the present one yet, so making another is simpler and safer than moving it. The owner pastes the block of "The server" with the word `setup`, chooses the new account in Google's window, and sends the RESULT. We put its four values into `src/config.ts`. The fifth, `client`, is the `client_id` in the answer of `accounts:createAuthUri` (`providerId` google.com), asked with the new public key and the Referer `https://teytannz.github.io/`. Correct the project's name in this file, check from outside that a stranger can read nothing, push to the branch.
+2. **Try it.** The same block with `try`. The owner signs in with the new account and becomes the owner of the app. Then, still never done on a real server: approve a second Google account, change the same workout on two devices, sign out. Workouts from the old server come over with a backup, if they want them.
+3. **YES, publish the website.** First tell the owner: the old app disappears for everybody, and its workouts don't move. Whoever wants them must save them with the old app's own export before. Then merge the branch into `main`. The version is 2.0.0 already, and `news.json` stays empty, because there is no earlier new app to compare with. `main` is already merged into the branch, so nothing can clash.
+4. **Look at the live address:** the old offline helper is gone, signing in works, installing works on the owner's phone (ask first), long lists on a weak phone.
+5. **Close and clean.** The block with `close` (no more `localhost`), then `clean`, then the block that removes the folder. The old Firebase project `training-log-app-ba6619`: Firebase, Project settings, Delete project, in the old account. Only now may the old account go, as far as this project is concerned.
+6. **Android, if the owner still wants it.** It can wait, the website has everything but the alarm on a locked phone. See "How to release and update".
+
+**If the server must move later, with real people in it:** add the new account as Owner in Firebase, Project settings, Users and permissions. Google sends an invitation by e-mail that has to be accepted. Only another owner can do that, so the old account must live until the new one works. Then change the support address of Google sign-in, and in the app: a backup, sign in with the new account, become the owner with the block, add the backup. Never tried. How long the invitation is valid wasn't found ([Google's page](https://firebase.google.com/docs/projects/iam/overview)).
 
 **GitHub's free minutes:** this repo is public, so its tests and publishing cost nothing (GitHub counted 0 minutes for a run of 8 machines). If it ever becomes private, every run counts against 2,000 free minutes a month, and the six machines for the journeys must become one.
-
-## Next, in order
-
-9. Check with the owner, merge, publish
-10. `MAINTENANCE.md`
 
 ## Decisions and why
 
@@ -139,6 +139,8 @@ They plan to make a new one for such things. They do this themselves with Claude
 | Language, unit and digits belong to the phone, and choosing one opens the app again | Two phones of one person may differ, for example one in a gym with pounds. Opening again keeps the code simple |
 | The app always starts in Arabic, also on an English phone | Arabic first is the owner's rule. One tap changes it |
 | Weights are saved in grams, whatever is shown | Changing the unit never changes a workout |
+| A new server for the new Google account, instead of moving the old one | Nobody uses it yet. Making one was done before and works. Moving was never tried and needs an invitation |
+| The website first, Android after it | Every phone gets the app at once. The Android file needs a key, a Google account for installs and a test on a real phone |
 | Final design choices are Claude's, after research | The owner's wish |
 
 ## Known problems
@@ -146,7 +148,7 @@ They plan to make a new one for such things. They do this themselves with Claude
 - The old live app has open problems. They will not be fixed there, because it will be replaced.
 - The old website left an offline helper (`sw.js`) in people's browsers. Ours stands at the same address and replaces it. This is tested with a made-up web host and the old helper's behaviour. Look at it once more on the live address in step 9.
 - Until 27 December 2026 a tap could be followed by an empty or frozen page for 5 to 6 seconds on some of GitHub's machines (8 of 120 tries), after a list had drawn all 34 small pictures at once. Without 3D it never happened, and since each frame draws one picture near the screen, it didn't happen in 240 tries (`src/stage/turns.ts`). Short standstills, up to 1.7 seconds, still happen on those machines, which have no graphics card. Why the browser stood still isn't known, and nobody saw it on a real phone. Look at long lists on a weak phone in step 9.
-- Sources marked "summary" or "abstract" in the docs were not read in full, because many sites block reading from here. Learn uses no fact that stands only on a "summary".
+- On 28 December 2026 every study marked "summary" or "abstract" that PubMed gives out was read again there, and no claim in the app had to change. Most were read as an abstract, not in full. What still stands only on a search summary is marked "summary" in the docs: mostly makers' pages, company surveys and a few studies that can't be opened from here. Learn uses no fact that stands only on a "summary".
 - No study was found for the pike push-up, the two-dumbbell Romanian deadlift, or the best plank time. `TRAINING.md`, section 11 says so.
 
 ## What nobody tested
@@ -158,7 +160,8 @@ They plan to make a new one for such things. They do this themselves with Claude
 - The new app and the sketch on any real phone, or by anyone new to the gym.
 - Measuring the bench with a real phone's tilt sensor, and scanning a shared code with a real camera.
 - The sound, the shaking and keeping the screen on: only that they don't break anything.
-- Any browser other than Chromium, so not Safari or Firefox. Safari is the strictest about windows such as Google's.
+- Real Safari on a real iPhone. All journeys also run in Safari's engine and in Firefox, in GitHub's Linux versions of them, but without signing in there. Safari is the strictest about windows such as Google's.
+- Very old browsers: below Chrome 111, Safari 16.4 and Firefox 121 the app says that the browser must be updated. Android 8 to 13 with the Android app: only a tool checks that nothing newer is used, and it runs on made-up phones with Android 14 and 16.
 - **Approval of a second person and sync between two devices on the real server.** They ran only against Google's test server. Signing in and becoming the owner were done for real, on a PC.
 - Sending a backup to another app from a real phone, and opening the table in real Excel.
 - The Arabic, by a native speaker other than the owner. The English, by a native speaker.
@@ -174,11 +177,11 @@ npm run e2e
 npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test:setup
 ```
 
-- `check`: style, 590 rule tests, build. `e2e`: 116 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card.
+- `check`: style, 596 rule tests, build. `e2e`: 122 journeys, each on a small dark phone and a usual light one, in the built app with made-up data. GitHub runs everything on every push that isn't on `main`, the journeys split over six machines with one browser each, because those machines have no graphics card. Six more run them once in Safari's engine and in Firefox (`ENGINE=webkit` or `ENGINE=firefox`).
 - `e2e:server`: 20 tests of the security rules, then 11 journeys with made-up people, one of them in English, and several phones, against Google's test server on this computer. It needs Java 25. `test:setup`: the setup tool. The pictures stand still in these journeys, because GitHub's machine has no graphics card and moving ones slowed signing in from 1 to 15 seconds there.
 - `e2e` uses a build without a server, and `e2e:server` one with the test server. No test ever reaches the real one.
 - On the made-up phone, Android's tool for reading the screen fails about every second time while the countdown runs, because it waits for one quiet second. The test tries again for up to 200 seconds, and taps where the button stood before once it has seen it. Freezing the notification bar was tried and is worse.
-- The Android app (`android/test/run.mjs`) runs only on GitHub: this place has no made-up phone and can't reach Google's building blocks. To see its pictures: the run's page, "android-screens", kept 5 days.
+- The Android app (`android/test/run.mjs`) runs only on GitHub: this place has no made-up phone and can't reach Google's building blocks. To see its pictures: the run's page, "android-screens", kept 5 days, one for Android 16 and one for Android 14.
 - To look at the app: `npm run dev`, then open the address it prints.
 - The sketch: `cd docs/sketch && python3 build.py`, then open `index.html`. Its own checks are in `sketch/README.md`.
 - PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
@@ -211,11 +214,11 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 - **Website:** raise the number in `package.json`, write `news.json`, merge into `main`. People get it by themselves the next time they open the app.
 - **Android:** the same number, then a tag like `v1.0.1` on `main` (`.github/workflows/release.yml`). All tests run, then GitHub waits for the owner's click, then every installed app finds the update. The file and its facts stand under Releases on GitHub.
 - There are no releases yet. **Before the first one, with the owner, in step 9:**
-  1. The new Google account is in place (see "The owner will move").
+  1. The website is out, with the server of the new Google account (step 9).
   2. The block of "The server" with the word `key`. It makes the signing key in `~/Keys/training-log` and lets the Android app sign in. The long number after RESULT is public: write its second part into `android/key.sha256`.
   3. On GitHub: Settings, Environments, a new one named `release`, Required reviewers: the owner. In it a secret named `ANDROID_KEY` with the whole text of `for-github.txt`. The owner pastes it there, never into a chat.
   4. A copy of `~/Keys/training-log` on a USB stick.
-  5. Google's limited distribution account, if it is open for this country by then. Read the current rules first (`SPEC.md`, links 9 and 10).
+  5. Google's limited distribution account, made with the new Google account at https://developer.android.com/developer-verification/guides/limited-distribution . Read on 28 December 2026: free, open since August 2026, no ID document. It wants two-step sign-in, a payments profile with the legal name and address, and a contact address. At most 50 phones, and each is approved by a code or link and a yes on that phone. Our package `io.github.teytannz.traininglog` and the second long number after RESULT are registered there, and an APK signed with the key proves that it is ours. **Whether it is needed yet depends on the country:** the checks run in Brazil, Indonesia, Singapore and Thailand since 30 September 2026, and spread to all countries over several months from January 2027. Google gives no date for files from a website. Without the account, each phone needs a one-time setting with a day of waiting, and **without that setting updates fail too**.
   6. After the first release, write `true` for `RELEASED` in `src/config.ts`, so the website offers the download.
 
 ## Back up and restore
@@ -243,9 +246,7 @@ The old app keeps its data in the browser's storage for the website, and in its 
 
 | When | What |
 |---|---|
-| January 2027 | Google's developer checks for Android apps begin. Read the current rules before the first Android release (links 9 and 10 in `SPEC.md`) |
-| Before release | Remove `localhost` from the allowed addresses in Firebase (Authentication, Settings, Authorized domains) |
-| Before release | Try again to read in full the sources marked "summary" or "abstract" |
+| Before the first Android release | Read Google's rules again (links 9 and 10 in `SPEC.md`). They change through 2027 |
 | When the new app is live and the owner agrees | Delete the old Firebase project and old branches |
 | Once a year | Does the app still install on new phones, and is everything still free? |
 

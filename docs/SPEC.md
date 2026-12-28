@@ -285,11 +285,11 @@ The rule: **an update may ask for a moment, but it may never take the app away.*
 - On Android 12 and later, an app may update itself without the system's question if certain conditions are met [22]. We build for that. Where the phone doesn't allow it, the person confirms once with a tap. The first install always needs their permission.
 - If the phone asks for a confirmation, it is one tap, and only after the file is fully downloaded and checked.
 - Files are downloaded on Wi-Fi by themselves. On mobile data the app waits, and after 3 days it asks and shows the size. **(my call)**
-- **Google's rule change:** worldwide checks begin in January 2027 with seven app stores and widen over the following months [10]. The pages I read do not give an exact date for files downloaded from a website. After that, apps from unregistered developers need a one-time setup with a one-day wait on each phone [9].
+- **Google's rule change**, read again on 28 December 2026: the checks run in Brazil, Indonesia, Singapore and Thailand since 30 September 2026. From January 2027 they spread to all countries and ways of installing, over several months [10]. There is still no exact date for files downloaded from a website. After that, apps from unregistered developers need a one-time setting with a one-day wait on each phone. Where that setting is off, updates of such an app fail too [9].
 - **Installing an update:** an app may not open itself again, so after an update a notification says "the app was updated" and opens it.
 - **Reminder on a training day:** Android only, off until the person turns it on. It may come some minutes late, which costs less battery.
 - **What the app asks for:** notifications at the first rest, exact alarms, installing its own updates, internet. Nothing else.
-- **Our answer:** you open Google's free "limited distribution" account. It needs a Google account with 2-step sign-in and a payments profile with your legal name and address. It has no fee and asks for no ID document. Each person's phone is then approved once through a link or QR code. The limit is 50 devices. This is for people you know, which is how you plan to use it.
+- **Our answer:** you open Google's free "limited distribution" account. It needs a Google account with 2-step sign-in and a payments profile with your legal name and address. It has no fee and asks for no ID document. The app's name and the signing key's public number are registered there. Each person's phone is then approved once through a link or QR code. The limit is 50 devices. This is for people you know, which is how you plan to use it.
 - **If you ever pass 50:** nothing has to be rebuilt. Extra people use the website, which they can add to their home screen. It has everything except the alarm on a locked phone. Google also has a full developer account without this limit, but you can ignore it unless you need it.
 - The signing key must be kept safe. If it is lost, installed apps cannot be updated.
 
@@ -307,7 +307,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 6. Sign-in, approval, sync, security rules
 7. Android app, rest alarm, updates
 8. English
-9. Check on real services with you, then merge into main and publish
+9. Check on real services with you, then merge into main and publish (last, the rest is done)
 10. `docs/MAINTENANCE.md` and the "start here" pointer in `CLAUDE.md`
 
 ## 12. How we know it works
@@ -326,7 +326,7 @@ Coaching, seeing other people's workouts, public community, ratings, chat, food 
 ## 13. What you will need to do
 
 1. Approve this spec.
-2. Paste one block on your PC, sign in on Google's page, and send me the RESULT. It makes the free Firebase project, the rules and Google sign-in. What it prints is not secret [32].
+2. Done once. Again with the new Google account: paste one block on your PC, sign in on Google's page, and send me the RESULT. It makes the free Firebase project, the rules and Google sign-in. What it prints is not secret [32].
 3. Sign in to the app once, then paste a second block that makes you the owner.
 4. Save the signing key in GitHub's secrets and keep a copy.
 5. Open Google's free limited distribution account.

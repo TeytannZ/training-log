@@ -48,7 +48,7 @@ export const WorkoutEditor = ({ id }: { id: string }) => {
       {item ? (
         <Sheet title={words(item.exercise).name} onClose={close} foot={<button type="button" className="go" onClick={close}>{t.done}</button>}>
           <Stepper value={t.num.plain(item.sets)} unit={t.num.setsWord(item.sets)} less={t.less} more={t.more}
-            onLess={() => save((p, now) => edit.setSets(p, id, item.exercise, item.sets - 1, now))} onMore={() => save((p, now) => edit.setSets(p, id, item.exercise, item.sets + 1, now))} />
+            onLess={() => save((p, now) => edit.moreSets(p, id, item.exercise, -1, now))} onMore={() => save((p, now) => edit.moreSets(p, id, item.exercise, 1, now))} />
           <div className="rows" style={{ marginTop: 8 }}>
             {at > 0 ? <button type="button" className="row" onClick={() => save((p, now) => edit.moveExercise(p, id, item.exercise, -1, now))}><Icon name="up" /><span>{e.earlier}</span></button> : null}
             {at < w.items.length - 1 ? <button type="button" className="row" onClick={() => save((p, now) => edit.moveExercise(p, id, item.exercise, 1, now))}><Icon name="down" /><span>{e.later}</span></button> : null}

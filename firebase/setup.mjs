@@ -120,10 +120,15 @@ const make = async () => {
   console.log(JSON.stringify({ apiKey, authDomain, projectId, appId }))
   console.log(paid === null ? 'plan: could not be read' : paid ? 'plan: A PAYMENT CARD IS LINKED. Tell Claude' : 'plan: free, no card')
 }
+/** For everything after the first run. Another Google account than the one that made the project sees nothing */
+const theirs = async (email) => {
+  const id = await ours()
+  if (!id) throw new Stop(`This Google account (${email}) has no project of the app. Is it the right one? "clean" signs it out, so another can be chosen.`)
+  return id
+}
 const owner = async () => {
   const email = await who()
-  const id = await ours()
-  if (!id) throw new Stop('There is no project yet. Run the first block.')
+  const id = await theirs(email)
   const { documents = [] } = (await store.get(`/projects/${id}/databases/(default)/documents/members`, { queryParams: { pageSize: '300' } })).body
   const mine = documents.find((d) => d.fields.email?.stringValue?.toLowerCase() === email.toLowerCase())
   if (!mine) throw new Stop('Sign in to the app first, with the same Google account. Then paste this again.')
@@ -131,12 +136,10 @@ const owner = async () => {
   console.log('\nRESULT\nYou are the owner now. Close the app and open it again.')
 }
 const PHONES = [['io.github.teytannz.traininglog', NAME], ['io.github.teytannz.traininglog.test', `${NAME} Test`]]
-const theirs = async () => { const id = await ours(); if (!id) throw new Stop('There is no project yet. Run the first block.'); return id }
 const android = async () => {
   const prints = process.argv.slice(3, 5).map((x) => x.replaceAll(':', '').toUpperCase())
   if (!/^[0-9A-F]{40}$/.test(prints[0]) || !/^[0-9A-F]{64}$/.test(prints[1])) throw new Stop('The fingerprints of the signing key are missing or not whole.')
-  await who()
-  const id = await theirs()
+  const id = await theirs(await who())
   const there = await apps.listFirebaseApps(id, apps.AppPlatform.ANDROID)
   for (const [packageName, displayName] of PHONES) {
     const { appId } = there.find((x) => x.packageName === packageName) ?? (await apps.createAndroidApp(id, { packageName, displayName }))
@@ -147,8 +150,7 @@ const android = async () => {
   console.log('\nRESULT\nThe Android app may sign in now.')
 }
 const close = async () => {
-  await who()
-  const left = await hosting.removeAuthDomain(await theirs(), 'localhost')
+  const left = await hosting.removeAuthDomain(await theirs(await who()), 'localhost')
   if (left?.includes('localhost')) throw new Stop('localhost is still allowed.')
   console.log('\nRESULT\nOnly the website may be used to sign in now.')
 }

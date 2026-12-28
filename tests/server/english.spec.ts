@@ -29,6 +29,8 @@ test('signing in, waiting, the list of people and the account in English', async
   await look(two.page, 'waiting')
 
   await tap(one.page, 'Sign in with Google')
+  // The first look at the server must be over. Otherwise it may already see the owner, and the button is gone before the tap
+  await expect(one.page.getByRole('button', { name: 'Am I approved?' })).toBeEnabled()
   await setStatus(boss, 'owner')
   await tap(one.page, 'Am I approved?')
   for (const x of ['No, this is my first time', 'Next', 'At a gym', 'No, none of them']) await tap(one.page, x)

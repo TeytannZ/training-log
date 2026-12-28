@@ -40,8 +40,9 @@ export const addExercise = (plan: Plan, key: string, exercise: string, sets: num
   workout(plan, key, (w) => (w.items.some((i) => i.exercise === exercise) ? w : { ...w, items: [...w.items, { exercise, sets }] }), now)
 export const removeExercise = (plan: Plan, key: string, exercise: string, now: Time): Plan =>
   workout(plan, key, (w) => ({ ...w, items: w.items.filter((i) => i.exercise !== exercise) }), now)
-export const setSets = (plan: Plan, key: string, exercise: string, sets: number, now: Time): Plan =>
-  workout(plan, key, (w) => ({ ...w, items: w.items.map((i) => (i.exercise === exercise ? { ...i, sets: Math.min(MOST_SETS, Math.max(1, sets)) } : i)) }), now)
+/** By how many, not how many: two quick taps come before the screen is drawn again, and both have to count */
+export const moreSets = (plan: Plan, key: string, exercise: string, by: number, now: Time): Plan =>
+  workout(plan, key, (w) => ({ ...w, items: w.items.map((i) => (i.exercise === exercise ? { ...i, sets: Math.min(MOST_SETS, Math.max(1, i.sets + by)) } : i)) }), now)
 /** by: 1 is later, -1 is earlier */
 export const moveExercise = (plan: Plan, key: string, exercise: string, by: 1 | -1, now: Time): Plan => workout(plan, key, (w) => {
   const from = w.items.findIndex((i) => i.exercise === exercise)
