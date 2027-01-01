@@ -18,7 +18,7 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 
 **Claude:**
 
-3. **The new app is on the branch `claude/upbeat-mendel-y6hnou`. Since 1 January 2027 `claude/great-brown-k2g20s` holds the same code with a newer copy of this file, until the owner allows joining it into the first.** `main` has the old app, which is the live website, and older copies of the documents. Keep working on that branch. If the new session gives you another branch name, start it from this one.
+3. **The new app is only on the branch `claude/upbeat-mendel-y6hnou`, and this copy of the file is the newest.** (`claude/great-brown-k2g20s` is a copy of it that a session made on 1 January 2027.) `main` has the old app, which is the live website, and older copies of the documents. Keep working on that branch. If the new session gives you another branch name, start it from this one.
 4. Read `CLAUDE.md`, this file, then the doc that fits the task: `SPEC.md` (what we build), `TRAINING.md` (exercises, plans, warm-up), `LEARN.md` (food, muscles, rest), `DESIGN.md` (screens and Arabic), `sketch/README.md` (the clickable model: the look to follow for new screens).
 5. A new account has no network settings for this repo. Only for reading studies and looking at the live website does it need these hosts allowed: `teytannz.github.io`, `www.ncbi.nlm.nih.gov`, `pmc.ncbi.nlm.nih.gov`, `firebase.google.com`. Testing and building need none of them.
 
@@ -293,7 +293,7 @@ The old app keeps its data in the browser's storage for the website, and in its 
 | When | What |
 |---|---|
 | Before the first Android release | Read Google's rules again (links 9 and 10 in `SPEC.md`). They change through 2027 |
-| When the new app is live and the owner agrees | Delete the **old** app's Firebase project `training-log-eb31b` (never `training-log-app-ba6619`) and the branch, once it is in `main`. There are three branches now (`main` and the two named under "Continue from a new Claude account"), no releases and no tags |
+| When the new app is live and the owner agrees | Delete the **old** app's Firebase project `training-log-eb31b` (never `training-log-app-ba6619`) and the branch, once it is in `main`. There are three branches now (`main`, this one, and the copy `claude/great-brown-k2g20s`, which the owner may delete at any time), no releases and no tags |
 | With the next change of code | Newer parts exist: the letters (readex-pro 6.0.2), vite 8.4.6, oxlint 1.100.0. Looked up on 1 January 2027. None is urgent |
 | From January 2027, before Android files are given to anyone | Has Google's check of app makers reached the owner's country? "How to release and update", number 5 |
 | Once a year | Does the app still install on new phones, and is everything still free? |
