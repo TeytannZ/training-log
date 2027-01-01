@@ -18,7 +18,7 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 
 **Claude:**
 
-3. **The new app is only on the branch `claude/upbeat-mendel-y6hnou`, and this copy of the file is the newest.** (`claude/great-brown-k2g20s` is a copy of it that a session made on 1 January 2027.) `main` has the old app, which is the live website, and older copies of the documents. Keep working on that branch. If the new session gives you another branch name, start it from this one.
+3. **The new app is only on the branch `claude/upbeat-mendel-y6hnou`, and this copy of the file is the newest.** (`claude/great-brown-k2g20s` is a copy of it that a session made on 1 January 2027. The owner agreed that every later step is saved on both.) `main` has the old app, which is the live website, and older copies of the documents. Keep working on that branch. If the new session gives you another branch name, start it from this one.
 4. Read `CLAUDE.md`, this file, then the doc that fits the task: `SPEC.md` (what we build), `TRAINING.md` (exercises, plans, warm-up), `LEARN.md` (food, muscles, rest), `DESIGN.md` (screens and Arabic), `sketch/README.md` (the clickable model: the look to follow for new screens).
 5. A new account has no network settings for this repo. Only for reading studies and looking at the live website does it need these hosts allowed: `teytannz.github.io`, `www.ncbi.nlm.nih.gov`, `pmc.ncbi.nlm.nih.gov`, `firebase.google.com`. Testing and building need none of them.
 
