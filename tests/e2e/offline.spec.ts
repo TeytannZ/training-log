@@ -109,11 +109,16 @@ test('a download that is cut changes nothing, and goes on later from where it st
   host.cut = /index\.html/
   await host.publish('2')
   await comeBack(page, 61 * MINUTE)
-  await expect.poll(() => host.asked.filter((x) => x === 'index.html').length).toBeGreaterThan(1)
+  const tries = (): number => host.asked.filter((x) => x === 'index.html').length
+  await expect.poll(tries).toBeGreaterThan(1)
   await comeBack(page, 61 * MINUTE)
   await expect(news(page)).toBeHidden()
+  const before = tries()
   await page.reload()
   await expect(page).toHaveTitle('version 1')
+  // The reload tries again by itself. That try has to fail first, otherwise the new version may be whole before the page follows it
+  await expect.poll(tries).toBeGreaterThan(before)
+  await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.installing ?? null)).toBeNull()
   host.cut = null
   host.asked = []
   await page.evaluate(() => dispatchEvent(new Event('online')))
