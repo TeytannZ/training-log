@@ -1,19 +1,28 @@
 # Status: read this first
 
-Updated: 28 December 2026. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
+Updated: 1 January 2027. This is the only status file. **After every finished step, replace old lines here. Don't add a diary.** This repo is public, so nothing personal and no key values go in it.
 
 ## In 30 seconds
 
 - **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Everything is built. Only step 9 is left: publishing, with the owner.** The live website is still the old app, and nothing from it is reused.
-- **Now:** moving to the owner's new Google account. It is Owner of the server's project `training-log-app-ba6619` since 28 December 2026 (the block confirmed it). **The project stays. Never delete it and never make another one.** Next is "Step 9, in order", number 1.
+- **Now, waiting for the owner:** the move to their new Google account. Google's side is done: the new account is Owner of the server's project `training-log-app-ba6619`. Inside the app the old account is still the owner. Next is "Step 9, in order", number 1. **The project stays. Never delete it and never make another one.**
+- **The last full test on GitHub** was green on all 16 machines (28 December 2026, commit `8248393`). Only documents changed after it.
 
 ## Continue from a new Claude account
 
-1. Connect GitHub and open this repo.
-2. `main` has these docs and the old app. **The new app's code is only on the branch `claude/upbeat-mendel-y6hnou`**, and its copy of this file is the newest. Say: "open the branch claude/upbeat-mendel-y6hnou, read CLAUDE.md and continue".
-3. Read `CLAUDE.md`, this file, then the doc that fits the task: `SPEC.md` (what we build), `TRAINING.md` (exercises, plans, warm-up), `LEARN.md` (food, muscles, rest), `DESIGN.md` (screens and Arabic), `sketch/README.md` (the clickable model: the look to follow for screens not built yet).
-4. Nothing needed lives only in the old account. The private page with the sketch and the private audit stay there. The sketch can be rebuilt from `docs/sketch`. The audit was about the old app and isn't needed for the new one.
+**The owner:**
+
+1. Connect GitHub in the new Claude account (https://claude.ai/connect-github) and give the Claude GitHub App this repo.
+2. Start a session with this repo and say: "open the branch claude/upbeat-mendel-y6hnou, read CLAUDE.md and continue".
+
+**Claude:**
+
+3. **The new app is only on the branch `claude/upbeat-mendel-y6hnou`, and this copy of the file is the newest.** `main` has the old app, which is the live website, and older copies of the documents. Keep working on that branch. If the new session gives you another branch name, start it from this one.
+4. Read `CLAUDE.md`, this file, then the doc that fits the task: `SPEC.md` (what we build), `TRAINING.md` (exercises, plans, warm-up), `LEARN.md` (food, muscles, rest), `DESIGN.md` (screens and Arabic), `sketch/README.md` (the clickable model: the look to follow for new screens).
+5. A new account has no network settings for this repo. Only for reading studies and looking at the live website does it need these hosts allowed: `teytannz.github.io`, `www.ncbi.nlm.nih.gov`, `pmc.ncbi.nlm.nih.gov`, `firebase.google.com`. Testing and building need none of them.
+
+**What stays behind in the old account, and isn't needed:** two private pages (the sketch, which `docs/sketch` builds again, and the audit of the old app, whose results are in `SPEC.md` and here), Claude's own notes, and the owner's my-app-rules skill. What the notes and the skill say about this project is in `CLAUDE.md` and here.
 
 ## Done
 
@@ -34,7 +43,9 @@ Updated: 28 December 2026. This is the only status file. **After every finished 
 
 ## In progress
 
-Nothing half-finished. The real server: free project `training-log-app-ba6619`, no card, database in `eur3`, rules read back, Google sign-in on. Its public settings are in `src/config.ts`. Checked from outside: a stranger can read and write nothing, and the key is refused outside Firebase (tried with Google's AI service). The owner signed in with a real Google account, became the owner, and the app went on working. Everything on the PC was removed afterwards.
+No code is half-finished. The only open thing is the move to the new Google account (step 9, number 1).
+
+The real server: free project `training-log-app-ba6619`, no card, database in `eur3`, rules read back, Google sign-in on. Its public settings are in `src/config.ts`. Checked from outside: a stranger can read and write nothing, and the key is refused outside Firebase (tried with Google's AI service). The owner signed in with a real Google account, became the owner, and the app went on working. Google's tool was removed from the PC after that, and **came back on 28 December 2026 with the block for the move**. It is probably still there.
 
 ## The server
 
@@ -54,14 +65,15 @@ If the rules in `firebase/firestore.rules` change, `setup` sends the new ones an
 
 ## Access the owner wants gone when it isn't needed
 
-The owner asked to be told, because they will forget. **At the end of every step, go through this list and say plainly what can go now, with one ready block or exact clicks.** Take a line out only after the owner confirms it is gone. Gone since 27 December 2026: Google's setup tool and its folder on the PC. Each new use of the setup block brings them back, so add them here again then.
+The owner asked to be told, because they will forget. **At the end of every step, go through this list and say plainly what can go now, with one ready block or exact clicks.** Take a line out only after the owner confirms it is gone. Each use of the setup block brings Google's tool back to the PC, so add it here again then.
 
 | What | Can go when | How |
 |---|---|---|
 | The old Google account as Owner of the server's project | After the block with `move` worked | Signed in with the new account: Firebase, `training-log-app-ba6619`, Settings, Users and permissions, remove the old address |
 | The old address as the contact of Google's sign-in | The same time | Signed in with the new account: https://console.cloud.google.com/auth/branding?project=training-log-app-ba6619 , "User support email" and "Developer contact information", save |
 | The old account as an ordinary member in the app, with its few test workouts | When the owner has saved what they want of them | In the app, settings, the list of people, its name, stop access |
-| Google's setup tool on the PC, signed in to the new account | After the block with `move`, unless `close` comes right after | The second block under "The server". It signs out and deletes the folder |
+| Google's setup tool on the PC, in `~/Testing/training-log`, perhaps signed in to the new account | After the block with `move`, unless `close` comes right after | The second block under "The server". It signs out and deletes the folder |
+| Claude's access to GitHub from the old Claude account | When the new Claude account has opened the repo and continued | In the old Claude account: https://claude.ai/customize/connectors/integration-github . Nobody tried this: other projects there may still need it, and the new account must still reach this repo afterwards |
 | `localhost` as an allowed address | Before release | The setup block with the word `close`, or Firebase, Authentication, Settings, Authorized domains |
 
 ## Step 9, in order
@@ -70,7 +82,15 @@ Do one thing at a time with the owner, and ask before the steps marked **YES**.
 
 **Don't delete the old Google account yet.** The old app, which is still the live website, has its own Firebase project (`training-log-eb31b`) there. It must live until step 3 is done, or be handed over too. GitHub, Claude and other projects may also use the old address: the owner changes it there first.
 
-1. **Move to the new account.** The new account is Owner at Google. `src/config.ts` doesn't change, because the project is the same. Left: the block of "The server" with the word `move`, then the four lines about the old account and the tool in "Access the owner wants gone", in that order. Tried for real on 28 December 2026: Google confirms the new account as Owner, but the owner had not signed in to the app itself yet, so nobody was moved. The rest was tested only against a pretend Google. The contact address can't be seen from outside, so whether it is still the old one isn't known until the owner looks.
+1. **Move to the new account.** `src/config.ts` doesn't change, because the project is the same. What happened on 28 December 2026: the owner ran the block three times, and Google said each time that the new account is Owner, but the app had never seen that account ("Sign in to the app first"), so nobody was moved. The block was corrected since then: it opens the app by itself and keeps the right sign-in. **No RESULT has come back yet, so first ask whether it was finished.** If not:
+   - The owner pastes this, and signs in with the **new** account on the page that opens (http://localhost:4174). Only when it says "وصل طلبك" do they go back to the window and press Enter. Then they allow the new account once more at Google.
+
+     ```bash
+     mkdir -p ~/Testing/training-log/code && cd ~/Testing/training-log && curl -fsSL https://codeload.github.com/TeytannZ/training-log/tar.gz/refs/heads/claude/upbeat-mendel-y6hnou | tar xz -C code --strip-components=1 && bash code/firebase/pc.sh move
+     ```
+   - It worked when the lines after RESULT say "The only owner in the app is now" with the new address. That address stays out of this repo.
+   - Then the lines about the old account and the tool in "Access the owner wants gone", in that order. The contact address can't be seen from outside, so the owner has to look whether it is still the old one.
+   - This block was tested from start to end against a pretend Google only.
 2. **Try what was never done on the real server:** approve a second Google account, change the same workout on two devices, sign out. The old account can be the second person before its access is stopped.
 3. **YES, publish the website.** First tell the owner: the old app disappears for everybody, and its workouts don't move. Whoever wants them must save them with the old app's own export before. Then merge the branch into `main`. The version is 2.0.0 already, and `news.json` stays empty, because there is no earlier new app to compare with. `main` is already merged into the branch, so nothing can clash.
 4. **Look at the live address:** the old offline helper is gone, signing in works, installing works on the owner's phone (ask first), long lists on a weak phone.
@@ -79,7 +99,7 @@ Do one thing at a time with the owner, and ask before the steps marked **YES**.
 
 **If the account ever changes again:** add the new one as Owner in Firebase (Settings, Users and permissions), accept the invitation that comes by e-mail, then number 1 above. Pages: [members and Owners](https://firebase.google.com/docs/projects/iam/overview), [the contact address](https://support.google.com/cloud/answer/15549049).
 
-**GitHub's free minutes:** this repo is public, so its tests and publishing cost nothing (GitHub counted 0 minutes for a run of 8 machines). If it ever becomes private, every run counts against 2,000 free minutes a month, and the six machines for the journeys must become one.
+**GitHub's free minutes:** this repo is public, so its tests and publishing cost nothing (GitHub counted 0 minutes for a run of 8 machines). If it ever becomes private, every run counts against 2,000 free minutes a month, and the six machines for the journeys must become one. The owner's free minutes for private repos ran out once, in December 2026, and they expect Claude to watch this. So look whether a repo is private before adding or starting anything there.
 
 ## Decisions and why
 
@@ -147,12 +167,38 @@ Do one thing at a time with the owner, and ask before the steps marked **YES**.
 | The website first, Android after it | Every phone gets the app at once. The Android file needs a key, a Google account for installs and a test on a real phone |
 | Final design choices are Claude's, after research | The owner's wish |
 
+## What the owner said no to
+
+Don't suggest these again. The reasons are theirs.
+
+| No to | Instead |
+|---|---|
+| Copying anything from the old app | Everything new |
+| Clear people or animals in pictures or 3D, also a head, face, fingers or skin | Equipment and a plain stand. Details in `DESIGN.md`, section 7 |
+| The first body shape (strange), muscles that slide, and few muscles | Muscles painted on the stand, all that work, in three levels |
+| Blue, and three looks that were nearly the same | One look, green and apricot |
+| Everything in one day, or two workouts a day | One workout a day. "I want a new exercise today" was removed |
+| Asking after every set how it was | Only until the right weight is found |
+| Tutorials that open by themselves | A button for whoever wants to learn |
+| Adding forgotten days only 4 days back | Five weeks, from a calendar |
+| Limits without a reason, such as "at most 4 days" | 1 to 6 days, and every limit says why |
+| Arabic translated word for word, and "سجل المجموعة" | Arabic from the meaning, with the words in `DESIGN.md`, section 4 |
+| Much text, crowded screens, still pictures, the ugly scroll bar | One job for each screen, colour before text, movement |
+| Strict food rules, counted grams, fear of food, pushing powders | Learn teaches calmly what is known and how sure it is |
+| Coaching people, or an app that needs regular work | No coaching, chat or community. Approving people is the only job |
+| Paying, trials, or a linked card | Free plans only |
+| Setting up Firebase by hand, click by click | One block to paste |
+| A second Firebase project for the new account | The same project, with a new Owner |
+| Long replies, and having to remember things | 5 lines, and Claude reminds them |
+
 ## Known problems
 
 - The old live app has open problems. They will not be fixed there, because it will be replaced.
 - The old website left an offline helper (`sw.js`) in people's browsers. Ours stands at the same address and replaces it. This is tested with a made-up web host and the old helper's behaviour. Look at it once more on the live address in step 9.
 - Until 27 December 2026 a tap could be followed by an empty or frozen page for 5 to 6 seconds on some of GitHub's machines (8 of 120 tries), after a list had drawn all 34 small pictures at once. Without 3D it never happened, and since each frame draws one picture near the screen, it didn't happen in 240 tries (`src/stage/turns.ts`). Short standstills, up to 1.7 seconds, still happen on those machines, which have no graphics card. Why the browser stood still isn't known, and nobody saw it on a real phone. Look at long lists on a weak phone in step 9.
 - On 28 December 2026 every study marked "summary" or "abstract" that PubMed gives out was read again there, and no claim in the app had to change. Most were read as an abstract, not in full. What still stands only on a search summary is marked "summary" in the docs: mostly makers' pages, company surveys and a few studies that can't be opened from here. Learn uses no fact that stands only on a "summary".
+- A very fast double tap on "done" in the warm-up sets can skip two of them. The same fault was corrected for the plus and minus buttons and for finishing a set, but not here. The place: `finishWarmup` in `src/features/workout/Workout.tsx`.
+- GitHub warns that the building blocks in `.github/workflows` marked `@v4` and `@v3` use an old Node. They still work. Move them to newer ones before GitHub stops them.
 - No study was found for the pike push-up, the two-dumbbell Romanian deadlift, or the best plank time. `TRAINING.md`, section 11 says so.
 
 ## What nobody tested
@@ -186,6 +232,10 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 - `e2e` uses a build without a server, and `e2e:server` one with the test server. No test ever reaches the real one.
 - On the made-up phone, Android's tool for reading the screen fails about every second time while the countdown runs, because it waits for one quiet second. The test tries again for up to 200 seconds, and taps where the button stood before, or after five failed looks where it was measured on a picture. What the tap did is always checked. Freezing the notification bar was tried and is worse.
 - The Android app (`android/test/run.mjs`) runs only on GitHub: this place has no made-up phone and can't reach Google's building blocks. To see its pictures: the run's page, "android-screens", kept 5 days, one for Android 16 and one for Android 14.
+- **Here in Claude's cloud machine:** all journeys together take about 35 minutes, so run only the files you touched (`npx playwright test tests/e2e/<name>.spec.ts`) and let GitHub run the rest. `npm run e2e` builds `dist-alone` first. Running Playwright directly doesn't, so build it again after each change. Wait two seconds between two runs, because they use the same port. Always test the real build, never only `npm run dev`.
+- Files that GitHub's runs save can't be downloaded from that machine. So the Android job also prints its pictures as text in its log, between the lines PICTURES and END: join those lines and decode them (base64).
+- Studies can be read as text at `https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/<PubMed number>/unicode`, and whole free ones at `.../pmcoa.cgi/BioC_json/PMC<number>/unicode`. Wait six seconds between two.
+- Playwright must stay the version that fits the browser already on that machine (1.63.0 now).
 - To look at the app: `npm run dev`, then open the address it prints.
 - The sketch: `cd docs/sketch && python3 build.py`, then open `index.html`. Its own checks are in `sketch/README.md`.
 - PC tests for the owner go in `~/Testing/training-log`, with fake data. Ask before any phone test.
@@ -213,6 +263,7 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 
 ## How to release and update
 
+- A push to another branch than `main` publishes nothing, it only starts the tests. A tag that begins with `v` starts an Android release.
 - **Any push to `main` rebuilds and replaces the live website** (`.github/workflows/deploy.yml`). Always ask the owner first.
 - For documents only, put `[skip ci]` in the message of the last commit pushed. GitHub then doesn't start the build. Done once on 24 December 2026 with the owner's yes. Still ask first each time.
 - **Website:** raise the number in `package.json`, write `news.json`, merge into `main`. People get it by themselves the next time they open the app.
@@ -251,7 +302,9 @@ The old app keeps its data in the browser's storage for the website, and in its 
 | When | What |
 |---|---|
 | Before the first Android release | Read Google's rules again (links 9 and 10 in `SPEC.md`). They change through 2027 |
-| When the new app is live and the owner agrees | Delete the old Firebase project and old branches |
+| When the new app is live and the owner agrees | Delete the **old** app's Firebase project `training-log-eb31b` (never `training-log-app-ba6619`) and the branch, once it is in `main`. There are only two branches now, no releases and no tags |
+| With the next change of code | Newer parts exist: the letters (readex-pro 6.0.2), vite 8.4.6, oxlint 1.100.0. Looked up on 1 January 2027. None is urgent |
+| From January 2027, before Android files are given to anyone | Has Google's check of app makers reached the owner's country? "How to release and update", number 5 |
 | Once a year | Does the app still install on new phones, and is everything still free? |
 
 ## Open questions for the owner
