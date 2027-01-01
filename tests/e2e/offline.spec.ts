@@ -12,6 +12,9 @@ const MINUTE = 60_000
 /** Our helper has everything and answers for the page */
 const kept = (page: Page): Promise<void> => expect.poll(() => page.evaluate(async () => navigator.serviceWorker.controller !== null && (await caches.keys()).some((k) => k.startsWith('training-log-app-')))).toBe(true)
 const waiting = (page: Page): Promise<void> => expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting != null)).toBe(true)
+/** Every look for a new version is over. They wait in one line, so this one comes last. Safari's engine can lose the whole line
+ * when a page is reloaded in the middle of a look: it then answers no look at all until the browser starts again */
+const quiet = (page: Page): Promise<void> => page.evaluate(async () => { await (await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })).update().catch(() => {}) })
 /** The person comes back to an app that stayed open */
 const comeBack = async (page: Page, after: number): Promise<void> => {
   await page.clock.fastForward(after)
@@ -109,16 +112,13 @@ test('a download that is cut changes nothing, and goes on later from where it st
   host.cut = /index\.html/
   await host.publish('2')
   await comeBack(page, 61 * MINUTE)
-  const tries = (): number => host.asked.filter((x) => x === 'index.html').length
-  await expect.poll(tries).toBeGreaterThan(1)
+  await expect.poll(() => host.asked.filter((x) => x === 'index.html').length).toBeGreaterThan(1)
   await comeBack(page, 61 * MINUTE)
   await expect(news(page)).toBeHidden()
-  const before = tries()
+  await quiet(page)
   await page.reload()
   await expect(page).toHaveTitle('version 1')
-  // The reload tries again by itself. That try has to fail first, otherwise the new version may be whole before the page follows it
-  await expect.poll(tries).toBeGreaterThan(before)
-  await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.installing ?? null)).toBeNull()
+  await quiet(page)
   host.cut = null
   host.asked = []
   await page.evaluate(() => dispatchEvent(new Event('online')))
