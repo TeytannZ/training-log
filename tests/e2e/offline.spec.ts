@@ -52,7 +52,9 @@ test('a new version is used by itself the next time, with no question', async ({
   await open(page)
   await kept(page)
   await host.publish('2')
-  await page.reload()
+  // The app looks by itself when the internet returns. A reload would race: on a slow machine the version is whole before the page
+  // has started, and is then used at once, as it should be
+  await page.evaluate(() => dispatchEvent(new Event('online')))
   await waiting(page)
   await expect(page).toHaveTitle('version 1')
   await comeBack(page, MINUTE)
