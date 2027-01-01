@@ -4,7 +4,7 @@ import { ROUNDS } from '../../src/content/learn.ts'
 import { open, tap, type Past } from './open.ts'
 import { everyExerciseFits, FOUR } from './fits.ts'
 import { lastCall, onPhone } from './phone.ts'
-import { ARABIC, barriers, read } from './reach.ts'
+import { ARABIC, arrived, barriers, read } from './reach.ts'
 
 const PAST: Past[] = [[1, 'lower', 40, 10], [2, 'upper', 22.5, 9], [5, 'lower', 37.5, 12], [6, 'upper', 20, 12], [40, 'upper', 17.5, 8], [400, 'lower', 15]]
 const SCREENS = [
@@ -19,6 +19,7 @@ const look = async (page: Page, name: string, lang: string, bad: RegExp): Promis
   const words = await read(page, lang)
   expect(words.length, name).toBeGreaterThan(0)
   expect.soft(words.filter((w) => bad.test(w)), name).toEqual([])
+  await arrived(page)
   const wide = await page.evaluate(() => [...document.querySelectorAll('.app *, dialog *')].filter((x) => x.scrollWidth > x.clientWidth + 1 && x.clientWidth > 0 && getComputedStyle(x).overflowX !== 'visible' && !x.closest('.unseen') && x.tagName !== 'INPUT').map((x) => `${x.className}: ${x.textContent!.slice(0, 40)}`))
   expect.soft(wide, name).toEqual([])
   expect.soft(await barriers(page), name).toEqual([])

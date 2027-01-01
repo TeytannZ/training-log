@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { open, tap } from './open.ts'
+import { NOW, open, tap } from './open.ts'
 
 const heading = (page: Page, name: string) => expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()
 const start = async (page: Page): Promise<void> => { await tap(page, 'ابدأ التمرين'); await tap(page, 'تخطَّ الإحماء'); await tap(page, 'تخطَّ المشي') }
@@ -42,10 +42,13 @@ test('a plank is counted by the phone, and the seconds that were held are kept',
   await start(page)
   await heading(page, 'بلانك')
   await expect(page.locator('.aim')).toContainText('20')
+  // The clock stands still, so a slow machine can't add time of its own
+  await page.clock.pauseAt(new Date(NOW.getTime() + 10 * 60_000))
   await tap(page, 'ابدأ العد')
   await page.clock.fastForward(12_000)
   await expect(page.getByRole('timer')).toHaveText('0:12')
-  await page.clock.fastForward(13_000)
+  // 25.8 seconds: what is kept is what the screen said
+  await page.clock.fastForward(13_800)
   await expect(page.getByRole('timer')).toHaveText('0:25')
   await tap(page, 'أنهيت المجموعة 1')
   await expect(page.locator('.after-set strong')).toHaveText('25')

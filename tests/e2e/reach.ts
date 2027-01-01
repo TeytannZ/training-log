@@ -2,9 +2,10 @@
 import type { Page } from '@playwright/test'
 
 type Axe = { run: (where: Document, how: object) => Promise<{ violations: { id: string; nodes: { html: string; failureSummary?: string }[] }[] }> }
+/** Everything that slides or fades in has arrived. Until then things look pale, and too wide for the screen */
+export const arrived = (page: Page): Promise<unknown> => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.then(() => null, () => null))))
 export const barriers = async (page: Page): Promise<string[]> => {
-  // Halfway through fading in, everything looks pale
-  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => null))))
+  await arrived(page)
   if (!await page.evaluate(() => 'axe' in window)) await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
   return page.evaluate(async () => {
     // Off: our names say short words in full, "Sunday, Upper body" where the circle only fits "Sun, Up"

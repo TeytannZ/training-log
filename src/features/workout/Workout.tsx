@@ -114,7 +114,8 @@ const Playing = ({ w, item }: { w: Record; item: Item }) => {
                 ? <button type="button" className="go" onClick={() => { allowSound(); setFrom(Date.now()) }}>{t.workout.count}</button>
                 : <button type="button" className="go" onClick={() => {
                     allowSound()
-                    const held = from === null ? undefined : Math.max(1, Math.round((Date.now() - from) / 1000))
+                    // Whole seconds, like the count on the screen
+                    const held = from === null ? undefined : Math.max(1, Math.floor((Date.now() - from) / 1000))
                     act((x, now) => (current(x).exercise === e.id && current(x).log.length === n && !x.rest ? finishSet(x, all, now, held) : x))
                   }}>{t.workout.finished(n + 1)}</button>}
             </>}

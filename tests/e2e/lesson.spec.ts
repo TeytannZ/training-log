@@ -8,6 +8,8 @@ const toChest = async (page: Page): Promise<void> => {
   await page.goto('/#/exercise/chestMachine')
   await expect(page.getByRole('heading', { name: 'جهاز الصدر' })).toBeVisible()
 }
+/** The 3D part is loaded after the words. Until it draws, the canvas is empty and has the browser's own size */
+const drawn = (page: Page): Promise<void> => expect.poll(() => page.locator('.guide canvas').evaluate((c) => (c as HTMLCanvasElement).width)).not.toBe(300)
 const picture = (page: Page): Promise<string> => page.locator('.guide canvas').evaluate((c) => (c as HTMLCanvasElement).toDataURL())
 
 test('the first time it is offered, never opened. After it, the offer turns quiet', async ({ page }) => {
@@ -38,6 +40,7 @@ test('it moves, goes on by itself, and can be stopped, moved by hand and played 
   await toChest(page)
   await tap(page, 'كيف ألعبه؟')
   await expect(say(page)).toHaveText(FIRST)
+  await drawn(page)
   const before = await picture(page)
   await page.clock.runFor(1800)
   expect(await picture(page)).not.toBe(before)
@@ -91,6 +94,7 @@ test('with less motion it is still, and waits for taps', async ({ page }) => {
   await open(page)
   await toChest(page)
   await tap(page, 'كيف ألعبه؟')
+  await drawn(page)
   await page.clock.runFor(500)
   const before = await picture(page)
   await page.clock.runFor(12_000)
