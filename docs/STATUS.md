@@ -7,7 +7,7 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 - **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Everything is built. Only step 9 is left: publishing, with the owner.** The live website is still the old app, and nothing from it is reused.
 - **Now, waiting for the owner:** the move to the new Google account is done (1 January 2027). It is the only owner in the app and the only Owner of the server's project `training-log-app-ba6619` at Google. Next is the contact address in "Access the owner wants gone": Google refused to save it until the links to the home page and the privacy page are filled in. The privacy page is live since 1 January 2027, and the owner has the links. Then "Step 9, in order", number 2. **The project stays. Never delete it and never make another one.**
-- **The last full test on GitHub** was green on all 16 machines (28 December 2026, commit `8248393`). After it came one line above the sign-in button, the privacy page and documents.
+- **The last full test on GitHub** (1 January 2027, commit `c4b7a12`): 15 of 16 groups green. Firefox stumbled in one test, and each time in a different one that had passed in the runs before. See "Known problems". **Get one fully green run before step 9, number 3.** What changed since 28 December: one line above the sign-in button, the privacy page, tests and documents.
 
 ## Continue from a new Claude account
 
@@ -191,6 +191,8 @@ Don't suggest these again. The reasons are theirs.
 - On 28 December 2026 every study marked "summary" or "abstract" that PubMed gives out was read again there, and no claim in the app had to change. Most were read as an abstract, not in full. What still stands only on a search summary is marked "summary" in the docs: mostly makers' pages, company surveys and a few studies that can't be opened from here. Learn uses no fact that stands only on a "summary".
 - A very fast double tap on "done" in the warm-up sets can skip two of them. The same fault was corrected for the plus and minus buttons and for finishing a set, but not here. The place: `finishWarmup` in `src/features/workout/Workout.tsx`.
 - GitHub warns that the building blocks in `.github/workflows` marked `@v4` and `@v3` use an old Node. They still work. Move them to newer ones before GitHub stops them.
+- On 1 January 2027 five runs on GitHub each failed in one or two tests, mostly in Firefox and Safari's engine. Three causes were found and corrected, all in the tests. Left over, each seen once and passed in other runs: the plank's seconds (26 instead of 25), the digits in a lesson, and the still picture with less motion. Not yet looked into.
+- Safari's engine can lose its line of questions when a page is reloaded at the exact moment it looks for a new version. It then finds no update until the browser starts again. The app goes on working in its own version. Seen only in Linux, under heavy load, and not in a real Safari.
 - No study was found for the pike push-up, the two-dumbbell Romanian deadlift, or the best plank time. `TRAINING.md`, section 11 says so.
 
 ## What nobody tested
