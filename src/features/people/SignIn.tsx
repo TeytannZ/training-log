@@ -34,7 +34,7 @@ export const SignIn = () => {
         <p className="center" style={{ marginTop: 8 }}>{s.line}</p>
         <p className="center care" role="alert">{wrong ? s.notIn[wrong] : null}</p>
       </main>
-      <div className="foot"><button type="button" className="text" onClick={() => setPrivacy(true)}>{s.privacy}</button><button type="button" className="go" disabled={busy} onClick={tap}>{busy ? s.busy : s.go}</button></div>
+      <div className="foot"><p className="center small soft">{s.care}</p><button type="button" className="text" onClick={() => setPrivacy(true)}>{s.privacy}</button><button type="button" className="go" disabled={busy} onClick={tap}>{busy ? s.busy : s.go}</button></div>
       {privacy ? <Privacy onClose={() => setPrivacy(false)} /> : null}
     </>
   )

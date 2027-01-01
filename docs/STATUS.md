@@ -6,8 +6,8 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 
 - **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Everything is built. Only step 9 is left: publishing, with the owner.** The live website is still the old app, and nothing from it is reused.
-- **Now, waiting for the owner:** the move to the new Google account is done (1 January 2027). It is the only owner in the app and the only Owner of the server's project `training-log-app-ba6619` at Google. Next is the contact address in "Access the owner wants gone", then "Step 9, in order", number 2. **The project stays. Never delete it and never make another one.**
-- **The last full test on GitHub** was green on all 16 machines (28 December 2026, commit `8248393`). Only documents changed after it.
+- **Now, waiting for the owner:** the move to the new Google account is done (1 January 2027). It is the only owner in the app and the only Owner of the server's project `training-log-app-ba6619` at Google. Next is the contact address in "Access the owner wants gone": Google refused to save it until the links to the home page and the privacy page are filled in. The privacy page is live since 1 January 2027, and the owner has the links. Then "Step 9, in order", number 2. **The project stays. Never delete it and never make another one.**
+- **The last full test on GitHub** was green on all 16 machines (28 December 2026, commit `8248393`). After it came one line above the sign-in button, the privacy page and documents.
 
 ## Continue from a new Claude account
 
@@ -43,7 +43,7 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 
 ## In progress
 
-No code is half-finished. Step 9 goes on with the contact address, then number 2.
+No code is half-finished. Step 9 goes on with the contact address, then number 2. **The owner approves nobody outside the family until they decide otherwise**, because of the data law in their country. What was found is in Claude's memory and was told to the owner. It stays out of this public repo, and so does the country.
 
 The real server: free project `training-log-app-ba6619`, no card, database in `eur3`, rules read back, Google sign-in on. Its public settings are in `src/config.ts`. Checked from outside: a stranger can read and write nothing, and the key is refused outside Firebase (tried with Google's AI service). The owner signed in with a real Google account, became the owner, and the app went on working. Google's tool was removed from the PC after that, and **came back on 28 December 2026 with the block for the move**. It is still there, signed in to the new account since 1 January 2027, because the next steps use it.
 
@@ -69,7 +69,7 @@ The owner asked to be told, because they will forget. **At the end of every step
 
 | What | Can go when | How |
 |---|---|---|
-| The old address as the contact of Google's sign-in | Now. Not yet confirmed by the owner | Signed in with the new account: https://console.cloud.google.com/auth/branding?project=training-log-app-ba6619 , "User support email" and "Developer contact information", save |
+| The old address as the contact of Google's sign-in | Now. Not yet confirmed by the owner. Until it is saved, nothing of the old Google account is removed anywhere | Signed in with the new account: first "Authorized domains" `teytannz.github.io`, the home page `https://teytannz.github.io/training-log/` and the privacy policy `https://teytannz.github.io/training-log/privacy.html`, then the two addresses. https://console.cloud.google.com/auth/branding?project=training-log-app-ba6619 , "User support email" and "Developer contact information", save |
 | The old account as an ordinary member in the app, with its few test workouts | When the owner has saved what they want of them | In the app, settings, the list of people, its name, stop access |
 | Google's setup tool on the PC, in `~/Testing/training-log`, perhaps signed in to the new account | After `close` (step 9, number 5) | The second block under "The server". It signs out and deletes the folder |
 | Claude's access to GitHub from the old Claude account | Now: a new session opened the repo and continued on 1 January 2027 | In the old Claude account: https://claude.ai/customize/connectors/integration-github . Nobody tried this: other projects there may still need it, and the new account must still reach this repo afterwards |
@@ -83,7 +83,7 @@ Do one thing at a time with the owner, and ask before the steps marked **YES**.
 
 1. **Move to the new account: done on 1 January 2027.** The block with `move` said that the new account is the only owner in the app, that one earlier owner is an ordinary member now, and that the project has 0 other Owners at Google. `src/config.ts` didn't change, because the project is the same. Still open: the contact address. It can't be seen from outside, so the owner has to look whether it is still the old one.
 2. **Try what was never done on the real server:** approve a second Google account, change the same workout on two devices, sign out. The old account can be the second person before its access is stopped.
-3. **YES, publish the website.** First tell the owner: the old app disappears for everybody, and its workouts don't move. Whoever wants them must save them with the old app's own export before. Then merge the branch into `main`. The version is 2.0.0 already, and `news.json` stays empty, because there is no earlier new app to compare with. `main` is already merged into the branch, so nothing can clash.
+3. **YES, publish the website.** First tell the owner: the old app disappears for everybody, and its workouts don't move. Whoever wants them must save them with the old app's own export before. Take the paragraph about the old version out of `public/privacy.html`, in both languages (a comment marks it), and change its date. Then merge the branch into `main`. The version is 2.0.0 already, and `news.json` stays empty, because there is no earlier new app to compare with. `main` is already merged into the branch, so nothing can clash.
 4. **Look at the live address:** the old offline helper is gone, signing in works, installing works on the owner's phone (ask first), long lists on a weak phone.
 5. **Close and clean.** The block with `close` (no more `localhost`), then `clean`, then the block that removes the folder. The old app's project `training-log-eb31b` can go once the new website is live and people have saved what they want. Only then may the old account go, as far as this project is concerned.
 6. **Android, if the owner still wants it.** It can wait, the website has everything but the alarm on a locked phone. See "How to release and update".
@@ -114,6 +114,7 @@ Do one thing at a time with the owner, and ask before the steps marked **YES**.
 | Muscles painted on the whole stand in three levels: works most, helps, keeps you steady | The owner still missed muscles. Lists, sources and what nobody measured are in `TRAINING.md`, section 11 |
 | Every lesson sentence has its own movement and a measured check | The owner saw the text say one thing and the model do another |
 | The last set opens the finish screen at once | The owner couldn't tell what the old "last set" screen was for |
+| 18 and over, said above the sign-in button, with "general advice, not medical" | The advice comes from guidelines for adults, and nobody should have to tap to learn it. The owner agreed on 1 January 2027 |
 | One look, green and apricot, no blue | The owner chose look 1. The other two were removed |
 | One workout a day | The owner's wish. Finishing or completing today's record is still allowed. `TRAINING.md`, section 12 |
 | A forgotten day: any of the last five weeks, from a calendar | Four days had no good reason. Older days change nothing |
@@ -302,3 +303,4 @@ The old app keeps its data in the browser's storage for the website, and in its 
 
 1. Later: can a trainer look at the exercises once, and a dietitian or doctor at the food lessons?
 2. Later: should the food section show a quotation? It isn't in the sketch.
+3. The address for the privacy page: the owner will give a separate one. Until then the page names GitHub only.

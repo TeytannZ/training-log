@@ -19,6 +19,8 @@ test('signing in, waiting, the list of people and the account in English', async
     await tap(page, 'English')
     await tap(page, "Let's start")
     await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible()
+    // Seen before anybody signs in, without a tap
+    await expect(page.getByText('General advice, not medical advice. For adults, 18 and over.')).toBeInViewport({ ratio: 1 })
   }
   await look(two.page, 'sign-in')
   await tap(two.page, 'What do we keep about you?')

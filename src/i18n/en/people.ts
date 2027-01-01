@@ -14,7 +14,7 @@ const NOT_IN: Record<NotIn, string> = {
 }
 export const PEOPLE = {
   signIn: {
-    title: 'Sign in', line: 'Your workouts stay with you, even on a new phone.', go: 'Sign in with Google', busy: 'Signing you in', again: 'Sign in again', notIn: NOT_IN,
+    title: 'Sign in', line: 'Your workouts stay with you, even on a new phone.', go: 'Sign in with Google', busy: 'Signing you in', care: 'General advice, not medical advice. For adults, 18 and over.', again: 'Sign in again', notIn: NOT_IN,
     privacy: 'What do we keep about you?', keeps: [
       'Your name and email from Google, your schedule, your workouts and your settings.', 'All of it is on your phone and on Google servers. No ads, and nobody tracks you.', 'Other people see neither your workouts nor your name.',
       'The owner of the app sees your name and email. The app does not show them your workouts, but they could open them on Google\'s website.', 'You can delete your account and your workouts any time.', 'The app is for people who are 18 or older.',

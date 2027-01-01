@@ -55,7 +55,7 @@ Limits of this research: I read the Android developer pages and the exercise set
 
 How someone gets in: they open the website, sign in with Google and appear on your People screen. You tap Approve. No codes and no typing email addresses. **(my call)** Google's window is used, not a page change, because a page change does not work in today's browsers for a website outside Firebase [30].
 
-Before signing in, one tap shows what is kept about a person: name, email, workouts, who can see them, how to delete them, and that the app is for adults.
+Before signing in, one tap shows what is kept about a person: name, email, workouts, who can see them, how to delete them, and that the app is for adults. One line above the button says it without a tap: the advice is general and doesn't replace a doctor, and the app is for adults of 18 or over. The whole text is the page `public/privacy.html`, which Google's sign-in links to.
 
 Removing someone blocks them on the server at once. What is already on their phone stays there, because no app can erase a phone from a distance. They see that their access stopped, and can save a copy. They can still delete their workouts from the server. Their name and email stay until you delete them on Google's website, so that they can't simply ask again.
 
@@ -140,7 +140,7 @@ The week starts on Sunday, or on the day chosen in the account. No streaks. The 
 
 **Weekly sets per muscle.** A set counts 1 for a main muscle, one half for a helping muscle and nothing for one that only keeps you steady. Which muscles each exercise works is in `TRAINING.md`, section 11.
 
-**Health.** The app gives general training information, not medical advice, and says so once. Accounts are for adults of 18 or over **(my call, because the guidelines used are for healthy adults)**.
+**Health.** The app gives general training information, not medical advice, and says so before signing in. Accounts are for adults of 18 or over **(my call, because the guidelines used are for healthy adults)**.
 
 ## 7. Content, all new
 

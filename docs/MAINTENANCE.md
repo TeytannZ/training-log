@@ -52,6 +52,7 @@ It has three parts:
 | The alarm, the reminder and updates on Android | `android/app/src/main/java/io/github/teytannz/traininglog` | |
 | The sentence shown with an update | `news.json` | |
 | Which server is used | `src/config.ts` | |
+| The privacy page | `public/privacy.html`, Arabic and English | Every sentence is a promise, so it must be true. Change the date on it, and `src/i18n/ar/people.ts`, `src/i18n/en/people.ts` if they say the same |
 
 ## Files to be careful with
 

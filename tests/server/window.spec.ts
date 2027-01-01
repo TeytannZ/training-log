@@ -7,6 +7,8 @@ test.use({ ignoreHTTPSErrors: !!proxy, launchOptions: { args: ['--use-angle=swif
 test('the window opens on the tap. Closing it says so, and choosing an account goes on', async ({ page }) => {
   await page.goto('/')
   await tap(page, 'هيا نبدأ')
+  // Seen before anybody signs in, without a tap
+  await expect(page.getByText('النصائح هنا عامة، ولا تغني عن الطبيب. التطبيق لمن عمره 18 سنة أو أكثر.')).toBeInViewport({ ratio: 1 })
   const closed = page.waitForEvent('popup')
   await tap(page, 'ادخل بحساب Google')
   const first = await closed
