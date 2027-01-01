@@ -48,6 +48,10 @@ test('signing in, waiting, the list of people and the account in English', async
   await look(one.page, 'me')
   await one.page.goto('/#/account')
   await look(one.page, 'settings')
+  await one.page.goto('/#/people')
+  await tap(one.page, new RegExp(`^${sara.name}`)); await look(one.page, 'pause or delete')
+  await tap(one.page, /^Delete the account/); await look(one.page, 'delete')
+  await tap(one.page, 'Keep it')
 
   await setStatus(sara, 'removed')
   await tap(two.page, 'Am I approved?')

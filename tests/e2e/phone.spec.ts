@@ -61,7 +61,7 @@ test('the reminder is off until it is turned on, and names the next workout', as
   await onPhone(page)
   await open(page, { past: [[2, 'full', 60]] })
   await expect.poll(() => lastCall(page, 'remind')).toMatchObject({ at: 0 })
-  await page.goto('./#/account')
+  await page.goto('./#/account/training')
   await page.getByRole('switch', { name: /ذكّرني/ }).click()
   await page.locator('input[type=time]').fill('19:30')
   // The clock says 18:00 on Wednesday, and a workout is due
@@ -72,7 +72,7 @@ test('the reminder is off until it is turned on, and names the next workout', as
 test('a refused permission is said, with the way to change it', async ({ page }) => {
   await onPhone(page, { notifications: { allowed: 'no' } })
   await open(page)
-  await page.goto('./#/account')
+  await page.goto('./#/account/training')
   await page.getByRole('switch', { name: /ذكّرني/ }).click()
   await tap(page, 'افتح إعدادات الهاتف')
   expect(await lastCall(page, 'openSettings')).not.toBeNull()

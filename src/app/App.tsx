@@ -7,6 +7,7 @@ import { t } from '../i18n'
 import { AllExercises } from '../ui/catalogue'
 import { Icon } from '../ui/icons'
 import { Data, useLoaded } from './live'
+import { setLook } from '../platform/colours'
 import { News } from './News'
 import { PhoneAlarm } from './PhoneAlarm'
 import { back, go, TABS, useRoute, type Route, type Tab } from './route'
@@ -64,7 +65,7 @@ const Screen = ({ route: { at, id } }: { route: Route }) => {
     case 'lesson': return <Lesson key={id} id={id ?? ''} />
     case 'share': return <Share />
     case 'get': return <Received key={id} text={id ?? ''} />
-    case 'account': return <Account />
+    case 'account': return <Account id={id} />
     case 'gym': return <Gym />
     case 'round': return <Round />
     case 'question': return <One key={id} id={id ?? ''} />
@@ -85,11 +86,6 @@ const Screen = ({ route: { at, id } }: { route: Route }) => {
     case 'install': return <Install onEnd={() => back({ at: 'today' })} />
   }
 }
-/** The colours the person chose. Without a choice the phone decides */
-const useLook = (look: 'light' | 'dark' | null | undefined): void => useEffect(() => {
-  if (look) document.documentElement.dataset.theme = look
-  else delete document.documentElement.dataset.theme
-}, [look])
 export const Trouble = ({ text }: { text: string }) => (
   <div className="app"><main><div className="message"><h1>{t.error.title}</h1><p>{text}</p></div></main>
     <div className="foot"><button type="button" className="go" onClick={() => location.reload()}>{t.error.again}</button></div></div>
@@ -100,7 +96,8 @@ const NewPhone = ({ route: { at, id } }: { route: Route }) => (at === 'restore' 
 export const App = () => {
   const route = useRoute()
   const { data, failed } = useLoaded()
-  useLook(data?.look)
+  const look = data?.look ?? null
+  useEffect(() => setLook(look), [look])
   useEffect(start, [])
   if (failed) return <Trouble text={t.error.noSpace} />
   if (data === undefined) return null

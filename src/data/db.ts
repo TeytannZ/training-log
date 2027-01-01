@@ -3,8 +3,9 @@ import Dexie, { type DexieOptions, type EntityTable } from 'dexie'
 import type { Own, Settings } from '../domain/records'
 import type { Plan, Time, Workout } from '../domain/types'
 
-/** waiting: asked, no answer yet. owner: approved, and decides about the others */
-export type Status = 'waiting' | 'approved' | 'removed' | 'owner'
+/** waiting: asked, no answer yet. removed: blocked, the app is locked. owner: approved, and decides about the others.
+ * deleted: the owner deleted the account, and this phone empties itself */
+export type Status = 'waiting' | 'approved' | 'removed' | 'owner' | 'deleted'
 /** The server's own clock */
 export interface Stamp { seconds: number; nanoseconds: number }
 export interface Person { uid: string; name: string; email: string; status: Status }

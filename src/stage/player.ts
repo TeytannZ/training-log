@@ -1,6 +1,8 @@
 // Puts the moving pictures on the screen. One hidden WebGL surface draws everything, then each picture keeps its own copy,
 // so a phone never holds more than one 3D surface. Only the newest live picture moves, and nothing moves while the page is hidden.
 import type { Muscles } from '../domain/home'
+import { coloursNow } from '../platform/colours'
+import { STAGE } from './colours'
 import { opt, theme } from './gear.js'
 import { MOVES } from './moves/index.js'
 import { solve } from './bones.js'
@@ -19,10 +21,6 @@ export interface Scene {
 export type Cam = [turn: number, height: number, distance: number, target: number[], shift?: number[]]
 interface Move { A: object; B?: object; up?: number; show?: string; cam: Cam; gear: (p: object, k: object) => object[] }
 
-const colours = (hex: string): number[][] => hex.split(' ').map((x) => [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255))
-/** metal, dark, pad, plate, moving part, frame, stand, helps, works most, keeps steady */
-const EXERCISE = colours('9FB3AE 0A2422 2E7A70 4FA796 8FC9BC 55807A EFEBDD FFB98C FF5630 EDCC8C')
-const ALONE = colours('9FB3AE 0A2422 2E6C64 FFAE5C F6E7C8 55807A EFEBDD FFB98C FF5630 EDCC8C')
 const STILL_AT = { up: 0.75, down: 0.55 }
 
 let view: InstanceType<typeof View> | null = null
@@ -57,7 +55,7 @@ export const draw = (c: HTMLCanvasElement, move: Move, at: object, cam: Cam, mus
   const [w, h] = sizeOf(c)
   if (!v || !w || !h) return
   const show = move.show ?? 'atl'
-  theme(show ? EXERCISE : ALONE)
+  theme(STAGE[coloursNow()][show ? 'exercise' : 'alone'])
   v.th = { al: 0.3, rim: 0.3 }
   v.lz = move.cam[0]
   opt.side = Math.abs(Math.abs(cam[0]) - 88) < 6 && cam[1] < 12 ? 1 : 0
@@ -69,7 +67,7 @@ export const draw = (c: HTMLCanvasElement, move: Move, at: object, cam: Cam, mus
 
 const stills = new Map<string, HTMLCanvasElement>()
 export const moveOf = (id: MoveId): Move => MOVES[id] as unknown as Move
-const keyOf = (c: HTMLCanvasElement, { move, as }: Scene): string => [move, ...sizeOf(c), as].join()
+const keyOf = (c: HTMLCanvasElement, { move, as }: Scene): string => [move, ...sizeOf(c), as, coloursNow()].join()
 /** Already drawn once in this size, so showing it costs nothing */
 export const has = (c: HTMLCanvasElement, scene: Scene): boolean => stills.has(keyOf(c, scene))
 const middle = (m: Move): object => mix(m.A, m.B ?? m.A, m.up ? STILL_AT.up : STILL_AT.down)
@@ -174,7 +172,7 @@ export const map = (c: HTMLCanvasElement, muscles: Muscles, labels: number): voi
   const legs = all.some((m) => LOW.includes(m))
   const trunk = all.some((m) => !LOW.includes(m))
   const [show, distance, height, tall] = legs && trunk ? ['atlm', 2.7, 0.8, 0.42] as const : legs ? ['tlm', 2.35, 0.64, 0.26] as const : ['atm', 1.66, 1.13, 0.7] as const
-  theme(EXERCISE)
+  theme(STAGE[coloursNow()].exercise)
   v.th = { al: 0, rim: 0.3 }
   opt.side = 0
   const at = MOVES.whole.A

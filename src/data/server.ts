@@ -57,7 +57,8 @@ export const ask = async (u: User): Promise<void> => {
 export interface Member extends Person { asked: number }
 const memberOf = (d: QueryDocumentSnapshot): Member => { const x = d.data(); return { uid: d.id, name: x.name as string, email: x.email as string, status: x.status as Status, asked: (x.asked as Timestamp).toMillis() } }
 /** Only for the owner */
-export const members = async (): Promise<Member[]> => (await getDocs(query(collection(store, 'members'), limit(300)))).docs.map(memberOf)
+/** An account that is completely deleted has no name any more, and is nobody to show */
+export const members = async (): Promise<Member[]> => (await getDocs(query(collection(store, 'members'), limit(300)))).docs.filter((d) => 'name' in d.data()).map(memberOf)
 export const waiting = async (): Promise<number> => (await getDocs(query(collection(store, 'members'), where('status', '==', 'waiting'), limit(50)))).size
 export const decide = (uid: string, status: 'approved' | 'removed'): Promise<void> => updateDoc(member(uid), { status, decided: serverTimestamp() })
 
@@ -86,9 +87,7 @@ export const server: Server = {
   }),
 }
 
-/** Deletes everything of this person on the server, and then the sign-in itself */
-export const forget = async (u: User): Promise<void> => {
-  const { uid } = u
+const empty = async (uid: string): Promise<void> => {
   for (;;) {
     const some = await getDocs(query(records(uid), limit(PAGE)))
     if (some.empty) break
@@ -96,6 +95,18 @@ export const forget = async (u: User): Promise<void> => {
     for (const d of some.docs) all.delete(d.ref)
     await all.commit()
   }
+}
+/** Only for the owner: deletes someone's account with everything in it. First the word, so nothing new arrives meanwhile.
+ * The word stays without a name: the person's phones read it and empty themselves. If it breaks off halfway, it can simply be done again */
+export const erase = async (uid: string): Promise<void> => {
+  await updateDoc(member(uid), { status: 'deleted', decided: serverTimestamp() })
+  await empty(uid)
+  await setDoc(member(uid), { status: 'deleted', decided: serverTimestamp() })
+}
+/** Deletes everything of this person on the server, and then the sign-in itself */
+export const forget = async (u: User): Promise<void> => {
+  const { uid } = u
+  await empty(uid)
   const status = await me(uid)
   if (status === 'waiting' || status === 'approved') await deleteDoc(member(uid))
   await deleteUser(u)

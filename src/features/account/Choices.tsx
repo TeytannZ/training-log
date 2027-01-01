@@ -17,6 +17,8 @@ export const choiceRows = (row: (name: string, line: string, tap: () => void) =>
     {choices.language === 'ar' ? row(a.digits, DIGITS[choices.digits], () => open('digits')) : null}
   </>
 )
+/** What is chosen now, in one line */
+export const chosen = (): string => t.num.list([NAMES[choices.language], a.units[choices.unit], ...(choices.language === 'ar' ? [DIGITS[choices.digits]] : [])])
 const Options = <K extends Asked>({ of, names }: { of: K; names: Readonly<Record<string, string>> }) => Object.entries(names).map(([x, name]) => (
   <button key={x} type="button" className="option" {...(of === 'language' ? { lang: x } : {})} aria-pressed={x === choices[of]} onClick={() => choose({ [of]: x })}>{name}</button>
 ))

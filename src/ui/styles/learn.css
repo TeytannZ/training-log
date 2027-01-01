@@ -1,7 +1,7 @@
 /* The Learn tab. Pictures stand on the dark stage in both looks, food on a light plate */
 .bar.page { grid-template-columns: 1fr; padding-inline: var(--side); color: var(--ink); }
 .bar.page h1 { font-size: 1.4375rem; }
-.plate { background: #a9cfc4; }
+.plate { background: var(--tint); }
 .thumb.plate { display: grid; place-items: center; }
 .thumb .food { width: 66%; }
 .food { display: block; }
@@ -58,16 +58,16 @@
 .bars i { height: 28px; border-radius: 9px; background: rgb(255 255 255 / 0.12); overflow: hidden; }
 .bars b { display: block; height: 100%; border-radius: 9px; background: var(--go); }
 .bars .hot { background: var(--works); }
-.bars .plain { background: #a9cfc4; }
+.bars .plain { background: var(--tint); }
 .bars em { font-style: normal; font-weight: 700; }
 .split { display: flex; gap: 4px; width: 100%; height: 104px; font-size: 0.9375rem; line-height: 1.35; }
 .split span { flex: 1 1 0; min-width: 88px; display: flex; flex-direction: column; justify-content: center; border-radius: var(--radius); padding: 6px; background: var(--go); color: var(--on-go); }
-.split span + span { background: #a9cfc4; color: #0a2422; }
+.split span + span { background: var(--tint); color: var(--on-tint); }
 .split b { font-size: 1.375rem; line-height: 1.4; }
 .ten { display: grid; gap: 14px; width: min(100%, 300px); text-align: start; }
 .ten p { font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
 .ten span, .fifty { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
-.ten i, .fifty i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid #7fa79d; }
+.ten i, .fifty i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--tint) 75%, var(--stage)); }
 .ten .hot, .fifty .hot { background: var(--works); border-color: var(--works); }
 .ten .plain { background: var(--go); border-color: var(--go); }
 .fifty { width: min(100%, 250px); }

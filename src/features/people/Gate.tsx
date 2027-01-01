@@ -55,13 +55,14 @@ export const skipFilm = (): void => { filmSeen = true }
 /** data: is there anything on this phone? The children are the app itself */
 export const Gate = ({ route, data, children }: { route: Route; data: boolean; children: ReactNode }) => {
   const account = useLive(accountNow)
+  const { erased } = useSync()
   const [film, setFilm] = useState(!filmSeen)
   if (account === undefined) return null
-  if (account === null) return film && !filmSeen && !data && route.at === 'today' ? <Welcome onEnd={() => { skipFilm(); setFilm(false) }} /> : <SignIn />
+  if (account === null) return film && !filmSeen && !erased && !data && route.at === 'today' ? <Welcome onEnd={() => { skipFilm(); setFilm(false) }} /> : <SignIn />
   const inside = account.status === 'approved' || account.status === 'owner'
   if (!inside && route.at === 'me') return <Me data={data} />
   if (account.status === 'waiting') return <Waiting account={account} />
-  if (account.status === 'removed') return <Removed data={data} />
+  if (!inside) return <Removed data={data} />
   // Their workouts may be on the server. Asking the first questions now would be wrong
   if (!data && account.synced === null) return route.at === 'me' ? <Me data={data} /> : <First />
   return children

@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
-import { letIn, memberOf, phoneOf, questions, recordsOf, setStatus, settled, signIn, someone, tap, toMe, trained } from './people.ts'
+import { expect, test, type Browser, type Page } from '@playwright/test'
+import { leftOn, letIn, memberOf, phoneOf, questions, recordsOf, setStatus, settled, signIn, someone, tap, toMe, trained } from './people.ts'
 
 test('a new person signs in, waits, is approved by the owner in the app, and starts', async ({ browser }) => {
   const [boss, sara] = [someone('المالك'), someone('سارة')]
@@ -38,7 +38,7 @@ test('the owner says no, and later yes', async ({ browser }) => {
   await expect.poll(async () => (await memberOf(omar))!.status).toBe('removed')
   await tap(two.page, 'هل وافق؟')
   await expect(two.page.getByRole('heading', { name: 'دخولك متوقّف' })).toBeVisible()
-  await tap(one.page, new RegExp(`^${omar.name}`)); await tap(one.page, 'اسمح بالدخول')
+  await tap(one.page, new RegExp(`^${omar.name}`)); await tap(one.page, /^اسمح بالدخول/)
   await expect.poll(async () => (await memberOf(omar))!.status).toBe('approved')
   await two.page.reload()
   await expect(two.page.getByText('هل تمرّنت من قبل؟')).toBeVisible()
@@ -106,13 +106,7 @@ test('signing out empties the phone, and the next person sees nothing of it', as
   await expect(a.page.getByText('نمسح تمارينك من هذا الهاتف، وتبقى في حسابك.')).toBeVisible()
   await a.page.getByRole('dialog').getByRole('button', { name: 'اخرج' }).click()
   await expect(a.page.getByRole('button', { name: 'ادخل بحساب Google' })).toBeVisible()
-  const left = await a.page.evaluate(async () => {
-    const db = await new Promise<IDBDatabase>((ok) => { const r = indexedDB.open('training-log'); r.addEventListener('success', () => ok(r.result)) })
-    const names = [...db.objectStoreNames]
-    const t = db.transaction(names)
-    return Promise.all(names.map((n) => new Promise<number>((ok) => { const r = t.objectStore(n).count(); r.addEventListener('success', () => ok(r.result)) })))
-  })
-  expect(left.every((n) => n === 0)).toBe(true)
+  expect(await leftOn(a.page)).toBe(0)
   await a.page.addInitScript((x) => localStorage.setItem('test-person', x), JSON.stringify(someone('نور')))
   await a.page.reload()
   await tap(a.page, 'هيا نبدأ')
@@ -139,4 +133,72 @@ test('deleting the account leaves nothing on the server or the phone', async ({ 
   expect(await memberOf(a.who)).toBeNull()
   await tap(a.page, 'ادخل بحساب Google')
   await expect(a.page.getByRole('heading', { name: 'وصل طلبك' })).toBeVisible()
+})
+/** The owner, with the list of people open */
+const owner = async (browser: Browser): Promise<Page> => {
+  const boss = someone('المالك')
+  const { page } = await phoneOf(browser, boss)
+  await signIn(page); await letIn(page, boss, 'owner'); await questions(page)
+  return page
+}
+test('blocked: the app shows nothing of itself, by no address and without internet, and opens again with everything', async ({ browser }) => {
+  const [boss, a] = [await owner(browser), await settled(browser, 'فادي')]
+  await trained(a.page, 'w5', 9)
+  await expect.poll(async () => Object.keys(await recordsOf(a.uid)), { timeout: 15_000 }).toContain('workout_w5')
+  await boss.goto('/#/people')
+  await tap(boss, new RegExp(`^${a.who.name}`)); await tap(boss, /^أوقف الدخول/)
+  await expect.poll(async () => (await memberOf(a.who))!.status).toBe('removed')
+  const locked = a.page.getByRole('heading', { name: 'دخولك متوقّف' })
+  await a.page.reload()
+  await expect(locked).toBeVisible()
+  // Once it knows, no internet doesn't open it either
+  await a.page.route(/127\.0\.0\.1/, (r) => r.abort('internetdisconnected'))
+  for (const s of ['today', 'plan', 'workout', 'library', 'exercise/benchPress', 'learn', 'progress', 'past', 'account', 'backup', 'share', 'lesson/benchPress']) {
+    await a.page.goto(`/#/${s}`); await a.page.reload()
+    await expect(locked, s).toBeVisible()
+    expect(await a.page.locator('.tabs, .picture, .row').count(), s).toBe(0)
+  }
+  await a.page.unroute(/127\.0\.0\.1/)
+  await tap(boss, new RegExp(`^${a.who.name}`)); await tap(boss, /^اسمح بالدخول/)
+  await expect.poll(async () => (await memberOf(a.who))!.status).toBe('approved')
+  await a.page.goto('/#/past'); await a.page.reload()
+  await expect(a.page.getByRole('button', { name: /تمرين واحد/ })).toBeVisible()
+})
+test('deleted by the owner: the server is empty at once, the phone empties itself, and nothing comes back', async ({ browser }) => {
+  const [boss, a] = [await owner(browser), await settled(browser, 'زيد')]
+  await trained(a.page, 'w6', 9)
+  await expect.poll(async () => Object.keys(await recordsOf(a.uid)), { timeout: 15_000 }).toContain('workout_w6')
+  await boss.goto('/#/people')
+  await tap(boss, new RegExp(`^${a.who.name}`)); await tap(boss, /^احذف الحساب والتمارين/)
+  await expect(boss.getByRole('dialog', { name: `نحذف حساب ${a.who.name}؟` })).toBeVisible()
+  await tap(boss, 'لا تحذف')
+  expect((await memberOf(a.who))!.status).toBe('approved')
+  await tap(boss, new RegExp(`^${a.who.name}`)); await tap(boss, /^احذف الحساب والتمارين/); await tap(boss, 'احذف كل شيء')
+  await expect(boss.getByRole('button', { name: new RegExp(`^${a.who.name}`) })).toHaveCount(0)
+  expect(await recordsOf(a.uid)).toEqual({})
+  // No name and no address is left
+  expect(await memberOf(a.who)).toBeNull()
+
+  await a.page.reload()
+  await expect(a.page.getByText('صاحب التطبيق حذف حسابك وتمارينك. إن كان هذا خطأ، فكلّمه.')).toBeVisible()
+  expect(await leftOn(a.page)).toBe(0)
+  // Asking again is like the first time
+  await tap(a.page, 'ادخل بحساب Google')
+  await expect(a.page.getByRole('heading', { name: 'وصل طلبك' })).toBeVisible()
+  expect((await memberOf(a.who))!.status).toBe('waiting')
+  await letIn(a.page, a.who)
+  expect(await recordsOf(a.uid)).toEqual({})
+  expect(a.problems).toEqual([])
+})
+test('a deletion that broke off is shown, and can be finished', async ({ browser }) => {
+  const [boss, a] = [await owner(browser), await settled(browser, 'هادي')]
+  await boss.goto('/#/people')
+  await boss.route(/:8080.*(runQuery|:commit)/, async (r) => (r.request().url().includes('runQuery') && r.request().postData()?.includes('records') ? r.abort() : r.continue()))
+  await tap(boss, new RegExp(`^${a.who.name}`)); await tap(boss, /^احذف الحساب والتمارين/); await tap(boss, 'احذف كل شيء')
+  await expect(boss.getByText('لم يكتمل الحذف. تأكد من الإنترنت، ثم أعد المحاولة من هنا.')).toBeVisible()
+  await expect(boss.getByRole('heading', { name: 'حذف لم يكتمل' })).toBeVisible()
+  await boss.unroute(/:8080.*(runQuery|:commit)/)
+  await tap(boss, new RegExp(`^${a.who.name}`)); await tap(boss, 'احذف كل شيء')
+  await expect(boss.getByRole('button', { name: new RegExp(`^${a.who.name}`) })).toHaveCount(0)
+  expect(await recordsOf(a.uid)).toEqual({})
 })

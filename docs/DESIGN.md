@@ -22,7 +22,7 @@ Chosen by the owner on 23 December 2026 out of three. The equipment stands on a 
 
 | | |
 |---|---|
-| Colours | Deep pine green, cream, apricot button. **No blue**, the owner's wish |
+| Colours | Six sets to choose from: pine (green and apricot), mint (green alone), charcoal and coral, berry and pink, violet and lilac, coffee and terracotta. **No blue**, the owner's wish |
 | Letters | Readex Pro, stored inside the app. Normal text 16 to 18, small text 13 or more, main button 20 |
 | Shapes | Round and soft |
 | Today | Large moving picture, the workout's name and its rough length, this week's count, then small pictures of the exercises |
@@ -30,8 +30,9 @@ Chosen by the owner on 23 December 2026 out of three. The equipment stands on a 
 | Rest | The light drains down the stage |
 
 Rules:
+- **Every set has the same roles**, so nothing has to be learned again: a dark stage, a light ground, one colour to press. Green and red for advice and the colours of the muscles are the same in all.
 - One colour for what you press. Warm-up has its own colour, so nobody mistakes it for a normal set.
-- **In an exercise picture, only muscles are warm.** Equipment and plates are green there. Apricot plates appear only in pictures of equipment alone. So the eye finds the muscles at once.
+- **In an exercise picture, only muscles are warm.** Equipment and plates have the quiet colour of the stage there. Plates in the colour of the button appear only in pictures of equipment alone. So the eye finds the muscles at once.
 - Green, grey and red with a word are only for advice (section 3).
 - Text over a picture always sits on a fade to the plain stage colour.
 - Every button at least 44 by 44, workout buttons at least 50 high (46 on very small phones).
@@ -169,7 +170,14 @@ About 8 seconds, shown once, with "تخطَّ" from the first moment. Only a bar
 - **Correcting is where the workout is:** open it, tap the exercise, change the weight for all sets at once or for each set. Deleting a workout asks first and says what changes.
 - **A backup is one button.** Bringing one back shows what is new in the file before anything is added.
 
-## 10. Where this comes from
+## 10. Settings
+
+- **The first screen only shows where things are:** at most nine rows in cards, each with a sign, a name, and what is chosen now. So most questions are answered without opening anything.
+- **Things that are chosen together stand together:** what touches training, what it looks like, language and numbers.
+- **Colours are chosen by eye.** Each button is a small screen in its own colours, and a tap changes the whole app at once. No "save".
+- Something that can't be undone is red, stands last, and asks once more in its own sheet.
+
+## 11. Where this comes from
 
 | Finding | How sure | Source |
 |---|---|---|

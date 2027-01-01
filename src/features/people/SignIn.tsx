@@ -1,5 +1,6 @@
 // The door: one button. What we keep about a person is said before they come in. SPEC, section 4.
 import { useEffect, useState } from 'react'
+import { useSync } from '../../app/live'
 import { enter, load } from '../../data/engine'
 import { notInOf, type NotIn } from '../../domain/trouble'
 import { t } from '../../i18n'
@@ -24,6 +25,7 @@ export const Privacy = ({ onClose }: { onClose: () => void }) => (
 )
 export const SignIn = () => {
   const { busy, wrong, tap } = useEnter()
+  const { erased } = useSync()
   const [privacy, setPrivacy] = useState(false)
   return (
     <>
@@ -32,7 +34,7 @@ export const SignIn = () => {
         <OtherLanguage className="on-picture" />
         <h1 className="center" style={{ marginTop: 14 }}>{s.title}</h1>
         <p className="center" style={{ marginTop: 8 }}>{s.line}</p>
-        <p className="center care" role="alert">{wrong ? s.notIn[wrong] : null}</p>
+        <p className="center care" role="alert">{wrong ? s.notIn[wrong] : erased ? s.erased : null}</p>
       </main>
       <div className="foot"><p className="center small soft">{s.care}</p><button type="button" className="text" onClick={() => setPrivacy(true)}>{s.privacy}</button><button type="button" className="go" disabled={busy} onClick={tap}>{busy ? s.busy : s.go}</button></div>
       {privacy ? <Privacy onClose={() => setPrivacy(false)} /> : null}

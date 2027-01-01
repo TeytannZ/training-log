@@ -1,0 +1,19 @@
+/* Settings: a few cards with signs, and the colours to choose from */
+.groups { gap: 14px; padding-top: 4px; }
+.group { flex: none; background: var(--pan); border-radius: 24px; padding: 2px 14px; }
+.group .row > .ic:last-child { flex: none; }
+.sign { width: 42px; height: 42px; display: grid; place-items: center; background: var(--bg); color: var(--accent); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+.sign > .ic { width: 24px; height: 24px; color: var(--accent); opacity: 1; }
+.looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 6px 0 20px; }
+.looks button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 7px 7px 8px; border-radius: 22px; background: var(--pan); font-weight: 600; line-height: 1.4; }
+.looks [aria-pressed='true'], .pick [aria-pressed='true'] { box-shadow: inset 0 0 0 3px var(--accent); }
+.small-screen { width: 100%; height: clamp(112px, 20vh, 150px); display: flex; flex-direction: column; gap: 7px; border-radius: 16px; overflow: hidden; background: var(--bg); padding-bottom: 9px; }
+.small-screen i { display: block; flex: none; }
+.small-screen .top { flex: 1 1 0; display: grid; place-items: center; background: linear-gradient(var(--stage-lit), var(--stage)); color: var(--go); }
+.small-screen .top .ic { width: 38px; height: 38px; }
+.text-line { height: 6px; width: 62%; margin: 0 10px; border-radius: 9px; background: var(--ink); }
+.text-line.half { width: 40%; background: var(--soft); }
+.small-screen .button { height: 18px; margin: 2px 9px 0; border-radius: 99px; background: var(--go); }
+.pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.pick button { background: var(--pan); font-weight: 600; padding: 6px 4px; min-height: 52px; }
+@media (max-height: 710px) { .groups { gap: 10px; } }

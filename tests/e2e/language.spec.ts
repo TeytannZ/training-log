@@ -8,7 +8,7 @@ import { ARABIC, arrived, barriers, read } from './reach.ts'
 
 const PAST: Past[] = [[1, 'lower', 40, 10], [2, 'upper', 22.5, 9], [5, 'lower', 37.5, 12], [6, 'upper', 20, 12], [40, 'upper', 17.5, 8], [400, 'lower', 15]]
 const SCREENS = [
-  'today', 'plan', 'learn', 'progress', 'progress/legPress', 'bests', 'sets', 'past', 'record/past-0', 'record/past-5', 'backup', 'restore', 'account', 'gym', 'install', 'setup/1', 'edit', 'edit/upper', 'library',
+  'today', 'plan', 'learn', 'progress', 'progress/legPress', 'bests', 'sets', 'past', 'record/past-0', 'record/past-5', 'backup', 'restore', 'account', 'account/training', 'account/look', 'account/language', 'gym', 'install', 'setup/1', 'edit', 'edit/upper', 'library',
   'exercise/benchPress', 'exercise/splitSquat', 'lesson/benchPress', 'lesson/inclineBench', 'own', 'share', 'get/x', 'topic/food', 'topic/muscles', 'round', 'question/creat', 'question/pow', 'question/study', 'kept',
 ]
 const shots = process.env.SHOTS
@@ -124,8 +124,10 @@ test('Android hears which language was chosen', async ({ page }) => {
   expect(await lastCall(page, 'setLanguage')).toEqual({ language: 'ar' })
   await page.goto('./#/account')
   await tap(page, /^اللغة/)
+  await expect(page.getByRole('button', { name: /^وحدة الوزن/ })).toBeVisible()
+  await tap(page, /^اللغة/)
   await tap(page, 'English')
-  await expect(page.getByText('Settings', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^First day of the week/ })).toBeVisible()
   expect(await lastCall(page, 'setLanguage')).toEqual({ language: 'en' })
 })
 test('the first screen offers English, and the choice stays', async ({ page }) => {
@@ -143,7 +145,7 @@ test('the first screen offers English, and the choice stays', async ({ page }) =
 })
 test('language, unit and digits are changed in the settings, and the weights stay', async ({ page }) => {
   await open(page, { past: [[2, 'full', 60]] })
-  await page.goto('./#/account')
+  await page.goto('./#/account/language')
   await tap(page, /وحدة الوزن/)
   await tap(page, 'باوند')
   await expect(page.getByRole('button', { name: /وحدة الوزن باوند/ })).toBeVisible()
@@ -152,10 +154,10 @@ test('language, unit and digits are changed in the settings, and the weights sta
   await expect(page.getByRole('button', { name: /شكل الأرقام ١ ٢ ٣/ })).toBeVisible()
   await page.goto('./#/record/past-0')
   await expect(page.getByText(/١٣٢٫٢٥ باوند/).first()).toBeVisible()
-  await page.goto('./#/account')
+  await page.goto('./#/account/language')
   await tap(page, /\(Language\)/)
   await tap(page, 'English')
-  await expect(page.getByText('Settings', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^First day of the week/ })).toBeVisible()
   await expect(page.getByRole('button', { name: /Digits/ })).toHaveCount(0)
   await tap(page, /Weights in/)
   await tap(page, /Kilos/)

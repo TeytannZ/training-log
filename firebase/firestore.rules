@@ -1,7 +1,9 @@
 rules_version = '2';
 // Who may read and write what on the server. Default: nobody, nothing. Tests: firebase/tests/rules.test.mjs
 //
-// members/{person}                name, email, status: waiting / approved / removed / owner
+// members/{person}                name, email, status: waiting / approved / removed / owner / deleted
+//                                 deleted: the owner deleted this account. At the end only the word stays, without name and email,
+//                                 so that the person's phones learn it and empty themselves
 //                                 "owner" can only be written by hand in the Firebase website
 // users/{person}/records/{id}     one workout, schedule, own exercise, or the settings
 service cloud.firestore {
@@ -21,19 +23,30 @@ service cloud.firestore {
       allow list: if signedIn() && status() == 'owner';
 
       // Asking to come in: always "waiting", with the name and address that Google confirms
-      allow create: if self(person)
-        && request.resource.data.keys().hasOnly(['name', 'email', 'status', 'asked'])
-        && request.resource.data.status == 'waiting'
-        && request.resource.data.name == request.auth.token.get('name', '')
-        && request.resource.data.email == request.auth.token.get('email', '')
-        && request.resource.data.asked == request.time;
+      function asks() {
+        return request.resource.data.keys().hasOnly(['name', 'email', 'status', 'asked'])
+          && request.resource.data.status == 'waiting'
+          && request.resource.data.name == request.auth.token.get('name', '')
+          && request.resource.data.email == request.auth.token.get('email', '')
+          && request.resource.data.asked == request.time;
+      }
+      function decision() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decided'])
+          && (request.resource.data.status == 'deleted'
+            || (request.resource.data.status in ['approved', 'removed'] && resource.data.status != 'deleted'));
+      }
+      function onlyTheWord(x) {
+        return x.status == 'deleted' && x.keys().hasOnly(['status', 'decided']);
+      }
+      allow create: if self(person) && asks();
 
-      // Only the owner decides, only yes or no, and never about an owner
+      // Only the owner decides: yes, no or delete, and never about an owner. A deletion can't be taken back
       allow update: if signedIn() && status() == 'owner'
         && resource.data.status != 'owner'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decided'])
-        && request.resource.data.status in ['approved', 'removed']
-        && request.resource.data.decided == request.time;
+        && request.resource.data.decided == request.time
+        && (decision() || (resource.data.status == 'deleted' && onlyTheWord(request.resource.data)));
+      // After a deletion the same person may ask again, like someone new
+      allow update: if self(person) && onlyTheWord(resource.data) && asks();
 
       // Leaving. Someone who was removed can't delete that decision and ask again
       allow delete: if self(person) && resource.data.status in ['waiting', 'approved'];
@@ -43,6 +56,11 @@ service cloud.firestore {
       function member() {
         return self(person) && status() in ['approved', 'owner'];
       }
+      // The owner can't open what others trained. Only to delete an account, after marking it as deleted
+      function emptying() {
+        return signedIn() && status() == 'owner'
+          && get(/databases/$(database)/documents/members/$(person)).data.status == 'deleted';
+      }
       function wellMade(x) {
         return id.matches('(workout|plan|own|settings)_[A-Za-z0-9_-]{1,64}')
           && x.keys().hasAll(['v', 'changed', 'at', 'data']) && x.keys().hasOnly(['v', 'changed', 'at', 'data'])
@@ -51,10 +69,10 @@ service cloud.firestore {
           && x.at == request.time
           && x.data is string && x.data.size() > 0 && x.data.size() <= 200000;
       }
-      allow read: if member();
+      allow read: if member() || emptying();
       allow create, update: if member() && wellMade(request.resource.data);
       // Everybody can take their own things away, also after being removed
-      allow delete: if self(person);
+      allow delete: if self(person) || emptying();
     }
   }
 }

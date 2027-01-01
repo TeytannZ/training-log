@@ -27,6 +27,10 @@ const PATHS = {
   today: <path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10" />,
   plan: <path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4" />,
   learn: <path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14" />,
+  key: <><circle cx="8" cy="12" r="4" /><path d="M12 12h9M17 12v4M20.5 12v3" /></>,
+  colours: <path d="M12 3c4 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 2-6.5 6-11zM9 14a3 3 0 0 0 3 3" />,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z" /></>,
+  phone: <path d="M7 3h10v18H7zM11 18h2" />,
   progress: <path d="M4 19h16M7 15v-4M12 15V6M17 15V9" />,
 } as const
 /** Drawn for right to left. back and next point the other way in English: base.css */

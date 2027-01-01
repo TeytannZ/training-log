@@ -11,8 +11,10 @@ export interface State {
   trouble: Trouble | null
   /** For the owner: how many people ask to come in */
   asking: number
+  /** The owner deleted this account, and this phone was just emptied */
+  erased: boolean
 }
-let state: State = { busy: false, trouble: null, asking: 0 }
+let state: State = { busy: false, trouble: null, asking: 0, erased: false }
 const watchers = new Set<() => void>()
 const set = (x: Partial<State>): void => { state = { ...state, ...x }; for (const f of watchers) f() }
 export const now = (): State => state
@@ -36,6 +38,13 @@ const askStatus = async (account: Account): Promise<Status> => {
   const s = await load()
   // Deleted from another phone, or by hand on the server: this phone keeps what it has, but it is no member any more
   const status = (await s.me(account.uid)) ?? 'removed'
+  if (status === 'deleted') {
+    await wipe()
+    asked = false
+    set({ asking: 0, erased: true })
+    await s.leave()
+    return status
+  }
   if (status !== account.status) await db.account.update('me', { status })
   asked = true
   return status
@@ -101,7 +110,9 @@ export const enter = async (): Promise<void> => {
   const s = await load(true)
   const user = await s.signIn()
   try {
-    const status = await s.me(user.uid)
+    let status = await s.me(user.uid)
+    // Deleted by the owner: nothing old comes back, and the person may ask again like someone new
+    if (status === 'deleted') { if ((await accountNow())?.uid === user.uid) await wipe(); status = null }
     if (!status) await s.ask(user)
     await signedIn({ uid: user.uid, name: user.displayName ?? '', email: user.email ?? '', status: status ?? 'waiting' })
   } catch (e) {
@@ -111,6 +122,7 @@ export const enter = async (): Promise<void> => {
   }
   asked = true
   failed = 0
+  set({ erased: false })
   await run()
 }
 /** Signing out. The phone is emptied first, so nothing stays even if the rest fails */

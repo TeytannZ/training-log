@@ -43,7 +43,10 @@ export const SHARE = {
 }
 export const ACCOUNT = {
   language: 'Language', unit: 'Weights in', units: { kg: 'Kilos (kg)', lb: 'Pounds (lb)' }, unitLine: 'Your past weights stay the same. We only write them in the unit you pick.', digits: 'Digits', twoLanguages: 'اللغة',
-  open: 'Settings', title: 'Settings', gym: 'Machines in your gym', gymLine: 'Tell us what is missing, and we replace it in your schedule', gymAsk: 'Switch off every machine your gym does not have.', gymMissing: (count: number) => `Missing: ${count}`,
+  open: 'Settings', title: 'Settings', gym: 'Machines in your gym', gymLine: 'Tell us what is missing, and we replace it in your schedule', 
+  training: 'Your training', trainingLine: (gym: boolean, phone: boolean) => `${gym ? 'Machines, days' : 'Days'}${phone ? ', lessons and reminder' : ' and lessons'}`,
+  colours: { pine: 'Pine', mint: 'Mint', coal: 'Charcoal', berry: 'Berry', violet: 'Violet', coffee: 'Coffee' }, light: 'Light or dark?',
+  gymAsk: 'Switch off every machine your gym does not have.', gymMissing: (count: number) => `Missing: ${count}`,
   lesson: 'Offer the lesson the first time', lessonLine: 'A lesson never opens by itself', firstDay: 'First day of the week', look: 'Colors', looks: { auto: 'Same as the phone', light: 'Light', dark: 'Dark' },
   film: 'Watch the intro', again: 'Answer the first questions again', againLine: 'If your place or your days changed', saved: 'Your workouts are saved on this phone.',
 }

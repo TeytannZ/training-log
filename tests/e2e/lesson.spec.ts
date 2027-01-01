@@ -27,7 +27,7 @@ test('the first time it is offered, never opened. After it, the offer turns quie
 })
 test('the offer can be turned off', async ({ page }) => {
   await open(page)
-  await page.goto('/#/account')
+  await page.goto('/#/account/training')
   await page.getByRole('switch', { name: /اقترح الشرح أول مرة/ }).click()
   await page.goto('/#/today')
   await toWorkout(page)

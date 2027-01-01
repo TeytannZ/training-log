@@ -43,7 +43,10 @@ export const SHARE = {
 }
 export const ACCOUNT = {
   language: 'اللغة', unit: 'وحدة الوزن', units: { kg: 'كيلو', lb: 'باوند' }, unitLine: 'أوزانك السابقة تبقى كما هي، ونكتبها بالوحدة التي تختارها.', digits: 'شكل الأرقام', twoLanguages: 'Language',
-  open: 'الإعدادات', title: 'الإعدادات', gym: 'أجهزة ناديك', gymLine: 'أخبرنا بما ليس موجوداً، فنبدّله في جدولك', gymAsk: 'أطفئ كل جهاز غير موجود في ناديك.', gymMissing: (count: number) => `غير موجود: ${count}`,
+  open: 'الإعدادات', title: 'الإعدادات', gym: 'أجهزة ناديك', gymLine: 'أخبرنا بما ليس موجوداً، فنبدّله في جدولك', 
+  training: 'تمرينك', trainingLine: (gym: boolean, phone: boolean) => `${gym ? 'الأجهزة و' : ''}الأيام والشرح${phone ? ' والتذكير' : ''}`,
+  colours: { pine: 'صنوبر', mint: 'نعناع', coal: 'فحم', berry: 'توت', violet: 'بنفسج', coffee: 'قهوة' }, light: 'فاتح أو داكن؟',
+  gymAsk: 'أطفئ كل جهاز غير موجود في ناديك.', gymMissing: (count: number) => `غير موجود: ${count}`,
   lesson: 'اقترح الشرح أول مرة', lessonLine: 'الشرح لا يفتح وحده أبداً', firstDay: 'أول يوم في الأسبوع', look: 'الألوان', looks: { auto: 'مثل الهاتف', light: 'فاتح', dark: 'داكن' },
   film: 'شاهد المقدمة', again: 'أعد الأسئلة الأولى', againLine: 'إن تغيّر مكان تمرينك أو أيامك', saved: 'تمارينك محفوظة على هذا الهاتف.',
 }

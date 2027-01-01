@@ -28,7 +28,8 @@ It has three parts:
 | Nobody can sign in | Firebase or its settings changed | Tell Claude what the screen says. Open `console.firebase.google.com` and look for a red message |
 | The website is empty or broken after a change | The last change was bad | Tell Claude: "undo the last change on main". The one before comes back within minutes |
 | Someone lost their phone | Their workouts are in their account | They sign in on the new phone |
-| A person should no longer come in | | The list of people, their name, stop access |
+| A person should no longer come in | | Settings, People, their name. **Pause** locks their app and can be undone. **Delete** clears their workouts from the server and their phone for good |
+| A deleted person's email should also go from Google's sign-in list | The app can't do that, only you | A few weeks later, so that their phone has emptied itself: `console.firebase.google.com`, the project, Authentication, Users, their email, the three dots, delete account |
 | GitHub or Google writes about a "leaked Google API key" | It is Firebase's public key, which is meant to be seen | Nothing. `docs/SPEC.md`, link 32 |
 
 ## To change X, look in Y
@@ -45,7 +46,8 @@ It has three parts:
 | A question in Learn | `src/content/learn.ts` for the answers and pictures, `src/i18n/ar/learn.ts` for the words | Read `docs/LEARN.md` first |
 | A lesson's sentences and movements | `src/stage/lessons`, `src/i18n/ar/lessons.ts` | Each sentence is measured against the model by a test |
 | How the equipment and the stand look | `src/stage` | Never a head, a face, fingers, skin, people or animals |
-| Colours and sizes | `src/ui/styles/base.css` | A test refuses colours that are hard to read |
+| Colours and sizes | `src/ui/styles/base.css` (pine, and sizes), `src/ui/styles/themes.css` (the other five), `src/stage/colours.ts` (3D pictures) | A test refuses colours that are hard to read |
+| Which colours are the usual ones | `src/platform/colour-names.ts` | The first name in the list |
 | Who may read or write what | `firebase/firestore.rules` | Reaches real users the moment it is sent. Ask first |
 | How phones and the server agree | `src/data/sync.ts` | The most delicate file. A mistake can lose workouts |
 | What is saved, and in which shape | `src/domain/types.ts`, `src/domain/check.ts`, `src/data/db.ts` | Old phones hold the old shape. It needs a plan for them first |
@@ -100,7 +102,7 @@ If Claude can open the repository from GitHub, say "read CLAUDE.md and continue"
 | Weights and today's workout | `docs/TRAINING.md`, `src/domain/suggest.ts`, `src/domain/weight.ts`, `src/domain/today.ts`, `src/domain/session.ts`, `src/domain/types.ts`, `tests/unit/suggest.test.ts`, `tests/unit/today.test.ts` |
 | Learn | `docs/LEARN.md`, `src/content/learn.ts`, `src/i18n/ar/learn.ts`, `src/i18n/en/learn.ts`, `src/features/learn/Round.tsx` |
 | Signing in, people, syncing | `docs/SPEC.md`, `src/data/sync.ts`, `src/data/engine.ts`, `src/data/server.ts`, `src/data/db.ts`, `firebase/firestore.rules`, `src/features/people/Gate.tsx`, `src/domain/check.ts` |
-| Colours and layout | `docs/DESIGN.md`, `src/ui/styles/base.css`, `src/ui/styles/parts.css`, `src/ui/styles/screens.css`, `src/ui/parts.tsx`, and a picture of the screen |
+| Colours and layout | `docs/DESIGN.md`, `src/ui/styles/base.css`, `src/ui/styles/themes.css`, `src/ui/styles/parts.css`, `src/ui/styles/screens.css`, `src/ui/parts.tsx`, and a picture of the screen |
 | The Android app | `docs/SPEC.md`, `android/app/build.gradle`, `android/app/src/main/AndroidManifest.xml`, and all files in `android/app/src/main/java/io/github/teytannz/traininglog` |
 | Publishing | `.github/workflows/deploy.yml`, `.github/workflows/release.yml`, `package.json`, `news.json` |
 

@@ -15,9 +15,10 @@ const NOT_IN: Record<NotIn, string> = {
 export const PEOPLE = {
   signIn: {
     title: 'Sign in', line: 'Your workouts stay with you, even on a new phone.', go: 'Sign in with Google', busy: 'Signing you in', care: 'General advice, not medical advice. For adults, 18 and over.', again: 'Sign in again', notIn: NOT_IN,
+    erased: 'The owner of the app deleted your account and your workouts. If this is a mistake, talk to them.',
     privacy: 'What do we keep about you?', keeps: [
       'Your name and email from Google, your schedule, your workouts and your settings.', 'All of it is on your phone and on Google servers. No ads, and nobody tracks you.', 'Other people see neither your workouts nor your name.',
-      'The owner of the app sees your name and email. The app does not show them your workouts, but they could open them on Google\'s website.', 'You can delete your account and your workouts any time.', 'The app is for people who are 18 or older.',
+      'The owner of the app sees your name and email. The app does not show them your workouts, but they could open them on Google\'s website.', 'You can delete your account and your workouts any time. The owner of the app can also pause your access or delete your account, so save a copy if you want one.', 'The app is for people who are 18 or older.',
     ],
   },
   waiting: { title: 'Your request arrived', line: 'Tell the owner of the app, so they can approve you. Then the app opens by itself.', check: 'Am I approved?', notYet: 'Not approved yet.' },
@@ -33,7 +34,10 @@ export const PEOPLE = {
   list: {
     title: 'People', asking: (x: number) => (x === 0 ? 'Nobody is waiting' : x === 1 ? '1 person is waiting for you' : `${x} people are waiting for you`),
     waiting: 'Waiting for you', approved: 'Using the app', removed: 'Access paused', none: 'Nobody here yet. Send the link of the app to anyone you like. When they sign in, you see their request here.',
-    yes: 'Approve', no: 'No', yesTo: (name: string) => `Approve ${name}`, noTo: (name: string) => `Do not approve ${name}`, stop: 'Pause access', stopLine: 'Saving to their account stops at once. What is on their phone stays.', start: 'Allow access',
+    yes: 'Approve', no: 'No', yesTo: (name: string) => `Approve ${name}`, noTo: (name: string) => `Do not approve ${name}`, stop: 'Pause access', stopLine: 'The app locks and shows nothing. The workouts stay saved, and you can open it again.', start: 'Allow access', startLine: 'The app opens again, with all the workouts.',
+    erase: 'Delete the account and workouts', eraseLine: 'We clear everything from the server and the phone, and cannot bring it back.', when: 'This happens on their phone when it is online.',
+    eraseAsk: (name: string) => `Delete the account of ${name}?`, erasePoints: ['We clear the name, email, schedule and all workouts from the server now.', 'Everything on their phone is cleared when it is online.', 'We cannot clear a file they saved before.', 'The same person may ask again, and only comes in if you approve.'],
+    eraseYes: 'Delete everything', keep: 'Keep it', erasing: 'Not fully deleted', eraseFailed: 'The deletion is not finished. Check the internet, then try again from here.',
     asked: (day: string, today: string) => `Asked on ${dayMonth(day, today)}`, failed: 'We could not open the list. Check the internet, then try again.', again: 'Try again', noName: 'No name',
   },
 }

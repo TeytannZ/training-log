@@ -81,3 +81,12 @@ export const trained = (page: Page, id: string, count: number, changed = Date.no
   dispatchEvent(new Event('online'))
 }, { id, count, changed })
 export const toMe = async (page: Page): Promise<void> => { await page.goto('/#/me'); await expect(page.getByRole('status').first()).toBeVisible() }
+/** How many things of anybody are still on this phone */
+export const leftOn = (page: Page): Promise<number> => page.evaluate(async () => {
+  const db = await new Promise<IDBDatabase>((ok) => { const r = indexedDB.open('training-log'); r.addEventListener('success', () => ok(r.result)) })
+  const names = [...db.objectStoreNames]
+  const t = db.transaction(names)
+  const counts = await Promise.all(names.map((n) => new Promise<number>((ok) => { const r = t.objectStore(n).count(); r.addEventListener('success', () => ok(r.result)) })))
+  db.close()
+  return counts.reduce((x, y) => x + y, 0)
+})

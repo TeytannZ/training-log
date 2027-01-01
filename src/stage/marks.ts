@@ -1,10 +1,11 @@
 // Marks drawn over a moving picture: circles, widths, angles and short names. All of them follow the joints.
+import { coloursNow } from '../platform/colours'
+import { STAGE } from './colours'
 import { D, ad, dot, nm, su } from './math.js'
 import type { Card } from './lessons/cards'
 import type { Moment } from './lessons/play'
 import type { Pose, Spot, Vec } from './lessons/build'
 
-const LIT = '#D9F7C4'
 const BAD = '#FF9C8C'
 const DARK = '#0A2422'
 /** Where to look in a mistake. E elbow, K knee, ua shoulder, sp back */
@@ -32,12 +33,13 @@ const mirror = (p: Vec): Vec => [-p[0]!, p[1]!, p[2]!]
 
 export const drawMarks = (s: Scene, card: Card, moment: Moment | null, part: number): void => {
   const { x, w, h, bones, pose, turn, time } = s
+  const lit = STAGE[coloursNow()].lit
   const T = bones.T as Record<string, Vec>
   const side = Math.abs(Math.abs(turn) - 88) < 8
   const near = Math.sin(turn * D) >= 0 ? 0 : 1
   const to = (p: Vec): Point => { const [a, b] = s.project(p) as Point; return [(a / 100) * w, (b / 100) * h] }
   const find = (v: Spot): Vec | undefined => (typeof v === 'function' ? v(T, pose, bones) : (T[v] ?? T[`${v}L`]))
-  const colour = card.kind === 'wrong' ? BAD : LIT
+  const colour = card.kind === 'wrong' ? BAD : lit
   const stroke = (path: () => void, tone: string, width: number): void => {
     for (const [c, l] of [[`${DARK}99`, width + 4], [tone, width]] as const) { x.beginPath(); path(); x.strokeStyle = c; x.lineWidth = l; x.stroke() }
   }
@@ -55,7 +57,7 @@ export const drawMarks = (s: Scene, card: Card, moment: Moment | null, part: num
   }
   const line = (a: Vec, b: Vec, dotted = false): void => {
     x.setLineDash(dotted ? [3, 10] : [])
-    stroke(() => { x.moveTo(...to(a)); x.lineTo(...to(b)) }, LIT, 4)
+    stroke(() => { x.moveTo(...to(a)); x.lineTo(...to(b)) }, lit, 4)
     x.setLineDash([])
   }
   const label = ([a, b]: Point, text: string, tone: string, size: number): void => {
@@ -113,10 +115,10 @@ export const drawMarks = (s: Scene, card: Card, moment: Moment | null, part: num
       const shoulder: Vec = ad(T.uaL, [0.05, 0, 0])
       line(shoulder, mirror(shoulder), true)
       line(p, mirror(p))
-      for (const [a, b] of [to(p), to(mirror(p))]) { x.beginPath(); x.arc(a, b, 8, 0, Math.PI * 2); x.fillStyle = LIT; x.fill() }
+      for (const [a, b] of [to(p), to(mirror(p))]) { x.beginPath(); x.arc(a, b, 8, 0, Math.PI * 2); x.fillStyle = lit; x.fill() }
     }
     if (mark.line) line(find(mark.line[0])!, find(mark.line[1])!, true)
-    if (mark.name) { const [a, b] = to(find(mark.name[0])!); label([a, Math.min(h - 24, b + 18)], s.words[mark.name[1]], LIT, 17) }
+    if (mark.name) { const [a, b] = to(find(mark.name[0])!); label([a, Math.min(h - 24, b + 18)], s.words[mark.name[1]], lit, 17) }
   }
   if (card.angle === 'elbows') { if (part > 0.45) elbows() }
   else if (card.angle === 'bench') bench()

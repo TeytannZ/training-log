@@ -67,6 +67,8 @@ const Reminder = ({ p }: { p: Phone }) => {
   useEffect(() => {
     p.remind({ at: due ? remindAt(Date.now(), next.inDays, clock) : 0, title: t.reminder.today, text: name }).catch(() => {})
   }, [p, due, clock, next.inDays, name])
+  // Signed out, blocked or deleted: nobody is reminded any more
+  useEffect(() => () => { p.remind({ at: 0, title: '', text: '' }).catch(() => {}) }, [p])
   return null
 }
 export const PhoneAlarm = () => {

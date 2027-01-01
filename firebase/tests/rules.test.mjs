@@ -1,5 +1,6 @@
 // Every rule has a test for "allowed" and a test for "refused". Runs against Firebase's own local copy of the server, never the real one.
 import { after, before, beforeEach, describe, test } from 'node:test'
+import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { assertFails as no, assertSucceeds as yes, initializeTestEnvironment } from '@firebase/rules-unit-testing'
 import { collection, deleteDoc, doc, getDoc, getDocs, limit, query, serverTimestamp, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore'
@@ -87,6 +88,62 @@ describe('the owner', () => {
       await no(getDocs(collection(as(id), 'members')))
       await no(updateDoc(doc(as(id), 'members', 'sara'), { status: 'removed', decided: serverTimestamp() }))
     }
+  })
+})
+describe('the owner deletes an account', () => {
+  const word = () => ({ status: 'deleted', decided: serverTimestamp() })
+  const everything = (db, id) => getDocs(query(collection(db, 'users', id, 'records'), limit(300)))
+  test('first the word, then 300 records at once, and at the end no name is left', async () => {
+    await env.withSecurityRulesDisabled(async (c) => {
+      const all = writeBatch(c.firestore())
+      for (let i = 0; i < 299; i++) all.set(rec(c.firestore(), 'ali', `workout_${i}`), { v: 1, changed: 1, at: Timestamp.now(), data: '{}' })
+      await all.commit()
+    })
+    const db = as('boss')
+    await no(everything(db, 'ali'))
+    await yes(updateDoc(doc(db, 'members', 'ali'), word()))
+    await yes(updateDoc(doc(db, 'members', 'ali'), word()))
+    const found = await yes(everything(db, 'ali'))
+    assert.equal(found.size, 300)
+    const all = writeBatch(db)
+    for (const d of found.docs) all.delete(d.ref)
+    await yes(all.commit())
+    await yes(setDoc(doc(db, 'members', 'ali'), word()))
+    await yes(setDoc(doc(db, 'members', 'ali'), word()))
+    assert.deepEqual(Object.keys((await yes(getDoc(doc(as('ali'), 'members', 'ali')))).data()).sort(), ['decided', 'status'])
+  })
+  test('also someone who waits or is blocked, but never an owner, and never without the word first', async () => {
+    const db = as('boss')
+    for (const id of ['wait', 'gone']) await yes(updateDoc(doc(db, 'members', id), word()))
+    await no(updateDoc(doc(db, 'members', 'boss'), word()))
+    await no(setDoc(doc(db, 'members', 'ali'), word()))
+  })
+  test('it cannot be taken back, and the owner writes nothing into it', async () => {
+    const db = as('boss')
+    await yes(updateDoc(doc(db, 'members', 'ali'), word()))
+    for (const status of ['approved', 'removed', 'waiting']) await no(updateDoc(doc(db, 'members', 'ali'), { status, decided: serverTimestamp() }))
+    await no(setDoc(rec(db, 'ali'), record()))
+    await no(setDoc(doc(db, 'members', 'ali'), { ...word(), note: 'x' }))
+  })
+  test('the deleted person reads and writes nothing, and may ask again only when all is deleted', async () => {
+    await yes(updateDoc(doc(as('boss'), 'members', 'ali'), word()))
+    const db = as('ali')
+    await no(getDoc(rec(db, 'ali', 'workout_old')))
+    await no(setDoc(rec(db, 'ali'), record()))
+    await no(setDoc(doc(db, 'members', 'ali'), asked('ali')))
+    await no(deleteDoc(doc(db, 'members', 'ali')))
+    await yes(setDoc(doc(as('boss'), 'members', 'ali'), word()))
+    await no(setDoc(doc(db, 'members', 'ali'), asked('ali', { status: 'approved' })))
+    await no(setDoc(doc(db, 'members', 'ali'), asked('ali', { name: 'x' })))
+    await no(setDoc(doc(as('sara'), 'members', 'ali'), asked('ali')))
+    await yes(setDoc(doc(db, 'members', 'ali'), asked('ali')))
+  })
+  test('nobody else can delete an account or look into it', async () => {
+    await no(updateDoc(doc(as('sara'), 'members', 'ali'), word()))
+    await no(updateDoc(doc(as('ali'), 'members', 'ali'), word()))
+    await yes(updateDoc(doc(as('boss'), 'members', 'ali'), word()))
+    await no(everything(as('sara'), 'ali'))
+    await no(deleteDoc(rec(as('sara'), 'ali', 'workout_old')))
   })
 })
 describe('records', () => {

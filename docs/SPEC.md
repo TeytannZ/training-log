@@ -57,7 +57,11 @@ How someone gets in: they open the website, sign in with Google and appear on yo
 
 Before signing in, one tap shows what is kept about a person: name, email, workouts, who can see them, how to delete them, and that the app is for adults. One line above the button says it without a tap: the advice is general and doesn't replace a doctor, and the app is for adults of 18 or over. The whole text is the page `public/privacy.html`, which Google's sign-in links to.
 
-Removing someone blocks them on the server at once. What is already on their phone stays there, because no app can erase a phone from a distance. They see that their access stopped, and can save a copy. They can still delete their workouts from the server. Their name and email stay until you delete them on Google's website, so that they can't simply ask again.
+**Removing someone** has two ways, in the list of people:
+- **Pause:** the server refuses them at once, and their app locks the next time it reaches the internet. Then no screen opens any more, not even without internet: no workout, schedule, exercise or lesson. They see only that their access stopped. Nothing is lost, and "Allow access" opens everything again. They can still save a file with their own workouts, or delete them. Their name and email stay, so they can't simply ask again.
+- **Delete with everything:** the app asks once more. Then name, email, schedule and workouts are deleted from the server at once, and their phone empties itself the next time it reaches the internet. It can't be undone. Only the word "deleted" stays under their account number, so that every phone of theirs learns it. They may ask again like someone new, and come in only if you approve.
+
+**What no app can do:** reach a phone that stays offline (it goes on until it is online once), or a file they saved before. Google's sign-in list keeps their name and email until you delete them there (`MAINTENANCE.md`).
 
 **There is no coaching.** Nobody has to send plans or check on anyone. The app never shows you other people's workouts, and members never see each other. (As owner of the Firebase project you could still open the raw data on Google's website. The app tells people this.)
 
@@ -90,7 +94,7 @@ Four tabs, always with words: **اليوم (Today), جدولي (My schedule), ت
 
 **My progress.** One sentence ("Your bench went up 10 kilos in two months"), one chart, and the days trained this month. Any other exercise can be chosen. Best numbers, sets for each part of the body and past workouts are one tap deeper. Every past workout can be opened, corrected or deleted. How progress is measured is in `TRAINING.md`, section 13.
 
-**Account.** People waiting for approval (owner only), your gym's equipment, offer the lesson the first time (on or off), watch the intro again, backup, language, light or dark, kg or lb, digits (123 or ١٢٣), Android download, sign out, delete my account. Language, unit and digits belong to this phone, not to the account. The app always starts in Arabic, with kilos and 123. A button on the first screen and on the sign-in screen offers English.
+**Settings.** A short first screen with signs: my account (sign out, delete my account), people (owner only), your training (gym equipment, first questions, lesson offer, reminder on Android), colours (six sets, and light, dark or like the phone), language (language, kg or lb, digits 123 or ١٢٣, first day of the week), backup, installing, the intro. Each shows what is chosen now. Language, unit, digits and colours belong to this phone, not to the account. The app always starts in Arabic, with kilos and 123. A button on the first screen and on the sign-in screen offers English.
 
 ## 6. Rules
 
@@ -156,7 +160,7 @@ The week starts on Sunday, or on the day chosen in the account. No streaks. The 
 
 ## 8. Look
 
-- **One look: the stage.** Deep green, cream, apricot button, no blue. A light and a dark version follow the phone. The owner chose it on 23 December 2026. The other two are gone.
+- **One layout, the stage, in six sets of colours.** Pine (deep green and apricot, chosen on 23 December 2026), mint, charcoal, berry, violet and coffee. No blue. Each has a light and a dark version that follows the phone. The owner asked for them on 1 January 2027 and will name the usual one.
 - Colours, letters, sizes, button places and wording rules are in `DESIGN.md`.
 - **Scrolling:** workout screens never scroll, even on small phones. Elsewhere the scroll bar is thin and quiet and never moves the page. The main button never covers what you are reading.
 - **Contrast:** at least 4.5 to 1 for all text, checked by an automatic test.
@@ -230,7 +234,7 @@ Firebase's free plan allows 50,000 reads and 20,000 writes a day and 1 GB of dat
 ### Server records
 
 ```
-members/{user}                    name, email, status: waiting / approved / removed / owner, asked, decided
+members/{user}                    name, email, status: waiting / approved / removed / owner / deleted, asked, decided
 users/{user}/records/{kind}_{id}  v (shape), changed (on the phone), at (the server's clock), data (text)
 ```
 
@@ -239,7 +243,7 @@ users/{user}/records/{kind}_{id}  v (shape), changed (on the phone), at (the ser
 ### Security
 
 - Rules on the server decide everything. The app hiding a button is never the protection.
-- Default is no access. A member can touch only their own records and only while approved. The owner can see the list of people and approve or remove them, but cannot read their workouts through the app.
+- Default is no access. A member can touch only their own records and only while approved. The owner can see the list of people and approve, pause or delete them, but cannot read their workouts through the app. Only after marking an account as deleted, which can't be taken back, may the owner's app fetch its records, to delete them.
 - Nobody can approve themselves or become owner. The owner's record cannot be changed from any app.
 - Every write is checked for shape and size.
 - Every rule has a test for "allowed" and a test for "refused", and publishing is blocked if one fails.
