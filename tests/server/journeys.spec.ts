@@ -8,7 +8,7 @@ test('a new person signs in, waits, is approved by the owner in the app, and sta
 
   await two.page.goto('/'); await tap(two.page, 'هيا نبدأ')
   await tap(two.page, 'ماذا نحفظ عنك؟')
-  await expect(two.page.getByText('التطبيق لمن عمره 18 سنة أو أكثر.')).toBeVisible()
+  await expect(two.page.getByRole('dialog', { name: 'ماذا نحفظ عنك؟' }).getByText('التطبيق لمن عمره 18 سنة أو أكثر.')).toBeVisible()
   await tap(two.page, 'تم'); await tap(two.page, 'ادخل بحساب Google')
   await expect(two.page.getByRole('heading', { name: 'وصل طلبك' })).toBeVisible()
   await tap(two.page, 'هل وافق؟')
