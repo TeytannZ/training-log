@@ -7,7 +7,7 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 - **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Everything is built. Only step 9 is left: publishing, with the owner.** The live website is still the old app, and nothing from it is reused.
 - **Now, waiting for the owner:** (1) the yes to send the new rules to the real server (the block with `setup`), because deleting a person from the list of people needs them. (2) Which colours become the usual ones: six are in Settings, Colours. Then step 9, number 3. The owner said on 1 January 2027: **nobody uses the app yet, it is still being built. Don't ask again whether anyone uses the old one.** They also don't want to be given tests that Claude can do. The old live app stays as it is, and its sign-up is closed (the owner's word, not confirmed from outside).
-- **The last full test on GitHub** (1 January 2027, commit `d87d841`): all 16 groups green, twice in a row. What changed in the app since 28 December: one line above the sign-in button, the privacy page, and a plank now keeps the seconds the screen showed (25.8 was kept as 26).
+- **The last full test on GitHub** (1 January 2027, commit `f158335`): all 16 groups green. What changed in the app since 28 December: pausing or deleting a person, settings in groups, six sets of colours, one line above the sign-in button, the privacy page, and a plank keeps the seconds the screen showed.
 
 ## Continue from a new Claude account
 
@@ -69,7 +69,7 @@ The owner asked to be told, because they will forget. **At the end of every step
 
 | What | Can go when | How |
 |---|---|---|
-| The old account as an ordinary member in the app, with its few test workouts | When the owner has saved what they want of them | In the app, settings, the list of people, its name, stop access |
+| The old account as an ordinary member in the app, with its few test workouts | When the owner has saved what they want of them | In the app, settings, People, its name, delete. It needs the new rules on the real server first |
 | Google's setup tool on the PC, in `~/Testing/training-log`, perhaps signed in to the new account | After `close` (step 9, number 5) | The second block under "The server". It signs out and deletes the folder |
 | Claude's access to GitHub from the old Claude account | Now: a new session opened the repo and continued on 1 January 2027 | In the old Claude account: https://claude.ai/customize/connectors/integration-github . Nobody tried this: other projects there may still need it, and the new account must still reach this repo afterwards |
 | `localhost` as an allowed address | Before release | The setup block with the word `close`, or Firebase, Authentication, Settings, Authorized domains |
