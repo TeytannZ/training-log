@@ -1,52 +1,38 @@
-/* The other colours a person can choose. The first ones (pine) stand in base.css. Each has a light and a dark version, and the stage is the same in both.
-   The 3D pictures have theirs in src/stage/colours.ts. Contrast is checked in tests/unit/contrast.test.ts. Names and order: src/platform/colour-names.ts */
-/* fresh green, without any yellow */
+/* The other colours a person can choose. Charcoal stands in base.css, with the calm grounds that all of them share.
+   Each one has two colours that really differ: one for the stage, one for the button. The rest stays neutral (docs/DESIGN.md, section 2).
+   The 3D pictures have theirs in src/stage/colours.ts. Contrast: tests/unit/contrast.test.ts. Names and order: src/platform/colour-names.ts */
+/* Deep green and rose */
+[data-colours='pine'] {
+  --accent: #1d6650; --go: #ff9fb0; --on-go: #33101a;
+  --stage: #123f3a; --stage-lit: #24695f; --on-stage: #f8f3e3; --on-stage-soft: #c8ddd5; --stage-warm: #4a3320; --thumb-warm: #74502a;
+  --warm: #f6cfa8; --on-warm: #2b1504; --on-chip: #1d6650; --tint: #b9d8ca; --on-tint: #0c2a24; --lit: #ffe4e9;
+}
+[data-colours='pine'][data-theme='dark'] { --accent: #95d6bd; }
+/* Aubergine and mint */
 [data-colours='mint'] {
-  --bg: #f0f6f4; --pan: #dcebe6; --ink: #0b2a2a; --soft: #3f605d; --line: #bfd5cf; --ring: #648984; --out: #d2e0dc; --accent: #0a5f5a; --on-accent: #ffffff;
-  --go: #5fd9b4; --on-go: #04231f;
-  --stage: #0f3a3a; --stage-lit: #1f6462; --on-stage: #effaf5; --on-stage-soft: #bfdcd6; --stage-warm: #4a2f28; --thumb-warm: #7a4a3c;
-  --warm: #ffc2a6; --on-warm: #2b1106; --chip: #eef8f4; --on-chip: #0a5f5a; --tint: #a5d3c9; --on-tint: #04231f; --lit: #c9f7e6;
+  --accent: #6f3480; --go: #5fd9b4; --on-go: #04231f;
+  --stage: #33203f; --stage-lit: #57396a; --on-stage: #f8f2fb; --on-stage-soft: #d8c8e0; --stage-warm: #53301f; --thumb-warm: #7a4c36;
+  --warm: #ffc9a8; --on-warm: #2b1106; --on-chip: #6f3480; --tint: #b9e5d6; --on-tint: #04231f; --lit: #c9f7e6;
 }
-[data-colours='mint'][data-theme='dark'] {
-  --bg: #0a2625; --pan: #143c3a; --ink: #eaf6f2; --soft: #a5c7c0; --line: #265350; --ring: #6b958e; --out: #051716; --accent: #7ee6c6; --on-accent: #04231f;
-}
-/* charcoal and coral */
-[data-colours='coal'] {
-  --bg: #f6f4f1; --pan: #e9e5e0; --ink: #1f1c1a; --soft: #5d5650; --line: #d5cec6; --ring: #857c74; --out: #dedad4; --accent: #ac3417; --on-accent: #ffffff;
-  --go: #ff7d5c; --on-go: #2a0c03;
-  --stage: #242122; --stage-lit: #46403f; --on-stage: #faf5ef; --on-stage-soft: #d3cac3; --stage-warm: #4a2f16; --thumb-warm: #74502a;
-  --warm: #f3d3a8; --on-warm: #2a1804; --chip: #f6f4f1; --on-chip: #1f1c1a; --tint: #c9c1ba; --on-tint: #1f1c1a; --lit: #fff0c9;
-}
-[data-colours='coal'][data-theme='dark'] {
-  --bg: #171516; --pan: #2a2627; --ink: #f5f0ea; --soft: #bdb3ab; --line: #403a3a; --ring: #8a817b; --out: #0d0c0c; --accent: #ff9a80; --on-accent: #2a0c03;
-}
-/* dark berry and pink */
+[data-colours='mint'][data-theme='dark'] { --accent: #dcb0ea; }
+/* Burgundy and gold */
 [data-colours='berry'] {
-  --bg: #fbf3f4; --pan: #f3e1e5; --ink: #35101f; --soft: #74505c; --line: #e3c8cf; --ring: #9a7480; --out: #ecdadd; --accent: #9b1f4e; --on-accent: #ffffff;
-  --go: #ff8fab; --on-go: #35061a;
-  --stage: #43142c; --stage-lit: #7a2c50; --on-stage: #fff1f3; --on-stage-soft: #eac6d1; --stage-warm: #5a3418; --thumb-warm: #80502a;
-  --warm: #ffcfa0; --on-warm: #2b1504; --chip: #fbf3f4; --on-chip: #9b1f4e; --tint: #dcb4c3; --on-tint: #35061a; --lit: #ffe6f0;
+  --accent: #94224f; --go: #ecbf6a; --on-go: #2b1a04;
+  --stage: #45142b; --stage-lit: #752d4d; --on-stage: #fff1f0; --on-stage-soft: #e8c8d0; --stage-warm: #5a3022; --thumb-warm: #80492f;
+  --warm: #ffbfa3; --on-warm: #2b1106; --on-chip: #94224f; --tint: #ead2a4; --on-tint: #2b1a04; --lit: #ffefcc;
 }
-[data-colours='berry'][data-theme='dark'] {
-  --bg: #270b19; --pan: #3f182b; --ink: #fdeef1; --soft: #d9b1be; --line: #5c2a41; --ring: #a47586; --out: #16050d; --accent: #ff9fb8; --on-accent: #35061a;
-}
-/* violet and lilac */
+[data-colours='berry'][data-theme='dark'] { --accent: #ffabc2; }
+/* Violet and peach */
 [data-colours='violet'] {
-  --bg: #f7f4fb; --pan: #e9e2f3; --ink: #251539; --soft: #62527a; --line: #d3c8e3; --ring: #85749e; --out: #e2dbec; --accent: #6a2aa6; --on-accent: #ffffff;
-  --go: #c79bff; --on-go: #1f0a38;
-  --stage: #2e1650; --stage-lit: #57348a; --on-stage: #f8f2ff; --on-stage-soft: #d7c6ec; --stage-warm: #5a2f22; --thumb-warm: #7f4c36;
-  --warm: #ffc9a8; --on-warm: #2b1106; --chip: #f7f4fb; --on-chip: #6a2aa6; --tint: #cbb8e6; --on-tint: #1f0a38; --lit: #eadcff;
+  --accent: #5d2b9c; --go: #ffb183; --on-go: #2e1204;
+  --stage: #2f1a52; --stage-lit: #55378a; --on-stage: #f8f2ff; --on-stage-soft: #d7c8ec; --stage-warm: #573018; --thumb-warm: #7d4c2c;
+  --warm: #f4d58d; --on-warm: #2b1a04; --on-chip: #5d2b9c; --tint: #f2cdb6; --on-tint: #2e1204; --lit: #ffe8d9;
 }
-[data-colours='violet'][data-theme='dark'] {
-  --bg: #1a0d2e; --pan: #2f1c4b; --ink: #f5effd; --soft: #c4b2dc; --line: #47306a; --ring: #8f7cae; --out: #0f071c; --accent: #cfaaff; --on-accent: #1f0a38;
-}
-/* coffee, sand and terracotta */
+[data-colours='violet'][data-theme='dark'] { --accent: #cbb0ff; }
+/* Coffee and sage */
 [data-colours='coffee'] {
-  --bg: #faf5ec; --pan: #f0e6d6; --ink: #33211a; --soft: #6b5345; --line: #ddcdb9; --ring: #94796a; --out: #ebe1d1; --accent: #8f3f1d; --on-accent: #ffffff;
-  --go: #ee9a70; --on-go: #2b1104;
-  --stage: #4a2d22; --stage-lit: #7a4d3b; --on-stage: #fdf3e7; --on-stage-soft: #e5cdbd; --stage-warm: #5b3f12; --thumb-warm: #80591f;
-  --warm: #f2dcb0; --on-warm: #2b1a04; --chip: #faf5ec; --on-chip: #8f3f1d; --tint: #d9c0ae; --on-tint: #33211a; --lit: #fff0d0;
+  --accent: #8a4220; --go: #a9cb9f; --on-go: #10240f;
+  --stage: #442c22; --stage-lit: #70493a; --on-stage: #fdf3e7; --on-stage-soft: #e2cdbf; --stage-warm: #5b3a14; --thumb-warm: #7f571f;
+  --warm: #f5cb96; --on-warm: #2b1504; --on-chip: #8a4220; --tint: #c5dabd; --on-tint: #10240f; --lit: #e6f6de;
 }
-[data-colours='coffee'][data-theme='dark'] {
-  --bg: #251610; --pan: #3b261d; --ink: #f8eee2; --soft: #d0b6a5; --line: #553a2e; --ring: #9c8071; --out: #150b07; --accent: #f5ad87; --on-accent: #2b1104;
-}
+[data-colours='coffee'][data-theme='dark'] { --accent: #f0ae8e; }

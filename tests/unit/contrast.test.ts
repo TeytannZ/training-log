@@ -9,9 +9,11 @@ const read = (start: string): Record<string, string> => {
   expect(at, start).toBeGreaterThan(-1)
   return Object.fromEntries([...css.slice(at, css.indexOf('}', at)).matchAll(/--([\w-]+): (#[0-9a-f]{6})/g)].map((m) => [m[1]!, m[2]!]))
 }
-const usual = read(":root, [data-colours='pine']")
-const light = (c: string): Record<string, string> => ({ ...usual, ...read(`[data-colours='${c}']`) })
-const dark = (c: string): Record<string, string> => ({ ...light(c), ...read("\n[data-theme='dark']"), ...read(`[data-colours='${c}'][data-theme='dark']`) })
+const grounds = read(":root, [data-theme='light']")
+const night = read("\n[data-theme='dark']")
+const own = (c: string): Record<string, string> => read(c === COLOURS[0] ? `:root, [data-colours='${c}']` : `[data-colours='${c}']`)
+const light = (c: string): Record<string, string> => ({ ...grounds, ...own(c) })
+const dark = (c: string): Record<string, string> => ({ ...light(c), ...night, ...read(`[data-colours='${c}'][data-theme='dark']`) })
 
 const channel = (v: number): number => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
 const shine = (hex: string): number => [0.2126, 0.7152, 0.0722].reduce((sum, k, i) => sum + k * channel(parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255), 0)
@@ -37,10 +39,27 @@ describe.each(COLOURS.flatMap((c) => [[c, 'light', light(c)], [c, 'dark', dark(c
     for (const part of [0, 3, 4, 6]) expect(contrast(hex(STAGE[name].exercise[part]!), c.stage!), String(part)).toBeGreaterThanOrEqual(3)
   })
 })
-test('every look names every colour itself', () => {
-  for (const c of COLOURS.slice(1)) {
-    const own = Object.keys(read(`[data-colours='${c}']`))
-    expect(Object.keys(usual).filter((x) => !own.includes(x)), c).toEqual(['good', 'good-bg', 'care', 'care-bg', 'works', 'helps', 'steadies'])
-    expect(Object.keys(read(`[data-colours='${c}'][data-theme='dark']`))).toEqual(Object.keys(read("[data-colours='pine'][data-theme='dark']")))
+test('every look names the same colours itself, and shares the calm grounds', () => {
+  const all = Object.keys(own(COLOURS[0]))
+  for (const c of COLOURS) { expect(Object.keys(own(c)), c).toEqual(all); expect(Object.keys(read(`[data-colours='${c}'][data-theme='dark']`))).toEqual(['accent']) }
+  expect(Object.keys(night).filter((x) => !(x in grounds))).toEqual([])
+})
+
+/** Where a colour stands on the circle of colours, and how strong it is */
+const circle = (hex: string): { at: number; strong: number } => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number]
+  const [most, least] = [Math.max(r, g, b), Math.min(r, g, b)]
+  const far = most - least
+  const at = far === 0 ? 0 : most === r ? ((g - b) / far + 6) % 6 : most === g ? (b - r) / far + 2 : (r - g) / far + 4
+  return { at: at * 60, strong: far }
+}
+const apart = (a: string, b: string): number => { const d = Math.abs(circle(a).at - circle(b).at); return Math.min(d, 360 - d) }
+// One colour in many shades was too much for the owner
+test('no look is one colour in many shades', () => {
+  for (const c of COLOURS) {
+    const x = light(c)
+    if (circle(x.stage!).strong > 0.05) expect(apart(x.stage!, x.go!), `${c}: button and stage`).toBeGreaterThanOrEqual(40)
+    expect(apart(x.accent!, x.go!), `${c}: button and what is chosen`).toBeGreaterThanOrEqual(40)
   }
+  for (const x of ['bg', 'pan', 'ink', 'soft', 'line', 'ring']) for (const set of [grounds, night]) expect(circle(set[x]!).strong, x).toBeLessThanOrEqual(0.05)
 })

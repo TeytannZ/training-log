@@ -61,7 +61,7 @@ Before signing in, one tap shows what is kept about a person: name, email, worko
 - **Pause:** the server refuses them at once, and their app locks the next time it reaches the internet. Then no screen opens any more, not even without internet: no workout, schedule, exercise or lesson. They see only that their access stopped. Nothing is lost, and "Allow access" opens everything again. They can still save a file with their own workouts, or delete them. Their name and email stay, so they can't simply ask again.
 - **Delete with everything:** the app asks once more. Then name, email, schedule and workouts are deleted from the server at once, and their phone empties itself the next time it reaches the internet. It can't be undone. Only the word "deleted" stays under their account number, so that every phone of theirs learns it. They may ask again like someone new, and come in only if you approve.
 
-**What no app can do:** reach a phone that stays offline (it goes on until it is online once), or a file they saved before. Google's sign-in list keeps their name and email until you delete them there (`MAINTENANCE.md`).
+**What no app can do:** reach a phone that stays offline (it goes on until it is online once), or a file they saved before. That file is theirs, in their phone's downloads. It opens only inside the app, for someone who is let in. Read as plain text it shows only their own workouts. Google's sign-in list keeps their name and email until you delete them there (`MAINTENANCE.md`).
 
 **There is no coaching.** Nobody has to send plans or check on anyone. The app never shows you other people's workouts, and members never see each other. (As owner of the Firebase project you could still open the raw data on Google's website. The app tells people this.)
 
@@ -160,7 +160,7 @@ The week starts on Sunday, or on the day chosen in the account. No streaks. The 
 
 ## 8. Look
 
-- **One layout, the stage, in six sets of colours.** Pine (deep green and apricot, chosen on 23 December 2026), mint, charcoal, berry, violet and coffee. No blue. Each has a light and a dark version that follows the phone. The owner asked for them on 1 January 2027 and will name the usual one.
+- **One layout, the stage, in six sets of colours:** charcoal (the usual one for now), pine, mint, berry, violet and coffee, each with two different colours on calm grounds (`DESIGN.md`, section 2). No blue. Each has a light and a dark version that follows the phone. The owner asked for them on 1 January 2027 and will choose the usual one later.
 - Colours, letters, sizes, button places and wording rules are in `DESIGN.md`.
 - **Scrolling:** workout screens never scroll, even on small phones. Elsewhere the scroll bar is thin and quiet and never moves the page. The main button never covers what you are reading.
 - **Contrast:** at least 4.5 to 1 for all text, checked by an automatic test.

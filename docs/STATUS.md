@@ -6,7 +6,7 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 
 - **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Everything is built. Only step 9 is left: publishing, with the owner.** The live website is still the old app, and nothing from it is reused.
-- **Now, waiting for the owner:** (1) the yes to send the new rules to the real server (the block with `setup`), because deleting a person from the list of people needs them. (2) Which colours become the usual ones: six are in Settings, Colours. Then step 9, number 3. The owner said on 1 January 2027: **nobody uses the app yet, it is still being built. Don't ask again whether anyone uses the old one.** They also don't want to be given tests that Claude can do. The old live app stays as it is, and its sign-up is closed (the owner's word, not confirmed from outside).
+- **Now, waiting for the owner:** the RESULT of the block with `setup`, which sends the new rules to the real server. They said yes on 1 January 2027. Until it ran, deleting a person fails there. Later they choose the usual colours: **Charcoal for now**, their word. When they have chosen, give the app's icon, the opening screen (`public/manifest.webmanifest`, `icon`, Android's `values.xml`) and the privacy page the same colours. They are still green. Then step 9, number 3. The owner said on 1 January 2027: **nobody uses the app yet, it is still being built. Don't ask again whether anyone uses the old one.** They also don't want to be given tests that Claude can do. The old live app stays as it is, and its sign-up is closed (the owner's word, not confirmed from outside).
 - **The last full test on GitHub** (1 January 2027, commit `f158335`): all 16 groups green. What changed in the app since 28 December: pausing or deleting a person, settings in groups, six sets of colours, one line above the sign-in button, the privacy page, and a plank keeps the seconds the screen showed.
 
 ## Continue from a new Claude account
@@ -71,7 +71,7 @@ The owner asked to be told, because they will forget. **At the end of every step
 |---|---|---|
 | The old account as an ordinary member in the app, with its few test workouts | When the owner has saved what they want of them | In the app, settings, People, its name, delete. It needs the new rules on the real server first |
 | Google's setup tool on the PC, in `~/Testing/training-log`, perhaps signed in to the new account | After `close` (step 9, number 5) | The second block under "The server". It signs out and deletes the folder |
-| Claude's access to GitHub from the old Claude account | Now: a new session opened the repo and continued on 1 January 2027 | In the old Claude account: https://claude.ai/customize/connectors/integration-github . Nobody tried this: other projects there may still need it, and the new account must still reach this repo afterwards |
+| Claude's access to GitHub from the old Claude account | **The owner keeps it for now**, because other projects use it. Remind them after 8 January 2027 (a reminder is set for 9 January) | In the old Claude account: https://claude.ai/customize/connectors/integration-github . Nobody tried this: the new account must still reach this repo afterwards |
 | `localhost` as an allowed address | Before release | The setup block with the word `close`, or Firebase, Authentication, Settings, Authorized domains |
 
 ## Step 9, in order
@@ -169,7 +169,7 @@ Don't suggest these again. The reasons are theirs.
 | Copying anything from the old app | Everything new |
 | Clear people or animals in pictures or 3D, also a head, face, fingers or skin | Equipment and a plain stand. Details in `DESIGN.md`, section 7 |
 | The first body shape (strange), muscles that slide, and few muscles | Muscles painted on the stand, all that work, in three levels |
-| Blue, looks that are nearly the same, and green with yellow as the only colours | Six clearly different sets of colours |
+| Blue, looks that are nearly the same, green with yellow, and one colour in many shades | Six sets, each with two different colours on calm grounds |
 | Settings as one long list of texts | Groups with signs |
 | Questions about who uses the app, and tests Claude can do itself | Claude tests, and says what it found |
 | Everything in one day, or two workouts a day | One workout a day. "I want a new exercise today" was removed |

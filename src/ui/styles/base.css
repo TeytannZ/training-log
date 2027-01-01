@@ -1,15 +1,25 @@
 /* Colours and basic shapes. Names say what a colour is for. Reasons: docs/DESIGN.md. Contrast is checked in tests/unit/contrast.test.ts */
-:root, [data-colours='pine'] {
+/* Calm grounds for every look, and the colours that mean something */
+:root, [data-theme='light'] {
   color-scheme: light;
-  --bg: #f1f5f0; --pan: #dfe9e2; --ink: #0d302b; --soft: #46625c; --line: #c3d3ca; --ring: #6b8a81; --out: #d5ded8;
-  --accent: #0c5a4d; --on-accent: #ffffff;
-  --go: #ffae5c; --on-go: #2b1504;
+  --bg: #f8f7f5; --pan: #ebe9e5; --ink: #211f1e; --soft: #5a5653; --line: #d8d5d0; --ring: #827c77; --out: #dfdcd7;
+  --on-accent: #ffffff; --chip: #f8f7f5;
   --good: #145c31; --good-bg: #dcefdc; --care: #97290c; --care-bg: #ffe1d6;
-  --stage: #123f3a; --stage-lit: #24695f; --on-stage: #f8f3e3; --on-stage-soft: #c8ddd5; --stage-warm: #4d4016; --thumb-warm: #7a5a1c;
-  --warm: #ffd06b; --on-warm: #2b1504;
-  --chip: #f1f5f0; --on-chip: #0c5a4d; --tint: #a9cfc4; --on-tint: #0a2422; --lit: #d9f7c4;
   --works: #ff5630; --helps: #ffb98c; --steadies: #edcc8c;
 }
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #181716; --pan: #2a2827; --ink: #f5f2ee; --soft: #bdb8b2; --line: #423f3d; --ring: #8d8782; --out: #0d0c0c;
+  --on-accent: #211f1e; --chip: #f8f7f5;
+  --good: #8ce0a8; --good-bg: #16402a; --care: #ffb09a; --care-bg: #54231a;
+}
+/* Charcoal, a coral button, and sage for what is chosen. The usual look */
+:root, [data-colours='coal'] {
+  --accent: #1f6354; --go: #ff7d5c; --on-go: #2a0c03;
+  --stage: #242122; --stage-lit: #46403f; --on-stage: #faf5ef; --on-stage-soft: #d3cac3; --stage-warm: #4a2f16; --thumb-warm: #74502a;
+  --warm: #f3d3a8; --on-warm: #2a1804; --on-chip: #1f6354; --tint: #b5d3c8; --on-tint: #10241f; --lit: #e0f5ec;
+}
+[data-colours='coal'][data-theme='dark'] { --accent: #8fd3bf; }
 :root {
   --radius: 18px;
   --side: 22px;
@@ -19,15 +29,7 @@
 [dir='ltr'] { --ahead: 1; }
 [dir='ltr'] .ic.turns { transform: scaleX(-1); }
 /* Until the app has started, the phone decides. After that data-theme always says light or dark (src/platform/colours.ts) */
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg: #0b2b27; --out: #061b18; } }
-[data-theme='dark'] {
-  color-scheme: dark;
-  --good: #8ce0a8; --good-bg: #16402a; --care: #ffb09a; --care-bg: #54231a;
-}
-[data-colours='pine'][data-theme='dark'] {
-  --bg: #0b2b27; --pan: #16403a; --ink: #f4f1e4; --soft: #adc7c0; --line: #2a5750; --ring: #6f968d; --out: #061b18;
-  --accent: #ffbd87; --on-accent: #2b1504;
-}
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg: #181716; --out: #0d0c0c; } }
 
 *, ::before, ::after { box-sizing: border-box; min-width: 0; }
 html, body, #root { height: 100%; }

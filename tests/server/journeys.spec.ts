@@ -153,7 +153,7 @@ test('blocked: the app shows nothing of itself, by no address and without intern
   await expect(locked).toBeVisible()
   // Once it knows, no internet doesn't open it either
   await a.page.route(/127\.0\.0\.1/, (r) => r.abort('internetdisconnected'))
-  for (const s of ['today', 'plan', 'workout', 'library', 'exercise/benchPress', 'learn', 'progress', 'past', 'account', 'backup', 'share', 'lesson/benchPress']) {
+  for (const s of ['today', 'plan', 'workout', 'library', 'exercise/benchPress', 'learn', 'progress', 'past', 'account', 'backup', 'restore', 'share', 'lesson/benchPress']) {
     await a.page.goto(`/#/${s}`); await a.page.reload()
     await expect(locked, s).toBeVisible()
     expect(await a.page.locator('.tabs, .picture, .row').count(), s).toBe(0)

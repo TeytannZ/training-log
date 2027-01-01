@@ -46,7 +46,7 @@ It has three parts:
 | A question in Learn | `src/content/learn.ts` for the answers and pictures, `src/i18n/ar/learn.ts` for the words | Read `docs/LEARN.md` first |
 | A lesson's sentences and movements | `src/stage/lessons`, `src/i18n/ar/lessons.ts` | Each sentence is measured against the model by a test |
 | How the equipment and the stand look | `src/stage` | Never a head, a face, fingers, skin, people or animals |
-| Colours and sizes | `src/ui/styles/base.css` (pine, and sizes), `src/ui/styles/themes.css` (the other five), `src/stage/colours.ts` (3D pictures) | A test refuses colours that are hard to read |
+| Colours and sizes | `src/ui/styles/base.css` (charcoal, the shared greys, and sizes), `src/ui/styles/themes.css` (the other five), `src/stage/colours.ts` (3D pictures) | A test refuses colours that are hard to read |
 | Which colours are the usual ones | `src/platform/colour-names.ts` | The first name in the list |
 | Who may read or write what | `firebase/firestore.rules` | Reaches real users the moment it is sent. Ask first |
 | How phones and the server agree | `src/data/sync.ts` | The most delicate file. A mistake can lose workouts |

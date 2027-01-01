@@ -22,7 +22,7 @@ Chosen by the owner on 23 December 2026 out of three. The equipment stands on a 
 
 | | |
 |---|---|
-| Colours | Six sets to choose from: pine (green and apricot), mint (green alone), charcoal and coral, berry and pink, violet and lilac, coffee and terracotta. **No blue**, the owner's wish |
+| Colours | Six sets to choose from: charcoal and coral (the usual one for now), pine and rose, aubergine and mint, burgundy and gold, violet and peach, coffee and sage. **No blue**, the owner's wish |
 | Letters | Readex Pro, stored inside the app. Normal text 16 to 18, small text 13 or more, main button 20 |
 | Shapes | Round and soft |
 | Today | Large moving picture, the workout's name and its rough length, this week's count, then small pictures of the exercises |
@@ -30,7 +30,8 @@ Chosen by the owner on 23 December 2026 out of three. The equipment stands on a 
 | Rest | The light drains down the stage |
 
 Rules:
-- **Every set has the same roles**, so nothing has to be learned again: a dark stage, a light ground, one colour to press. Green and red for advice and the colours of the muscles are the same in all.
+- **Never one colour in many shades.** The owner found that overwhelming. Each set has a dark stage and a button in two colours that really differ, and the grounds, cards and texts are a calm grey that all sets share. A test measures both.
+- **Every set has the same roles**, so nothing has to be learned again: a dark stage, a light ground, one colour to press, one for what is chosen. Green and red for advice and the colours of the muscles are the same in all.
 - One colour for what you press. Warm-up has its own colour, so nobody mistakes it for a normal set.
 - **In an exercise picture, only muscles are warm.** Equipment and plates have the quiet colour of the stage there. Plates in the colour of the button appear only in pictures of equipment alone. So the eye finds the muscles at once.
 - Green, grey and red with a word are only for advice (section 3).
