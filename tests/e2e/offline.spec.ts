@@ -1,19 +1,24 @@
 // Opening without internet, and new versions. SPEC, "Updates": an update may ask for a moment, but it may never take the app away.
 import { expect, test as plain, type Page } from '@playwright/test'
+import { onlyAfterACrash, TRIES } from './engine.ts'
 import { open, tap, toWorkout } from './open.ts'
 import { site, type Site } from './site.ts'
 
-const test = plain.extend<{ host: Site }>({
+const test = plain.extend<{ host: Site; engine: void }>({
+  engine: [async ({ browserName: _ }, give, info) => onlyAfterACrash(give, info), { auto: true }],
   host: async ({ browserName: _ }, give) => { const s = await site(); await give(s); await s.close() },
   baseURL: async ({ host }, give) => give(host.url),
   serviceWorkers: 'allow',
 })
+test.describe.configure({ retries: TRIES })
 const MINUTE = 60_000
+/** All files are fetched and checked first, which takes a slow machine more than the usual 5 seconds */
+const SLOW = { timeout: 15_000 }
 /** Our helper has everything and answers for the page */
-const kept = (page: Page): Promise<void> => expect.poll(() => page.evaluate(async () => navigator.serviceWorker.controller !== null && (await caches.keys()).some((k) => k.startsWith('training-log-app-')))).toBe(true)
-const waiting = (page: Page): Promise<void> => expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting != null)).toBe(true)
-/** Every look for a new version is over. They wait in one line, so this one comes last. Safari's engine can lose the whole line
- * when a page is reloaded in the middle of a look: it then answers no look at all until the browser starts again */
+const kept = (page: Page): Promise<void> => expect.poll(() => page.evaluate(async () => navigator.serviceWorker.controller !== null && (await caches.keys()).some((k) => k.startsWith('training-log-app-'))), SLOW).toBe(true)
+const waiting = (page: Page): Promise<void> => expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting != null), SLOW).toBe(true)
+/** Every look for a new version is over. They wait in one line, so this one comes last. Safari's engine for Linux can crash when the page
+ * is reloaded, or the version changes, in the middle of a look. It then forgets every helper and kept file (seen in the log of the computer) */
 const quiet = (page: Page): Promise<void> => page.evaluate(async () => { await (await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })).update().catch(() => {}) })
 /** The person comes back to an app that stayed open */
 const comeBack = async (page: Page, after: number): Promise<void> => {

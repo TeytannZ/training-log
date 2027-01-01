@@ -45,14 +45,20 @@ createServer((ask, answer) => {
 
 /** @type {import('playwright').Page} */
 let page
-const [device] = await _android.devices()
-const openApp = async () => {
+let [device] = await _android.devices()
+/** still: how long the page must stay. A phone that has just started settles for some seconds, and opens the screen of the app again meanwhile */
+const openApp = async (still = 0) => {
   shell(`monkey -p ${APP} -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1`)
   // Not the window of a process that is gone
   page = await until('the page', async () => {
     const pid = Number(shell(`pidof ${APP}`))
     const view = device.webViews().find((v) => v.pkg() === APP && v.pid() === pid)
-    return view && view.page()
+    const found = await view?.page()
+    await wait(still)
+    if (!found?.isClosed()) return found
+    // The tool keeps the closed page for as long as the app runs, so it has to start anew
+    await device.close().catch(() => {});
+    [device] = await _android.devices()
   }, 60)
   page.setDefaultTimeout(20_000)
 }
@@ -68,7 +74,7 @@ const longRest = async () => {
 
 await step('installs and opens', async () => {
   adb('install', '-r', first)
-  await openApp()
+  await openApp(6000)
   await page.getByRole('button', { name: /تخطَّ|هيا نبدأ/ }).click()
   await page.getByRole('heading', { name: 'هل تمرّنت من قبل؟' }).waitFor()
   photo('1-opened')

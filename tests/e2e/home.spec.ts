@@ -51,6 +51,7 @@ test('a plank is counted by the phone, and the seconds that were held are kept',
   await page.clock.fastForward(13_800)
   await expect(page.getByRole('timer')).toHaveText('0:25')
   await tap(page, 'أنهيت المجموعة 1')
+  await page.clock.resume()
   await expect(page.locator('.after-set strong')).toHaveText('25')
   expect(problems).toEqual([])
 })
