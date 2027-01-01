@@ -6,7 +6,7 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 
 - **What it is:** a private workout log in Arabic (and English) for the owner and people they approve. It shows today's workout, teaches each exercise with moving 3D equipment and a plain stand without a head, with the working muscles painted on it (no people or animals are ever drawn), finds the right weight, times the rest and shows progress. The website is the main app. An Android file is an extra.
 - **Stage:** building. The owner approved the spec and the sketch on 23 December 2026. **Everything is built. Only step 9 is left: publishing, with the owner.** The live website is still the old app, and nothing from it is reused.
-- **Now, waiting for the owner:** the move to their new Google account. Google's side is done: the new account is Owner of the server's project `training-log-app-ba6619`. Inside the app the old account is still the owner. Next is "Step 9, in order", number 1. **The project stays. Never delete it and never make another one.**
+- **Now, waiting for the owner:** the move to the new Google account is done (1 January 2027). It is the only owner in the app and the only Owner of the server's project `training-log-app-ba6619` at Google. Next is the contact address in "Access the owner wants gone", then "Step 9, in order", number 2. **The project stays. Never delete it and never make another one.**
 - **The last full test on GitHub** was green on all 16 machines (28 December 2026, commit `8248393`). Only documents changed after it.
 
 ## Continue from a new Claude account
@@ -18,7 +18,7 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 
 **Claude:**
 
-3. **The new app is only on the branch `claude/upbeat-mendel-y6hnou`, and this copy of the file is the newest.** `main` has the old app, which is the live website, and older copies of the documents. Keep working on that branch. If the new session gives you another branch name, start it from this one.
+3. **The new app is on the branch `claude/upbeat-mendel-y6hnou`. Since 1 January 2027 `claude/great-brown-k2g20s` holds the same code with a newer copy of this file, until the owner allows joining it into the first.** `main` has the old app, which is the live website, and older copies of the documents. Keep working on that branch. If the new session gives you another branch name, start it from this one.
 4. Read `CLAUDE.md`, this file, then the doc that fits the task: `SPEC.md` (what we build), `TRAINING.md` (exercises, plans, warm-up), `LEARN.md` (food, muscles, rest), `DESIGN.md` (screens and Arabic), `sketch/README.md` (the clickable model: the look to follow for new screens).
 5. A new account has no network settings for this repo. Only for reading studies and looking at the live website does it need these hosts allowed: `teytannz.github.io`, `www.ncbi.nlm.nih.gov`, `pmc.ncbi.nlm.nih.gov`, `firebase.google.com`. Testing and building need none of them.
 
@@ -43,9 +43,9 @@ Updated: 1 January 2027. This is the only status file. **After every finished st
 
 ## In progress
 
-No code is half-finished. The only open thing is the move to the new Google account (step 9, number 1).
+No code is half-finished. Step 9 goes on with the contact address, then number 2.
 
-The real server: free project `training-log-app-ba6619`, no card, database in `eur3`, rules read back, Google sign-in on. Its public settings are in `src/config.ts`. Checked from outside: a stranger can read and write nothing, and the key is refused outside Firebase (tried with Google's AI service). The owner signed in with a real Google account, became the owner, and the app went on working. Google's tool was removed from the PC after that, and **came back on 28 December 2026 with the block for the move**. It is probably still there.
+The real server: free project `training-log-app-ba6619`, no card, database in `eur3`, rules read back, Google sign-in on. Its public settings are in `src/config.ts`. Checked from outside: a stranger can read and write nothing, and the key is refused outside Firebase (tried with Google's AI service). The owner signed in with a real Google account, became the owner, and the app went on working. Google's tool was removed from the PC after that, and **came back on 28 December 2026 with the block for the move**. It is still there, signed in to the new account since 1 January 2027, because the next steps use it.
 
 ## The server
 
@@ -69,11 +69,10 @@ The owner asked to be told, because they will forget. **At the end of every step
 
 | What | Can go when | How |
 |---|---|---|
-| The old Google account as Owner of the server's project | After the block with `move` worked | Signed in with the new account: Firebase, `training-log-app-ba6619`, Settings, Users and permissions, remove the old address |
-| The old address as the contact of Google's sign-in | The same time | Signed in with the new account: https://console.cloud.google.com/auth/branding?project=training-log-app-ba6619 , "User support email" and "Developer contact information", save |
+| The old address as the contact of Google's sign-in | Now. Not yet confirmed by the owner | Signed in with the new account: https://console.cloud.google.com/auth/branding?project=training-log-app-ba6619 , "User support email" and "Developer contact information", save |
 | The old account as an ordinary member in the app, with its few test workouts | When the owner has saved what they want of them | In the app, settings, the list of people, its name, stop access |
-| Google's setup tool on the PC, in `~/Testing/training-log`, perhaps signed in to the new account | After the block with `move`, unless `close` comes right after | The second block under "The server". It signs out and deletes the folder |
-| Claude's access to GitHub from the old Claude account | When the new Claude account has opened the repo and continued | In the old Claude account: https://claude.ai/customize/connectors/integration-github . Nobody tried this: other projects there may still need it, and the new account must still reach this repo afterwards |
+| Google's setup tool on the PC, in `~/Testing/training-log`, perhaps signed in to the new account | After `close` (step 9, number 5) | The second block under "The server". It signs out and deletes the folder |
+| Claude's access to GitHub from the old Claude account | Now: a new session opened the repo and continued on 1 January 2027 | In the old Claude account: https://claude.ai/customize/connectors/integration-github . Nobody tried this: other projects there may still need it, and the new account must still reach this repo afterwards |
 | `localhost` as an allowed address | Before release | The setup block with the word `close`, or Firebase, Authentication, Settings, Authorized domains |
 
 ## Step 9, in order
@@ -82,22 +81,14 @@ Do one thing at a time with the owner, and ask before the steps marked **YES**.
 
 **Don't delete the old Google account yet.** The old app, which is still the live website, has its own Firebase project (`training-log-eb31b`) there. It must live until step 3 is done, or be handed over too. GitHub, Claude and other projects may also use the old address: the owner changes it there first.
 
-1. **Move to the new account.** `src/config.ts` doesn't change, because the project is the same. What happened on 28 December 2026: the owner ran the block three times, and Google said each time that the new account is Owner, but the app had never seen that account ("Sign in to the app first"), so nobody was moved. The block was corrected since then: it opens the app by itself and keeps the right sign-in. **No RESULT has come back yet, so first ask whether it was finished.** If not:
-   - The owner pastes this, and signs in with the **new** account on the page that opens (http://localhost:4174). Only when it says "وصل طلبك" do they go back to the window and press Enter. Then they allow the new account once more at Google.
-
-     ```bash
-     mkdir -p ~/Testing/training-log/code && cd ~/Testing/training-log && curl -fsSL https://codeload.github.com/TeytannZ/training-log/tar.gz/refs/heads/claude/upbeat-mendel-y6hnou | tar xz -C code --strip-components=1 && bash code/firebase/pc.sh move
-     ```
-   - It worked when the lines after RESULT say "The only owner in the app is now" with the new address. That address stays out of this repo.
-   - Then the lines about the old account and the tool in "Access the owner wants gone", in that order. The contact address can't be seen from outside, so the owner has to look whether it is still the old one.
-   - This block was tested from start to end against a pretend Google only.
+1. **Move to the new account: done on 1 January 2027.** The block with `move` said that the new account is the only owner in the app, that one earlier owner is an ordinary member now, and that the project has 0 other Owners at Google. `src/config.ts` didn't change, because the project is the same. Still open: the contact address. It can't be seen from outside, so the owner has to look whether it is still the old one.
 2. **Try what was never done on the real server:** approve a second Google account, change the same workout on two devices, sign out. The old account can be the second person before its access is stopped.
 3. **YES, publish the website.** First tell the owner: the old app disappears for everybody, and its workouts don't move. Whoever wants them must save them with the old app's own export before. Then merge the branch into `main`. The version is 2.0.0 already, and `news.json` stays empty, because there is no earlier new app to compare with. `main` is already merged into the branch, so nothing can clash.
 4. **Look at the live address:** the old offline helper is gone, signing in works, installing works on the owner's phone (ask first), long lists on a weak phone.
 5. **Close and clean.** The block with `close` (no more `localhost`), then `clean`, then the block that removes the folder. The old app's project `training-log-eb31b` can go once the new website is live and people have saved what they want. Only then may the old account go, as far as this project is concerned.
 6. **Android, if the owner still wants it.** It can wait, the website has everything but the alarm on a locked phone. See "How to release and update".
 
-**If the account ever changes again:** add the new one as Owner in Firebase (Settings, Users and permissions), accept the invitation that comes by e-mail, then number 1 above. Pages: [members and Owners](https://firebase.google.com/docs/projects/iam/overview), [the contact address](https://support.google.com/cloud/answer/15549049).
+**If the account ever changes again:** add the new one as Owner in Firebase (Settings, Users and permissions), accept the invitation that comes by e-mail, then the block of "The server" with the word `move`. Pages: [members and Owners](https://firebase.google.com/docs/projects/iam/overview), [the contact address](https://support.google.com/cloud/answer/15549049).
 
 **GitHub's free minutes:** this repo is public, so its tests and publishing cost nothing (GitHub counted 0 minutes for a run of 8 machines). If it ever becomes private, every run counts against 2,000 free minutes a month, and the six machines for the journeys must become one. The owner's free minutes for private repos ran out once, in December 2026, and they expect Claude to watch this. So look whether a repo is private before adding or starting anything there.
 
@@ -289,7 +280,7 @@ npm ci --prefix firebase && npm run e2e:server && npm --prefix firebase run test
 |---|---|
 | Code, website hosting, builds | GitHub, `TeytannZ/training-log` |
 | Old app's Firebase project | `training-log-eb31b`, in the owner's old Google account. Its public settings are in the old app's `src/App.jsx`, on `main` (commit `f4b416b`) |
-| New Firebase project | `training-log-app-ba6619`. The new Google account is Owner. The old one still is too, until it is removed. Its public settings are in `src/config.ts`. There is no secret key. GitHub or Google may send a warning about a "Google API key" in this repo: Firebase's own key is meant to be public (`SPEC.md`, link 32) |
+| New Firebase project | `training-log-app-ba6619`. The new Google account is its only Owner. Its public settings are in `src/config.ts`. There is no secret key. GitHub or Google may send a warning about a "Google API key" in this repo: Firebase's own key is meant to be public (`SPEC.md`, link 32) |
 | Android signing key and its password | Not created yet. Will be in `~/Keys/training-log` on the owner's PC, on a USB stick, and in GitHub as `ANDROID_KEY` in the environment `release` |
 | Google account for Android installs (limited distribution) | Not opened yet. Opened by the owner |
 
@@ -302,7 +293,7 @@ The old app keeps its data in the browser's storage for the website, and in its 
 | When | What |
 |---|---|
 | Before the first Android release | Read Google's rules again (links 9 and 10 in `SPEC.md`). They change through 2027 |
-| When the new app is live and the owner agrees | Delete the **old** app's Firebase project `training-log-eb31b` (never `training-log-app-ba6619`) and the branch, once it is in `main`. There are only two branches now, no releases and no tags |
+| When the new app is live and the owner agrees | Delete the **old** app's Firebase project `training-log-eb31b` (never `training-log-app-ba6619`) and the branch, once it is in `main`. There are three branches now (`main` and the two named under "Continue from a new Claude account"), no releases and no tags |
 | With the next change of code | Newer parts exist: the letters (readex-pro 6.0.2), vite 8.4.6, oxlint 1.100.0. Looked up on 1 January 2027. None is urgent |
 | From January 2027, before Android files are given to anyone | Has Google's check of app makers reached the owner's country? "How to release and update", number 5 |
 | Once a year | Does the app still install on new phones, and is everything still free? |
